@@ -1,6 +1,30 @@
 /**
  * clip.mjs — find, prove, cut and time a video clip.
  *
+ * WHICH CLIP. The rules for choosing one live here, above the code that finds and cuts it, because this is
+ * where the choice is made. The Capability Map shows the markup; the roadmap's `Clip:` line names the clip.
+ *
+ *   - ONE CLIP PER LESSON, named in the roadmap's `Clip:` line. A clip two tracks share is allowed only when
+ *     the exchange is an exceptional example of the concept, and then it is cut into assets/clips/shared/.
+ *   - THE TAUGHT LINE IS FOUND, NEVER TYPED. `--finds` refuses a phrase the captions do not contain, which is
+ *     also how a misheard caption is caught before it becomes a lesson's teaching line.
+ *   - THE WINDOW IS A WHOLE EXCHANGE. Fifteen seconds is a target, not a limit: a coherent twenty-five keeps
+ *     its length, and a clean eight-second exchange stays eight.
+ *   - PACE RISES WITH THE LESSON: 2.7 words a second in lesson 1, 3.7 at the end of the track, interpolated by
+ *     position. The same ramp for every track — a beginner is a beginner in all three.
+ *   - NEW WORDS ARE CAPPED AT 30% OF THE WINDOW. Count them against the track's vocabulary up to that lesson
+ *     plus a core list (function words, pronouns, classroom language). A window over a third unfamiliar is a
+ *     lecture, not a clip.
+ *   - INTELLIGIBLE BEATS CLEAN. Shouted or whispered is fine when the words land; fast and clear is fine;
+ *     mumbled or buried under music is not.
+ *   - WITHHOLDING THE WORDS IS A LESSON DECISION, NOT A SETTING. `none` belongs to a lesson that is *about*
+ *     the clip's sound or delivery. In the introductory lessons a clip always prints its words: a student
+ *     with no English cannot decode a line they have never seen.
+ *   - NO BURNED-IN SUBTITLES (they double up with ours). A bleeped word stays as the gap the captions show — a
+ *     lesson may ask what was said.
+ *   - THE KIDS TRACK CHECKS THE WHOLE WINDOW, not only the taught line.
+ *   - PROVENANCE GOES INTO THE FILE'S OWN TAGS (`-metadata comment=…`), never into a document in the repo.
+ *
  * WHAT IT IS FOR. A lesson teaches from a real exchange: 15 seconds of people talking, cut from a long
  * captioned upload, with the words on the page so the student hears it and then reads it aloud with the
  * teacher. The transcript is never written by hand and never typed from memory: it comes from the
@@ -318,6 +342,13 @@ async function loadSource(idOrUrl) {
    carry a header written from the source's position — a 7.8-second clip whose header claimed 1:37, which
    put a lie in `data-duration` and made the page's clock wrong. ffmpeg reports what it will actually play,
    so that is what the page ships; the box read stays as the fallback for a build without ffmpeg. */
+/* what a shipped file says about itself: the source, not a table in the repo */
+function clipSource(src) {
+  if (src.file) return path.basename(src.file);
+  if (src.id) return 'https://www.youtube.com/watch?v=' + src.id;
+  return String(src.title || 'unknown source');
+}
+
 async function durationOf(file) {
   const ff = await ffmpegBin();
   let err = '';
@@ -457,7 +488,7 @@ function windowFor(src, anchor, count, min) {
   return { a, b };
 }
 
-async function cut(src, a, b, outAbs, lead, tail, height, audio) {
+async function cut(src, a, b, outAbs, lead, tail, height, audio, slug) {
   const start = Math.max(0, src.rows[a - 1].start - lead);
   const end = Math.min(src.duration || src.rows[b - 1].end + tail, src.rows[b - 1].end + tail);
   const ff = await ffmpegBin();
@@ -483,7 +514,12 @@ async function cut(src, a, b, outAbs, lead, tail, height, audio) {
     const tailFx = 'scale=-2:' + height + ',setsar=1' +
       ',fade=t=in:st=0:d=' + fade.toFixed(2) + ',fade=t=out:st=' + (dur - fade).toFixed(2) + ':d=' + fade.toFixed(2);
     const enc = ['-c:v', 'libx264', '-crf', '30', '-preset', 'veryfast', '-pix_fmt', 'yuv420p',
-      '-c:a', 'aac', '-b:a', '64k', '-movflags', '+faststart', outAbs];
+      '-c:a', 'aac', '-b:a', '64k', '-movflags', '+faststart',
+      /* THE FILE CARRIES ITS PROVENANCE: which source, which part of it, which line was taught. A clip
+         copied out of the repository still says what it is, and `--recut` reads it back. */
+      '-metadata', 'title=' + (slug || path.basename(outAbs, '.mp4')),
+      '-metadata', 'comment=' + clipSource(src) + '; ' + start.toFixed(2) + '–' + end.toFixed(2) + ' s',
+      outAbs];
     try {
       await run(ff, base.concat(['-vf', tonemap + tailFx], afade, enc), { maxBuffer: 1024 * 1024 * 32 });
     } catch (e) {
@@ -518,6 +554,8 @@ async function cut(src, a, b, outAbs, lead, tail, height, audio) {
     '-af', 'afade=t=in:st=0:d=' + fade.toFixed(2) + ',afade=t=out:st=' + (dur - fade).toFixed(2) + ':d=' + fade.toFixed(2),
     '-c:v', 'libx264', '-crf', '30', '-preset', 'veryfast', '-pix_fmt', 'yuv420p',
     '-c:a', 'aac', '-b:a', '64k', '-movflags', '+faststart',
+    '-metadata', 'title=' + (slug || path.basename(outAbs, '.mp4')),
+    '-metadata', 'comment=' + clipSource(src) + '; ' + start.toFixed(2) + '–' + end.toFixed(2) + ' s',
     outAbs,
   ], { maxBuffer: 1024 * 1024 * 32 });
   fs.rmSync(raw, { force: true });
@@ -716,7 +754,7 @@ const USAGE = [
     meta = { start: Math.max(0, loaded.rows[a - 1].start - lead), end: loaded.rows[b - 1].end + tail, measured: 0 };
   } else {
     fs.mkdirSync(path.dirname(abs), { recursive: true });
-    meta = await cut(loaded, a, b, abs, lead, tail, height, +arg('audio', 0));
+    meta = await cut(loaded, a, b, abs, lead, tail, height, +arg('audio', 0), slug);
   }
 
   const clipLines = lines.map(l => ({ t: +(l.start - meta.start).toFixed(2), text: l.text, sp: l.sp }));

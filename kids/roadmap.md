@@ -73,7 +73,17 @@ lesson that needs them.
    - Also carries: tags with be, short answers with be, contracted negatives, be for age against Portuguese ter
    - Real-world relevance: Saying who you are, where you are and how you are in one breath, in a chat or at a door.
 
-## [4] - a, the, and Saying That Something Exists - Places around the neighbourhood and things in a room
+## [4] - Pronouns: I, me, my, and Who the Owner Is - Handing something over, and saying whose it is
+   - Focus: a pronoun changes shape by the job it does — the doer, the person it happens to, and the owner in front of a thing — and English names the doer every time, where Portuguese can leave it out.
+   - Concepts: `pronoun/subject`, `pronoun/object`, `possessive/adjective`
+   - Deepens: [3]
+   - Uses: [3]
+   - Vocabulary: name, I, you, he, she, it, we, they, my, your, his, her, me, him, us, them
+   - Examples: "My name is Bia and this is my seat." / "Give it to him, not me." / "They're late, but we're ready."
+   - Also carries: the subject English never drops, and contractions built on a pronoun (I'm, you're, they're)
+   - Real-world relevance: Handing a thing to a person, saying whose it is, and talking about a group without saying the names again.
+
+## [5] - a, the, and Saying That Something Exists - Places around the neighbourhood and things in a room
    - Focus: a introduces a thing the listener does not know yet, the points back at one they do, no article names a thing in general, there is says a thing exists at all, and this/that/these/those point at it.
    - Concepts: `article/a`, `article/the`, `article/zero`, `existential/there-is`, `demonstrative/this-that`
    - Deepens: [3]
@@ -83,31 +93,31 @@ lesson that needs them.
    - Also carries: there is against there are, and the plural of a countable noun
    - Real-world relevance: The neighbourhood: what exists, where it is, and which one you mean.
 
-## [5] - have, do, make and go: The Four Verbs Portuguese Splits and Merges - Chores, schoolwork and pocket money at home
+## [6] - have, do, make and go: The Four Verbs Portuguese Splits and Merges - Chores, schoolwork and pocket money at home
    - Focus: four verbs cover what Portuguese splits between ter and fazer and squeezes into one: what you own, what you do, what you make and where you go — each with the objects it keeps.
    - Concepts: `verb/have`, `verb/do`, `verb/make`, `verb/go`, `collocation/fixed-object`
    - Deepens: [3]
-   - Uses: [3], [4]
+   - Uses: [3], [5]
    - Vocabulary: chore, homework, dish, mess, room, project, money, job, idea, "have fun", drip, glow-up
    - Examples: "I do my homework and I make my bed." / "I have a job, so I do the dishes for money." / "That drip is a glow-up."
    - Also carries: the do/make split against Portuguese fazer, and go + place without to
    - Real-world relevance: Chores, schoolwork and pocket money at home.
 
-## [6] - The Simple Present: Fact, Habit, Timetable, Feeling - Arguing about games, animals and songs
+## [7] - The Simple Present: Fact, Habit, Timetable, Feeling - Arguing about games, animals and songs
    - Focus: the simple present states a fact, a habit, a timetable or a feeling, and never a thing happening now; only he, she and it add the -s.
    - Concepts: `present-simple/fact`, `present-simple/habit`, `present-simple/timetable`, `present-simple/stative`, `present-simple/third-person-s`
    - Deepens: [3]
-   - Uses: [5]
+   - Uses: [6]
    - Vocabulary: walk, run, eat, watch, study, sleep, play, like, want, ghost, yap
    - Examples: "She walks to school and I run." / "The game starts at seven." / "He ghosts me and then yaps all day."
    - Also carries: the three sounds of the -s, and the fact that feeling verbs do not take the -ing form
    - Real-world relevance: Arguing about games, animals and songs — what is always true.
 
-## [7] - do-support: No, Question and Short Answer - Joining a lobby, swapping handles and finding the score
+## [8] - do-support: No, Question and Short Answer - Joining a lobby, swapping handles and finding the score
    - Focus: every verb except be takes do or does for a negative, a question, a short answer and a tag; the -s moves onto does and the main verb goes back to its base.
    - Concepts: `do-support/negation`, `do-support/question`, `wh-question/order`, `short-answer/do`, `tag/do`
-   - Deepens: [6]
-   - Uses: [3], [6]
+   - Deepens: [7]
+   - Uses: [3], [7]
    - Vocabulary: know, need, speak, care, mind, worry, bother, "no way", "not really", "sleep on"
    - Examples: "Do you know my username?" / "I don't care — no way." / "You speak English, don't you?"
    - Clip: kids/how-did-you-get-it · dialog · "how did you get it" · read aloud · hear the exchange once, then the class reads the two friends' parts and swaps; ask which word carries the question, and why *How'd you do it* is the same question said fast
@@ -115,282 +125,283 @@ lesson that needs them.
    - Also carries: tags with do, short answers, and the wh-word pushed in front of the helper
    - Real-world relevance: Joining a lobby, swapping handles and finding out the score.
 
-## [8] - Pronouns: Subject, Object, Owner and the Owner Alone - Arguing over a charger, a seat or a controller
-   - Focus: a pronoun changes shape by the job it does — subject, object, owner in front of a noun, owner standing alone — and the owner attaches with 's or with of.
-   - Concepts: `pronoun/object`, `possessive/adjective`, `possessive/pronoun`, `pronoun/reflexive`, `possessive/of-s`
-   - Deepens: [3]
-   - Uses: [4], [6]
+## [9] - Whose Is It: mine, yours, and the Owner Alone - Arguing over a charger, a seat or a controller
+   - Focus: the owner standing alone is mine, yours, ours and theirs, the owner in front of a thing is the one from [4], and 's or of attaches a person to what they own; the reflexive points back at the subject.
+   - Concepts: `possessive/pronoun`, `pronoun/reflexive`, `possessive/of-s`
+   - Deepens: [4]
+   - Uses: [4], [5], [7]
    - Vocabulary: cousin, neighbour, uncle, aunt, twin, brother, sister, group, favourite, "my bad", "your loss"
    - Examples: "That's my cousin, she's a twin." / "The charger is mine, not yours." / "Give it to him — my bad."
    - Also carries: the 's owner against the of phrase, and the reflexive pointing back at the subject
    - Real-world relevance: Arguing over a charger, a seat or a controller.
 
-## [9] - Frequency, Routine and the Slot the Adverb Takes - A school day, from the alarm to bedtime
+## [10] - Frequency, Routine and the Slot the Adverb Takes - A school day, from the alarm to bedtime
    - Focus: frequency words have their own slot in the sentence, a routine is told in the order it happens, and still and yet mark what has not changed.
    - Concepts: `adverb/frequency`, `word-order/adverb-slot`, `routine/sequence`, `aspect/still-yet`
-   - Deepens: [6], [7]
-   - Uses: [6]
+   - Deepens: [7], [8]
+   - Uses: [7]
    - Vocabulary: alarm, "hit snooze", breakfast, shower, uniform, weekday, weekend, "on time", doomscroll, lowkey, lunch, dinner
    - Examples: "I always hit snooze, so I'm never on time." / "On weekdays I'm lowkey doomscrolling by seven." / "She's still in the shower."
    - Also carries: the mid-sentence slot for always, never, usually and still; discourse markers in speech (lowkey, anyway)
    - Real-world relevance: A school day, from the alarm to bedtime.
 
-## [10] - Numbers, the Clock, Dates and Prices - Buying a ticket, reading a score, saying a birthday
+## [11] - Numbers, the Clock, Dates and Prices - Buying a ticket, reading a score, saying a birthday
    - Focus: a figure, a clock time, a date and a price each have their own way of being said, and a price is said in two parts.
    - Concepts: `number/cardinal`, `number/clock`, `number/date`, `number/price`, `number/ordinal`
-   - Deepens: [4]
-   - Uses: [4]
+   - Deepens: [5]
+   - Uses: [5]
    - Vocabulary: score, price, ticket, seat, dozen, total, halfway, "a couple of", birthday, calendar
    - Examples: "It's half past seven and the ticket is fifteen fifty." / "A couple of seats, on the twelfth." / "The score is two to one."
    - Also carries: ordinals for dates, and o'clock / half past / quarter to
    - Real-world relevance: Buying a ticket, reading a score and saying a birthday out loud.
 
-## [11] - be + -ing: Now, For a While, Changing, Arranged - A phone that is charging and a room being cleaned
+## [12] - be + -ing: Now, For a While, Changing, Arranged - A phone that is charging and a room being cleaned
    - Focus: be + -ing carries what is happening now, what is true only for a while, what is changing, and what someone has already arranged; the feeling verbs refuse it.
    - Concepts: `continuous/now`, `continuous/temporary`, `continuous/changing`, `continuous/arrangement`, `stative/vs-continuous`
-   - Deepens: [6]
-   - Uses: [3], [6], [7]
+   - Deepens: [7]
+   - Uses: [3], [7], [8]
    - Vocabulary: charger, headphones, noise, volume, screen, sofa, fridge, "living room", blanket, curtain, tweaking, "crash out"
    - Examples: "I'm charging my phone, the screen is dying." / "He's crashing out over the noise." / "I'm living with my aunt this month."
    - Also carries: the -ing spelling rules (doubled consonant, dropped e), and the stative verbs that stay simple
    - Real-world relevance: A phone that is charging, a little brother who is tweaking, a room that is being tidied.
 
-## [12] - in, on, at, to and for: Contact, Container, Point, Direction, Purpose - Where things are in a room, and when things happen in a week
+## [13] - in, on, at, to and for: Contact, Container, Point, Direction, Purpose - Where things are in a room, and when things happen in a week
    - Focus: on is contact with a surface or a day, in is inside a container or a longer stretch, at is a point in space or on the clock, to marks direction, and for marks purpose or the person who benefits.
    - Concepts: `prep/in`, `prep/on`, `prep/at`, `prep/to`, `prep/for`, `prep/time-vs-place`
-   - Deepens: [4]
-   - Uses: [10]
+   - Deepens: [5]
+   - Uses: [11]
    - Vocabulary: box, drawer, pocket, wall, shelf, corner, floor, roof, gate, door, "on god", "in my feels"
    - Examples: "It's in the drawer, on the shelf, at the corner." / "I'm in my feels — on god." / "This card is for you, and that box goes to the gate."
    - Also carries: Portuguese para splitting into to and for, and the same three prepositions in time
    - Real-world relevance: Where things are in a room, and when things happen in a week.
 
-## [13] - The Particle Changes the Verb: get and look - Getting up, finding a charger and getting along with people
+## [14] - The Particle Changes the Verb: get and look - Getting up, finding a charger and getting along with people
    - Focus: a root plus a particle is a different verb each time, the particle carries the meaning, and a pronoun object sits in the middle when the verb allows it.
    - Concepts: `phrasal/particle-meaning`, `phrasal/get-family`, `phrasal/look-family`, `phrasal/separable`, `phrasal/object-position`
-   - Deepens: [12]
-   - Uses: [5], [11], [12]
+   - Deepens: [13]
+   - Uses: [6], [12], [13]
    - Vocabulary: "get up", "get on", "get off", "get over", "get along", "get together", "look at", "look for", "look up", "look after", "look out", "look forward to", "skill issue"
    - Examples: "Get up, the bus is coming." / "I'm looking for my charger — look it up." / "We get along, so it's not a skill issue."
    - Also carries: the pronoun dropped between verb and particle, and to at the end of look forward to
    - Real-world relevance: Getting around, finding things and getting along with people.
 
-## [14] - can and could: Ability, Permission, Request, Possibility - What a kid can do, and what they are allowed to do
+## [15] - can and could: Ability, Permission, Request, Possibility - What a kid can do, and what they are allowed to do
    - Focus: can does four jobs — ability, permission, request and possibility — and never changes shape; could is the softer request and the ability in the past.
    - Concepts: `modal/can-ability`, `modal/can-permission`, `modal/can-request`, `modal/could-polite`, `modal/could-past`, `tag/can`
-   - Deepens: [7]
-   - Uses: [7], [11]
+   - Deepens: [8]
+   - Uses: [8], [12]
    - Vocabulary: skate, guitar, trick, match, coach, level, clutch, carry, goal, "ride a bike"
    - Examples: "Can you skate? I can, but not that trick." / "Could you carry this?" / "He's clutch, he can win the match."
    - Also carries: be able to for the other tenses, tags with can, and permission answered with a short answer
    - Real-world relevance: What a kid can do, what they are allowed to do, and what they are asking for.
 
-## [15] - Countable, Uncountable and Quantity - The fridge, the school canteen and the bill
+## [16] - Countable, Uncountable and Quantity - The fridge, the school canteen and the bill
    - Focus: a countable thing takes many and a number, a mass thing takes much and no plural, some is for the positive, any for the negative and the question, and a lot of survives almost everywhere.
    - Concepts: `noun/countable`, `noun/uncountable`, `quantifier/much-many`, `quantifier/some-any`, `quantifier/a-lot-of`
-   - Deepens: [4], [10]
-   - Uses: [10]
+   - Deepens: [5], [11]
+   - Uses: [11]
    - Vocabulary: soda, juice, bread, rice, sugar, meat, fruit, bottle, packet, aura, copium, brainrot
    - Examples: "How much sugar? How many packets?" / "There's some juice but there isn't any bread." / "That's copium — the brainrot is real."
    - Also carries: partitives (a bottle of, a packet of), and a mass noun keeping its singular verb
    - Real-world relevance: The fridge, the school canteen and the bill.
 
-## [16] - Comparing Two, and Ranking All of Them - Phones, teams and prices in a school corridor
+## [17] - Comparing Two, and Ranking All of Them - Phones, teams and prices in a school corridor
    - Focus: -er or more builds the comparison and than follows it, the superlative takes the, as...as marks equality, the irregulars keep their own forms, and too and enough mark the limit.
    - Concepts: `comparison/comparative`, `comparison/superlative`, `comparison/as-as`, `comparison/irregular`, `comparison/too-enough`
-   - Deepens: [6]
-   - Uses: [15]
+   - Deepens: [7]
+   - Uses: [16]
    - Vocabulary: fast, slow, big, small, easy, hard, cheap, expensive, funny, loud, "built different", fire
    - Examples: "This phone is cheaper and faster than mine." / "He's the funniest, built different." / "It's too loud, it isn't good enough."
    - Also carries: much, way and a bit placed before a comparative
    - Real-world relevance: Phones, teams and prices in a school corridor.
 
-## [17] - Commands, let's and the Polite Version - App tutorials, game controls and getting someone to move
+## [18] - Commands, let's and the Polite Version - App tutorials, game controls and getting someone to move
    - Focus: the bare verb commands, don't forbids, let's includes the speaker, and could or would you plus a small softener keeps it polite.
    - Concepts: `imperative/affirmative`, `imperative/negative`, `imperative/lets`, `politeness/softener`, `politeness/would-could`
-   - Deepens: [13]
-   - Uses: [10], [14]
+   - Deepens: [14]
+   - Uses: [11], [15]
    - Vocabulary: press, hold, tap, swipe, drag, skip, pause, mute, restart, "log out", chill, dip
    - Examples: "Tap it twice, don't hold it." / "Let's dip — chill." / "Could you pause it for a sec?"
    - Also carries: softeners (just, a sec, please) and the verb set of app instructions
    - Real-world relevance: App tutorials, game controls and getting someone to move.
 
-## [18] - EXAM: The First Block as One Conversation - Meeting a new group, joining a lobby and explaining a day
+## [19] - EXAM: The First Block as One Conversation - Meeting a new group, joining a lobby and explaining a day
    - Focus: the block is crossed as one conversation in four moves — say who you are and what you are doing, run a routine in facts, ask and answer with do, and place a thing in a room or a day — and each answer is scored by family, so a family that fails is re-asked inside a different scene before the lesson ends.
    - Concepts: —
-   - Deepens: [1]–[17]
+   - Deepens: [1]–[18]
    - Uses: —
    - Vocabulary: —
    - Examples: —
    - Also carries: tags, short answers and weak forms from the whole block
    - Real-world relevance: A first day in a new group: meeting people, joining a lobby, explaining a week.
 
-## [19] - The Past Simple: Finished Event, Finished Time - Yesterday at school and at home
+## [20] - The Past Simple: Finished Event, Finished Time - Yesterday at school and at home
    - Focus: the past simple is the finished event with a finished time; -ed makes three different sounds; the irregulars build their own form; did carries the negative and the question; was, were, there was and there were are the past of be.
    - Concepts: `past-simple/regular-ed`, `past-simple/irregular`, `past-simple/did`, `past-simple/was-were`, `past-simple/finished-time`, `sound/ed-endings`
-   - Deepens: [6], [7]
-   - Uses: [9], [10]
+   - Deepens: [7], [8]
+   - Uses: [10], [11]
    - Vocabulary: visit, start, finish, stop, call, help, move, order, arrive, answer, fumbled, washed
    - Examples: "I visited my aunt, then I fumbled the answer." / "Did you call? I didn't." / "We were there and there was a line."
    - Also carries: the three sounds of -ed, and did taking the tense so the verb returns to base
    - Real-world relevance: Yesterday at school and at home, told as one finished block of time.
 
-## [20] - The Past Continuous: The Scene and the Interruption - A story about a power cut in the middle of something
+## [21] - The Past Continuous: The Scene and the Interruption - A story about a power cut in the middle of something
    - Focus: was or were + -ing sets the scene already in progress, when drops the interruption, while holds two things side by side, and the simple past carries the finished event.
    - Concepts: `past-continuous/scene`, `past-continuous/interruption`, `past-continuous/while-when`, `past-continuous/vs-simple`
-   - Deepens: [19]
-   - Uses: [11], [19]
+   - Deepens: [20]
+   - Uses: [12], [20]
    - Vocabulary: hallway, footsteps, streetlight, background, "all of a sudden", meanwhile, flashlight, "power cut", siren, silence, "go off", side-eye
    - Examples: "I was doing homework when the power cut hit." / "Meanwhile the siren was going off." / "She gave me side-eye and left."
    - Also carries: when against while, and the background scene built before the event lands
    - Real-world relevance: A power cut in the middle of something, told so the listener sees the room.
 
-## [21] - Telling It in Order: the Linkers of a Story - Retelling a match, a stream or a school fight
+## [22] - Telling It in Order: the Linkers of a Story - Retelling a match, a stream or a school fight
    - Focus: a story is held together by its linkers — the order words, the cause words and the surprise words — and each sits where its meaning belongs.
    - Concepts: `cohesion/time-order`, `cohesion/cause-result`, `cohesion/surprise`, `cohesion/closing`
-   - Deepens: [20]
-   - Uses: [19], [20]
+   - Deepens: [21]
+   - Uses: [20], [21]
    - Vocabulary: then, "at first", "in the end", suddenly, later, finally, luckily, anyway, immediately, afterwards, "plot twist", "out of pocket"
    - Examples: "At first we were losing, then suddenly we scored." / "Luckily it stopped — anyway, plot twist." / "Afterwards he was out of pocket."
    - Also carries: so and because as the cause-and-result pair, and the closing move of a story
    - Real-world relevance: Retelling a match, a stream or a school fight so it lands in the right order.
 
-## [22] - The Future, All Four Shapes at Once - Weekend plans in a group chat, and a promise made out loud
+## [23] - The Future, All Four Shapes at Once - Weekend plans in a group chat, and a promise made out loud
    - Focus: the future has four shapes — going to for the plan, will for the decision made while speaking, be + -ing for the arrangement already in a calendar, and the simple present for a timetable — and the time word is what makes it audible.
    - Concepts: `future/going-to`, `future/will`, `future/decision`, `future/prediction`, `future/arrangement`, `future/timetable`, `future/time-marker`, `sound/gonna`
-   - Deepens: [11], [19]
-   - Uses: [9], [10], [11]
+   - Deepens: [12], [20]
+   - Uses: [10], [11], [12]
    - Vocabulary: tomorrow, tonight, "next week", "in a minute", "the day after", midday, deadline, tournament, practice, invite, promise, finna, bet, "say less"
    - Examples: "We're gonna link up at midday — bet." / "I'll do it in a minute, I promise." / "The tournament starts Friday at nine."
    - Also carries: gonna as the spoken form of going to, and invitations with let's and do you want to
    - Real-world relevance: Plans in a group chat, a promise made out loud, and a timetable nobody can move.
 
-## [23] - Obligation, Advice and the Two Negatives - Curfew, screen time and permission at home
+## [24] - Obligation, Advice and the Two Negatives - Curfew, screen time and permission at home
    - Focus: have to obliges from outside, must obliges from the speaker, should gives advice, had better warns, and the two negatives mean opposite things — mustn't forbids while don't have to frees.
    - Concepts: `modal/obligation`, `modal/advice`, `modal/prohibition`, `modal/no-obligation`, `modal/had-better`
-   - Deepens: [14]
-   - Uses: [17], [22]
+   - Deepens: [15]
+   - Uses: [18], [23]
    - Vocabulary: rule, curfew, allowance, permission, punishment, warning, helmet, seatbelt, bedtime, excuse, "you better not", "must be nice"
    - Examples: "You have to wear a helmet — you mustn't ride without one." / "You don't have to come, but you should." / "You better not be late, must be nice."
    - Also carries: had to as the past of both must and have to
    - Real-world relevance: Curfew, screen time and permission at home, where the two negatives decide the evening.
 
-## [24] - How Sure You Are: might, may, probably, must be - Guessing what happened to a friend who is not answering
+## [25] - How Sure You Are: might, may, probably, must be - Guessing what happened to a friend who is not answering
    - Focus: how certain a speaker is gets said with one word — might, may, probably, definitely, can't be — and must be is the same scale read from the other end.
    - Concepts: `modal/possibility`, `modal/deduction`, `adverb/certainty`
-   - Deepens: [23]
-   - Uses: [14], [23]
+   - Deepens: [24]
+   - Uses: [15], [24]
    - Vocabulary: maybe, probably, definitely, sure, certain, "no doubt", seem, appear, guess, obviously, "for real", "you never know"
    - Examples: "He might be late, he's probably still asleep." / "That can't be true, for real." / "You never know — he seems fine."
    - Also carries: must be and can't be as deduction, and intonation carrying the doubt
    - Real-world relevance: A friend who is not answering, and four different degrees of guessing out loud.
 
-## [25] - If This Happens, That Follows: the First Conditional - Weather, plans and warnings before a match or a trip
+## [26] - If This Happens, That Follows: the First Conditional - Weather, plans and warnings before a match or a trip
    - Focus: a real condition puts the present in the if-half and will or going to in the result; will never appears after if; unless is if-not; and when, as soon as and before work the same way as time clauses.
    - Concepts: `conditional/first`, `conditional/unless`, `clause/time`, `conditional/zero`
-   - Deepens: [22], [24]
-   - Uses: [6], [22]
+   - Deepens: [23], [25]
+   - Uses: [7], [23]
    - Vocabulary: forecast, rain, storm, thunder, lightning, sunshine, umbrella, muddy, freezing, humid, "if you know you know", "mess around and find out"
    - Examples: "If it rains, we're staying in." / "Unless the forecast changes, bring an umbrella." / "Mess around and find out — if you know you know."
    - Also carries: the zero conditional for a rule that is always true
    - Real-world relevance: Weather, plans and warnings shouted before a match or a trip.
 
-## [26] - The Present Perfect: Result, Experience, Duration, Unfinished Time - Gossip, trips, and how long you have had a thing
+## [27] - The Present Perfect: Result, Experience, Duration, Unfinished Time - Gossip, trips, and how long you have had a thing
    - Focus: have + participle covers four uses in one form — the past action whose result is here now, the experience, the thing that started before and is still true, and the period that is not over — with since marking the point and for the length, against the simple past, which needs a finished time.
    - Concepts: `perfect/result`, `perfect/experience`, `perfect/duration`, `perfect/unfinished`, `perfect/since-for`, `perfect/vs-past-simple`, `perfect/participle`
-   - Deepens: [19]
-   - Uses: [9], [19], [24]
+   - Deepens: [20]
+   - Uses: [10], [20], [25]
    - Vocabulary: ever, never, just, already, yet, since, "so far", lately, recently, "for ages", "all day", abroad, waterfall, hike
    - Examples: "I've just finished and I haven't eaten yet." / "Have you ever been abroad?" / "I've had this phone for ages, since 2021."
    - Also carries: ever, never, just, already and yet; been against gone; tags with have
    - Real-world relevance: Gossip about what someone has never done, and how long a friendship or a phone has lasted.
 
-## [27] - Fast Speech: wanna, gotta, kinda and the Words That Vanish - A stream, a rap verse and a group voice note
+## [28] - Fast Speech: wanna, gotta, kinda and the Words That Vanish - A stream, a rap verse and a group voice note
    - Focus: English at speed deletes and links — wanna, gonna and kinda are the written trace of it, the small words flatten to a weak form, and the final consonant jumps onto the next word.
    - Concepts: `sound/wanna-gonna`, `sound/weak-form`, `sound/linking`, `sound/elision`
-   - Deepens: [22]
-   - Uses: [26]
+   - Deepens: [23]
+   - Uses: [27]
    - Vocabulary: wanna, gotta, kinda, sorta, dunno, lemme, gimme, yeah, nope, yep, "ain't", tryna
    - Examples: "I wanna go, but I gotta study." / "Lemme see — I dunno, kinda." / "Yep, ain't nobody home."
    - Also carries: hearing a chorus line as one sound, and chat abbreviations (brb, idk, tbh) as the written twin of the same reduction
    - Real-world relevance: A stream, a rap verse and a group voice note, where the words are the ones you know said faster.
 
-## [28] - Saying Which One You Mean: who, that, which, where - Recommending a creator, a clip or a comment
+## [29] - Saying Which One You Mean: who, that, which, where - Recommending a creator, a clip or a comment
    - Focus: who names a person, that or which names a thing, where names a place, and the link disappears when it is the object of its own clause.
    - Concepts: `relative/who-that`, `relative/which`, `relative/where`, `relative/contact-clause`
-   - Deepens: [21]
-   - Uses: [8], [13]
+   - Deepens: [22]
+   - Uses: [9], [14]
    - Vocabulary: guy, gamer, sigma, teammate, creator, fan, hater, channel, comment, post, ratio, NPC
    - Examples: "That's the guy who carried the match." / "It's the channel where he posts clips." / "The comment I read was ratio'd."
    - Also carries: the contact clause (the comment I read), and the comma that makes a clause extra information
    - Real-world relevance: Recommending a creator, a clip or a comment without pointing at the screen.
 
-## [29] - Two Verbs in a Row: -ing or to - Hobbies: cosplay, anime, skateboarding and speedruns
+## [30] - Two Verbs in a Row: -ing or to - Hobbies: cosplay, anime, skateboarding and speedruns
    - Focus: the first verb decides the shape of the second — like, enjoy and avoid take -ing, want, need, decide and hope take to — and a verb like stop changes meaning with the choice.
    - Concepts: `verb-pattern/ing`, `verb-pattern/to`, `verb-pattern/meaning-change`
-   - Deepens: [13], [28]
-   - Uses: [26]
+   - Deepens: [14], [29]
+   - Uses: [27]
    - Vocabulary: hobby, cosplay, manga, anime, band, drum, sing, swim, skateboard, speedrun, grind, "flow state", karaoke
    - Examples: "I enjoy cosplaying and I want to speedrun this." / "He stopped playing and stopped to talk." / "I'm grinding, that's the flow state."
    - Also carries: -ing after a preposition, and the meaning split of stop, remember and try
    - Real-world relevance: Hobbies that come with their own vocabulary: cosplay, anime, skateboarding, speedruns.
 
-## [30] - used to, would, and What Is Not True Any More - How things were when you were small
+## [31] - used to, would, and What Is Not True Any More - How things were when you were small
    - Focus: used to marks the habit and the state that are gone, would marks the repeated action inside a story, and neither is the same as being used to something.
    - Concepts: `past-habit/used-to`, `past-habit/would`, `past-habit/vs-simple`, `confusion/be-used-to`
-   - Deepens: [19], [20]
-   - Uses: [21]
+   - Deepens: [20], [21]
+   - Uses: [22]
    - Vocabulary: remember, village, "roller skates", treehouse, marbles, toy, playground, "photo album", "way back", "back then", OG, peak
    - Examples: "I used to play marbles way back." / "We would go to the playground every day." / "That photo album is peak OG."
    - Also carries: be used to + -ing as the false twin, and the simple past for a single finished event
    - Real-world relevance: A photo album and the things that are not true any more.
 
-## [31] - The Past Perfect: The Event Before the Event - A beach trip told out of order, and a game that had already started
+## [32] - The Past Perfect: The Event Before the Event - A beach trip told out of order, and a game that had already started
    - Focus: had + participle places one past event before another, and the phrase by the time is what makes that order audible.
    - Concepts: `past-perfect/form`, `past-perfect/order`, `past-perfect/by-the-time`
-   - Deepens: [19], [26]
-   - Uses: [21], [26]
+   - Deepens: [20], [27]
+   - Uses: [22], [27]
    - Vocabulary: sunscreen, sunburn, sandcastle, tide, seashell, cooler, towel, horizon, sunset, souvenir, "had me dead", "villain arc"
    - Examples: "By the time we got there, the tide had taken the sandcastle." / "I'd forgotten the sunscreen — sunburn." / "The sunset had me dead."
    - Also carries: already and never inside the past perfect, and the two-event sentence read in the right order
    - Real-world relevance: A beach trip told out of order, and a game that had already started before anyone arrived.
 
-## [32] - Passing On What Someone Said - Being the messenger between two friends
+## [33] - Passing On What Someone Said - Being the messenger between two friends
    - Focus: reporting steps the verb back one tense, say and tell split by whether the listener is named, the time and place words move with it, and a reported question loses its inversion.
    - Concepts: `reported/backshift`, `reported/say-tell`, `reported/time-place`, `reported/question`, `reported/command`
-   - Deepens: [19], [22]
-   - Uses: [28], [31]
+   - Deepens: [20], [23]
+   - Uses: [29], [32]
    - Vocabulary: "told me", rumour, whisper, shout, reply, argument, apology, gossip, "last night", "spill the tea", "throw shade"
    - Examples: "He told me he was coming." / "She said she'd already left." / "Spill the tea — who threw shade?"
    - Also carries: asked and told + to for a reported command, and the answer that returns the turn in a reported exchange
    - Real-world relevance: Being the messenger between two friends, and keeping the story straight.
 
-## [33] - When the Doer Does Not Matter: the Passive - Release dates, blocked accounts and "made in" labels
+## [34] - When the Doer Does Not Matter: the Passive - Release dates, blocked accounts and "made in" labels
    - Focus: the passive puts the thing acted on in the subject position, drops the doer unless by names it, and keeps each tense in its own passive shape.
    - Concepts: `passive/form`, `passive/by-agent`, `passive/why`, `passive/tenses`
-   - Deepens: [19], [26]
-   - Uses: [32]
+   - Deepens: [20], [27]
+   - Uses: [33]
    - Vocabulary: invented, discovered, released, updated, uploaded, blocked, translated, designed, hosted, downloaded, nerfed, leaked
    - Examples: "The update was released last night." / "He was blocked by everyone." / "It was designed in 1998 and it's still hosted."
    - Also carries: get + participle (got blocked, got nerfed) as the spoken passive
    - Real-world relevance: Release dates, blocked accounts and "made in" labels, where nobody cares who did it.
 
-## [34] - If It Were True: the Second Conditional - A million, a superpower and a time machine
+## [35] - If It Were True: the Second Conditional - A million, a superpower and a time machine
    - Focus: an unreal present takes if + past and would + base, the past form carries no past time, were survives for I, and wish takes the same shape to name what is not true.
    - Concepts: `conditional/second`, `conditional/unreal-past`, `conditional/were`, `wish/present`
-   - Deepens: [25]
-   - Uses: [30]
+   - Deepens: [26]
+   - Uses: [31]
    - Vocabulary: lottery, millionaire, superpower, "time machine", rocket, desert, castle, dragon, spaceship, wish, "Roman Empire", "rent free"
    - Examples: "If I had a time machine, I'd skip today." / "If I were a millionaire, I'd buy a rocket." / "I wish I had a superpower."
    - Also carries: I wish + past for regret, and if I were you as advice
    - Real-world relevance: A million, a superpower and a time machine — the game where nothing is real and the grammar still is.
 
-## [35] - EXAM: The Second Block as One Story and One Plan - A group where one person tells what happened and another checks it
+## [36] - EXAM: The Second Block as One Story and One Plan - A group where one person tells what happened and another checks it
    - Focus: the block is crossed as one story and one plan — set a scene, interrupt it, order it with had, report what someone said, and compare two versions of the same event — scored by family, so what fails is the grammar and not the topic.
    - Concepts: —
-   - Deepens: [19]–[34]
+   - Deepens: [20]–[35]
    - Uses: —
    - Vocabulary: —
    - Examples: —
    - Also carries: tags, weak forms and chat abbreviations across the block
    - Real-world relevance: A group chat where one person tells the story and another asks how sure they are.
+

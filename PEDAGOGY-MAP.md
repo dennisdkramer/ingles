@@ -20,12 +20,12 @@
 
 **Tools the page is built with** — run them, never read them as a source of lesson content:
 	- `qa/pos.mjs` — `node qa/pos.mjs "<sentence>"` emits the `.pos-*` markup for a sentence the page already wrote; the marks are pasted, never written by hand.
-	- `qa/AUDIO.md` and `qa/audio.mjs` — find, fetch, cut and time a recording; the command prints the player figure with its `data-t` values, its `data-duration`, and the provenance row for `assets/README.md`. A lesson page sits in `<track>/lessons/`, two folders below the root, so the map's `assets/<name>.mp3` is written `../../assets/<name>.mp3` on the page.
+	- `qa/AUDIO.md` and `qa/audio.mjs` — find, fetch, cut and time a recording; the command prints the player figure with its `data-t` values and its `data-duration`, and writes the recording's provenance into the mp3's own tags. A lesson page sits in `<track>/lessons/`, two folders below the root, so the map's `assets/<name>.mp3` is written `../../assets/<name>.mp3` on the page.
 	- `PRONPARSE.md` is the pronunciation system: feed it a word or a phrase and it returns the key in the course's markup. `dictionary.json` and `pronkey.js` remain only behind the popup's 📖 Pronunciation 🔑 lookup, and lesson content takes no key from them. Emphasis, syllables, tone, and pronunciation are not taught by anything outside of this system, and a key is never typed by eye.
 	- `qa/checks.mjs` is run by `npm` (`npm run page`, `npm run align`), it reads the repo so the lesson does not have to, and its output is not page content. Running it is allowed; opening a page because it mentioned one is not.
 
 **As-Needed only Inputs**:
-	- `assets/` and `assets/README.md` — the shipped media files, and the provenance row that records where each came from.
+	- `assets/` — the shipped media files. A recording or a clip carries its provenance in its own tags (`ffprobe -show_format`); there is no table in the repository to read.
 
 **Withheld** — nothing outside this list is an input, an allowed read, or a reference: not `style.css`, not `HANDOFF.md`, `STATUS.md`, `FILESYSTEM.md`, `PENDING.md` or `PAST_BATCHES.md`, not `CONTENT_EXAMPLES.md` or ANY other file in the repo.
 

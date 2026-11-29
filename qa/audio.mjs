@@ -1,5 +1,10 @@
 /**
- * qa/audio.mjs — source → record the licence → cut → rewrite the header → measure → place.
+ * qa/audio.mjs — source → cut → stamp the licence into the file → measure → place.
+ *
+ * WHERE PROVENANCE LIVES. In the recording's own tags, written after the cut: which recording, which part of
+ * it, under what licence. There is no table in the repository — half of one was identical for every file
+ * (the fade, the re-encode, the byte count) and the rest the file already knows. Read it back with
+ * `ffprobe -show_format <file>`.
  *
  * WHY THIS EXISTS. `[Constraints] 2` forbids a fetch at RUN TIME: the page must open with no network.
  * It says nothing about authoring time, and I had wrongly extended it to mean a build may not touch
@@ -1113,21 +1118,38 @@ const fig = full
     ].join('\n');
 
 console.log('\n--- paste this inside the block, under the block\'s own <h3> — the heading names what the section teaches, never the song ---\n' + fig);
-console.log('\n--- provenance row for assets/README.md ---');
-console.log('| `' + outName + '.mp3` | ' +
-  (lrcSel ? 'lines ' + lrcSel.first + '–' + (lrcSel.first + lyrics.length - 1) +
-    ' of that sheet\'s ' + lrcSel.total + ', '
-    : lyrics.length ? 'the first ' + lyrics.length + ' sung lines, ' : '') +
-  cutM.duration.toFixed(2) + ' s, ' + shipped.bytes + ' bytes — **cut from ' +
-  (fromAt ? info.start.toFixed(2) + ' s to ' : 'the start to ') + cutAt.toFixed(2) + ' s**, ' +
-  (shipped.reencoded
-    ? 're-encoded once with a ' + fade + ' s fade at each end'
-    : 'frames copied not re-encoded, and the VBR header rewritten for the cut (frame count, byte count, seek table)') +
-  (givenTimes.length && early ? ', every line placed ' + Math.abs(early) + ' s ' +
-    (early > 0 ? 'before' : 'after') + ' its sheet time' : '') +
-  (cueShift ? ', every `data-t` moved ' + cueShift + ' s (--cue-shift)' : '') +
-  ' | ' + (sourcePage || src) + ' | ' + credit + ' | **' + licence + '** |');
-console.log('\n--- before it ships ---');
+/* THE FILE CARRIES ITS OWN PROVENANCE. A table in the repository duplicated what the recording already
+   knows about itself, and half of that table was the same for every file — the fade, the re-encode, the
+   byte count. What is worth keeping is what varies: which recording, which part of it, under what licence.
+   The mp3's tags hold that, so a file copied out of the repository still says where it came from.
+   ``ffprobe -show_format <file>`` reads it back. */
+async function stampProvenance(file, tags) {
+  const bin = (await import('ffmpeg-static')).default;
+  const tmp = file + '.tag.mp3';
+  const args = ['-v', 'error', '-y', '-i', file, '-c', 'copy'];
+  for (const [k, v] of Object.entries(tags)) if (v) args.push('-metadata', k + '=' + v);
+  args.push(tmp);
+  try {
+    execFileSync(bin, args, { stdio: ['ignore', 'ignore', 'pipe'] });
+    fs.renameSync(tmp, file);
+    return true;
+  } catch (e) {
+    fs.rmSync(tmp, { force: true });
+    return false;
+  }
+}
+
+const tags = {
+  title: outName,
+  artist: performer || credit || '',
+  album: songName || '',
+  comment: 'cut ' + (fromAt ? info.start.toFixed(2) + '–' : '0–') + cutAt.toFixed(2) + ' s of ' +
+    (sourcePage || src) + '; licence: ' + licence +
+    (lrcSel ? '; lines ' + lrcSel.first + '–' + (lrcSel.first + lyrics.length - 1) + ' of ' + lrcSel.total : ''),
+};
+const stamped = await stampProvenance(destPath, tags);
+console.log('\n--- provenance is in the file' + (stamped ? '' : ' (the stamp failed; the tags are printed here)') + ' ---');
+if (!stamped) console.log(JSON.stringify(tags, null, 1));console.log('\n--- before it ships ---');
 console.log('1. the page must load the player, `player.js`: it draws the bar and the highlight. Without');
 console.log('   it the audio keeps its native controls and no line ever lights');
 console.log('2. `data-duration` must equal the decoded length: ' + cutM.duration.toFixed(2) + ' s');

@@ -8,14 +8,8 @@ A batch and its steps must be removed from this file when all of the batch steps
 
  - make pass 1 give the right output - include quiz, not split the lesson up with a bunch of headlines
  
- -video clip fetching and make a decision on music/video frequency
+ - video clip fetching and make a decision on music/video frequency
 
-## [B7] - The engines: a template two folders too high, a page mark a save eats, and a fade that fires before paint — "the engines still appear to be dead, there is no fade in animation, diagnose" — `_shell.html`, `equalize.js`, the Capability Map, `qa/checks.mjs`
-- [S1] `_shell.html` — every root asset is `../../` (`style.css`, `logo.png`, `pronkey.js`, `engine1/2/4/5.js`, `player.js`, `equalize.js`), because a page built from the shell always sits at `track/lessons/`; a `../` path there resolves to the track folder and 404s all seven
-- [S2] `equalize.js` — `clean()` keeps `data-eq` on `<html>`/`<body>`, so Done and a layout reset stop stripping the page's own reveal mark; `reveal()` waits for two painted frames (floor 400 ms), so a cached-font visit still has a hidden state to fade from
-- [S3] the Capability Map's clip section — figures settle into cells of their own (`wrap --write`: 86 → 112 rows). OPEN: the page's 21 `<details class="reveal">` markup boxes still stand directly in a `.rows`, so `check2` warns "20 item(s) stand outside a cell"; wrapping them by hand broke tag balance, so the fix is a writer that wraps non-`div` row children, not a regex. Page passes with that one warning.
-- [S4] `qa/checks.mjs check2` — every `src`/`href` on a page resolves against that page's own folder and a missing target FAILS, so a template one folder off can never ship again
- 
  - guidance in pass 1 for how to integrate music/video
  
  - specify inclusions in the roadmap
@@ -53,12 +47,15 @@ A batch and its steps must be removed from this file when all of the batch steps
 - [S8] TO DO one clip per lesson per track (kids 33, business 39, adult 41 after B4), each `Reference:` line in the roadmap naming the show, the exchange and the point it proves — kids Avatar, business Breaking Bad, adult It's Always Sunny, with a cross-track clip only where it is the best example of its concept.
 - [S9] DONE selection is a search, not a memory: `data/pools.json` lists a show's long captioned uploads, `data/clip-patterns.json` holds one query per concept slug (61 written), and `--pool=<show> --concept=<slug>` prints candidates with line numbers, timestamps and context. Measured: the Always Sunny montage indexes 2,570 lines of garbled auto-caption (montage audio, `[Music]` cues) and is unusable; the Breaking Bad compilation and its three scene uploads index 603 lines of clean continuous dialogue. Bracketed sound cues are dropped and the cache carries a parser version, so a stale index rebuilds instead of being trusted.
 - [S10] DONE the roadmap entry carries `Clip: <show>/<slug> · <mode> · "<line>" · <purpose> · <follow-up>`, and `qa/roadmap.mjs` refuses five-parts-missing, a mode outside lines|dialog|none, a purpose outside illustrate|read aloud|decode|listen, a `none` clip that only illustrates, a slug absent from `data/clips.json`, and a quoted line absent from that clip's transcript. Proven on all four failure modes plus one pass.
-- [S11] PARTLY the studio shows are unreachable from this machine: Avatar and Adventure Time answer "not available" for every hit, and no browser session can be borrowed — there is no Chrome or Edge, Brave's cookie database fails yt-dlp's DPAPI decryption, and Opera keeps none where yt-dlp looks. `--cookies=<file>` now takes an exported Netscape file for when the owner wants them. Meanwhile the kids pool seeds from YouTube-native kids content, which indexes cleanly: 629 lines, and `how-did-you-get-it` cut from it at 20.03 s proves the whole path on a kids source.
+- [S11] DONE the studio shows are unreachable through YouTube from this machine (Avatar and Adventure Time answer "not available"; Brave's cookie store cannot be decrypted and no other browser session can be borrowed). They are not needed: the owner's own MKV in `~/Videos` carries English `subrip` tracks, `ffmpeg -map 0:9 -c:s srt` extracts them, and `--subs` + `--file` cut from the file itself — 1,132 lines of clean dialogue, five clips cut in about five seconds each.
 - [S13] DONE the adult pool is human captions, not montages: the two official Always Sunny scene uploads (107 and 123 lines, `human:en`) plus the Pepe Silvia scene. The 63-minute montage is out — its auto-captions were garbled beyond use. Human captions before auto is now the pool's stated rule.
 
 - [S12] TO DO `--allow="Name,Name"` so a captioned proper noun that auto-captions mangle does not defeat `--finds`, and `--fill` to transcribe a bleeped word at cut time.
-- [S14] business 20 — tag: a closer with nothing to close: </div> (`check2` · `tag` · fix)
-- [S15] extra/lesson1-The Capability Map.html — tag: <details> is never closed (`check2` · `tag` · fix)
-- [S16] extra/lesson1-The Capability Map.html — tag: <details> is never closed (`check2` · `tag` · fix)
-- [S17] extra/lesson1-The Capability Map.html — tag: a closer with nothing to close: </details> (`check2` · `tag` · fix)
+
+## [B8] - the kids clips, chosen against the rules instead of by ear — "you can use my browser cookies… either pick a different compilation or use shorter clips" and "I'd like you to find a better clip for lesson 2 as well" — kids/roadmap.md, assets/clips/kids/
+- [S1] lesson 1 keeps `as-an-airbender`? NO — it was cut as `none`, which contradicts the rule now at the top of `qa/clip.mjs`. Re-cut lesson 1 from source 16:51 ("Is... Is that even possible?", 2.9 s, 1.72 words a second — the same word started twice, and *possible* with three vowels that do not sound Portuguese) in `lines` mode, and delete the `none` cut
+- [S2] lesson 2 re-cut from source 33:25–33:30 ("What's your name?" / "Tagah." / "My name is Tagah.", 5.4 s, 1.49 words a second, *name* twice — the silent e doing its work while the words are visible). Replaces `perfect-timing`
+- [S3] lesson 4 re-cut from source 20:39–20:46 ("And I'm bored." / "Master Toph, there's a bird on your head." / "And? It looks like it has a message.", 6.9 s, 2.77 words a second, zero unfamiliar nouns). Replaces `theres-our-ballast`, which measured 3.43 words a second with four nouns outside the course
+- [S4] lesson 3 keeps `im-getting-old` (2.56 words a second, two contractions — approved)
+- [S5] every one of the 34 kids lessons gets its `Clip:` line, cut from the MKV's own subtitle track, never above the pace or vocabulary ramp stated in `qa/clip.mjs`
 
