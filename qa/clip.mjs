@@ -1,0 +1,399 @@
+/**
+ * clip.mjs — find, prove, cut and time a video clip.
+ *
+ * WHAT IT IS FOR. A lesson teaches from a real exchange: 15 seconds of people talking, cut from a long
+ * captioned upload, with the words on the page so the student hears it and then reads it aloud with the
+ * teacher. The transcript is never written by hand and never typed from memory: it comes from the
+ * upload's own captions, and the phrase the lesson teaches is proved to exist before anything is cut.
+ *
+ * ROUTES
+ *   node qa/clip.mjs --find-source="Breaking Bad scenes"        candidates, with caption availability
+ *   node qa/clip.mjs --source=<id|url> --index                  fetch captions, cache them, print the count
+ *   node qa/clip.mjs --source=<id> --finds="I'm the one who knocks"   locate the line, print context
+ *   node qa/clip.mjs --source=<id> --line=412 --count=4 --track=adult --out=knocks --finds="..."
+ *   node qa/clip.mjs … --mode=dialog|lines|none                 how the page prints the transcript
+ *   node qa/clip.mjs … --link-only                              print the figure, cut nothing
+ *
+ * COHERENCE BEATS THE SECOND. `--min=15` is a target, not a rule: the window is always a whole line
+ * range, and when the exchange runs past 15 seconds the clip keeps the exchange. A cut that ends
+ * mid-line teaches a student to expect a sentence that is not there.
+ *
+ * WHAT IS NOT PRINTED. No credit line, no source URL, no licence note: the owner ships these for private
+ * teaching. The upload's id lives in `.cache/clips/<id>.json` (untracked) so a clip can be found and
+ * recut, and `data/clips.json` carries only the slug, the track, the length and the timed lines.
+ */
+import fs from 'fs';
+import path from 'path';
+import os from 'os';
+import { execFile } from 'child_process';
+import { promisify } from 'util';
+
+const run = promisify(execFile);
+const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')), '..');
+const CACHE = path.join(ROOT, '.cache', 'clips');
+const MANIFEST = path.join(ROOT, 'data', 'clips.json');
+
+const argv = process.argv.slice(2);
+const arg = (name, dflt = '') => {
+  const hit = argv.find(a => a === '--' + name || a.startsWith('--' + name + '='));
+  if (!hit) return dflt;
+  if (hit === '--' + name) return 'true';
+  return hit.slice(name.length + 3);
+};
+const flag = name => argv.includes('--' + name);
+const die = msg => { console.error('clip: ' + msg); process.exit(1); };
+
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const norm = s => s.toLowerCase().replace(/[’']/g, "'").replace(/\[[^\]]*\]/g, ' ').replace(/[^a-z0-9' ]+/g, ' ').replace(/\s+/g, ' ').trim();
+const clock = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+
+async function ytDlp(target, opts) {
+  const mod = await import('youtube-dl-exec');
+  return mod.default(target, Object.assign({ noWarnings: true, noUpdate: true }, opts));
+}
+async function ffmpegBin() {
+  return (await import('ffmpeg-static')).default;
+}
+
+/* ---- captions ------------------------------------------------------------------------------- */
+
+function stamp(vtt) {
+  const m = vtt.trim().match(/(\d+):(\d{1,2}):(\d{2})[.,](\d{1,3})\s*-->\s*(\d+):(\d{1,2}):(\d{2})[.,](\d{1,3})/);
+  if (!m) return null;
+  const a = (+m[1]) * 3600 + (+m[2]) * 60 + (+m[3]) + (+m[4]) / 1000;
+  const b = (+m[5]) * 3600 + (+m[6]) * 60 + (+m[7]) + (+m[8]) / 1000;
+  return { start: a, end: b };
+}
+
+/**
+ * A VTT cue becomes one row of NEW words. Auto-captions scroll: each cue repeats the end of the one
+ * before it and adds the next words, so the raw file says "…who you're" / "me no you clearly don't know
+ * who you're talking to…". The repeat is found as the longest run where the previous cue's tail is this
+ * cue's head, and only the words after it are kept — the line the student reads is what was said at that
+ * moment, not the same phrase three times.
+ */
+function parseVtt(vtt) {
+  const cues = [];
+  const chunks = vtt.replace(/\r/g, '').split(/\n{2,}/);
+  for (const chunk of chunks) {
+    const lines = chunk.split('\n').filter(l => l.trim() !== '' && !/^WEBVTT/.test(l) && !/^NOTE/.test(l));
+    const at = lines.findIndex(l => l.includes('-->'));
+    if (at < 0) continue;
+    const span = stamp(lines[at]);
+    if (!span) continue;
+    const text = lines.slice(at + 1)
+      .join(' ')
+      .replace(/<[^>]+>/g, '')
+      .replace(/&nbsp;/g, ' ')
+      .replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&#39;/g, "'")
+      .replace(/\s+/g, ' ')
+      .trim();
+    if (text) cues.push({ start: span.start, end: span.end, text });
+  }
+
+  const rows = [];
+  let carry = [];
+  for (const c of cues) {
+    const words = c.text.split(' ');
+    let overlap = 0;
+    for (let n = Math.min(carry.length, words.length); n > 0; n--) {
+      if (carry.slice(-n).join(' ') === words.slice(0, n).join(' ')) { overlap = n; break; }
+    }
+    const fresh = words.slice(overlap).join(' ').trim();
+    carry = words;
+    if (!fresh) {
+      if (rows.length) rows[rows.length - 1].end = Math.max(rows[rows.length - 1].end, c.end);
+      continue;
+    }
+    rows.push({ start: c.start, end: c.end, text: fresh, blank: /\[[^\]]*\]|__/.test(fresh) });
+  }
+  return rows.filter(r => r.end - r.start > 0.15);
+}
+
+
+/* ---- the file the page ships ---------------------------------------------------------------- */
+
+/** mp4 length from the moov/mvhd box — the file's own answer, not the browser's estimate. */
+function mp4Duration(file) {
+  const buf = fs.readFileSync(file);
+  const idx = buf.indexOf(Buffer.from('mvhd'));
+  if (idx < 0) return 0;
+  const version = buf[idx + 4];
+  if (version === 1) {
+    const timescale = buf.readUInt32BE(idx + 24);
+    const duration = Number(buf.readBigUInt64BE(idx + 28));
+    return timescale ? duration / timescale : 0;
+  }
+  const timescale = buf.readUInt32BE(idx + 16);
+  const duration = buf.readUInt32BE(idx + 20);
+  return timescale ? duration / timescale : 0;
+}
+
+/* ---- the source and its captions ------------------------------------------------------------ */
+
+async function findSource(query) {
+  const table = await ytDlp('ytsearch8:' + query, { dumpSingleJson: true, skipDownload: true });
+  const list = table.entries || [];
+  if (!list.length) die('no result for "' + query + '"');
+  console.log('candidates for "' + query + '":');
+  for (const v of list) {
+    const human = Object.keys(v.subtitles || {}).filter(k => k.startsWith('en'));
+    const auto = Object.keys(v.automatic_captions || {}).filter(k => k.startsWith('en'));
+    console.log('  ' + v.id + '  ' + String(clock(v.duration)).padStart(6) +
+      '  ' + (human.length ? 'human:' + human.join('/') : auto.length ? 'auto:' + auto.join('/') : 'NO CAPTIONS') +
+      '  ' + String(v.title).slice(0, 62));
+  }
+  console.log('\nA source needs captions: the transcript is its, never ours. 44-minute compilations and full');
+  console.log('episodes usually have them; two-minute scene uploads usually do not.');
+}
+
+async function loadSource(idOrUrl) {
+  fs.mkdirSync(CACHE, { recursive: true });
+  const id = (idOrUrl.match(/[?&]v=([\w-]{11})/) || idOrUrl.match(/^([\w-]{11})$/) || [])[1] || idOrUrl;
+  const cached = path.join(CACHE, id + '.json');
+  if (fs.existsSync(cached) && !flag('reindex')) {
+    const saved = JSON.parse(fs.readFileSync(cached, 'utf8'));
+    console.log('index: ' + saved.rows.length + ' lines, ' + clock(saved.duration) + ', ' +
+      (saved.human ? 'human captions (' + saved.lang + ')' : 'auto captions (' + saved.lang + ')'));
+    return saved;
+  }
+
+  const meta = await ytDlp('https://www.youtube.com/watch?v=' + id, { dumpSingleJson: true, skipDownload: true });
+  const pick = (obj) => {
+    const keys = Object.keys(obj || {});
+    const order = ['en', 'en-orig', 'en-US', 'en-GB', 'en-en'];
+    for (const k of order) if (obj && obj[k]) return { lang: k, tracks: obj[k] };
+    const any = keys.find(k => k.startsWith('en'));
+    return any ? { lang: any, tracks: obj[any] } : null;
+  };
+  const human = pick(meta.subtitles);
+  const auto = pick(meta.automatic_captions);
+  const chosen = human || auto;
+  if (!chosen) die('this upload has no English captions — pick another source');
+
+  const track = chosen.tracks.find(t => t.ext === 'vtt') || chosen.tracks[0];
+  const res = await fetch(track.url);
+  if (!res.ok) die('captions could not be fetched (' + res.status + ')');
+  const rows = parseVtt(await res.text());
+  if (!rows.length) die('the caption file parsed to nothing');
+
+  const saved = {
+    id,
+    title: meta.title,
+    duration: meta.duration,
+    human: !!human,
+    lang: chosen.lang,
+    rows,
+  };
+  fs.writeFileSync(cached, JSON.stringify(saved, null, 1));
+  console.log('index: ' + rows.length + ' lines, ' + clock(meta.duration) + ', ' +
+    (human ? 'human captions (' + chosen.lang + ')' : 'auto captions (' + chosen.lang + ')'));
+  return saved;
+}
+
+function printList(src, from, to) {
+  const a = Math.max(1, from), b = Math.min(src.rows.length, to);
+  for (let i = a; i <= b; i++) {
+    const r = src.rows[i - 1];
+    console.log(String(i).padStart(4) + '  ' + clock(r.start) + '–' + clock(r.end) + '  ' +
+      (r.blank ? '· ' : '  ') + r.text);
+  }
+  console.log('  · = the caption has a gap in it (a bleeped word); never make that line the teaching line');
+}
+
+
+function printFinds(src, phrase) {
+  const want = norm(phrase);
+  if (!want) die('--finds needs the words of the line');
+  const hits = [];
+  src.rows.forEach((r, i) => { if (norm(r.text).includes(want)) hits.push(i + 1); });
+  if (!hits.length) {
+    /* The guard: a phrase the captions do not contain is not a clip. It is also how a misheard caption is
+       caught before it becomes a lesson's teaching line. */
+    die('"' + phrase + '" is not in this source\'s captions — the line is not there to teach');
+  }
+  console.log('"' + phrase + '" is at line ' + hits.join(', ') + ' of ' + src.rows.length);
+  for (const n of hits.slice(0, 4)) printList(src, n - 2, n + 2);
+  return hits;
+}
+
+/* ---- the window, the cut, the file --------------------------------------------------------- */
+
+/**
+ * The window is whole caption lines, and it grows until the target length is reached — but only into
+ * lines that belong to the same exchange (a gap under 2.5 s). A pause that long means the scene moved
+ * on, and cutting across it would teach a sentence the clip does not contain.
+ */
+function windowFor(src, anchor, count, min) {
+  let a = Math.max(1, anchor);
+  let b = Math.min(src.rows.length, anchor + Math.max(1, count) - 1);
+  const span = () => src.rows[b - 1].end - src.rows[a - 1].start;
+  let guard = 0;
+  while (span() < min && guard++ < 40) {
+    const forward = b < src.rows.length ? src.rows[b].start - src.rows[b - 1].end : Infinity;
+    const backward = a > 1 ? src.rows[a - 1].start - src.rows[a - 2].end : Infinity;
+    if (forward < 2.5 && forward <= backward) { b++; continue; }
+    if (backward < 2.5) { a--; continue; }
+    break;
+  }
+  return { a, b };
+}
+
+async function cut(src, a, b, outAbs, lead, tail, height) {
+  const start = Math.max(0, src.rows[a - 1].start - lead);
+  const end = Math.min(src.duration || src.rows[b - 1].end + tail, src.rows[b - 1].end + tail);
+  const ff = await ffmpegBin();
+  const raw = path.join(os.tmpdir(), 'clip-raw-' + src.id + '-' + Date.now() + '.mp4');
+
+  /* yt-dlp downloads only the section, and forces the cut onto keyframes so the section starts where
+     ffmpeg can decode it. The whole upload is never pulled for fifteen seconds of it. */
+  await ytDlp('https://www.youtube.com/watch?v=' + src.id, {
+    downloadSections: '*' + start.toFixed(2) + '-' + end.toFixed(2),
+    forceKeyframesAtCuts: true,
+    format: 'bv*[height<=360]+ba/b[height<=360]',
+    mergeOutputFormat: 'mp4',
+    ffmpegLocation: ff,
+    output: raw,
+    noPart: true,
+  });
+  if (!fs.existsSync(raw)) die('the section download produced no file');
+
+  const dur = Math.max(0.5, end - start);
+  const fade = Math.min(0.35, dur / 4);
+  await run(ff, [
+    '-y', '-i', raw,
+    '-vf', 'scale=-2:' + height + ',fade=t=in:st=0:d=' + fade.toFixed(2) +
+      ',fade=t=out:st=' + (dur - fade).toFixed(2) + ':d=' + fade.toFixed(2),
+    '-af', 'afade=t=in:st=0:d=' + fade.toFixed(2) + ',afade=t=out:st=' + (dur - fade).toFixed(2) + ':d=' + fade.toFixed(2),
+    '-c:v', 'libx264', '-crf', '30', '-preset', 'veryfast', '-pix_fmt', 'yuv420p',
+    '-c:a', 'aac', '-b:a', '64k', '-movflags', '+faststart',
+    outAbs,
+  ], { maxBuffer: 1024 * 1024 * 32 });
+  fs.rmSync(raw, { force: true });
+
+  const measured = mp4Duration(outAbs);
+  if (!measured) die('the shipped file has no readable duration');
+  return { start, end, measured };
+}
+
+/* ---- the markup the page gets --------------------------------------------------------------- */
+
+function figure(track, slug, mode, meta, lines, opts) {
+  const dur = meta.measured ? meta.measured.toFixed(2) : (meta.end - meta.start).toFixed(2);
+  const out = [];
+  out.push('<figure class="vz-play viz">');
+  if (opts.linkOnly) {
+    out.push('  <!-- no file ships: the link opens the source at the start of the clip -->');
+    out.push('  <p><a class="vz-link" href="https://www.youtube.com/watch?v=' + opts.id + '&amp;t=' +
+      Math.round(meta.start) + 's">Watch the clip</a></p>');
+  } else {
+    out.push('  <video class="vz-video" src="../../assets/clips/' + track + '/' + slug + '.mp4" data-duration="' +
+      dur + '" playsinline preload="metadata"></video>');
+  }
+  out.push('  <div class="vz-controls"><button class="vz-btn">▶</button>');
+  out.push('    <span class="vz-time" data-now>0:00</span>');
+  out.push('    <div class="vz-bar" role="slider" tabindex="0" aria-label="seek" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="vz-fill"></span><span class="vz-knob"></span></div>');
+  out.push('    <span class="vz-time" data-dur>0:00</span></div>');
+  if (mode === 'lines' || mode === 'dialog') {
+    const cls = mode === 'lines' ? 'vz-lyrics is-window' : 'vz-script';
+    out.push('  <ol class="' + cls + '">');
+    for (const l of lines) {
+      out.push('    <li' + (opts.linkOnly ? '' : ' data-t="' + l.t + '"') + '>' + esc(l.text) + '</li>');
+    }
+    out.push('  </ol>');
+  } else {
+    out.push('  <!-- transcript withheld: the lesson asks about these words in its own activity -->');
+  }
+  out.push('</figure>');
+  return out.join('\n');
+}
+
+function remember(entry) {
+  let data = { clips: [] };
+  if (fs.existsSync(MANIFEST)) {
+    try { data = JSON.parse(fs.readFileSync(MANIFEST, 'utf8')); } catch { data = { clips: [] }; }
+  }
+  if (!Array.isArray(data.clips)) data.clips = [];
+  const i = data.clips.findIndex(c => c.slug === entry.slug && c.track === entry.track);
+  if (i >= 0) data.clips[i] = entry; else data.clips.push(entry);
+  fs.mkdirSync(path.dirname(MANIFEST), { recursive: true });
+  fs.writeFileSync(MANIFEST, JSON.stringify({ clips: data.clips }, null, 1) + '\n');
+}
+
+/* ---- routes --------------------------------------------------------------------------------- */
+
+const USAGE = [
+  'node qa/clip.mjs --find-source="<query>"                      candidates and their captions',
+  'node qa/clip.mjs --source=<id> --index                        fetch and cache the captions',
+  'node qa/clip.mjs --source=<id> --list --from=1 --to=40        read the transcript by line',
+  'node qa/clip.mjs --source=<id> --finds="<words>"              prove the line exists',
+  'node qa/clip.mjs --source=<id> --finds="<words>" --track=adult --out=<slug> --mode=lines',
+  '      --count=3  lines in the first window (grows to --min=15 s, never across a pause over 2.5 s)',
+  '      --mode=lines (4-line window) | dialog (script box) | none (the lesson asks instead)',
+  '      --link-only ships no file; --height=240; --lead=0.25; --tail=0.5',
+].join('\n');
+
+(async function main() {
+  if (arg('find-source')) { await findSource(arg('find-source')); return; }
+
+  const source = arg('source');
+  if (!source) { console.log(USAGE); process.exit(2); }
+
+  const loaded = await loadSource(source);
+  if (argv.some(a => a === '--list' || a.startsWith('--list='))) {
+    printList(loaded, +arg('from', 1), +arg('to', 40));
+    return;
+  }
+
+  const phrase = arg('finds');
+  let anchor = +arg('line', 0);
+  if (phrase) {
+    const hits = printFinds(loaded, phrase);
+    if (!anchor) anchor = hits[0];
+  }
+  if (!arg('out')) {
+    if (anchor) printList(loaded, Math.max(1, anchor - 2), anchor + 6);
+    console.log('\ngive --out=<slug> --track=<kids|business|adult> to cut');
+    return;
+  }
+  if (!anchor) die('give --line=<n> or --finds="..."');
+
+  const track = arg('track');
+  if (!/^(kids|business|adult)$/.test(track)) die('--track=kids|business|adult');
+  const slug = arg('out').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const count = +arg('count', 3);
+  const min = +arg('min', 15);
+  const height = +arg('height', 240);
+  const mode = arg('mode', 'lines');
+  const lead = +arg('lead', 0.25);
+  const tail = +arg('tail', 0.5);
+
+  const { a, b } = windowFor(loaded, anchor, count, min);
+  const lines = [];
+  for (let i = a; i <= b; i++) lines.push({ start: loaded.rows[i - 1].start, text: loaded.rows[i - 1].text });
+
+  const rel = 'assets/clips/' + track + '/' + slug + '.mp4';
+  const abs = path.join(ROOT, rel);
+  let meta;
+  if (flag('link-only')) {
+    meta = { start: Math.max(0, loaded.rows[a - 1].start - lead), end: loaded.rows[b - 1].end + tail, measured: 0 };
+  } else {
+    fs.mkdirSync(path.dirname(abs), { recursive: true });
+    meta = await cut(loaded, a, b, abs, lead, tail, height);
+  }
+
+  const clipLines = lines.map(l => ({ t: +(l.start - meta.start).toFixed(2), text: l.text }));
+  const shown = meta.measured ? meta.measured.toFixed(2) : (meta.end - meta.start).toFixed(2);
+  console.log('\nclip: lines ' + a + '-' + b + ' of the transcript, ' + shown + 's' +
+    (meta.measured ? '' : ' (not cut)'));
+  if (!flag('link-only')) console.log('file: ' + rel + ' (' + Math.round(fs.statSync(abs).size / 1024) + ' KB)');
+  console.log('\n' + figure(track, slug, mode, meta, clipLines, { linkOnly: flag('link-only'), id: loaded.id }));
+
+  if (!flag('link-only')) {
+    remember({ slug, track, duration: +meta.measured.toFixed(2), lines: clipLines });
+    console.log('\nmanifest: data/clips.json updated');
+  }
+})().catch(err => { console.error('clip: ' + (err && err.stderr ? err.stderr : err)); process.exit(1); });
+
+
+

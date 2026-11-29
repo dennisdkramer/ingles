@@ -35,10 +35,11 @@ A batch and its steps must be removed from this file when all of the batch steps
 - [S6] one prompt runs pass 1, the audit, pass 2 and verify to a finished lesson.
 
 ## [B6] - build the video clip tool — "i want actual video not just audio clipped out" — qa/clip.mjs, assets/, Capability Map
-- [S1] `qa/clip.mjs --search=` prints candidates with channel, duration and caption availability and writes nothing; `--id=` pins one.
-- [S2] captions (manual before auto) are pulled as VTT and parsed into timed rows; `--finds=` locates the line and refuses when the words are absent, so the transcript is always the source's.
-- [S3] the cut is video — mp4, at most 20 s, 480p or 720p, stream-copied where the keyframes allow and re-encoded otherwise — faded, duration-checked after decoding, with one `data-t` per transcript line.
-- [S4] prints the figure markup, the verified transcript as the lesson's dialog, and the provenance row for `assets/README.md`.
-- [S5] `--link-only` ships no file: a link that opens the source at the start time, lines with no `data-t`, and the credit line.
-- [S6] the Capability Map gains one video specimen and its CSS; a page two folders down reads `../../assets/<name>.mp4`.
-- [S7] the one-reference-per-lesson rule and the `Reference:` roadmap field land with B5.
+- [S1] DONE `qa/clip.mjs --find-source="<query>"` prints eight candidates with duration and whether English captions exist, human or auto, and writes nothing. `.cache/clips/<id>.json` holds the untracked index; `.cache/` is ignored.
+- [S2] DONE captions are human before auto, pulled as VTT, and each cue keeps only the words it added — auto-captions scroll, so the previous cue's tail is matched against this cue's head and stripped. `--finds=` refuses a phrase the captions do not contain, and `--list` marks a line whose caption has a gap.
+- [S3] DONE the cut is video: `--download-sections` pulls only the window, ffmpeg re-encodes to 426x240 h264 + 64k aac, faded at both ends, and the shipped length is read back from the mp4's own `mvhd`. `--min=15` grows the window by whole caption lines and never crosses a pause over 2.5 s, so a coherent 22 s exchange beats a truncated 15 s one.
+- [S4] DONE prints the figure, one `data-t` per line, and updates `data/clips.json`. Nothing identifying is printed: no credit line, no source URL on the page.
+- [S5] DONE `--link-only` ships no file and prints a link that opens the source at the start time.
+- [S6] DONE the player takes `<video class="vz-video">` where it required `<audio>`, sets `playsinline`, lights `.vz-script` lines as well as `.vz-lyrics`, and scrolls only a `.is-window` list. `qa/clip.test.mjs` proves it in jsdom (12 assertions); `qa/clip-preview.html` shows the three transcript forms.
+- [S7] TO DO the Capability Map gains one `#clip` specimen beside the `#music` one, so pass 2 copies the figure instead of reproducing it.
+- [S8] TO DO one clip per lesson per track (kids 33, business 39, adult 41 after B4), each `Reference:` line in the roadmap naming the show, the exchange and the point it proves — kids Avatar, business Breaking Bad, adult It's Always Sunny, with a cross-track clip only where it is the best example of its concept.

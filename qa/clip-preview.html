@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>clip preview</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<main class="content-area">
+  <h1>Clip preview</h1>
+  <p>The three transcript forms, and the same player driving a video. Not a lesson: the page exists so a
+  cut clip can be seen and the player's video path tested before a lesson ships one.</p>
+
+  <h2>1 · The four-line window</h2>
+  <figure class="vz-play viz">
+    <video class="vz-video" src="../assets/clips/business/danger-test.mp4" data-duration="21.69" playsinline preload="metadata"></video>
+    <div class="vz-controls"><button class="vz-btn">▶</button>
+      <span class="vz-time" data-now>0:00</span>
+      <div class="vz-bar" role="slider" tabindex="0" aria-label="seek" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="vz-fill"></span><span class="vz-knob"></span></div>
+      <span class="vz-time" data-dur>0:00</span></div>
+    <ol class="vz-lyrics is-window">
+      <li data-t="0.25">not in danger Skyler I am the danger a</li>
+      <li data-t="4.09">guy opens his door and gets shot and you</li>
+      <li data-t="5.77">think that of me no I am the one who</li>
+      <li data-t="9.49">knocks</li>
+    </ol>
+  </figure>
+
+  <h2>2 · The script box</h2>
+  <figure class="vz-play">
+    <video class="vz-video" style="--clip-h:150px" src="../assets/clips/business/danger-test.mp4" data-duration="21.69" playsinline preload="metadata"></video>
+    <div class="vz-controls"><button class="vz-btn">▶</button>
+      <span class="vz-time" data-now>0:00</span>
+      <div class="vz-bar" role="slider" tabindex="0" aria-label="seek" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="vz-fill"></span><span class="vz-knob"></span></div>
+      <span class="vz-time" data-dur>0:00</span></div>
+    <ol class="vz-script">
+      <li data-t="0.25">not in danger Skyler I am the danger a</li>
+      <li data-t="4.09">guy opens his door and gets shot and you</li>
+      <li data-t="5.77">think that of me no I am the one who</li>
+      <li data-t="9.49">knocks</li>
+    </ol>
+  </figure>
+
+  <h2>3 · No transcript</h2>
+  <figure class="vz-play">
+    <video class="vz-video" src="../assets/clips/business/danger-test.mp4" data-duration="21.69" playsinline preload="metadata"></video>
+    <div class="vz-controls"><button class="vz-btn">▶</button>
+      <span class="vz-time" data-now>0:00</span>
+      <div class="vz-bar" role="slider" tabindex="0" aria-label="seek" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="vz-fill"></span><span class="vz-knob"></span></div>
+      <span class="vz-time" data-dur>0:00</span></div>
+  </figure>
+</main>
+<script src="../player.js"></script>
+</body>
+</html>

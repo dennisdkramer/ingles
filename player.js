@@ -19,6 +19,13 @@
  *     <ol class="vz-lyrics"><li data-t="4.98">line</li>…</ol>
  *   </figure>
  *
+ * A CLIP IS THE SAME PLAYER. `<video class="vz-video" src="../assets/clips/<track>/<n>.mp4" data-duration="21.69"
+ * playsinline preload="metadata"></video>` takes the place of the `<audio>` and everything else is unchanged:
+ * one element, one bar, one set of timed lines. The words may be printed three ways, and the lesson chooses:
+ *   .vz-lyrics.is-window   a four-line window that scrolls with the voice (song lines, clips)
+ *   .vz-script             the whole exchange in a box, for reading aloud after hearing it
+ *   no list at all         the transcript is withheld because the lesson asks about those words instead
+ *
  * `data-t` IS OPTIONAL AND IS SECONDS INTO THE TRACK. A line without it is still shown and read;
  * it just cannot be jumped to or lit. A build never invents a `data-t`: the number comes from the
  * recording (a silencedetect pass or a listening pass), and a line whose time is a guess is
@@ -42,33 +49,39 @@
   }
 
   Array.prototype.forEach.call(roots, function (root) {
-    var audio = root.querySelector('audio');
+    var media = root.querySelector('audio, video');
     var bar = root.querySelector('.vz-bar');
     var btn = root.querySelector('.vz-btn');
-    if (!audio || !bar || !btn) return;
+    if (!media || !bar || !btn) return;
 
     var fill = bar.querySelector('.vz-fill');
     var knob = bar.querySelector('.vz-knob');
     var now = root.querySelector('[data-now]');
     var dur = root.querySelector('[data-dur]');
-    var lines = Array.prototype.slice.call(root.querySelectorAll('.vz-lyrics li'));
+    var lines = Array.prototype.slice.call(root.querySelectorAll('.vz-lyrics li, .vz-script li'));
+    /* only a windowed list is scrolled; a full transcript stays where the student left it */
+    var list = root.querySelector('.vz-lyrics.is-window');
+
 
     /* the native control is the floor; it goes only once everything below is wired */
     root.classList.add('is-enhanced');
-    audio.removeAttribute('controls');
+    media.removeAttribute('controls');
+    /* a phone must play the clip inside the page, not by taking the screen over */
+    if (media.tagName === 'VIDEO') media.setAttribute('playsinline', '');
+
 
     /* THE BLOCK STATES ITS OWN LENGTH. A VBR mp3's duration is an estimate: the element reports one
        from the file's bitrate, and no two browsers agree. The authoring pass measures the cut and
        writes it to `data-duration`, so the bar, the clock and End all use the length the file really
        has; a block without the attribute falls back to whatever the browser claims. */
-    var declared = parseFloat(audio.getAttribute('data-duration'));
+    var declared = parseFloat(media.getAttribute('data-duration'));
     function total() {
       if (declared > 0) return declared;
-      return isFinite(audio.duration) ? audio.duration : 0;
+      return isFinite(media.duration) ? media.duration : 0;
     }
 
     function paint() {
-      var d = total(), t = audio.currentTime;
+      var d = total(), t = media.currentTime;
       var p = d > 0 && isFinite(d) ? t / d : 0;
       fill.style.width = (p * 100) + '%';
       knob.style.left = (p * 100) + '%';
@@ -79,14 +92,14 @@
     }
 
     function label() {
-      var playing = !audio.paused && !audio.ended;
+      var playing = !media.paused && !media.ended;
       btn.textContent = playing ? '❚❚' : '▶';
       btn.setAttribute('aria-label', playing ? 'pause' : 'play');
       btn.setAttribute('aria-pressed', playing ? 'true' : 'false');
     }
 
     function light() {
-      var t = audio.currentTime, at = -1;
+      var t = media.currentTime, at = -1;
       for (var i = 0; i < lines.length; i++) {
         var v = parseFloat(lines[i].getAttribute('data-t'));
         if (!isNaN(v) && v <= t + 0.05) at = i;
@@ -95,23 +108,30 @@
         var has = !isNaN(parseFloat(lines[j].getAttribute('data-t')));
         lines[j].classList.toggle('is-now', has && j === at);
       }
+      /* THE WINDOW FOLLOWS THE VOICE. The lit line is put in the middle of the window, so the student's
+         eye stays in one place while the exchange runs past four lines. */
+      if (list && at >= 0) {
+        var lit = lines[at];
+        list.scrollTop = Math.max(0, lit.offsetTop - list.clientHeight / 2 + lit.offsetHeight / 2);
+      }
     }
 
+
     btn.addEventListener("click", function () {
-      if (audio.paused || audio.ended) {
-        var p = audio.play();
+      if (media.paused || media.ended) {
+        var p = media.play();
         if (p && p.catch) p.catch(function () { /* a blocked play leaves the button as it was */ });
       } else {
-        audio.pause();
+        media.pause();
       }
     });
 
-    audio.addEventListener("play", label);
-    audio.addEventListener("pause", label);
-    audio.addEventListener("ended", function () { label(); paint(); });
-    audio.addEventListener("timeupdate", function () { paint(); light(); });
-    audio.addEventListener("loadedmetadata", function () { paint(); label(); });
-    audio.addEventListener("seeked", function () { paint(); light(); });
+    media.addEventListener("play", label);
+    media.addEventListener("pause", label);
+    media.addEventListener("ended", function () { label(); paint(); });
+    media.addEventListener("timeupdate", function () { paint(); light(); });
+    media.addEventListener("loadedmetadata", function () { paint(); label(); });
+    media.addEventListener("seeked", function () { paint(); light(); });
 
     /* ---- the bar: click, drag, and the keyboard ---------------------------------------- */
     function at(clientX) {
@@ -122,7 +142,7 @@
     function seek(p) {
       var d = total();
       if (!d) return;
-      audio.currentTime = Math.min(p * d, d);
+      media.currentTime = Math.min(p * d, d);
       paint(); light();
     }
 
@@ -144,11 +164,11 @@
     bar.addEventListener("pointercancel", stop);
 
     bar.addEventListener("keydown", function (e) {
-      var step = 5, d = total(), t = audio.currentTime;
-      if (e.key === "ArrowRight" || e.key === "ArrowUp") audio.currentTime = Math.min(d, t + step);
-      else if (e.key === "ArrowLeft" || e.key === "ArrowDown") audio.currentTime = Math.max(0, t - step);
-      else if (e.key === "Home") audio.currentTime = 0;
-      else if (e.key === "End") audio.currentTime = d;
+      var step = 5, d = total(), t = media.currentTime;
+      if (e.key === "ArrowRight" || e.key === "ArrowUp") media.currentTime = Math.min(d, t + step);
+      else if (e.key === "ArrowLeft" || e.key === "ArrowDown") media.currentTime = Math.max(0, t - step);
+      else if (e.key === "Home") media.currentTime = 0;
+      else if (e.key === "End") media.currentTime = d;
       else return;
       e.preventDefault();
       paint(); light();
@@ -160,7 +180,7 @@
       li.setAttribute("role", "button");
       li.setAttribute("tabindex", "0");
       li.addEventListener("click", function () {
-        audio.currentTime = parseFloat(li.getAttribute("data-t"));
+        media.currentTime = parseFloat(li.getAttribute("data-t"));
         paint(); light();
       });
       li.addEventListener("keydown", function (e) {

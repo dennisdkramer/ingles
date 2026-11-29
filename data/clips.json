@@ -1,0 +1,27 @@
+{
+ "clips": [
+  {
+   "slug": "danger-test",
+   "track": "business",
+   "duration": 21.69,
+   "lines": [
+    {
+     "t": 0.25,
+     "text": "not in danger Skyler I am the danger a"
+    },
+    {
+     "t": 4.09,
+     "text": "guy opens his door and gets shot and you"
+    },
+    {
+     "t": 5.77,
+     "text": "think that of me no I am the one who"
+    },
+    {
+     "t": 9.49,
+     "text": "knocks"
+    }
+   ]
+  }
+ ]
+}
