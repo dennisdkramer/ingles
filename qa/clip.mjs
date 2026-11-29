@@ -37,7 +37,8 @@ import { promisify } from 'util';
 const run = promisify(execFile);
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')), '..');
 const CACHE = path.join(ROOT, '.cache', 'clips');
-const CACHE_V = 2;   /* bump when the parser changes, so a stale index is rebuilt rather than trusted */
+const CACHE_V = 3;   /* bump when the parser changes, so a stale index is rebuilt rather than trusted */
+
 
 const MANIFEST = path.join(ROOT, 'data', 'clips.json');
 const POOLS = path.join(ROOT, 'data', 'pools.json');
@@ -52,6 +53,10 @@ const arg = (name, dflt = '') => {
   return hit.slice(name.length + 3);
 };
 const flag = name => argv.includes('--' + name);
+const BROWSER = (argv.find(a => a.startsWith('--browser=')) || '').slice('--browser='.length);
+const COOKIES = (argv.find(a => a.startsWith('--cookies=')) || '').slice('--cookies='.length);
+
+
 const die = msg => { console.error('clip: ' + msg); process.exit(1); };
 
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -60,7 +65,16 @@ const clock = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStar
 
 async function ytDlp(target, opts) {
   const mod = await import('youtube-dl-exec');
-  return mod.default(target, Object.assign({ noWarnings: true, noUpdate: true }, opts));
+  const base = Object.assign({ noWarnings: true, noUpdate: true }, opts);
+  /* SOME SOURCES ARE ONLY THERE WHEN SIGNED IN. `--browser=chrome` hands yt-dlp the session the owner
+     already has, which is what makes a gated show reachable at all; without it those uploads answer
+     "this video is not available" and the search returns nothing usable. A Chromium browser newer than
+     127 encrypts its cookie database beyond yt-dlp's reach (DPAPI), so `--cookies=<file>` takes the
+     exported Netscape file instead — same session, no decryption. */
+  if (BROWSER) base.cookiesFromBrowser = BROWSER;
+  if (COOKIES) base.cookies = COOKIES;
+
+  return mod.default(target, base);
 }
 async function ffmpegBin() {
   return (await import('ffmpeg-static')).default;
@@ -92,17 +106,22 @@ function parseVtt(vtt) {
     if (at < 0) continue;
     const span = stamp(lines[at]);
     if (!span) continue;
-    const text = lines.slice(at + 1)
+    let text = lines.slice(at + 1)
       .join(' ')
       .replace(/<[^>]+>/g, '')
       .replace(/&nbsp;/g, ' ')
-      .replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&#39;/g, "'")
+      .replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&#39;/g, "'");
+    /* `>>` marks a change of speaker in YouTube captions — useful for a dialog, meaningless in a line */
+    const speaker = /^\s*>>/.test(text);
+    text = text.replace(/\s*>>\s*/g, ' ');
+    /* Events are not speech. `[music]`, `[applause]`, `[laughter]` and their friends are removed wherever
+       they sit in a cue; a blanked word (`[__]`) is kept, because a lesson may want to ask what was said. */
+    text = text
+      .replace(/\[(music|applause|laughter|laughs|laughing|inaudible|silence|sighs|cheering|noise|clicking|beeping|crosstalk|indistinct)\]/gi, ' ')
       .replace(/\s+/g, ' ')
       .trim();
-    /* `[Music]`, `[Applause]`, `[Inaudible]` are an event, not speech: a lesson cannot read them aloud and a
-       window that opens or closes on one teaches a pause. They are dropped; a cue with words keeps them. */
     if (!text || /^\[[^\]]+\]$/.test(text)) continue;
-    cues.push({ start: span.start, end: span.end, text });
+    cues.push({ start: span.start, end: span.end, text, speaker });
 
   }
 
@@ -159,8 +178,9 @@ async function findSource(query) {
     if (at < 0) die('every result for "' + query + '" is unavailable from this network');
     table = JSON.parse(out.slice(at));
   }
-  const list = table.entries || [];
-  if (!list.length) die('no result for "' + query + '"');
+  const list = (table.entries || []).filter(Boolean);
+  if (!list.length) die('no usable result for "' + query + '" — every hit is unavailable or empty');
+
   console.log('candidates for "' + query + '":');
   for (const v of list) {
     const human = Object.keys(v.subtitles || {}).filter(k => k.startsWith('en'));
