@@ -314,7 +314,20 @@ async function loadSource(idOrUrl) {
   return saved;
 }
 
-/* ---- a subtitle track out of a file the library already holds -------------------------------- */
+/* THE FILE'S OWN ANSWER, ASKED OF THE DECODER. `mp4Duration` reads `mvhd`, and a file cut with a seek can
+   carry a header written from the source's position — a 7.8-second clip whose header claimed 1:37, which
+   put a lie in `data-duration` and made the page's clock wrong. ffmpeg reports what it will actually play,
+   so that is what the page ships; the box read stays as the fallback for a build without ffmpeg. */
+async function durationOf(file) {
+  const ff = await ffmpegBin();
+  let err = '';
+  try { await run(ff, ['-hide_banner', '-i', file], { maxBuffer: 1024 * 1024 * 16 }); }
+  catch (e) { err = String((e && e.stderr) || ''); }
+  const m = err.match(/Duration:\s*(\d+):(\d{2}):(\d{2}(?:\.\d+)?)/);
+  if (m) return (+m[1]) * 3600 + (+m[2]) * 60 + parseFloat(m[3]);
+  return mp4Duration(file);
+}
+
 
 /**
  * An SRT cue is the same thing a VTT cue is: a start, an end and some words. The differences that
@@ -458,11 +471,16 @@ async function cut(src, a, b, outAbs, lead, tail, height, audio) {
        film costs a seek and not a transcode: the same cut that pulls four minutes off a download finishes
        here in a second. A Bluray master is HDR, so the tonemap chain runs first — without it the clip
        ships washed out and grey, and a lesson's picture looks broken for a reason nobody can see. */
-    const base = ['-y', '-ss', start.toFixed(2), '-to', end.toFixed(2), '-i', src.file,
-      '-map', '0:v:0', '-map', '0:a:' + (audio || 0)];
+    const base = ['-y', '-ss', start.toFixed(2), '-t', dur.toFixed(2), '-i', src.file,
+      '-map', '0:v:0', '-map', '0:a:' + (audio || 0), '-sn', '-dn',
+      /* THE CLOCK STARTS AT ZERO. Seeking the input leaves its timestamps in the offset, and the muxer then
+         writes `mvhd` from the source's position rather than the clip's length — a seven-second clip whose
+         header claimed 1:37. `make_zero` rebases the timestamps, so the duration the page ships is the
+         duration the file plays. */
+      '-avoid_negative_ts', 'make_zero'];
     const tonemap = 'zscale=t=linear:npl=100,format=gbrpf32le,zscale=p=bt709,' +
       'tonemap=tonemap=hable:desat=0,zscale=t=bt709:m=bt709:r=tv,format=yuv420p,';
-    const tailFx = 'scale=-2:' + height +
+    const tailFx = 'scale=-2:' + height + ',setsar=1' +
       ',fade=t=in:st=0:d=' + fade.toFixed(2) + ',fade=t=out:st=' + (dur - fade).toFixed(2) + ':d=' + fade.toFixed(2);
     const enc = ['-c:v', 'libx264', '-crf', '30', '-preset', 'veryfast', '-pix_fmt', 'yuv420p',
       '-c:a', 'aac', '-b:a', '64k', '-movflags', '+faststart', outAbs];
@@ -473,7 +491,7 @@ async function cut(src, a, b, outAbs, lead, tail, height, audio) {
       await run(ff, base.concat(['-vf', tailFx], afade, enc), { maxBuffer: 1024 * 1024 * 32 });
       console.error('note: this ffmpeg has no zscale — the clip is cut without the HDR tonemap');
     }
-    const measuredLocal = mp4Duration(outAbs);
+    const measuredLocal = await durationOf(outAbs);
     if (!measuredLocal) die('the shipped file has no readable duration');
     return { start, end, measured: measuredLocal };
   }
@@ -504,7 +522,7 @@ async function cut(src, a, b, outAbs, lead, tail, height, audio) {
   ], { maxBuffer: 1024 * 1024 * 32 });
   fs.rmSync(raw, { force: true });
 
-  const measured = mp4Duration(outAbs);
+  const measured = await durationOf(outAbs);
   if (!measured) die('the shipped file has no readable duration');
   return { start, end, measured };
 }
