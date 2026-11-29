@@ -580,13 +580,17 @@ async function cut(src, a, b, outAbs, lead, tail, height, audio, slug) {
 function figure(track, slug, mode, meta, lines, opts) {
   const dur = meta.measured ? meta.measured.toFixed(2) : (meta.end - meta.start).toFixed(2);
   const dir = opts.dir || track;
+  const id = 'clip-' + slug;
   const out = [];
-  out.push('<figure class="vz-play viz">');
+  out.push('<figure class="vz-play viz" id="' + id + '">');
   if (opts.linkOnly) {
     out.push('  <!-- no file ships: the link opens the source at the start of the clip -->');
     out.push('  <p><a class="vz-link" href="https://www.youtube.com/watch?v=' + opts.id + '&amp;t=' +
       Math.round(meta.start) + 's">Watch the clip</a></p>');
   } else {
+    /* THE PICTURE AND ITS CONTROLS ARE ONE BOX. `.vz-frame` is what the bar is positioned against, so the
+       words — printed outside the figure, below — are never under it. */
+    out.push('  <div class="vz-frame">');
     out.push('  <video class="vz-video" src="../../assets/clips/' + dir + '/' + slug + '.mp4" data-duration="' +
       dur + '" playsinline preload="metadata"></video>');
   }
@@ -595,46 +599,51 @@ function figure(track, slug, mode, meta, lines, opts) {
     out.push('    <span class="vz-time" data-now>0:00</span>');
     out.push('    <div class="vz-bar" role="slider" tabindex="0" aria-label="seek" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="vz-fill"></span><span class="vz-knob"></span></div>');
     out.push('    <span class="vz-time" data-dur>0:00</span></div>');
+    out.push('  </div>');
   }
+  out.push('</figure>');
 
+  /* THE WORDS ARE A SEPARATE ELEMENT, AFTER THE PLAYER. They name the player they belong to with
+     `data-play="clip-<slug>"`, so a lesson can put the exchange in a cell of its own — beside the paragraph
+     that reads it, or under the picture in the same cell — and pass 2 never has to guess where they go.
+     THE DIALOG FORM IS THE HOUSE DIALOG BOX, drawn by the same markup as a lesson's own conversation:
+     `.seq` with `li[data-side]`, `.who` naming the speaker and `.say` for the words. THE SIDE IS THE
+     SPEAKER'S, never the line's place in the list — the speaker who opens takes the left, the second takes
+     the right, and any third joins the first on the left. A line whose speaker is unknown keeps its words
+     and carries no side, rather than being given a label nobody said. */
   if (mode === 'lines' || mode === 'dialog') {
-    /* THE DIALOG FORM IS THE HOUSE DIALOG BOX, so a clip's exchange and a lesson's own conversation are
-       drawn by the same markup: `.seq` with `li[data-side]`, `.who` naming the speaker and `.say` for the
-       words. THE SIDE IS THE SPEAKER'S, never the line's place in the list — the speaker who opens takes
-       the left, the second takes the right, and any third joins the first on the left. A line whose speaker
-       is unknown keeps its words and carries no side, rather than being given a label nobody said. */
     const voices = [];
     for (const l of lines) if (l.sp && !voices.includes(l.sp)) voices.push(l.sp);
     const sideOf = sp => (voices.indexOf(sp) === 1 ? 'right' : 'left');
     if (mode === 'dialog') {
-      out.push('  <!-- one <li> per turn; `data-side` is the speaker\'s side and `.who` the speaker as the');
-      out.push('       captions named it or as --sp declared it -->');
-      out.push('  <ol class="seq" data-mode="turns">');
+      out.push('<!-- one <li> per turn; `data-side` is the speaker\'s side and `.who` the speaker as the');
+      out.push('     captions named it or as --sp declared it -->');
+      out.push('<ol class="seq" data-mode="turns" data-play="' + id + '">');
       for (const l of lines) {
         const at = opts.linkOnly ? '' : ' data-t="' + l.t + '"';
         const side = l.sp ? ' data-side="' + sideOf(l.sp) + '"' : '';
         const who = l.sp ? '<span class="who">' + esc(l.sp) + '</span>' : '';
-        out.push('    <li' + at + side + '>' + who + '<span class="say">' + esc(l.text) + '</span></li>');
+        out.push('  <li' + at + side + '>' + who + '<span class="say">' + esc(l.text) + '</span></li>');
       }
-      out.push('  </ol>');
+      out.push('</ol>');
     } else {
       if (opts.oneVoice) {
-        out.push('  <!-- one voice throughout: the speaker is named once, on the list -->');
+        out.push('<!-- one voice throughout: the speaker is named once, on the list -->');
       } else if (lines.some(l => l.sp)) {
-        out.push('  <!-- data-sp is the turn each line belongs to, as the captions named it or as --sp declared');
-        out.push('       it; the tool never guesses a speaker from a bare change of turn -->');
+        out.push('<!-- data-sp is the turn each line belongs to, as the captions named it or as --sp declared');
+        out.push('     it; the tool never guesses a speaker from a bare change of turn -->');
       }
-      out.push('  <ol class="vz-lyrics is-window"' + (opts.oneVoice ? ' data-sp="' + esc(opts.oneVoice) + '"' : '') + '>');
+      out.push('<ol class="vz-lyrics is-window" data-play="' + id + '"' +
+        (opts.oneVoice ? ' data-sp="' + esc(opts.oneVoice) + '"' : '') + '>');
       for (const l of lines) {
-        out.push('    <li' + (opts.linkOnly ? '' : ' data-t="' + l.t + '"') +
+        out.push('  <li' + (opts.linkOnly ? '' : ' data-t="' + l.t + '"') +
           (l.sp ? ' data-sp="' + esc(l.sp) + '"' : '') + '>' + esc(l.text) + '</li>');
       }
-      out.push('  </ol>');
+      out.push('</ol>');
     }
   } else {
-    out.push('  <!-- transcript withheld: the lesson asks about these words in its own activity -->');
+    out.push('<!-- transcript withheld: the lesson asks about these words in its own activity -->');
   }
-  out.push('</figure>');
   return out.join('\n');
 }
 

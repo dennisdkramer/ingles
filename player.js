@@ -60,9 +60,21 @@
     var knob = bar.querySelector('.vz-knob');
     var now = root.querySelector('[data-now]');
     var dur = root.querySelector('[data-dur]');
-    var lines = Array.prototype.slice.call(root.querySelectorAll('.vz-lyrics li, .seq li'));
-    /* only a windowed list is scrolled; a full transcript stays where the student left it */
-    var list = root.querySelector('.vz-lyrics.is-window');
+    /* THE WORDS MAY LIVE OUTSIDE THE PLAYER. A transcript or a dialog is its own element on the page and
+       names the player it belongs to — `data-play="<the figure's id>"` — so a clip's exchange can sit in a
+       cell of its own and the bar never lands on top of it. A list inside the figure (a song's sheet) is
+       still read, so a page written either way works. */
+    var scope = [root];
+    Array.prototype.forEach.call(document.querySelectorAll('[data-play]'), function (el) {
+      if (root.id && el.getAttribute('data-play') === root.id) scope.push(el);
+    });
+    var lines = [];
+    var list = null;
+    scope.forEach(function (s) {
+      Array.prototype.push.apply(lines, Array.prototype.slice.call(s.querySelectorAll('.vz-lyrics li, .seq li')));
+      var w = s.querySelector('.vz-lyrics.is-window') || (s.classList && s.classList.contains('is-window') ? s : null);
+      if (w && !list) list = w;
+    });
 
 
     /* the native control is the floor; it goes only once everything below is wired */
@@ -111,10 +123,13 @@
         lines[j].classList.toggle('is-now', has && j === at);
       }
       /* THE WINDOW FOLLOWS THE VOICE. The lit line is put in the middle of the window, so the student's
-         eye stays in one place while the exchange runs past four lines. */
+         eye stays in one place while the exchange runs past four lines. Measured from the two rects, so it
+         holds whether the list sits inside the figure or in a cell of its own. */
       if (list && at >= 0) {
         var lit = lines[at];
-        list.scrollTop = Math.max(0, lit.offsetTop - list.clientHeight / 2 + lit.offsetHeight / 2);
+        var lr = list.getBoundingClientRect();
+        var cr = lit.getBoundingClientRect();
+        list.scrollTop += (cr.top - lr.top) - (list.clientHeight - lit.offsetHeight) / 2;
       }
     }
 

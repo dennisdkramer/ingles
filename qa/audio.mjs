@@ -1076,14 +1076,18 @@ const performer = perfClause || String(credit);
    highlight is honest only while a line and a row are the same thing, and a long line in a narrow
    column wraps into three rows under a mark that is supposed to be singing one. */
 const full = /^full/i.test(arg('width', 'half'));
+/* THE WORDS ARE A SEPARATE ELEMENT. The player prints as a figure; its lyrics print after it and name it
+   with `data-play="<figure id>"`, so a lesson can put the list in a cell of its own and the controls of a
+   song's player never sit on top of its own lines. */
+const musicId = 'music-' + String(destRel).split('/').pop().replace(/\.mp3$/i, '');
 const sheet = [
-  '  <ol class="vz-lyrics">',
+  '  <ol class="vz-lyrics" data-play="' + musicId + '">',
   ...lyrics.map((l, i) => '    <li data-t="' + (starts[i] != null ? starts[i] : '') + '">' + esc(l) + '</li>'),
   '  </ol>',
 ];
 const fig = full
   ? [
-      '<figure class="vz-play viz">',
+      '<figure class="vz-play viz" id="' + musicId + '">',
       '<h4>' + esc(songName) + '</h4>',
       '<p class="dim">' + esc(performer) + '</p>',
       '  <audio class="vz-audio" src="../../' + destRel + '" data-duration="' + cutM.duration.toFixed(2) +
@@ -1094,15 +1098,15 @@ const fig = full
       '    <div class="vz-bar" role="slider" tabindex="0" aria-label="Play position" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="vz-fill"></span><span class="vz-knob"></span></div>',
       '    <span class="vz-time" data-dur>0:00</span>',
       '  </div>',
-      '  <div class="vz-sheet">',
-      ...sheet.map(l => '  ' + l),
-      '    <p class="dim">ONE PARAGRAPH: what these words are doing (never what the block is)</p>',
-      '  </div>',
       '</figure>',
+      '<div class="vz-sheet">',
+      ...sheet.map(l => '  ' + l),
+      '  <p class="dim">ONE PARAGRAPH: what these words are doing (never what the block is)</p>',
+      '</div>',
       '<!-- OPTION slot: a .rows beside or below this figure, holding whatever the lesson adds -->',
     ].join('\n')
   : [
-      '<figure class="vz-play viz">',
+      '<figure class="vz-play viz" id="' + musicId + '">',
       '<h4>' + esc(songName) + '</h4>',
       '<p class="dim">' + esc(performer) + '</p>',
       '  <audio class="vz-audio" src="../../' + destRel + '" data-duration="' + cutM.duration.toFixed(2) +
@@ -1113,8 +1117,8 @@ const fig = full
       '    <div class="vz-bar" role="slider" tabindex="0" aria-label="Play position" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="vz-fill"></span><span class="vz-knob"></span></div>',
       '    <span class="vz-time" data-dur>0:00</span>',
       '  </div>',
-      ...sheet,
       '</figure>',
+      ...sheet,
     ].join('\n');
 
 console.log('\n--- paste this inside the block, under the block\'s own <h3> — the heading names what the section teaches, never the song ---\n' + fig);
