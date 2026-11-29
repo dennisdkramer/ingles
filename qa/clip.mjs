@@ -314,6 +314,79 @@ async function loadSource(idOrUrl) {
   return saved;
 }
 
+/* ---- a subtitle track out of a file the library already holds -------------------------------- */
+
+/**
+ * An SRT cue is the same thing a VTT cue is: a start, an end and some words. The differences that
+ * matter are the comma before the milliseconds, the `<i>` tags and the ASS override blocks (`{\an8}`),
+ * and the dash a file uses to put two speakers inside one cue — that dash is a change of turn, which
+ * is exactly what `speaker` records.
+ */
+function parseSrt(text) {
+  const rows = [];
+  const blocks = text.replace(/\r/g, '').split(/\n{2,}/);
+  for (const block of blocks) {
+    const lines = block.split('\n').filter(l => l.trim() !== '');
+    const at = lines.findIndex(l => l.includes('-->'));
+    if (at < 0) continue;
+    const m = lines[at].match(/(\d{1,2}):(\d{2}):(\d{2})[,.](\d{1,3})\s*-->\s*(\d{1,2}):(\d{2}):(\d{2})[,.](\d{1,3})/);
+    if (!m) continue;
+    const start = (+m[1]) * 3600 + (+m[2]) * 60 + (+m[3]) + (+m[4]) / 1000;
+    const end = (+m[5]) * 3600 + (+m[6]) * 60 + (+m[7]) + (+m[8]) / 1000;
+    const body = lines.slice(at + 1);
+    let speaker = false;
+    const words = body.map(l => {
+      let t = l.replace(/\{\\[^}]*\}/g, '').replace(/<[^>]+>/g, '').trim();
+      if (/^[-–—]\s?/.test(t)) { speaker = true; t = t.replace(/^[-–—]\s?/, ''); }
+      return t;
+    }).filter(Boolean).join(' ').replace(/\s+/g, ' ').trim();
+    if (!words) continue;
+    const row = { start, end, text: words };
+    if (speaker) row.speaker = true;
+    const named = words.match(/^([A-Z][A-Za-z.'\- ]{1,20}):\s+(.*)$/);
+    if (named) { row.name = named[1].trim(); row.text = named[2]; }
+    if (/\[[^\]]*\]|\([^)]*(?:music|laughs|sighs|breath)[^)]*\)/i.test(row.text) && !/[a-z]{3}/i.test(row.text.replace(/\[[^\]]*\]|\([^)]*\)/g, '')))
+      continue;                                    /* a cue that is only a sound tag is not speech */
+    rows.push(row);
+  }
+  return rows.filter(r => r.end - r.start > 0.15);
+}
+
+/**
+ * A SOURCE CAN BE A FILE. Downloading a season with its subtitle track gives clean, punctuated text
+ * and a cut that costs a seek: the same transcript rules apply, and `file` is what `cut()` cuts from.
+ * The parsed track is cached beside the YouTube indexes so a scan over it is instant.
+ */
+async function loadSubsSource(subsPath, moviePath) {
+  const abs = path.resolve(ROOT, subsPath);
+  if (!fs.existsSync(abs)) die('no subtitle file at ' + subsPath);
+  fs.mkdirSync(CACHE, { recursive: true });
+  const id = 'file-' + path.basename(abs).replace(/[^\w-]+/g, '-');
+  const cached = path.join(CACHE, id + '.json');
+  const stamp = fs.statSync(abs).mtimeMs;
+  if (fs.existsSync(cached) && !flag('reindex')) {
+    const saved = JSON.parse(fs.readFileSync(cached, 'utf8'));
+    if (saved.stamp === stamp) {
+      saved.file = moviePath ? path.resolve(ROOT, moviePath) : saved.file;
+      console.log('index: ' + saved.rows.length + ' lines from ' + subsPath +
+        (saved.duration ? ', ' + clock(saved.duration) : ''));
+      return saved;
+    }
+  }
+  const text = fs.readFileSync(abs, 'utf8');
+  const rows = /-->/.test(text) && text.includes(',') && !/^WEBVTT/m.test(text) ? parseSrt(text) : parseVtt(text);
+  if (!rows.length) die('the subtitle file parsed to nothing');
+  const saved = {
+    v: CACHE_V,
+    id, title: path.basename(abs), duration: rows[rows.length - 1].end,
+    human: true, lang: 'en', rows, stamp,
+    file: moviePath ? path.resolve(ROOT, moviePath) : '',
+  };
+  fs.writeFileSync(cached, JSON.stringify(saved, null, 1));
+  console.log('index: ' + rows.length + ' lines from ' + subsPath + ', ' + clock(saved.duration));
+  return saved;
+}
+
 function printList(src, from, to) {
   const a = Math.max(1, from), b = Math.min(src.rows.length, to);
   for (let i = a; i <= b; i++) {
@@ -371,10 +444,40 @@ function windowFor(src, anchor, count, min) {
   return { a, b };
 }
 
-async function cut(src, a, b, outAbs, lead, tail, height) {
+async function cut(src, a, b, outAbs, lead, tail, height, audio) {
   const start = Math.max(0, src.rows[a - 1].start - lead);
   const end = Math.min(src.duration || src.rows[b - 1].end + tail, src.rows[b - 1].end + tail);
   const ff = await ffmpegBin();
+  const dur = Math.max(0.5, end - start);
+  const fade = Math.min(0.35, dur / 4);
+  const afade = ['-af', 'afade=t=in:st=0:d=' + fade.toFixed(2) +
+    ',afade=t=out:st=' + (dur - fade).toFixed(2) + ':d=' + fade.toFixed(2)];
+
+  if (src.file) {
+    /* A LOCAL FILE IS CUT WHERE IT SITS. `-ss` before `-i` seeks by index, so twenty seconds of a 4.9 GB
+       film costs a seek and not a transcode: the same cut that pulls four minutes off a download finishes
+       here in a second. A Bluray master is HDR, so the tonemap chain runs first — without it the clip
+       ships washed out and grey, and a lesson's picture looks broken for a reason nobody can see. */
+    const base = ['-y', '-ss', start.toFixed(2), '-to', end.toFixed(2), '-i', src.file,
+      '-map', '0:v:0', '-map', '0:a:' + (audio || 0)];
+    const tonemap = 'zscale=t=linear:npl=100,format=gbrpf32le,zscale=p=bt709,' +
+      'tonemap=tonemap=hable:desat=0,zscale=t=bt709:m=bt709:r=tv,format=yuv420p,';
+    const tailFx = 'scale=-2:' + height +
+      ',fade=t=in:st=0:d=' + fade.toFixed(2) + ',fade=t=out:st=' + (dur - fade).toFixed(2) + ':d=' + fade.toFixed(2);
+    const enc = ['-c:v', 'libx264', '-crf', '30', '-preset', 'veryfast', '-pix_fmt', 'yuv420p',
+      '-c:a', 'aac', '-b:a', '64k', '-movflags', '+faststart', outAbs];
+    try {
+      await run(ff, base.concat(['-vf', tonemap + tailFx], afade, enc), { maxBuffer: 1024 * 1024 * 32 });
+    } catch (e) {
+      /* a build without zimg cannot tonemap; the picture is flatter but the clip still ships */
+      await run(ff, base.concat(['-vf', tailFx], afade, enc), { maxBuffer: 1024 * 1024 * 32 });
+      console.error('note: this ffmpeg has no zscale — the clip is cut without the HDR tonemap');
+    }
+    const measuredLocal = mp4Duration(outAbs);
+    if (!measuredLocal) die('the shipped file has no readable duration');
+    return { start, end, measured: measuredLocal };
+  }
+
   const raw = path.join(os.tmpdir(), 'clip-raw-' + src.id + '-' + Date.now() + '.mp4');
 
   /* yt-dlp downloads only the section, and forces the cut onto keyframes so the section starts where
@@ -390,8 +493,6 @@ async function cut(src, a, b, outAbs, lead, tail, height) {
   });
   if (!fs.existsSync(raw)) die('the section download produced no file');
 
-  const dur = Math.max(0.5, end - start);
-  const fade = Math.min(0.35, dur / 4);
   await run(ff, [
     '-y', '-i', raw,
     '-vf', 'scale=-2:' + height + ',fade=t=in:st=0:d=' + fade.toFixed(2) +
@@ -471,6 +572,10 @@ const USAGE = [
   '      pools: data/pools.json      one list of long captioned uploads per show',
   '      patterns: data/clip-patterns.json   one query per roadmap concept slug',
   'node qa/clip.mjs --source=<id> --index                        fetch and cache the captions',
+  'node qa/clip.mjs --subs=<file.srt> --list --from=1 --to=40     read a subtitle track out of a local file',
+  'node qa/clip.mjs --subs=<file.srt> --concept=<slug>            scan that track for a roadmap concept',
+  'node qa/clip.mjs --subs=<file.srt> --file=<movie.mkv> --finds="<words>" --track=kids --out=<slug>',
+  '      a local source needs no download: the cut seeks the file, and --audio=<n> picks the track',
   'node qa/clip.mjs --source=<id> --list --from=1 --to=40        read the transcript by line',
   'node qa/clip.mjs --source=<id> --finds="<words>"              prove the line exists',
   'node qa/clip.mjs --source=<id> --finds="<words>" --track=adult --out=<slug> --mode=lines',
@@ -486,11 +591,14 @@ const USAGE = [
 
   /* SELECTION IS A SEARCH. --pool names the show's indexed sources, --concept names the roadmap slug whose
      pattern lives in data/clip-patterns.json, and every candidate printed here comes out of captions. */
-  if (arg('pool') || arg('concept')) {
+  if (arg('pool') && !arg('concept')) die('--pool needs --concept=<slug>');
+  if (arg('concept')) {
     const poolName = arg('pool'), concept = arg('concept');
-    if (!poolName) die('--concept needs --pool=<name>');
-    if (!concept) die('--pool needs --concept=<slug>');
-    const pool = await loadPool(poolName);
+    /* A FILE IN THE LIBRARY IS A POOL OF ONE. `--subs` may stand where `--pool` would, so a downloaded
+       season is scanned for a concept exactly like a show's captions are. */
+    const pool = arg('subs')
+      ? [await loadSubsSource(arg('subs'), arg('file'))]
+      : await loadPool(poolName);
     const pat = loadPattern(concept);
     const span = +arg('span', 3);
     const limit = +arg('limit', 12);
@@ -518,9 +626,10 @@ const USAGE = [
 
 
   const source = arg('source');
-  if (!source) { console.log(USAGE); process.exit(2); }
+  const subsArg = arg('subs');
+  if (!source && !subsArg) { console.log(USAGE); process.exit(2); }
 
-  const loaded = await loadSource(source);
+  const loaded = subsArg ? await loadSubsSource(subsArg, arg('file')) : await loadSource(source);
   if (argv.some(a => a === '--list' || a.startsWith('--list='))) {
     printList(loaded, +arg('from', 1), +arg('to', 40));
     return;
@@ -589,7 +698,7 @@ const USAGE = [
     meta = { start: Math.max(0, loaded.rows[a - 1].start - lead), end: loaded.rows[b - 1].end + tail, measured: 0 };
   } else {
     fs.mkdirSync(path.dirname(abs), { recursive: true });
-    meta = await cut(loaded, a, b, abs, lead, tail, height);
+    meta = await cut(loaded, a, b, abs, lead, tail, height, +arg('audio', 0));
   }
 
   const clipLines = lines.map(l => ({ t: +(l.start - meta.start).toFixed(2), text: l.text, sp: l.sp }));

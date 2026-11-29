@@ -372,6 +372,10 @@
     if (r.nodeType === 9 && r.documentElement) r.documentElement.classList.remove("eq-ready");
     else if (r.classList) r.classList.remove("eq-ready");
     Array.prototype.forEach.call(r.querySelectorAll("[data-eq]"), function (el) {
+      /* THE PAGE'S OWN MARK IS NOT A CELL'S MARK. `<html data-eq>` is what tells the sheet this page is
+         a solver page and what starts the reveal; stripping it here left a page that had been edited
+         once with no fade on every later visit, because `ready()` returns immediately without it. */
+      if (el === r.documentElement || el === document.body) return;
       el.style.removeProperty("flex");
       el.style.removeProperty("width");
       el.style.removeProperty("align-self");
@@ -415,10 +419,27 @@
      then waits for the fonts or 1.5s, whichever comes first, and `load` re-solves for
      the image widths. the sheet's fallback reveals a page whose script never ran. */
   var revealed = false;
+
+  /* THE CURTAIN RISES AFTER A PAINT, NOT BEFORE IT. `reveal()` used to run the moment
+     `document.fonts.ready` resolved — and with the fonts already cached that promise settles before the
+     browser has painted the hidden state, so `eq-ready` landed in the same paint the page first appeared
+     in and the 1 s transition had nothing to travel from: the fade silently became a cut. Two frames
+     guarantee the hidden state is painted first; the timer is the floor for a throttled tab. */
+  function afterPaint(fn) {
+    var ran = false;
+    function once() { if (ran) return; ran = true; fn(); }
+    if (window.requestAnimationFrame) {
+      requestAnimationFrame(function () { requestAnimationFrame(once); });
+    }
+    setTimeout(once, 400);
+  }
+
   function reveal() {
     if (revealed) return;
     revealed = true;
-    try { run(); } finally { document.documentElement.classList.add("eq-ready"); }
+    afterPaint(function () {
+      try { run(); } finally { document.documentElement.classList.add("eq-ready"); }
+    });
   }
 
   function ready() {

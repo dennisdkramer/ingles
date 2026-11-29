@@ -9,6 +9,12 @@ A batch and its steps must be removed from this file when all of the batch steps
  - make pass 1 give the right output - include quiz, not split the lesson up with a bunch of headlines
  
  -video clip fetching and make a decision on music/video frequency
+
+## [B7] - The engines: a template two folders too high, a page mark a save eats, and a fade that fires before paint — "the engines still appear to be dead, there is no fade in animation, diagnose" — `_shell.html`, `equalize.js`, the Capability Map, `qa/checks.mjs`
+- [S1] `_shell.html` — every root asset is `../../` (`style.css`, `logo.png`, `pronkey.js`, `engine1/2/4/5.js`, `player.js`, `equalize.js`), because a page built from the shell always sits at `track/lessons/`; a `../` path there resolves to the track folder and 404s all seven
+- [S2] `equalize.js` — `clean()` keeps `data-eq` on `<html>`/`<body>`, so Done and a layout reset stop stripping the page's own reveal mark; `reveal()` waits for two painted frames (floor 400 ms), so a cached-font visit still has a hidden state to fade from
+- [S3] the Capability Map's clip section — figures settle into cells of their own (`wrap --write`: 86 → 112 rows). OPEN: the page's 21 `<details class="reveal">` markup boxes still stand directly in a `.rows`, so `check2` warns "20 item(s) stand outside a cell"; wrapping them by hand broke tag balance, so the fix is a writer that wraps non-`div` row children, not a regex. Page passes with that one warning.
+- [S4] `qa/checks.mjs check2` — every `src`/`href` on a page resolves against that page's own folder and a missing target FAILS, so a template one folder off can never ship again
  
  - guidance in pass 1 for how to integrate music/video
  
@@ -51,4 +57,8 @@ A batch and its steps must be removed from this file when all of the batch steps
 - [S13] DONE the adult pool is human captions, not montages: the two official Always Sunny scene uploads (107 and 123 lines, `human:en`) plus the Pepe Silvia scene. The 63-minute montage is out — its auto-captions were garbled beyond use. Human captions before auto is now the pool's stated rule.
 
 - [S12] TO DO `--allow="Name,Name"` so a captioned proper noun that auto-captions mangle does not defeat `--finds`, and `--fill` to transcribe a bleeped word at cut time.
+- [S14] business 20 — tag: a closer with nothing to close: </div> (`check2` · `tag` · fix)
+- [S15] extra/lesson1-The Capability Map.html — tag: <details> is never closed (`check2` · `tag` · fix)
+- [S16] extra/lesson1-The Capability Map.html — tag: <details> is never closed (`check2` · `tag` · fix)
+- [S17] extra/lesson1-The Capability Map.html — tag: a closer with nothing to close: </details> (`check2` · `tag` · fix)
 

@@ -1046,6 +1046,30 @@ async function runtime(base, p, html) {
     : /every answer control/.test(s) ? 'anchors'
       : /console error/.test(s) ? 'console' : 'shell');
 
+  /* ---- EVERY PATH A PAGE POINTS AT MUST EXIST ------------------------------------------------
+     The shell spent a month pointing one folder too high, so a page built from it loaded no stylesheet
+     and no engine: the solver never ran, the reveal never fired, and every static rule still passed,
+     because a `<script src>` that 404s is not a missing attribute. Each local `src`/`href` is resolved
+     against the page's own folder, and a target that is not there fails the page. Links to other .html
+     pages are the index's business and are left to it; placeholders are a template's own. */
+  function assetFails(p, src) {
+    const fails = [];
+    const dir = path.dirname(path.resolve(ROOT, p.rel));
+    const seen = new Set();
+    for (const m of src.matchAll(/(?:src|href)\s*=\s*"([^"]+)"/g)) {
+      const raw = m[1].trim();
+      if (!raw || seen.has(raw) || raw.includes('{{')) continue;
+      seen.add(raw);
+      if (/^(https?:|data:|mailto:|tel:|#|javascript:)/i.test(raw)) continue;
+      const clean = raw.split('#')[0].split('?')[0];
+      if (!clean || /\.html?$/i.test(clean)) continue;
+      const abs = clean.startsWith('/') ? path.join(ROOT, clean) : path.resolve(dir, clean);
+      if (!fs.existsSync(abs))
+        fails.push('asset: "' + raw + '" is not there (' + path.relative(ROOT, abs).replace(/\\/g, '/') + ')');
+    }
+    return fails;
+  }
+
   async function check2(opts = {}) {
     if (qaOff('check2')) return;
     /* jsdom is loaded HERE, inside the function that needs it — never at the top of the file */
