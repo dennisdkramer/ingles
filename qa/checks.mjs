@@ -3977,7 +3977,13 @@ for (const meta of TRACKS) {
     }
   }
   entries.sort((a, b) => a.n - b.n);
+  /* THE INDEX IS A SEQUENCE, NOT A NUMBER LINE. A track halfway through regeneration can hold lesson 4 and
+     lesson 22 and nothing between: the menu shows them as 01 and 02 and the student walks them in order.
+     `i` is the position in that sequence, `n` is the page's own number from its filename, `file` is its
+     address — and nothing else in the site has to know that 5..21 are absent. */
+  entries.forEach((e, k) => { e.i = k + 1; });
   manifest[track] = entries;
+
 }
 
 const summary = Object.fromEntries(Object.entries(manifest).map(([k, v]) => [k, v.length]));

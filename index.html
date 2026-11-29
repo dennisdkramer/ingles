@@ -2,7 +2,7 @@
 <!-- build: 2026-10-20T00:00:00Z -->
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>English Opens Doors</title>
-<link rel="stylesheet" href="style.css?v=d9b902cec0">
+<link rel="stylesheet" href="style.css?v=801c32b3cf">
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 </head><body class="landing">
 <header class="brand"><img src="logo.png" onerror="this.outerHTML='<div class=logoFallback>🐕‍</div>'"><h1>ENGLISH <span>OPENS DOORS</span></h1><p class="script">Let's go <span lang="pt">· Vamos lá</span></p></header>
@@ -374,7 +374,8 @@ function trackLessons(t){
    (the book selector's links, "Continuar da lição", the teacher jump) resolves the number through this, so
    one rename cannot leave a second copy of the old path behind. null = the list has no such lesson. */
 function lessonPath(t,i){
- const hit=trackLessons(t).find(x=>x&&x.n===i);
+ const hit=trackLessons(t).find(x=>x&&x.i===i);
+
  return hit&&hit.file?t+'/'+String(hit.file).split('/').map(encodeURIComponent).join('/'):null;
 }
 /* tracks.json → the student columns and the "＋ dar acesso" options. The three fallback tables below keep a
@@ -408,7 +409,7 @@ function renderStudent(tracks,name){
   const has=MYTRACKS.indexOf(t)>=0;
   const lss=trackLessons(t),dn=(DONE&&DONE[t])||null;
   let cont=null;
-  lss.forEach(le=>{const n=le.n;const d=(dn&&dn.indexOf(n)>=0)?1:p[t+"_"+n];if(!d&&!cont)cont=n;});
+  lss.forEach(le=>{const n=le.i;const d=(dn&&dn.indexOf(n)>=0)?1:p[t+"_"+n];if(!d&&!cont)cont=n;});
   html+='<div class="card track-card'+(has?'':' locked')+'">'+bookButton(t,!has);
   /* the "continue" number comes from the SERVER's last-completed (status.progress), which travels with the
      track access list; the selector's colouring uses the exact finished list (status.done). No answer → fall back
@@ -467,7 +468,7 @@ function trackName(t){const n=String(TN[t]||t),i=String(TI[t]||"");return i?n+" 
 function bookButton(t,locked){
  const dn=(DONE&&DONE[t])||[];
  const items=trackLessons(t).map(le=>{
-  const n=le.n,num=(n<10?"0":"")+n,txt=le.title?esc(le.title):"—";
+  const n=le.i,num=(n<10?"0":"")+n,txt=le.title?esc(le.title):"—";
   /* the page's address is its FILENAME, resolved the same way `go()` resolves it, so the href and the click
      handler cannot disagree. An entry with no `file` is a stale cached list from before the rename — it is
      shown, never linked: the path it used to imply (`lesson<n>.html`) does not exist any more. */

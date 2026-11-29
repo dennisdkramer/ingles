@@ -11,4 +11,7 @@ assets/_audio-src-*.mp3
 .old/
 .cache/
 qa/_*.txt
+/*.log
+/*.err
+
 

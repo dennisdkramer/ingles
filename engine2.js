@@ -18,7 +18,8 @@ let completeNow=false; /* optimistic state of the "Complete?" tag button */
 let LSN=null;
 /* a lesson address is a PATH under the track: `lessons/<name>.html` — encoded per segment, so the slash survives */
 function encPath(p){return String(p).split("/").map(encodeURIComponent).join("/");}
-function lessonHref(n){const hit=(LSN||[]).find(x=>x.n===n);return hit&&hit.file?SITE+TRACK+"/"+encPath(hit.file):null;}
+function lessonHref(n){const hit=(LSN||[]).find(x=>x.i===n);return hit&&hit.file?SITE+TRACK+"/"+encPath(hit.file):null;}
+
 async function goLesson(n){
  if(!LSN){try{const r=await fetch(SITE+"lessons.json");if(r.ok){const j=await r.json();LSN=(j&&j[TRACK])||null;}}catch(e){}}
  const h=lessonHref(n);if(h)location.href=h;
@@ -952,7 +953,8 @@ function renderCompleteBtn(){
     }else{
      selLoaded=true;
      sm.innerHTML=ls.map(le=>{
-      const n=le.n,num=(n<10?"0":"")+n,t=le.title?escT(le.title):"&mdash;";
+      const n=le.n,i=le.i,num=(i<10?"0":"")+i,t=le.title?escT(le.title):"&mdash;";
+
       /* the entry carries its FILENAME; an entry without one is a stale list and is not linked */
       const h=le.file?SITE+folder+"/"+encPath(le.file):"";
       return '<div class="bookitem'+(n===L?' cur':'')+'"><span class="lnum">'+num+'</span>'
