@@ -58,7 +58,7 @@ lesson that needs them.
    - Concepts: `sound/silent-e`, `sound/vowel-pairs`, `sound/false-friend`
    - Deepens: [1]
    - Uses: [1]
-   - Vocabulary: parents, actually, library, college, bookstore, pretend, push, pull, meet, mean, sheesh, slay
+   - Vocabulary: parents, actually, library, college, bookstore, pretend, push, pull, meet, mean, sheesh, slay, relatives, currently, school, restaurant, problem, important, different, conference
    - Examples: "My parents actually met at college." / "It's a pull door, not push — sheesh." / "You slay in that clip."
    - Also carries: the false friends library, college, actually and pretend
    - Real-world relevance: School words and shop signs read out loud, with the Portuguese guess kept out of it.
@@ -78,7 +78,7 @@ lesson that needs them.
    - Concepts: `pronoun/subject`, `pronoun/object`, `possessive/adjective`
    - Deepens: [3]
    - Uses: [3]
-   - Vocabulary: name, I, you, he, she, it, we, they, my, your, his, her, me, him, us, them
+   - Vocabulary: name, I, you, he, she, it, we, they, my, your, his, her, our, their, its, me, him, us, them
    - Examples: "My name is Bia and this is my seat." / "Give it to him, not me." / "They're late, but we're ready."
    - Also carries: the subject English never drops, and contractions built on a pronoun (I'm, you're, they're)
    - Real-world relevance: Handing a thing to a person, saying whose it is, and talking about a group without saying the names again.
@@ -108,7 +108,7 @@ lesson that needs them.
    - Concepts: `present-simple/fact`, `present-simple/habit`, `present-simple/timetable`, `present-simple/stative`, `present-simple/third-person-s`
    - Deepens: [3]
    - Uses: [6]
-   - Vocabulary: walk, run, eat, watch, study, sleep, play, like, want, ghost, yap
+   - Vocabulary: walk, run, eat, watch, study, sleep, play, like, want, ghost, yap, cat, dog, spider, snake, bite, sting, hate, slaps, "hits different", taste, sound, smell, opinion, truth, joke, secret, bussin, "the ick", "understand the assignment"
    - Examples: "She walks to school and I run." / "The game starts at seven." / "He ghosts me and then yaps all day."
    - Also carries: the three sounds of the -s, and the fact that feeling verbs do not take the -ing form
    - Real-world relevance: Arguing about games, animals and songs — what is always true.
@@ -118,7 +118,7 @@ lesson that needs them.
    - Concepts: `do-support/negation`, `do-support/question`, `wh-question/order`, `short-answer/do`, `tag/do`
    - Deepens: [7]
    - Uses: [3], [7]
-   - Vocabulary: know, need, speak, care, mind, worry, bother, "no way", "not really", "sleep on"
+   - Vocabulary: know, need, speak, care, mind, worry, bother, "no way", "not really", "sleep on", password, username, nickname, team, phone, favorite, rizz, "main character", "don't worry", "right?", seriously, "for real", based, totally, "I guess", "me neither", "me too", "same here", "or nah", "you feel me"
    - Examples: "Do you know my username?" / "I don't care — no way." / "You speak English, don't you?"
    - Clip: kids/how-did-you-get-it · dialog · "how did you get it" · read aloud · hear the exchange once, then the class reads the two friends' parts and swaps; ask which word carries the question, and why *How'd you do it* is the same question said fast
 
@@ -130,7 +130,7 @@ lesson that needs them.
    - Concepts: `possessive/pronoun`, `pronoun/reflexive`, `possessive/of-s`
    - Deepens: [4]
    - Uses: [4], [5], [7]
-   - Vocabulary: cousin, neighbour, uncle, aunt, twin, brother, sister, "my bad", "your loss", mine, yours, ours, theirs, our, their, its
+   - Vocabulary: cousin, neighbor, uncle, aunt, twin, brother, sister, "my bad", "your loss", mine, yours, hers, ours, theirs, mom, dad, group, rumor
    - Examples: "That's my cousin, she's a twin." / "The charger is mine, not yours." / "Give it to him — my bad."
    - Also carries: the 's owner against the of phrase, and the reflexive pointing back at the subject
    - Real-world relevance: Arguing over a charger, a seat or a controller.
@@ -160,17 +160,17 @@ lesson that needs them.
    - Concepts: `continuous/now`, `continuous/temporary`, `continuous/changing`, `continuous/arrangement`, `stative/vs-continuous`
    - Deepens: [7]
    - Uses: [3], [7], [8]
-   - Vocabulary: charger, headphones, noise, volume, screen, sofa, fridge, "living room", blanket, curtain, tweaking, "crash out"
+   - Vocabulary: charger, headphones, noise, volume, screen, sofa, fridge, "living room", blanket, curtain, tweaking, "crash out", search, scroll, type, click, charge, "log in", chat, lol, wtf
    - Examples: "I'm charging my phone, the screen is dying." / "He's crashing out over the noise." / "I'm living with my aunt this month."
    - Also carries: the -ing spelling rules (doubled consonant, dropped e), and the stative verbs that stay simple
    - Real-world relevance: A phone that is charging, a little brother who is tweaking, a room that is being tidied.
 
 ## [13] - in, on, at, to and for: Contact, Container, Point, Direction, Purpose - Where things are in a room, and when things happen in a week
    - Focus: on is contact with a surface or a day, in is inside a container or a longer stretch, at is a point in space or on the clock, to marks direction, and for marks purpose or the person who benefits.
-   - Concepts: `prep/in`, `prep/on`, `prep/at`, `prep/to`, `prep/for`, `prep/time-vs-place`
+   - Concepts: `prep/in`, `prep/on`, `prep/at`, `prep/to`, `prep/for`, `prep/time-vs-place`, verb/preposition
    - Deepens: [5]
    - Uses: [11]
-   - Vocabulary: box, drawer, pocket, wall, shelf, corner, floor, roof, gate, door, "on god", "in my feels"
+   - Vocabulary: box, drawer, pocket, wall, shelf, corner, floor, roof, gate, door, "on god", "in my feels", "wait for", "depend on", "listen to", "agree with", "belong to", "worry about", "ask for", "pay for", "laugh at", "think about", gift, card, favor, prize, ride, winner, coin, tip, balloon, "for the plot", "no cap"
    - Examples: "It's in the drawer, on the shelf, at the corner." / "I'm in my feels — on god." / "This card is for you, and that box goes to the gate."
    - Also carries: Portuguese para splitting into to and for, and the same three prepositions in time
    - Real-world relevance: Where things are in a room, and when things happen in a week.
@@ -180,7 +180,7 @@ lesson that needs them.
    - Concepts: `phrasal/particle-meaning`, `phrasal/get-family`, `phrasal/look-family`, `phrasal/separable`, `phrasal/object-position`
    - Deepens: [13]
    - Uses: [6], [12], [13]
-   - Vocabulary: "get up", "get on", "get off", "get over", "get along", "get together", "look at", "look for", "look up", "look after", "look out", "look forward to", "skill issue"
+   - Vocabulary: "get up", "get on", "get off", "get over", "get along", "get together", "look at", "look for", "look up", "look after", "look out", "look forward to", "skill issue", "get back", "get in", "get out", "get away", "get mogged", "get gassed", "look over", "look around", "look into", "look away", looksmaxxing, "hit me up", "hop off", "turn on", "turn off", "put on", "put away", "take off", "take out", "give up", "come back", "go back", "run out of", "pick up", "find out", "hang out", "wake up", "throw away", "try on", "watch out", "work out", "write down", "break down", "show up", "stay up", "log out"
    - Examples: "Get up, the bus is coming." / "I'm looking for my charger — look it up." / "We get along, so it's not a skill issue."
    - Also carries: the pronoun dropped between verb and particle, and to at the end of look forward to
    - Real-world relevance: Getting around, finding things and getting along with people.
@@ -210,7 +210,7 @@ lesson that needs them.
    - Concepts: `comparison/comparative`, `comparison/superlative`, `comparison/as-as`, `comparison/irregular`, `comparison/too-enough`
    - Deepens: [7]
    - Uses: [16]
-   - Vocabulary: fast, slow, big, small, easy, hard, cheap, expensive, funny, loud, "built different", fire
+   - Vocabulary: fast, slow, big, small, easy, hard, cheap, expensive, funny, loud, "built different", fire, champion, record, medal, trophy, legend, ranking, scoreboard, rival, season, goated, mid, goat
    - Examples: "This phone is cheaper and faster than mine." / "He's the funniest, built different." / "It's too loud, it isn't good enough."
    - Also carries: much, way and a bit placed before a comparative
    - Real-world relevance: Phones, teams and prices in a school corridor.
@@ -220,7 +220,7 @@ lesson that needs them.
    - Concepts: `imperative/affirmative`, `imperative/negative`, `imperative/lets`, `politeness/softener`, `politeness/would-could`
    - Deepens: [14]
    - Uses: [11], [15]
-   - Vocabulary: press, hold, tap, swipe, drag, skip, pause, mute, restart, "log out", chill, dip
+   - Vocabulary: press, hold, tap, swipe, drag, skip, pause, mute, restart, chill, dip
    - Examples: "Tap it twice, don't hold it." / "Let's dip — chill." / "Could you pause it for a sec?"
    - Also carries: softeners (just, a sec, please) and the verb set of app instructions
    - Real-world relevance: App tutorials, game controls and getting someone to move.
@@ -240,7 +240,7 @@ lesson that needs them.
    - Concepts: `past-simple/regular-ed`, `past-simple/irregular`, `past-simple/did`, `past-simple/was-were`, `past-simple/finished-time`, `sound/ed-endings`
    - Deepens: [7], [8]
    - Uses: [10], [11]
-   - Vocabulary: visit, start, finish, stop, call, help, move, order, arrive, answer, fumbled, washed
+   - Vocabulary: visit, start, finish, stop, call, help, move, order, arrive, answer, fumbled, washed, take, keep, leave, find, buy, bring, catch, throw, break, fall, "took an L", "caught a W", weather, party, trip, crowd, line, beach, hill, farm, hotel, beef, gucci
    - Examples: "I visited my aunt, then I fumbled the answer." / "Did you call? I didn't." / "We were there and there was a line."
    - Also carries: the three sounds of -ed, and did taking the tense so the verb returns to base
    - Real-world relevance: Yesterday at school and at home, told as one finished block of time.
@@ -270,7 +270,7 @@ lesson that needs them.
    - Concepts: `future/going-to`, `future/will`, `future/decision`, `future/prediction`, `future/arrangement`, `future/timetable`, `future/time-marker`, `sound/gonna`
    - Deepens: [12], [20]
    - Uses: [10], [11], [12]
-   - Vocabulary: tomorrow, tonight, "next week", "in a minute", "the day after", midday, deadline, tournament, practice, invite, promise, finna, bet, "say less"
+   - Vocabulary: tomorrow, tonight, "next week", "in a minute", "the day after", midday, deadline, tournament, practice, invite, promise, finna, bet, "say less", reminder, "group chat", selfie, movie, concert, camping, barbecue, "fit check", deal, "of course", "no worries", "next time", "link up", "pull up"
    - Examples: "We're gonna link up at midday — bet." / "I'll do it in a minute, I promise." / "The tournament starts Friday at nine."
    - Also carries: gonna as the spoken form of going to, and invitations with let's and do you want to
    - Real-world relevance: Plans in a group chat, a promise made out loud, and a timetable nobody can move.
@@ -290,7 +290,7 @@ lesson that needs them.
    - Concepts: `modal/possibility`, `modal/deduction`, `adverb/certainty`
    - Deepens: [24]
    - Uses: [15], [24]
-   - Vocabulary: maybe, probably, definitely, sure, certain, "no doubt", seem, appear, guess, obviously, "for real", "you never know"
+   - Vocabulary: maybe, probably, definitely, sure, certain, "no doubt", seem, appear, guess, obviously, "you never know"
    - Examples: "He might be late, he's probably still asleep." / "That can't be true, for real." / "You never know — he seems fine."
    - Also carries: must be and can't be as deduction, and intonation carrying the doubt
    - Real-world relevance: A friend who is not answering, and four different degrees of guessing out loud.
@@ -310,7 +310,7 @@ lesson that needs them.
    - Concepts: `perfect/result`, `perfect/experience`, `perfect/duration`, `perfect/unfinished`, `perfect/since-for`, `perfect/vs-past-simple`, `perfect/participle`
    - Deepens: [20]
    - Uses: [10], [20], [25]
-   - Vocabulary: ever, never, just, already, yet, since, "so far", lately, recently, "for ages", "all day", abroad, waterfall, hike
+   - Vocabulary: ever, never, just, already, yet, since, "so far", lately, recently, "for ages", "all day", abroad, waterfall, hike, write, win, lose, hear, feel, send, spend, sell, tell, glazing, "beating the allegations", "all week", "a long time", "these days", still, "since forever", "down bad", try, mountain, cave, island, jungle, snowboard, surf, "never have I ever", "touch grass", age, childhood, "high school", "first time", "last time", month, year, decade, anniversary, "day one", "ride or die"
    - Examples: "I've just finished and I haven't eaten yet." / "Have you ever been abroad?" / "I've had this phone for ages, since 2021."
    - Also carries: ever, never, just, already and yet; been against gone; tags with have
    - Real-world relevance: Gossip about what someone has never done, and how long a friendship or a phone has lasted.
@@ -320,7 +320,7 @@ lesson that needs them.
    - Concepts: `sound/wanna-gonna`, `sound/weak-form`, `sound/linking`, `sound/elision`
    - Deepens: [23]
    - Uses: [27]
-   - Vocabulary: wanna, gotta, kinda, sorta, dunno, lemme, gimme, yeah, nope, yep, "ain't", tryna
+   - Vocabulary: wanna, gotta, kinda, sorta, dunno, lemme, gimme, yeah, nope, yep, "ain't", tryna, emoji, meme, vibe, flex, brb, idk, tbh, ngl, dm, cheugy, yeet, skibidi
    - Examples: "I wanna go, but I gotta study." / "Lemme see — I dunno, kinda." / "Yep, ain't nobody home."
    - Also carries: hearing a chorus line as one sound, and chat abbreviations (brb, idk, tbh) as the written twin of the same reduction
    - Real-world relevance: A stream, a rap verse and a group voice note, where the words are the ones you know said faster.
@@ -400,7 +400,7 @@ lesson that needs them.
    - Concepts: —
    - Deepens: [20]–[35]
    - Uses: —
-   - Vocabulary: —
+   - Vocabulary: 
    - Examples: —
    - Also carries: tags, weak forms and chat abbreviations across the block
    - Real-world relevance: A group chat where one person tells the story and another asks how sure they are.

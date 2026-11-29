@@ -67,7 +67,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Concepts: `sound/vowel-pairs`, `sound/false-friend`, `sound/cognate-stress`
    - Deepens: [1]
    - Uses: [1]
-   - Vocabulary: push, pull, college, library, actually, parents, pretend, meet, mean, ship, sheep, pool, beach
+   - Vocabulary: push, pull, college, library, actually, parents, pretend, meet, mean, ship, sheep, pool, beach, restaurant, problem, important, different, music, possible, conference
    - Examples: "Don't push — it's a pull door." / "My parents actually went to college." / "I said sheep, not ship."
    - Also carries: the false friends library, college, actually and pretend, and the ship/sheep pair as the test case
    - Real-world relevance: The words you are sure you know, said once so the other person does not have to guess.
@@ -87,7 +87,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Concepts: `pronoun/subject`, `pronoun/object`, `possessive/adjective`, `be/negation`
    - Deepens: [3]
    - Uses: [3]
-   - Vocabulary: name, I, you, he, she, it, we, they, me, him, her, us, them, my, your, their
+   - Vocabulary: name, I, you, he, she, it, we, they, me, him, her, us, them, my, your, our, their
    - Examples: "That's my seat, and the coat is theirs." / "Give it to them, not to me." / "I'm not from here, but she is."
    - Also carries: isn't and aren't for a state, and the subject a Brazilian sentence tends to hide
    - Real-world relevance: Saying who did what to whom, which is the first thing an English sentence makes you decide.
@@ -107,7 +107,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Concepts: `noun/countable`, `noun/uncountable`, `quantifier/much-many`, `quantifier/some-any`, `quantifier/a-lot-of`
    - Deepens: [5]
    - Uses: [5]
-   - Vocabulary: beer, ice, cash, liquor, weed, stash, plenty, tons, bunch, "a couple", enough
+   - Vocabulary: beer, ice, cash, liquor, weed, stash, plenty, tons, bunch, "a couple", enough, "a few", "a lot", "plenty of", "a bit of", "tons of"
    - Examples: "There's plenty of beer but no ice." / "I've got a bunch of cash." / "We've got enough — tons."
    - Also carries: partitives (a couple of, a bunch of, a ton of), and a mass noun that keeps a singular verb
    - Real-world relevance: What is in the fridge and what is missing, said before anyone has to ask.
@@ -147,7 +147,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Concepts: `do-support/negation`, `do-support/question`, `wh-question/order`, `short-answer/do`, `tag/do`
    - Deepens: [7], [9]
    - Uses: [7], [9]
-   - Vocabulary: care, bother, "give a damn", "at all", "how often", "how much", "what the hell", even, "no way", brag
+   - Vocabulary: care, bother, "give a damn", "at all", "how often", "how much", "what the hell", even, "no way", brag, "hang out", gym, "be kidding", "for sure", definitely, probably, maybe, fine
    - Examples: "Do you even care?" / "I don't give a damn, no way." / "How often do you work out?"
    - Also carries: tags with do (you work here, don't you?), and the short answer that ends the topic
    - Real-world relevance: A question that gets a real answer, and a no that does not need a second sentence.
@@ -167,7 +167,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Concepts: `imperative/affirmative`, `imperative/negative`, `imperative/lets`
    - Deepens: [10]
    - Uses: [10]
-   - Vocabulary: "hold up", "knock it off", "cut it out", "give me a sec", "step back", "back off", "leave it", "drop it", "calm down", "let's"
+   - Vocabulary: "hold up", "knock it off", "cut it out", "give me a sec", "step back", "back off", "leave it", "drop it", "calm down", "let's", "would you mind", "could you", "turn on"
    - Examples: "Hold up — knock it off." / "Back off, give me a sec." / "Let's drop it."
    - Also carries: the softener that keeps a command from becoming a fight (just, come on), and the imperative that is polite by tone alone
    - Real-world relevance: The four words that stop an argument before it starts.
@@ -207,7 +207,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Concepts: `perfect/result`, `perfect/experience`, `perfect/duration`, `perfect/unfinished`, `perfect/since-for`, `perfect/vs-past-simple`, `perfect/continuous`, `perfect/participle`
    - Deepens: [14]
    - Uses: [13], [14]
-   - Vocabulary: lately, ever, never, already, yet, just, "so far", "up to now", "for a while", "since day one", "been", "gone"
+   - Vocabulary: lately, ever, never, already, yet, just, "so far", "up to now", "for a while", "since day one", "been", "gone", "all day", "all week", "these days", "for ages", "at it", grind, hustle
    - Examples: "I've been here for a while — since day one." / "Have you ever been to that place?" / "He's gone, and I've just noticed."
    - Also carries: have been against have gone, the how-long question, and tags with have
    - Real-world relevance: The Portuguese "trabalho aqui há cinco anos" said the English way, and the difference between been and gone.
@@ -227,7 +227,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Concepts: `modal/can-ability`, `modal/can-permission`, `modal/can-request`, `modal/could-polite`, `modal/would-request`, `modal/be-able-to`
    - Deepens: [10], [12]
    - Uses: [10], [12]
-   - Vocabulary: "be able to", "manage to", "get away with", let, allow, "go for it", "feel like", "up for", "down for", "no problem", "would you mind", "of course"
+   - Vocabulary: "be able to", "manage to", "get away with", let, allow, "go for it", "feel like", "up for", "down for", "no problem", "of course"
    - Examples: "Can you manage tonight? — No problem." / "Would you mind grabbing a few beers?" / "I'm not able to, sorry."
    - Also carries: short answers to a request, and the tone that decides whether a can sounds like an order
    - Real-world relevance: A favour asked at the door, and the answer that is really a no.
@@ -237,7 +237,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Concepts: `modal/obligation`, `modal/advice`, `modal/prohibition`, `modal/no-obligation`, `modal/had-better`
    - Deepens: [18]
    - Uses: [18]
-   - Vocabulary: "have to", gotta, oughta, "supposed to", "better off", "no choice", "my hands are tied", "have got to", gotcha, "in charge of"
+   - Vocabulary: "have to", gotta, oughta, "supposed to", "better off", "no choice", "my hands are tied", "have got to", gotcha, "in charge of", "or else"
    - Examples: "I gotta go, I have to — no choice." / "You don't have to come, but you should." / "I'm supposed to, but my hands are tied."
    - Also carries: had to as the past of both must and have to, and gotta as the spoken have got to
    - Real-world relevance: A shift you cannot miss, a rule that is not yours, and the excuse that is true.
@@ -267,7 +267,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Concepts: `possessive/s-genitive`, `possessive/mine-pronoun`, `pronoun/reflexive`
    - Deepens: [4]
    - Uses: [4], [14]
-   - Vocabulary: "my bad", "your call", "my ex", "my people", "a friend of mine", mine, yours, ours, "their place", "his fault", his, our, theirs, its
+   - Vocabulary: "my bad", "your call", "my ex", "my people", "a friend of mine", mine, yours, hers, ours, "their place", "his fault", his, theirs, its
    - Examples: "That's my charger, not yours." / "It's their place, not ours." / "My bad — that's your call."
    - Also carries: the 's owner against the of phrase, and the reflexive that points back at the subject
    - Real-world relevance: Whose thing it is, whose decision it was, and whose fault it is not.
@@ -277,7 +277,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Concepts: `adjective/position`, `adjective/order`, `intensifier/very-so-really`, `intensifier/degree`
    - Deepens: [3]
    - Uses: [3], [22]
-   - Vocabulary: dead, mad, hella, super, totally, such, really, absolutely, insane, ridiculous
+   - Vocabulary: dead, mad, hella, super, totally, such, really, absolutely, insane, ridiculous, "a lot more"
    - Examples: "That was a hella good night." / "I'm dead serious, it was insane." / "She's absolutely ridiculous — super funny though."
    - Also carries: the adjective after a linking verb, and the intensifier that cannot go with a strong adjective
    - Real-world relevance: A night, a person and a decision, judged in three words or fewer.
@@ -287,7 +287,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Concepts: `comparison/comparative-er`, `comparison/irregular`, `comparison/as-as`, `comparison/superlative`, `intensifier/much-way`
    - Deepens: [23]
    - Uses: [23]
-   - Vocabulary: "way better", "way worse", "way too", "a lot more", "just as", "not as", "the best", "the worst", suck, "blow away", "next level"
+   - Vocabulary: "way better", "way worse", "way too", "just as", "not as", "the best", "the worst", suck, "blow away", "next level"
    - Examples: "This bar is way better — that one sucks." / "It's not as loud as the other one." / "That set was next level, it blew me away."
    - Also carries: less and fewer, and the difference between a comparison and a ranking
    - Real-world relevance: Two options, one sentence, and no room left to argue.
@@ -307,7 +307,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Concepts: `preposition/to-vs-for`, `preposition/on-surface-and-days`, `preposition/in-inside-at-point`, `preposition/verb-plus-prep`
    - Deepens: [5]
    - Uses: [5], [10]
-   - Vocabulary: "depend on", "wait for", "talk to", "listen to", "look at", "go to", "belong to", "afraid of", "good at", "interested in"
+   - Vocabulary: "depend on", "wait for", "talk to", "listen to", "look at", "go to", "belong to", "afraid of", "good at", "interested in", "on the corner", "next to", "across from", "in the middle of"
    - Examples: "I've been waiting for you for an hour." / "It depends on the day." / "That belongs to him, not me."
    - Also carries: Portuguese para splitting into to and for, and the verb whose preposition changes its meaning
    - Real-world relevance: The difference between a sentence that sounds foreign and one that does not.
@@ -317,7 +317,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Concepts: `get/wildcard`, `get/root-phrasal-family`, `phrasal/particle-meaning`, `phrasal/object-position`
    - Deepens: [26]
    - Uses: [8], [26]
-   - Vocabulary: "get back", "get out", "get on", "get over", "get along", "get used to", "get rid of", "get together", "get lost", "get it", "get away"
+   - Vocabulary: "get back", "get out", "get on", "get over", "get along", "get used to", "get rid of", "get together", "get lost", "get it", "get away", "sort out", "figure out", "make it", fix, "bring up", "go through", "fill in", "turn up", "turn down", "turn into", "put off", "put up with", "give up", "give back", "come over", "come up", "go ahead", "hold on", "show up", "run out of", "break down", "call off", "call back", "check out", "drop off", "let down", "look after", "move on", "pay back", "pick up", "point out", "stand up", "take off", "take out", "throw away", "write down"
    - Examples: "I want to get out of here." / "I can't get used to this city." / "We get along, so let's get together."
    - Also carries: get used to against used to, and the pronoun inside the verb (get it out)
    - Real-world relevance: One word that covers leaving, coping, meeting and understanding.
@@ -337,7 +337,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Concepts: `connector/time-order`, `connector/so-because`, `connector/surprise`
    - Deepens: [15]
    - Uses: [14], [15]
-   - Vocabulary: first, then, "after that", later, suddenly, "in the end", so, because, "all of a sudden", "long story short", anyway
+   - Vocabulary: first, then, "after that", later, suddenly, "in the end", so, because, "all of a sudden", "long story short", anyway, "long time no see", "catch up"
    - Examples: "First we were at the bar, then all of a sudden it kicked off." / "I left because it was dead." / "Long story short, we ended up at mine."
    - Also carries: the closing move of a story, and the linker that has to be first in its clause
    - Real-world relevance: The same night told well and told badly, and the difference is four words.
@@ -357,7 +357,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Concepts: `condition/zero`, `condition/first`, `condition/unless`, `condition/when-vs-if`
    - Deepens: [17]
    - Uses: [17]
-   - Vocabulary: "in case", unless, "as long as", "or else", "either way", "no matter", "comes down to", "play it safe", "on the safe side", "screw it"
+   - Vocabulary: "in case", unless, "as long as", "either way", "no matter", "comes down to", "play it safe", "on the safe side", "screw it"
    - Examples: "If it rains, we're staying in." / "Unless he calls, we go without him." / "Take an umbrella in case."
    - Also carries: the zero conditional for a rule that is always true, and the difference between if and when
    - Real-world relevance: A plan that depends on someone else, said so the fallback is already agreed.
@@ -367,7 +367,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Concepts: `condition/second`, `condition/third`, `wish-past`, `modal/would-hypothetical`
    - Deepens: [31]
    - Uses: [31]
-   - Vocabulary: "would've", "could've", "if only", "I wish", "would rather", "what if", "in hindsight", otherwise, regret, "had I known"
+   - Vocabulary: "would've", "could've", "if only", "I wish", "would rather", "what if", "in hindsight", otherwise, regret, "had I known", "be made"
    - Examples: "If I had the money, I'd be out of here tomorrow." / "If I'd known, I would've said something." / "I wish I hadn't."
    - Also carries: I were for every subject, and the mixed conditional that keeps the past in the if-half
    - Real-world relevance: The decision you did not take, described precisely enough to hurt.
@@ -377,7 +377,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Concepts: `report/backshift`, `report/say-vs-tell`, `report/time-and-place`, `report/reported-question`
    - Deepens: [14], [32]
    - Uses: [9], [10]
-   - Vocabulary: say, tell, ask, wonder, mention, claim, admit, deny, "point out", "touch on"
+   - Vocabulary: say, tell, ask, wonder, mention, claim, admit, deny, "touch on", "spill the beans", "come clean"
    - Examples: "He said he was coming — he told me that." / "She asked whether I was going." / "He admitted he'd forgotten."
    - Also carries: asked and told + to for a reported request, and the pronoun that has to move with the speaker
    - Real-world relevance: Carrying a message between two people who are not speaking.
@@ -387,7 +387,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Concepts: `passive/form`, `passive/by-agent`, `passive/why`, `passive/get-passive`
    - Deepens: [14], [16]
    - Uses: [16], [27]
-   - Vocabulary: "get done", "get paid", "be done", "be made", "get fired", "get dumped", "get caught", "be told", "be born", "get arrested"
+   - Vocabulary: "get done", "get paid", "be done", "get fired", "get dumped", "get caught", "be told", "be born", "get arrested"
    - Examples: "The shi- got handled." / "Nothing gets done here." / "He got fired, then he got dumped."
    - Also carries: be + participle against get + participle, and the by-phrase used only when the doer matters
    - Real-world relevance: What happened to someone, said without saying who did it.
@@ -407,7 +407,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Concepts: `discourse/backchannel`, `discourse/follow-up-question`, `question/tag-check`
    - Deepens: [9], [10]
    - Uses: [9], [10]
-   - Vocabulary: "for real", "no shi-", "you know", seriously, "come on", "tell me", "go ahead", "fair enough", "right?", "I guess"
+   - Vocabulary: "for real", "no shi-", "you know", seriously, "come on", "tell me", "fair enough", "right?", "I guess", "no idea", bet, word, facts
    - Examples: "For real? No shi- — tell me everything." / "You were there, right?" / "Fair enough, I guess."
    - Also carries: tags built from whatever auxiliary the sentence already has, and the back-channel that means keep going
    - Real-world relevance: The listener's half of a story, which is the half that keeps it coming.
@@ -427,7 +427,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Concepts: `text/abbreviations`, `text/tone`, `text/dm-conventions`, `text/masked-swear`
    - Deepens: [36]
    - Uses: [36], [37]
-   - Vocabulary: lol, brb, tbh, idk, ngl, omw, smh, wtf, wyd, lmao
+   - Vocabulary: lol, brb, tbh, idk, ngl, omw, smh, wtf, wyd, lmao, lit, sketchy, flex, "low-key", "high-key", "screwed", "cooked", "done for", mid, sus, bussin, fire, "rent free", "hit different", bout
    - Examples: "ngl that's rough, lol, smh." / "omw, wyd?" / "idk tbh, brb."
    - Also carries: the masked swear (f---, shi-) as written censorship, and the period that turns a short answer cold
    - Real-world relevance: A chat where nobody can hear your face, and the message still has to land the way you meant it.
@@ -447,7 +447,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Concepts: `swear/core-verbs`, `swear/masked-forms`, `swear/where-not-to-use`, `taboo/slurs`, `taboo/relevance-advice`
    - Deepens: [38]
    - Uses: [38]
-   - Vocabulary: "crap", "damn", "f---", "shi-", "bullshi-", "the n-word", "the f-slur", "c---", "watch your mouth", "out of line", "off limits", "cross the line"
+   - Vocabulary: "crap", "damn", "f---", "shi-", "bullshi-", "the n-word", "the f-slur", "c---", "watch your mouth", "out of line", "off limits", "cross the line", "no-go", taboo, offensive, insult, respect
    - Examples: "That party was lit — no bullshi-." / "Don't ever call her that — it's the n-word." / "Watch your mouth, that's out of line."
    - Also carries: the masked forms used in text, and the rule that a word normal inside your group can end you outside it
    - Real-world relevance: The one vocabulary a dictionary will not rank for you, and the mistake that is not corrected twice.
@@ -457,7 +457,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Concepts: `sarcasm/markers`, `hyperbole/exaggeration`, `humor/roast`, `humor/self-deprecation`
    - Deepens: [23], [36]
    - Uses: [23], [36]
-   - Vocabulary: "yeah right", sure, "as if", literally, obviously, "not even", "oh great", "I'm dead", "shut up", "wait what", "make me"
+   - Vocabulary: "yeah right", sure, "as if", literally, obviously, "not even", "oh great", "I'm dead", "shut up", "wait what", "make me", "just kidding", "just messing", storytime, "no but seriously", "on a serious note", "tell it like it is", "mean it", "straight up", "no filter", "heart to heart", "real talk", "to be honest", "you had to be there", basic, extra, sick, dope, bogus, hype
    - Examples: "Oh great, another meeting — sure, yeah right." / "I'm dead, that was too much." / "Shut up — wait what?"
    - Also carries: the flat tone that signals sarcasm, and the self-deprecating joke that keeps a roast safe
    - Real-world relevance: A compliment that is an insult, and the half-second that tells you which.
@@ -467,7 +467,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Concepts: `sex/plain-terms`, `sex/slang-terms`, `sex/flirting-and-consent`, `sex/use-advice`
    - Deepens: [28]
    - Uses: [27], [28]
-   - Vocabulary: "ask out", "hit on", "make a move", "turn on", "one-night stand", "friends with benefits", "check out", "break it off", "kiss and tell", consent, boundary
+   - Vocabulary: "ask out", "hit on", "make a move", "one-night stand", "friends with benefits", "break it off", "kiss and tell", consent, boundary
    - Examples: "He hit on her and asked her out." / "They hooked up — a one-night stand, nothing more." / "Ask first — consent is not a mood."
    - Also carries: the register gap between the plain word and the slang word, and the phrase that ends something without a scene
    - Real-world relevance: The vocabulary a course usually skips, taught with the part that matters attached to it.
@@ -497,7 +497,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Concepts: —
    - Deepens: [26]–[44]
    - Uses: —
-   - Vocabulary: —
+   - Vocabulary: 
    - Examples: —
    - Also carries: reductions, chat abbreviations, masking and register choices across the block
    - Real-world relevance: A whole day in English, including the two hours nobody puts in a textbook.

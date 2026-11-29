@@ -57,7 +57,7 @@ passive.
    - Concepts: `word-order/skeleton`, `be/identity`, `be/description`, `be/place`, `existential/it-there`, `demonstrative/this-that`
    - Deepens: [1]
    - Uses: [1]
-   - Vocabulary: colleague, manager, desk, floor, branch, department, printer, system, problem, ready, busy, new
+   - Vocabulary: colleague, manager, desk, floor, branch, department, printer, system, problem, ready, busy, new, name, day, work, home, water, food, friend, good, like, go, have, job, this, that, here, there, time, money, idea, cold, hot, tired, hungry, live, eat, sleep, start, finish, always, usually, bread, coffee, music, late, message
    - Examples: "This is my colleague." / "It's cold in here." / "There is a problem with the printer."
    - Also carries: the subject Portuguese drops, and contractions in speech (I'm, it's, there's)
    - Real-world relevance: The first minute in a new office: who you are, where you sit, what is broken.
@@ -67,7 +67,7 @@ passive.
    - Concepts: `pronoun/subject`, `pronoun/object`, `possessive/adjective`, `be/negation`
    - Deepens: [2]
    - Uses: [2]
-   - Vocabulary: I, you, he, she, it, we, they, me, him, her, us, them, my, your, our, their
+   - Vocabulary: I, you, he, she, it, we, they, me, him, her, us, them, my, your, our, their, its
    - Examples: "This is my desk, and the printer next to me is ours." / "Send it to her, not to me." / "I'm not ready, but they are."
    - Also carries: isn't and aren't against don't, and the receiver standing after the verb instead of before it
    - Real-world relevance: Passing a task to a person rather than to a name, and saying plainly what is not done yet.
@@ -97,7 +97,7 @@ passive.
    - Concepts: `do-support/negation`, `do-support/question`, `wh-question/order`, `short-answer/do`, `tag/do`
    - Deepens: [5]
    - Uses: [2], [5]
-   - Vocabulary: need, want, know, mean, think, agree, check, confirm, send, ask, actually
+   - Vocabulary: need, want, know, mean, think, agree, check, confirm, send, ask, actually, do, "don't", "doesn't", drink, what, where, who, why, how, which, "right?", alright
    - Examples: "Do you need the file today?" / "I don't agree — do you?" / "Does she confirm by email?"
    - Also carries: tags with do, short answers, and the wh-word pushed in front of the helper
    - Real-world relevance: Asking for a file, a decision or a confirmation, and answering in one word.
@@ -124,10 +124,10 @@ passive.
 
 ## [9] - Prepositions: in, on, at, to, for - Saying where a person, a room and a document are
    - Focus: in is a container or a stretch, on is contact or a day, at is a point or a clock time, to is direction, and for is purpose or the person who benefits.
-   - Concepts: `prep/in`, `prep/on`, `prep/at`, `prep/to`, `prep/for`, `prep/time-vs-place`
+   - Concepts: `prep/in`, `prep/on`, `prep/at`, `prep/to`, `prep/for`, `prep/time-vs-place`, command/imperative
    - Deepens: [2]
    - Uses: [2], [7]
-   - Vocabulary: "meeting room", corner, street, entrance, lift, "car park", station, airport, morning, night, front, back
+   - Vocabulary: "meeting room", corner, street, entrance, lift, "car park", station, airport, morning, night, front, back, in, on, at, to, bus, get, across from, "next to", "on the corner", "at the end of", "take a left", "your first right", "go straight", "past the", block, "walk back", "it's on your left", "can't miss it", "look after", "go out", "wake up", "get on"
    - Examples: "The meeting is at nine, in the room on the second floor." / "I'm at my desk, near the entrance." / "This is for the client, and that goes to the branch."
    - Also carries: Portuguese para splitting into to and for, and the same three prepositions read in time
    - Real-world relevance: Directing someone to a room, a floor and a document without a wrong preposition.
@@ -137,7 +137,7 @@ passive.
    - Concepts: `number/cardinal`, `number/clock`, `number/date`, `number/price`, `number/ordinal`
    - Deepens: [9]
    - Uses: [9]
-   - Vocabulary: hundred, thousand, million, quarter, half, percent, total, price, cost, figure, estimate
+   - Vocabulary: hundred, thousand, million, quarter, half, percent, total, price, cost, figure, estimate, hour, minute, week, month, year
    - Examples: "The total is two hundred and fifty thousand." / "The meeting is on the third of March at half past two." / "It costs fifteen fifty."
    - Also carries: ordinals for dates, and o'clock, half past and quarter to
    - Real-world relevance: A figure, a date and a price said once and understood the first time.
@@ -147,7 +147,7 @@ passive.
    - Concepts: `time/by`, `time/until`, `time/within`, `time/ago`, `time/in-window`
    - Deepens: [9], [10]
    - Uses: [10]
-   - Vocabulary: deadline, delay, due, ahead, behind, rush, window, extension, overdue, remind, postpone
+   - Vocabulary: deadline, delay, due, ahead, behind, rush, window, extension, overdue, remind, postpone, until, "by then", ago, during, within, "for a week", "in an hour", "two days ago", "at the latest", "the weekend"
    - Examples: "It's due by Friday." / "I need it within two days." / "We're two weeks behind, so we postponed the launch."
    - Also carries: on time against in time, and the email phrase by end of day
    - Real-world relevance: Negotiating a date, admitting a delay, and asking for an extension without drama.
@@ -157,7 +157,7 @@ passive.
    - Concepts: `past-simple/regular-ed`, `past-simple/irregular`, `past-simple/did`, `past-simple/was-were`, `past-simple/finished-time`, `sound/ed-endings`
    - Deepens: [5], [6]
    - Uses: [10], [11]
-   - Vocabulary: met, sent, called, bought, spoke, began, took, gave, found, brought, yesterday, "last week"
+   - Vocabulary: met, sent, called, bought, spoke, began, took, gave, found, brought, yesterday, "last week", sell, come, buy, watch, play, "a year ago", rain, weather
    - Examples: "I sent it yesterday and she called last week." / "Did you meet the client?" / "We were there and there was a problem."
    - Also carries: the three sounds of -ed, and did taking the tense so the verb returns to base
    - Real-world relevance: A meeting that is over, told in the order it happened.
@@ -177,7 +177,7 @@ passive.
    - Concepts: `future/going-to`, `future/will`, `future/decision`, `future/prediction`, `future/arrangement`, `future/timetable`, `future/time-marker`
    - Deepens: [7], [12]
    - Uses: [11], [12]
-   - Vocabulary: tomorrow, soon, later, next, intend, expect, arrange, book, upcoming, prior
+   - Vocabulary: tomorrow, soon, later, next, intend, expect, arrange, book, upcoming, prior, tonight, "this weekend", "next week", "by Friday", move, gonna, wanna
    - Examples: "We're meeting the client tomorrow at ten." / "I'll send it right after the call." / "The train leaves at seven."
    - Also carries: gonna in speech, and the difference between a plan and a promise made out loud
    - Real-world relevance: Saying what will happen, what you have arranged, and what you have just decided.
@@ -187,7 +187,7 @@ passive.
    - Concepts: `perfect/result`, `perfect/experience`, `perfect/duration`, `perfect/unfinished`, `perfect/since-for`, `perfect/vs-past-simple`, `perfect/continuous`, `perfect/participle`
    - Deepens: [12]
    - Uses: [11], [12]
-   - Vocabulary: since, for, ever, already, yet, just, recently, lately, experience, join, stay, expand
+   - Vocabulary: since, for, ever, already, yet, just, recently, lately, experience, join, stay, expand, change, "how long", "for five years", "since 2019", "up to now", "this year", never, "last year", "five minutes ago", "have you ever", twice, once, "so far"
    - Examples: "I've worked here for five years, since 2019." / "We've already sent the invoice." / "She's been managing the team since March."
    - Also carries: how long questions, been against gone, and tags with have
    - Real-world relevance: An interview, a status update, and the Portuguese "trabalho aqui há cinco anos" trap.
@@ -197,7 +197,7 @@ passive.
    - Concepts: `modal/can-ability`, `modal/can-permission`, `modal/can-request`, `modal/could-polite`, `modal/would-request`, `modal/be-able-to`
    - Deepens: [6], [15]
    - Uses: [6]
-   - Vocabulary: able, allow, permission, borrow, lend, favour, possible, mind, help, available, spare
+   - Vocabulary: able, allow, permission, borrow, lend, favour, possible, mind, help, available, spare, "could you", "would you mind", "of course", sure, "no problem", "let me", "help with", "send me", "can I"
    - Examples: "Could you send me the file?" / "Would you mind checking it?" / "I'm not able to join today."
    - Also carries: short answers to a request, and could you versus would you in writing
    - Real-world relevance: A favour asked across a desk, and a request that has to survive being forwarded.
@@ -207,7 +207,7 @@ passive.
    - Concepts: `modal/obligation`, `modal/advice`, `modal/prohibition`, `modal/no-obligation`, `modal/had-better`
    - Deepens: [16]
    - Uses: [5], [16]
-   - Vocabulary: requirement, mandatory, optional, procedure, advise, recommend, forbid, permitted, necessary, required, safe
+   - Vocabulary: requirement, mandatory, optional, procedure, advise, recommend, forbid, permitted, necessary, required, safe, "have to", "need to", must, "mustn't", should, "can't", "make sure", "be careful", rule, early, "on time"
    - Examples: "You have to sign it — it's mandatory." / "You don't have to come, but you should." / "You mustn't share it outside the team."
    - Also carries: had to as the past of both must and have to, and the passive with the same modals
    - Real-world relevance: A compliance rule, a recommendation, and the difference between forbidden and unnecessary.
@@ -217,7 +217,7 @@ passive.
    - Concepts: `modal/deduction`, `modal/possibility`, `adverb/certainty`
    - Deepens: [17]
    - Uses: [15], [17]
-   - Vocabulary: certain, likely, unlikely, perhaps, probably, definitely, fairly, "no doubt", assume, seem, appear
+   - Vocabulary: certain, likely, unlikely, perhaps, probably, definitely, fairly, "no doubt", assume, seem, appear, "I guess", "it seems", maybe, "sort of", "to be honest", "these days", "must have", "might be", "can't be", "at all", "honestly", "I'd say", pretty, arguably, "to be fair", "hands down"
    - Examples: "It must be a mistake." / "It might be the wrong version." / "That can't be the final figure."
    - Also carries: intonation as the last degree of certainty, and the same adverbs in an email
    - Real-world relevance: A wrong figure, an unexplained delay, and a claim you are not willing to own yet.
@@ -227,7 +227,7 @@ passive.
    - Concepts: `comparison/comparative`, `comparison/superlative`, `comparison/as-as`, `comparison/irregular`, `comparison/intensifier`
    - Deepens: [5]
    - Uses: [4]
-   - Vocabulary: better, worse, cheaper, faster, slower, reliable, efficient, expensive, option, alternative, advantage, drawback
+   - Vocabulary: better, worse, cheaper, faster, slower, reliable, efficient, expensive, option, alternative, advantage, drawback, cheap, taller, older, hotter, colder, "the same", difference
    - Examples: "This option is cheaper but less reliable." / "It's the most efficient of the three." / "It's not as fast as the other one."
    - Also carries: less and fewer, and the difference between a comparison and a ranking
    - Real-world relevance: Two suppliers, three quotes, and one sentence that ends the discussion.
@@ -237,7 +237,7 @@ passive.
    - Concepts: `prepositional-verb/fixed`, `prepositional-verb/meaning-change`, `prepositional-verb/object`
    - Deepens: [9]
    - Uses: [6], [9]
-   - Vocabulary: "depend on", "listen to", "wait for", "talk about", "look for", "complain about", "deal with", "work on", "apply for", "refer to", "agree on", "rely on"
+   - Vocabulary: "depend on", "listen to", "wait for", "talk about", "look for", "complain about", "deal with", "work on", "apply for", "refer to", "agree on", "rely on", "hang out"
    - Examples: "It depends on the budget." / "I'm waiting for the confirmation." / "We need to deal with it."
    - Also carries: the object that stays after the preposition, and the same verb with a different preposition
    - Real-world relevance: The prepositions that make a sentence sound like it came from an office, not a dictionary.
@@ -247,7 +247,7 @@ passive.
    - Concepts: `phrasal/particle-meaning`, `phrasal/separable`, `phrasal/object-position`, `phrasal/work-set`
    - Deepens: [20]
    - Uses: [5], [11], [20]
-   - Vocabulary: "set up", "put off", "go over", "get back to", "sort out", "follow up", "turn off", "pick up", "run out of", "work out", "bring up", "fill in"
+   - Vocabulary: "set up", "put off", "go over", "get back to", "sort out", "follow up", "turn off", "pick up", "run out of", "work out", "bring up", "fill in", "put up with", "carry out", "call off", "call back", "check in", "check out", "cut off", "turn down", "turn into", "take over", "take up", "take back", "step down", "sign off", "hand in", "hand over", "write up", "wrap up", "catch up", "back up", "break down", "come up", "go ahead", "go through", "point out", "sort through", "draw up", "move on", "opt out", "run into", "set out", "spell out", "close down", "phase out"
    - Examples: "Let's go over it tomorrow." / "I'll get back to you by Friday." / "We've run out of time."
    - Also carries: the pronoun dropped between verb and particle (sort it out), and the formal twin of each pair
    - Real-world relevance: Rescheduling, chasing and closing an item, in the verbs people actually use.
@@ -267,7 +267,7 @@ passive.
    - Concepts: `question/embedded`, `question/indirect-order`, `question/polite-frame`
    - Deepens: [6], [22]
    - Uses: [6], [22]
-   - Vocabulary: "could you tell me", "do you know", "I was wondering", "can I ask", "just to check", "quick question", "if you don't mind", "one more thing", "let me know", "how come"
+   - Vocabulary: "could you tell me", "do you know", "I was wondering", "can I ask", "just to check", "quick question", "if you don't mind", "one more thing", "let me know", "how come", "which one", "when exactly", "the what?", "right then", "who said that"
    - Examples: "Could you tell me when it starts?" / "Do you know where the file is?" / "Let me know if you need anything."
    - Also carries: the do-support that survives inside a reported question, and the frames that open an email
    - Real-world relevance: A question aimed at someone senior, where the inversion would sound like an interrogation.
@@ -277,7 +277,7 @@ passive.
    - Concepts: `cohesion/cause`, `cohesion/result`, `cohesion/contrast`, `cohesion/concession`
    - Deepens: [12]
    - Uses: [5], [12]
-   - Vocabulary: because, so, but, although, however, therefore, whereas, despite, though, besides
+   - Vocabulary: because, so, but, although, however, therefore, whereas, despite, though, besides, also, then, finally, "that's why", anyway
    - Examples: "We delayed it because the client asked." / "It's cheap, although it isn't fast." / "However, the deadline stands."
    - Also carries: punctuation of however, and the comma that separates a fronted clause
    - Real-world relevance: Explaining a decision in one sentence that cannot be misread.
@@ -297,7 +297,7 @@ passive.
    - Concepts: `substitution/it-that`, `substitution/one`, `substitution/so-auxiliary`, `question/echo`
    - Deepens: [6]
    - Uses: [6], [16]
-   - Vocabulary: "that one", "the other one", "so do I", "neither did I", "I thought so", "the same thing", "the what?", "what do you mean", "back to that", "long story", mine, yours, ours, theirs, his, hers
+   - Vocabulary: "that one", "the other one", "so do I", "neither did I", "I thought so", "the same thing", "what do you mean", "back to that", "long story", mine, yours, ours, theirs, his, hers
    - Examples: "The blue one, not the other one." / "So do I." / "Sorry, the what?"
    - Also carries: the echo question, and so do I against me too in a meeting
    - Real-world relevance: A fast exchange where repeating the noun would lose the turn.
@@ -317,7 +317,7 @@ passive.
    - Concepts: `passive/form`, `passive/agent`, `passive/why`, `passive/tenses`, `causative/have-done`, `causative/get-done`
    - Deepens: [12], [15]
    - Uses: [15], [21]
-   - Vocabulary: submitted, delivered, completed, handled, fixed, checked, booked, printed, signed, approved, installed, cancelled
+   - Vocabulary: submitted, delivered, completed, handled, fixed, checked, booked, printed, signed, approved, installed, cancelled, submit, clean, cook, "have it fixed", "get it sorted", "have someone look at it"
    - Examples: "The report was submitted on time." / "I had it checked before sending." / "The invoice hasn't been approved yet."
    - Also carries: the by-phrase used only when the doer matters, and get + participle in speech
    - Real-world relevance: A status update that reports the work and leaves the person out of it.
@@ -327,7 +327,7 @@ passive.
    - Concepts: `relative/who-that`, `relative/which`, `relative/where`, `relative/contact-clause`
    - Deepens: [24]
    - Uses: [20], [25]
-   - Vocabulary: supplier, customer, contact, person, someone, everything, nothing, anyone, "such as", "the one"
+   - Vocabulary: supplier, customer, contact, person, someone, everything, nothing, anyone, "such as", "the one", "the only", "something", "the person in charge"
    - Examples: "That's the supplier who missed the deadline." / "It's the document I mentioned." / "The person in charge is on leave."
    - Also carries: the contact clause (the document I mentioned), and the comma that adds information instead of identifying
    - Real-world relevance: A name you cannot remember, described precisely enough to be found.
@@ -337,7 +337,7 @@ passive.
    - Concepts: `verb-pattern/to`, `verb-pattern/ing`, `verb-pattern/meaning-change`
    - Deepens: [21]
    - Uses: [15]
-   - Vocabulary: decide, promise, offer, hope, avoid, enjoy, suggest, attempt, refuse, consider, keep, risk
+   - Vocabulary: decide, promise, offer, hope, avoid, enjoy, suggest, attempt, refuse, consider, keep, risk, try, stop, forget
    - Examples: "We decided to postpone." / "I don't mind waiting." / "He suggested moving the call."
    - Also carries: -ing after a preposition, and the meaning split of stop and remember
    - Real-world relevance: What was agreed in a meeting, said back correctly in an email.
@@ -347,7 +347,7 @@ passive.
    - Concepts: `conditional/zero`, `conditional/first`, `conditional/unless`, `clause/time`
    - Deepens: [14]
    - Uses: [5], [14]
-   - Vocabulary: if, unless, when, "as soon as", "in case", "as long as", "even if", otherwise, traffic
+   - Vocabulary: if, unless, when, "as soon as", "in case", "as long as", "even if", otherwise, traffic, cancel
    - Examples: "If it rains, we'll move it inside." / "Unless the client agrees, we cancel." / "As soon as I have it, I'll send it."
    - Also carries: the zero conditional for a policy that is always true, and in case against if
    - Real-world relevance: A plan with a condition attached, said so nobody is surprised later.
@@ -357,7 +357,7 @@ passive.
    - Concepts: `narrative/scene`, `narrative/sequence`, `narrative/flashback`, `past-perfect/form`, `past-perfect/by-the-time`
    - Deepens: [13], [15]
    - Uses: [24]
-   - Vocabulary: originally, eventually, "in the end", "before that", "at first", "right after", "by the time", "at the same time", "back then"
+   - Vocabulary: originally, eventually, "in the end", "before that", "at first", "right after", "by the time", "at the same time", "back then", meanwhile, suddenly, "in the meantime"
    - Examples: "By the time we launched, the budget had doubled." / "At first we thought it was a small fix." / "Eventually it shipped."
    - Also carries: already and never inside the past perfect, and the flashback that has to be marked or the order is lost
    - Real-world relevance: A project review where the order of events is the whole point.
@@ -367,7 +367,7 @@ passive.
    - Concepts: `conditional/second`, `conditional/third`, `conditional/were`, `wish/present`, `wish/past`, `preference/would-rather`
    - Deepens: [31], [32]
    - Uses: [32]
-   - Vocabulary: imagine, suppose, hypothetical, regret, hindsight, "looking back", "at the time", "if only", "would rather", worth
+   - Vocabulary: imagine, suppose, hypothetical, regret, hindsight, "looking back", "at the time", "if only", "would rather", worth, "if I had", "I would", chance, holiday, rent, "in that case", wish, "I'd prefer", "supposed to", ideally, "it's a shame", "too bad", "make up for", "in a perfect world", "settle for", "if we had", "would have", "should have", "could have", "in hindsight", missed, unfortunately, "learn from", "I'm afraid", "a slight delay", "it slipped", "two weeks behind", "keep you posted"
    - Examples: "If we had known, we would have waited." / "If I had the budget, I'd hire two more." / "I wish we had started earlier."
    - Also carries: I were for every subject, and the mixed case that keeps the past in the if-half
    - Real-world relevance: A retrospective where the point is the decision, not the blame.
@@ -377,7 +377,7 @@ passive.
    - Concepts: `reported/backshift`, `reported/say-tell`, `reported/time-place`, `reported/question`, `reported/command`
    - Deepens: [32]
    - Uses: [23], [32]
-   - Vocabulary: said, told, asked, mentioned, explained, admitted, announced, "according to", apparently, claim, "point out", whether
+   - Vocabulary: said, told, asked, mentioned, explained, admitted, announced, "according to", apparently, claim, whether, say, tell, add, admit, "in fact", "asked me to", "wanted to know", warn, insist, clarify, "pass on", "check with", "update you", "in person"
    - Examples: "She said the launch was delayed." / "He asked me to send it." / "According to the email, it's confirmed."
    - Also carries: asked and told + to for a reported request, and the pronoun that has to change with the speaker
    - Real-world relevance: Handing on a decision without adding to it.
@@ -387,7 +387,7 @@ passive.
    - Concepts: `data/direction`, `data/speed`, `data/comparison`, `data/time-frame`
    - Deepens: [15], [19]
    - Uses: [10], [15]
-   - Vocabulary: increase, decrease, rise, drop, double, remain, peak, slightly, sharply, roughly, trend, forecast
+   - Vocabulary: increase, decrease, rise, drop, double, remain, peak, slightly, sharply, roughly, trend, forecast, average, target, share, "at most", "ballpark figure", "too early to say"
    - Examples: "Sales rose sharply in March." / "Costs have dropped slightly since then." / "It doubled and then peaked."
    - Also carries: the perfect for a change with a present result, and roughly against sharply
    - Real-world relevance: A chart read out loud so the decision is obvious and the number is not argued.
@@ -397,7 +397,7 @@ passive.
    - Concepts: `register/spoken`, `register/written`, `register/internal`, `email/frame`, `meeting/frame`
    - Deepens: [22], [24]
    - Uses: [22], [23]
-   - Vocabulary: "in writing", casual, formal, tone, "too formal", "no worries", "whatever works", "per my last email", "quick call", "just following up", "face to face"
+   - Vocabulary: "in writing", casual, formal, tone, "too formal", "no worries", "whatever works", "per my last email", "quick call", "just following up", "face to face", "too much", "appreciate it", confirmation, approval, "oh great", yeah right", "I'm dead", literally, "as if", "not even", lowkey
    - Examples: "Just following up on my last email." / "Can we have a quick call?" / "I'll confirm in writing."
    - Also carries: the chat abbreviations used between colleagues, and the tone markers that make a sentence read as annoyed
    - Real-world relevance: The same request written three ways, and the version that gets answered.
@@ -407,7 +407,7 @@ passive.
    - Concepts: `idiom/fixed`, `idiom/flexible`, `idiom/register`, `idiom/work-set`
    - Deepens: [21]
    - Uses: [21], [24]
-   - Vocabulary: "cut corners", "on the same page", "in the loop", "touch base", "bite the bullet", "under the radar", "back to square one", "low-hanging fruit", "circle back", "dropped the ball", "on a roll", "the ball's in your court"
+   - Vocabulary: "cut corners", "on the same page", "in the loop", "touch base", "bite the bullet", "under the radar", "back to square one", "low-hanging fruit", "circle back", "dropped the ball", "on a roll", "the ball's in your court", "a level playing field", "out of left field", "step up", score, beat, tie, "win by", "call it", "the final whistle", "swing by", "drop the ball"
    - Examples: "Let's make sure we're on the same page." / "We dropped the ball on that one." / "The ball's in your court."
    - Also carries: the idiom that is only spoken, and the plain phrase it replaces in writing
    - Real-world relevance: A meeting where the idioms are the shorthand, and an email where they would be wrong.
@@ -417,7 +417,7 @@ passive.
    - Concepts: `sound/weak-form`, `sound/linking`, `sound/elision`, `sound/sentence-stress`, `sound/intonation`
    - Deepens: [1]
    - Uses: [15]
-   - Vocabulary: "weak form", stress, rhythm, linking, "sentence stress", intonation, pause, clear, "say again", "slow down", "sounds like", "native speed"
+   - Vocabulary: "weak form", stress, rhythm, linking, "sentence stress", intonation, pause, clear, "say again", "slow down", "sounds like", "native speed", "whatcha doin'", "you know", "I mean", "look", "come on", "no way", "whatever", "my bad", kinda
    - Examples: "Sorry, could you slow down?" / "It sounds like 'gonna'." / "Say that again?"
    - Also carries: the one question that fixes a call (could you repeat that?), and the rise that turns a statement into a check
    - Real-world relevance: A call with three fast speakers, and the request that stops the guessing.
@@ -427,7 +427,7 @@ passive.
    - Concepts: `conversation/open`, `conversation/follow-up`, `conversation/closing`, `conversation/backchannel`
    - Deepens: [6], [23]
    - Uses: [6], [23]
-   - Vocabulary: "how's it going", "what have you been up to", "any plans", "how was the traffic", "same here", "speaking of", "anyway", "I should get going", "let's catch up", "say hi to", "good to see you"
+   - Vocabulary: "how's it going", "what have you been up to", "any plans", "how was the traffic", "same here", "speaking of", "I should get going", "let's catch up", "say hi to", "good to see you", "any plans for the weekend", "crazy weather"
    - Examples: "How's it going — any plans for the weekend?" / "Speaking of that, how was the trip?" / "Anyway, I should get going."
    - Also carries: back-channels (right, sure, mm-hm), and the follow-up question that keeps the other person talking
    - Real-world relevance: A colleague you see once a month, and two minutes of nothing that still has rules.
@@ -437,7 +437,7 @@ passive.
    - Concepts: `disagreement/concede`, `disagreement/risk`, `disagreement/trade-off`, `disagreement/turn`
    - Deepens: [24], [33]
    - Uses: [22], [24]
-   - Vocabulary: "I hear you", "even though", "the catch is", "on the other hand", "trade-off", "what if", "either way", "meet halfway", "that's a fair point", "can I jump in", "not sure that works"
+   - Vocabulary: "I hear you", "even though", "the catch is", "on the other hand", "trade-off", "what if", "either way", "meet halfway", "that's a fair point", "can I jump in", "not sure that works", "so what you're saying is", "fair enough", deal
    - Examples: "I hear you, but the catch is the timing." / "That's a fair point — what if we split it?" / "Either way, we need a decision."
    - Also carries: the interruption frame (can I jump in), and the concession that has to come first
    - Real-world relevance: A plan you think is wrong, said so that the meeting still ends with a decision.
@@ -447,7 +447,7 @@ passive.
    - Concepts: —
    - Deepens: [28]–[40]
    - Uses: —
-   - Vocabulary: —
+   - Vocabulary: 
    - Examples: —
    - Also carries: weak forms, email frames and register choices across the block
    - Real-world relevance: A project review where one person must hold the timeline, the numbers and the disagreement.
