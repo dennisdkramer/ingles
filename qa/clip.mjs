@@ -18,6 +18,12 @@
  * range, and when the exchange runs past 15 seconds the clip keeps the exchange. A cut that ends
  * mid-line teaches a student to expect a sentence that is not there.
  *
+ * WHAT COUNTS AS A GOOD WINDOW. The line proves the concept, the exchange is self-contained, no word is
+ * blanked out of the taught line unless the lesson wants to ask what was said, and the delivery is
+ * intelligible — a shout or a whisper is fine, an unintelligible one is not. Selection is a search over
+ * `data/pools.json` with the concept's query from `data/clip-patterns.json`, never a memory of famous
+ * scenes; a montage's auto-captions are garbled and are rejected on sight.
+ *
  * WHAT IS NOT PRINTED. No credit line, no source URL, no licence note: the owner ships these for private
  * teaching. The upload's id lives in `.cache/clips/<id>.json` (untracked) so a clip can be found and
  * recut, and `data/clips.json` carries only the slug, the track, the length and the timed lines.
@@ -31,7 +37,12 @@ import { promisify } from 'util';
 const run = promisify(execFile);
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')), '..');
 const CACHE = path.join(ROOT, '.cache', 'clips');
+const CACHE_V = 2;   /* bump when the parser changes, so a stale index is rebuilt rather than trusted */
+
 const MANIFEST = path.join(ROOT, 'data', 'clips.json');
+const POOLS = path.join(ROOT, 'data', 'pools.json');
+const PATTERNS = path.join(ROOT, 'data', 'clip-patterns.json');
+
 
 const argv = process.argv.slice(2);
 const arg = (name, dflt = '') => {
@@ -88,7 +99,11 @@ function parseVtt(vtt) {
       .replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&#39;/g, "'")
       .replace(/\s+/g, ' ')
       .trim();
-    if (text) cues.push({ start: span.start, end: span.end, text });
+    /* `[Music]`, `[Applause]`, `[Inaudible]` are an event, not speech: a lesson cannot read them aloud and a
+       window that opens or closes on one teaches a pause. They are dropped; a cue with words keeps them. */
+    if (!text || /^\[[^\]]+\]$/.test(text)) continue;
+    cues.push({ start: span.start, end: span.end, text });
+
   }
 
   const rows = [];
@@ -132,7 +147,18 @@ function mp4Duration(file) {
 /* ---- the source and its captions ------------------------------------------------------------ */
 
 async function findSource(query) {
-  const table = await ytDlp('ytsearch8:' + query, { dumpSingleJson: true, skipDownload: true });
+  /* Some uploads answer "this video is not available" and yt-dlp exits non-zero while still printing the
+     results it did get. The partial JSON is worth keeping: a show whose videos are mostly blocked usually
+     still has a few that are not, and the list is how we find out which. */
+  let table;
+  try {
+    table = await ytDlp('ytsearch8:' + query, { dumpSingleJson: true, skipDownload: true });
+  } catch (err) {
+    const out = String((err && err.stdout) || '');
+    const at = out.indexOf('{');
+    if (at < 0) die('every result for "' + query + '" is unavailable from this network');
+    table = JSON.parse(out.slice(at));
+  }
   const list = table.entries || [];
   if (!list.length) die('no result for "' + query + '"');
   console.log('candidates for "' + query + '":');
@@ -143,9 +169,64 @@ async function findSource(query) {
       '  ' + (human.length ? 'human:' + human.join('/') : auto.length ? 'auto:' + auto.join('/') : 'NO CAPTIONS') +
       '  ' + String(v.title).slice(0, 62));
   }
-  console.log('\nA source needs captions: the transcript is its, never ours. 44-minute compilations and full');
-  console.log('episodes usually have them; two-minute scene uploads usually do not.');
+  console.log('\nA source needs captions: the transcript is its, never ours. Long uploads carry them; a');
+  console.log('two-minute scene usually does not, and a blocked upload says so by not appearing here.');
 }
+
+/* ---- pools and patterns --------------------------------------------------------------------- */
+
+/**
+ * A POOL is a show's indexed sources. Selection is a search over the pool, not a memory of famous
+ * scenes: `data/pools.json` names the uploads, and every candidate comes out of their captions.
+ */
+async function loadPool(name) {
+  if (!fs.existsSync(POOLS)) die('no ' + path.relative(ROOT, POOLS) + ' — a pool is a list of indexed source ids');
+  const table = JSON.parse(fs.readFileSync(POOLS, 'utf8'));
+  const ids = table[name];
+  if (!ids || !ids.length) die('no pool "' + name + '" in ' + path.relative(ROOT, POOLS));
+  const out = [];
+  for (const id of ids) {
+    try { out.push(await loadSource(id)); }
+    catch (err) { console.error('pool: skipping ' + id + ' — ' + err.message); }
+  }
+  if (!out.length) die('pool "' + name + '" yielded no indexed source');
+  return out;
+}
+
+/**
+ * A CONCEPT is a query. `data/clip-patterns.json` maps a roadmap concept slug to the regex that finds it
+ * in a transcript, the words that disqualify a window, and — for a lesson that teaches a contrast — the
+ * concept that must appear beside it. That file is where selection quality lives.
+ */
+function loadPattern(slug) {
+  if (!fs.existsSync(PATTERNS)) die('no ' + path.relative(ROOT, PATTERNS));
+  const table = JSON.parse(fs.readFileSync(PATTERNS, 'utf8'));
+  const pat = table[slug];
+  if (!pat) die('no pattern for "' + slug + '" — add it to ' + path.relative(ROOT, PATTERNS));
+  return pat;
+}
+
+function scanFor(src, pat, span) {
+  const find = new RegExp(pat.find, 'i');
+  const avoid = pat.avoid ? new RegExp(pat.avoid, 'i') : null;
+  const withIt = pat.with ? (() => {
+    const partner = loadPattern(pat.with);
+    return { name: pat.with, re: new RegExp(partner.find, 'i') };
+  })() : null;
+
+  const hits = [];
+  for (let i = 0; i < src.rows.length; i++) {
+    const win = src.rows.slice(i, i + span).map(r => r.text).join(' ');
+    if (!find.test(win)) continue;
+    if (avoid && avoid.test(win)) continue;
+    const wide = src.rows.slice(Math.max(0, i - 1), i + span + 1).map(r => r.text).join(' ');
+    const hasPartner = withIt ? withIt.re.test(wide) : true;
+    hits.push({ line: i + 1, text: win, partner: withIt ? hasPartner : null });
+  }
+  /* one candidate per run: rows are cue-sized, so a sentence yields several consecutive hits */
+  return hits.filter((h, i) => i === 0 || h.line - hits[i - 1].line > span - 1);
+}
+
 
 async function loadSource(idOrUrl) {
   fs.mkdirSync(CACHE, { recursive: true });
@@ -153,9 +234,12 @@ async function loadSource(idOrUrl) {
   const cached = path.join(CACHE, id + '.json');
   if (fs.existsSync(cached) && !flag('reindex')) {
     const saved = JSON.parse(fs.readFileSync(cached, 'utf8'));
-    console.log('index: ' + saved.rows.length + ' lines, ' + clock(saved.duration) + ', ' +
-      (saved.human ? 'human captions (' + saved.lang + ')' : 'auto captions (' + saved.lang + ')'));
-    return saved;
+    if (saved.v === CACHE_V) {
+      console.log('index: ' + saved.rows.length + ' lines, ' + clock(saved.duration) + ', ' +
+        (saved.human ? 'human captions (' + saved.lang + ')' : 'auto captions (' + saved.lang + ')'));
+      return saved;
+    }
+    console.log('index: ' + clock(saved.duration) + ' cached by an older parser — rebuilding');
   }
 
   const meta = await ytDlp('https://www.youtube.com/watch?v=' + id, { dumpSingleJson: true, skipDownload: true });
@@ -178,6 +262,7 @@ async function loadSource(idOrUrl) {
   if (!rows.length) die('the caption file parsed to nothing');
 
   const saved = {
+    v: CACHE_V,
     id,
     title: meta.title,
     duration: meta.duration,
@@ -198,7 +283,9 @@ function printList(src, from, to) {
     console.log(String(i).padStart(4) + '  ' + clock(r.start) + '–' + clock(r.end) + '  ' +
       (r.blank ? '· ' : '  ') + r.text);
   }
-  console.log('  · = the caption has a gap in it (a bleeped word); never make that line the teaching line');
+  console.log('  · = the caption has a gap where a word was bleeped. Allowed: transcribe the word when the');
+  console.log('      clip is cut, or leave the gap and let the lesson ask what was said.');
+
 }
 
 
@@ -280,6 +367,7 @@ async function cut(src, a, b, outAbs, lead, tail, height) {
 
 function figure(track, slug, mode, meta, lines, opts) {
   const dur = meta.measured ? meta.measured.toFixed(2) : (meta.end - meta.start).toFixed(2);
+  const dir = opts.dir || track;
   const out = [];
   out.push('<figure class="vz-play viz">');
   if (opts.linkOnly) {
@@ -287,7 +375,7 @@ function figure(track, slug, mode, meta, lines, opts) {
     out.push('  <p><a class="vz-link" href="https://www.youtube.com/watch?v=' + opts.id + '&amp;t=' +
       Math.round(meta.start) + 's">Watch the clip</a></p>');
   } else {
-    out.push('  <video class="vz-video" src="../../assets/clips/' + track + '/' + slug + '.mp4" data-duration="' +
+    out.push('  <video class="vz-video" src="../../assets/clips/' + dir + '/' + slug + '.mp4" data-duration="' +
       dur + '" playsinline preload="metadata"></video>');
   }
   if (!opts.linkOnly) {
@@ -327,17 +415,55 @@ function remember(entry) {
 
 const USAGE = [
   'node qa/clip.mjs --find-source="<query>"                      candidates and their captions',
+  'node qa/clip.mjs --pool=<show> --concept=<slug>               search a show\'s captions for a concept',
+  '      pools: data/pools.json      one list of long captioned uploads per show',
+  '      patterns: data/clip-patterns.json   one query per roadmap concept slug',
   'node qa/clip.mjs --source=<id> --index                        fetch and cache the captions',
   'node qa/clip.mjs --source=<id> --list --from=1 --to=40        read the transcript by line',
   'node qa/clip.mjs --source=<id> --finds="<words>"              prove the line exists',
   'node qa/clip.mjs --source=<id> --finds="<words>" --track=adult --out=<slug> --mode=lines',
   '      --count=3  lines in the first window (grows to --min=15 s, never across a pause over 2.5 s)',
+  '      --from=<line>  where the exchange starts, when the anchor sits inside a spoken run',
   '      --mode=lines (4-line window) | dialog (script box) | none (the lesson asks instead)',
-  '      --link-only ships no file; --height=240; --lead=0.25; --tail=0.5',
+  '      --link-only ships no file; --shared puts the file in assets/clips/shared/',
+  '      --height=240; --lead=0.25; --tail=0.5',
 ].join('\n');
 
 (async function main() {
   if (arg('find-source')) { await findSource(arg('find-source')); return; }
+
+  /* SELECTION IS A SEARCH. --pool names the show's indexed sources, --concept names the roadmap slug whose
+     pattern lives in data/clip-patterns.json, and every candidate printed here comes out of captions. */
+  if (arg('pool') || arg('concept')) {
+    const poolName = arg('pool'), concept = arg('concept');
+    if (!poolName) die('--concept needs --pool=<name>');
+    if (!concept) die('--pool needs --concept=<slug>');
+    const pool = await loadPool(poolName);
+    const pat = loadPattern(concept);
+    const span = +arg('span', 3);
+    const limit = +arg('limit', 12);
+    console.log('\nconcept ' + concept);
+    console.log('  find:  ' + pat.find);
+    if (pat.avoid) console.log('  avoid: ' + pat.avoid);
+    if (pat.with) console.log('  with:  ' + pat.with + ' (a contrast lesson needs both forms in one exchange)');
+    console.log('');
+    let shown = 0;
+    for (const src of pool) {
+      for (const hit of scanFor(src, pat, span)) {
+        if (shown >= limit) break;
+        shown++;
+        console.log(src.id + '  line ' + hit.line + '  ' + clock(src.rows[hit.line - 1].start) +
+          (hit.partner === false ? '  [contrast missing]' : ''));
+        printList(src, Math.max(1, hit.line - 1), Math.min(src.rows.length, hit.line + span + 1));
+        console.log('');
+      }
+      if (shown >= limit) break;
+    }
+    if (!shown) console.log('nothing in this pool matches — widen the pattern, or add sources to the pool');
+    else console.log('cut one with: --source=<id> --line=<n> --track=<track> --out=<slug> --mode=<lines|dialog|none>');
+    return;
+  }
+
 
   const source = arg('source');
   if (!source) { console.log(USAGE); process.exit(2); }
@@ -383,8 +509,10 @@ const USAGE = [
   const lines = [];
   for (let i = a; i <= b; i++) lines.push({ start: loaded.rows[i - 1].start, text: loaded.rows[i - 1].text });
 
-  const rel = 'assets/clips/' + track + '/' + slug + '.mp4';
+  const dir = flag('shared') ? 'shared' : track;
+  const rel = 'assets/clips/' + dir + '/' + slug + '.mp4';
   const abs = path.join(ROOT, rel);
+
   let meta;
   if (flag('link-only')) {
     meta = { start: Math.max(0, loaded.rows[a - 1].start - lead), end: loaded.rows[b - 1].end + tail, measured: 0 };
@@ -398,12 +526,13 @@ const USAGE = [
   console.log('\nclip: lines ' + a + '-' + b + ' of the transcript, ' + shown + 's' +
     (meta.measured ? '' : ' (not cut)'));
   if (!flag('link-only')) console.log('file: ' + rel + ' (' + Math.round(fs.statSync(abs).size / 1024) + ' KB)');
-  console.log('\n' + figure(track, slug, mode, meta, clipLines, { linkOnly: flag('link-only'), id: loaded.id }));
+  console.log('\n' + figure(track, slug, mode, meta, clipLines, { linkOnly: flag('link-only'), id: loaded.id, dir }));
 
   if (!flag('link-only')) {
-    remember({ slug, track, duration: +meta.measured.toFixed(2), lines: clipLines });
+    remember({ slug, track: dir, duration: +meta.measured.toFixed(2), lines: clipLines });
     console.log('\nmanifest: data/clips.json updated');
   }
+
 })().catch(err => { console.error('clip: ' + (err && err.stderr ? err.stderr : err)); process.exit(1); });
 
 

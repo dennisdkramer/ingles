@@ -1,0 +1,108 @@
+{
+ "_note": "One pattern per roadmap concept slug. `find` is what makes the concept audible in a transcript; `avoid` disqualifies a window; `with` names the concept a contrast lesson must see in the same exchange. Patterns are deliberately noisy — the operator reads the candidates, the regex only narrows them.",
+
+ "perfect/result": {
+  "find": "\\b(i've|you've|we've|they've|he's|she's|i have|you have|we have|they have|he has|she has)\\s+(?:(just|already|never|still|finally|only)\\s+\\w+|(been|gone|done|seen|had|made|said|told|taken|given|written|broken|bought|brought|caught|found|left|kept|thought|lost|met|sent|spent|sold|built|won|heard|felt|become|known|paid|put|read|shown|slept|spoken|stolen|thrown|understood|woken))\\b",
+  "avoid": "\\b(shall|will have)\\b"
+ },
+ "perfect/experience": {
+  "find": "\\b(have|has)\\s+(you|he|she|we|they|anyone)\\s+ever\\b|\\bever\\s+(been|seen|tried|had|done)\\b|\\bnever\\s+(been|seen|tried|had|done)\\b"
+ },
+ "perfect/duration": {
+  "find": "\\b(for|since)\\s+(\\d+|a|an|one|two|three|five|ten|years|months|weeks|days|hours|ages)\\b"
+ },
+ "perfect/unfinished": {
+  "find": "\\bso far\\b|\\b(haven't|hasn't)\\s+\\w+\\s+yet\\b|\\byet\\b"
+ },
+ "perfect/vs-past-simple": {
+  "find": "\\b(i've|you've|we've|they've|he's|she's|i have|he has|she has)\\s+(?!to\\b)\\w+",
+  "with": "past-simple/finished-time"
+ },
+ "perfect/participle": {
+  "find": "\\b(i've|you've|we've|they've|he's|she's)\\s+(been|gone|done|seen|had|made|said|told|got|taken|given|written|broken|bought|brought|caught|found|left|kept|thought)\\b"
+ },
+
+ "past-simple/regular-ed": { "find": "\\b\\w+ed\\b" },
+ "past-simple/irregular": {
+  "find": "\\b(went|saw|took|made|said|told|got|knew|thought|found|gave|left|felt|brought|bought|caught|taught|met|ran|ate|came|did)\\b"
+ },
+ "past-simple/did": { "find": "\\b(did|didn't)\\s+\\w+" },
+ "past-simple/finished-time": {
+  "find": "\\b(yesterday|last night|last week|last year|this morning|ago|in \\d{4})\\b"
+ },
+ "past-simple/was-were": { "find": "\\b(was|were|wasn't|weren't)\\b" },
+
+ "continuous/now": {
+  "find": "\\b(am|is|are|i'm|he's|she's|we're|they're|you're)\\s+(just\\s+|still\\s+)?\\w+ing\\b"
+ },
+ "past-continuous/interruption": {
+  "find": "\\b(was|were)\\s+\\w+ing\\b",
+  "with": "past-simple/regular-ed"
+ },
+ "future/going-to": { "find": "\\b(going to|gonna)\\b" },
+ "future/will": { "find": "\\b(will|'ll)\\b" },
+ "future/decision": { "find": "\\b(i'll|we'll)\\b" },
+ "future/arrangement": {
+  "find": "\\b(i'm|we're|he's|she's|they're)\\s+\\w+ing\\b[^.]{0,40}\\b(tomorrow|tonight|next week|on monday|at \\d)\\b"
+ },
+
+ "do-support/negation": { "find": "\\b(don't|doesn't|didn't)\\b" },
+ "do-support/question": { "find": "\\b(do|does|did)\\s+(you|we|they|he|she|it|i)\\b" },
+ "wh-question/order": { "find": "\\b(what|where|when|why|how|who)\\s+(do|does|did|are|is|was|were|can|will)\\b" },
+ "short-answer/do": { "find": "\\b(yes,? i do|no,? i don't|so do i|neither do i|i did|i didn't)\\b" },
+ "tag/do": { "find": ",\\s*(don't|doesn't|didn't)\\s+(you|he|she|it|we|they)\\s*\\?" },
+ "tag/be": { "find": ",\\s*(isn't|aren't|wasn't|weren't)\\s+(it|you|he|she|we|they)\\s*\\?" },
+ "tag/can": { "find": ",\\s*(can't|couldn't|won't)\\s+(you|he|she|it|we|they)\\s*\\?" },
+ "tag/perfect": { "find": ",\\s*(haven't|hasn't|didn't)\\s+(you|he|she|it|we|they)\\s*\\?" },
+
+ "modal/can-ability": { "find": "\\b(can|could|can't|couldn't)\\s+\\w+" },
+ "modal/can-permission": { "find": "\\b(can i|could i|you can|you can't|am i allowed)\\b" },
+ "modal/could-polite": { "find": "\\b(would you|could you|would you mind|do you mind)\\b" },
+ "modal/obligation": { "find": "\\b(have to|has to|gotta|had to)\\b" },
+ "modal/advice": { "find": "\\b(should|shouldn't|ought to|why don't you)\\b" },
+ "modal/prohibition": { "find": "\\b(mustn't|can't|not allowed|better not|don't you dare)\\b" },
+ "modal/no-obligation": { "find": "\\b(don't have to|doesn't have to|don't need to|you don't need)\\b" },
+ "modal/possibility": { "find": "\\b(might|may|could)\\s+(be|have|not)\\b" },
+ "modal/deduction": { "find": "\\b(must be|must have|can't be|couldn't be|has to be)\\b" },
+
+ "conditional/first": { "find": "\\bif\\b[^.?]{0,45}\\b(will|'ll|going to|gonna)\\b" },
+ "conditional/second": { "find": "\\bif\\b[^.?]{0,45}\\bwould\\b" },
+ "conditional/unreal-past": { "find": "\\bif\\b[^.?]{0,45}\\b(would have|would've|had)\\b" },
+ "clause/time": { "find": "\\b(as soon as|by the time|until|unless|before|after)\\b" },
+
+ "passive/form": { "find": "\\b(was|were|is|are|been|being|get|got)\\s+\\w+(ed|en|up|out|back)\\b" },
+ "passive/by-agent": { "find": "\\b\\w+ed\\s+by\\s+(the|a|him|her|them|me|you)\\b" },
+ "causative/form": { "find": "\\b(have|had|get|got|getting)\\s+(it|him|her|them|this|that|someone|something)\\s+\\w+(ed|en|done|fixed|sorted|checked)\\b" },
+
+ "reported/say-tell": { "find": "\\b(said|told|asked)\\b" },
+ "reported/backshift": {
+  "find": "\\b(said|told\\s+(me|him|her|us|them))\\b[^.]{0,30}\\b(was|were|had|would|could|didn't)\\b"
+ },
+ "reported/question": { "find": "\\b(asked|wondered)\\s+(if|whether|what|where|when|why|how)\\b" },
+ "reported/command": { "find": "\\b(told|asked)\\s+(me|him|her|us|them)\\s+to\\s+\\w+" },
+
+ "relative/who-that": { "find": "\\b(the|a|this|that)\\s+\\w+\\s+(who|that|which)\\b" },
+ "relative/contact-clause": { "find": "\\b(the\\s+\\w+\\s+i\\s+\\w+|everything\\s+i\\s+\\w+|the\\s+one\\s+you\\s+\\w+)\\b" },
+
+ "phrasal/get-family": { "find": "\\b(get|gets|got|getting)\\s+(up|out|in|on|off|over|along|back|together|away|by)\\b" },
+ "phrasal/separable": {
+  "find": "\\b(pick|turn|put|take|throw|give|bring|shut|cut|work|sort)\\s+(it|them|him|her|this|that)\\s+(up|down|off|on|out|back|away|over)\\b"
+ },
+ "phrasal/particle-meaning": { "find": "\\b\\w+\\s+(up|out|off|over|through|down)\\b" },
+
+ "past-habit/used-to": { "find": "\\b(used to|didn't use to)\\b" },
+ "past-perfect/form": { "find": "\\bhad\\s+(already\\s+|just\\s+|never\\s+)?\\w+(ed|en|one|ought|aid|ade|own|ung|een)\\b" },
+ "past-perfect/by-the-time": { "find": "\\bby the time\\b" },
+ "wish/present": { "find": "\\b(i wish|if only|wish i)\\b" },
+ "comparison/comparative": { "find": "\\b\\w+er\\s+than\\b|\\bmore\\s+\\w+\\s+than\\b|\\bbetter than\\b|\\bworse than\\b" },
+ "comparison/superlative": { "find": "\\bthe\\s+\\w+est\\b|\\bthe most\\s+\\w+\\b|\\bthe best\\b|\\bthe worst\\b" },
+ "comparison/as-as": { "find": "\\bas\\s+\\w+\\s+as\\b" },
+ "quantifier/much-many": { "find": "\\b(how much|how many|too much|too many|a lot of)\\b" },
+
+ "sound/gonna": { "find": "\\b(gonna|wanna|gotta|kinda|sorta|dunno|lemme|gimme|ain't|tryna)\\b" },
+ "sound/letter-vs-sound": {
+  "find": "\\b(what did (you|he|she) say|did (you|he|she) just say|what was that|say that again|i didn't catch|did you say)\\b"
+ },
+ "sound/false-friend": { "find": "\\b(actually|currently|pretend|realize|library|parents)\\b" }
+}
+

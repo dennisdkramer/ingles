@@ -79,6 +79,48 @@ for (const e of entries) {
   }
 }
 
+/* THE CLIP LINE. `Clip: <show>/<slug> · <mode> · "<line>" · <purpose> · <follow-up>` — the file, how the
+   words are printed, the line the clip proves, what the lesson does with it, and the activity after it.
+   The slug must exist in data/clips.json and the quoted line must be in that clip, so a roadmap can
+   never point at a clip nobody cut, or at a line the clip does not say. `Clip: —` is allowed and means
+   the lesson teaches without one. */
+const PURPOSES = new Set(['illustrate', 'read aloud', 'decode', 'listen']);
+const MODES = new Set(['lines', 'dialog', 'none']);
+let manifest = { clips: [] };
+try { manifest = JSON.parse(fs.readFileSync('data/clips.json', 'utf8')); } catch { /* optional until clips exist */ }
+const flat = s => String(s).toLowerCase().replace(/[’']/g, "'").replace(/[^a-z0-9' ]+/g, ' ').replace(/\s+/g, ' ').trim();
+const bySlug = new Map((manifest.clips || []).map(c => [c.slug, c]));
+let clipCount = 0;
+
+for (const e of entries) {
+  const raw = e.fields['Clip'];
+  if (raw == null || raw === '—' || raw === '') continue;
+  clipCount++;
+  const parts = raw.split(' · ').map(p => p.trim());
+  if (parts.length !== 5) {
+    issues.push(`[${e.n}] Clip needs five parts: show/slug · mode · "line" · purpose · follow-up`);
+    continue;
+  }
+  const [where, mode, quoted, purpose, follow] = parts;
+  const m = where.match(/^([a-z0-9-]+)\/([a-z0-9-]+)$/);
+  if (!m) issues.push(`[${e.n}] Clip target is not show/slug: ${where}`);
+  if (!MODES.has(mode)) issues.push(`[${e.n}] Clip mode is not lines|dialog|none: ${mode}`);
+  if (!/^".+"$/.test(quoted)) issues.push(`[${e.n}] Clip line is not quoted: ${quoted}`);
+  if (!PURPOSES.has(purpose)) issues.push(`[${e.n}] Clip purpose is not illustrate|read aloud|decode|listen: ${purpose}`);
+  if (!follow) issues.push(`[${e.n}] Clip does not say what the lesson does around it`);
+  if (mode === 'none' && purpose === 'illustrate') issues.push(`[${e.n}] a none clip cannot just illustrate — it is decoded or it is tested`);
+  if (m) {
+    const clip = bySlug.get(m[2]);
+    if (manifest.clips && manifest.clips.length && !clip) {
+      issues.push(`[${e.n}] Clip slug not in data/clips.json: ${m[2]}`);
+    } else if (clip && quoted) {
+      const said = flat(clip.lines.map(l => l.text).join(' '));
+      const want = flat(quoted.replace(/^"|"$/g, ''));
+      if (want && !said.includes(want)) issues.push(`[${e.n}] Clip line is not in the clip's transcript: ${quoted}`);
+    }
+  }
+}
+
 const nums = entries.map(e => e.n);
 const gaps = [];
 for (let i = 1; i < nums.length; i++) if (nums[i] !== nums[i - 1] + 1) gaps.push(`${nums[i - 1]}->${nums[i]}`);

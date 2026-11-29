@@ -1,0 +1,6 @@
+{
+ "_note": "A pool is the set of long captioned uploads a track selects from. Selection is a search over these captions (qa/clip.mjs --pool=X --concept=Y), never a memory of famous scenes. Ids are internal: nothing on a page names them.",
+ "breaking-bad": ["46l2HlRQHk8", "MPYlxeG-8_w", "UyvFiG1K0W0", "T3x1tzOuXbQ"],
+ "always-sunny": ["-8eebNb926M", "E3eKRztPnEI", "2gcEbzGbp38"],
+ "avatar": []
+}
