@@ -1054,32 +1054,36 @@ I gave it to &lt;span class="pos-n pos-i" data-side="left"&gt;her…&lt;/span&gt
 <h2>Verify</h2>
 
 
-<div class="rows">
-<div>
-
-
-<div class="rows"><div><div class="rows"><div><ul>
-<li>No option set leaves one option wrapped alone under the rest: four options read 4×1, 2×2 or 1×4.</li>
-<li>Check every block, class and attribute against this page: an element this page does not draw is not used, and a class remembered from another page is not used.</li>
-<li>For a music section: its recording has a provenance row in <code>assets/README.md</code>, and the section teaches something the sound carries.</li>
-<li>Every translation reads as a Brazilian colleague would write it — a calque, a wrong tense or a missing subjunctive is a defect.</li>
-<li>Read the source for an asset comment left in the page — <code>MUSIC_HERE</code>, <code>CLIP_HERE</code>, <code>MAP_HERE</code>: it was never built, or it was built and the comment never deleted.</li>
-</ul></div></div></div></div><div class="rows"><div><div class="rows"><div><p>The batch's mechanical checks follow — <code>npm run page</code>, <code>npm run build:lessons</code> — and a failure is repaired in its own lesson. <b>The lesson is finished when this is clean, and it is not opened again in the task; alignment is the batch's, at the end.</b></p></div></div></div></div>
-</div>
-</div>
+<div class="rows"><div>
+<p>Before the page is called finished:</p>
+<ul>
+<li>No option set leaves one option wrapped alone under the rest — four options read 4×1, 2×2 or 1×4.</li>
+<li>Check every block, class and attribute against this page. An element this page does not draw is not used, and a class remembered from another page is not used.</li>
+<li>Every translation reads as a Brazilian colleague would write it. A calque, a wrong tense or a missing subjunctive is a defect.</li>
+<li>A music section teaches something the sound carries, and its recording names its own source in its own tags (<code>ffprobe -show_format</code>).</li>
+<li>No asset comment is left in the page — <code>MUSIC_HERE</code>, <code>CLIP_HERE</code>, <code>MAP_HERE</code>. One still there means it was never built, or it was built and the comment was not deleted.</li>
+<li>Then run <code>npm run page</code> and <code>npm run build:lessons</code>, and repair any failure in its own lesson.</li>
+</ul>
+<p>The lesson is finished when that is clean. Do not open it again in this task: alignment is the batch's, at the end.</p>
+</div></div>
 
 <h2>Align</h2>
 
 
-<div class="rows">
-<div>
-<div class="rows"><div><div class="rows"><div><p>Once <b>every lesson in the batch is finished and its checks are green</b>, <code>npm run align -- --track=&lt;track&gt; --lessons=&lt;range&gt;</code> measures the pages on the rendered page, and the batch is aligned before it is committed and pushed. It reads the working tree through a local static server — what is about to be published, never a deployed copy.</p></div></div></div></div>
-
-<div class="rows"><div><div class="rows"><div><p><b>Heights come from the authored page and widths from the solved one.</b> <code>equalize.js</code> makes a lopsided row look level, so a height read from the finished page measures the solver: the pass calls <code>EqualizeRows.clean()</code> for the authored heights and reads the solved widths, where a cell is actually squeezed. <b>A row is uneven when its two cells differ by more than 30px of content</b> — the tolerance a reader does not notice — and a row of one cell is not measured. A cell short of width is repaired structurally: the row is broken, or the wide cell is given the line. A cell short of content takes content.</p></div></div></div></div>
-<div class="rows"><div><div class="rows"><div><p><b>The repair goes in the shorter cell, and it is content — but only after the pairing is checked.</b> First read the row against the rule that made it: if the two cells were paired for size, balance or a filled line, the pairing was never a claim about content and the row is broken. Where the pairing is real, an activity takes another item of the kind it runs — the case it has not asked for, the exception the section named — and a teaching cell takes the example, the contrast or the note the section stopped short of; it may also take an open-licence picture, cropped to what the cell asks for, kept in <code>assets/</code> with its credit line. <b>Rewrapping comes last</b>: a line is not cut to reach a height, and a headline that comes out cut short is reworded shorter and never left cut.</p></div></div></div></div>
-<div class="rows"><div><div class="rows"><div><p>Inside an activity is read as well: a question standing far taller than its neighbours in a <code>.qgrid</code> is the same imbalance, and the repair is a question moved out of the grid onto its own line, never a question shortened to fit a share of the page. The pass repeats until it prints no row above 30px; then <code>npm run page</code> and <code>build:lessons</code> run again, and the batch is committed and pushed with the alignment stated in the commit message. <b><code>build:lessons</code> writes <code>lessons.json</code> and <code>tracks.json</code> from the page filenames</b> — a page pushed without that run is live but unlisted — <b>and stamps every page that links <code>style.css</code> or <code>equalize.js</code></b> with the file's own hash, so a changed sheet is fetched on the next load.</p></div></div></div></div>
-</div>
-</div>
+<div class="rows"><div>
+<p>Run this once every lesson in the batch is finished and green — before the batch is committed:</p>
+<pre>npm run align -- --track=&lt;track&gt; --lessons=&lt;range&gt;</pre>
+<ul>
+<li>A row is uneven when its two cells differ by more than 30px of content. A row of one cell is not measured.</li>
+<li>Too narrow: break the row, or give the wide cell the line. Short of content: give it content.</li>
+<li>Put the repair in the shorter cell, and only after the pairing is checked. If the two cells were paired for size, balance or a filled line, the pairing was never a claim about content — break the row instead.</li>
+<li>Where the pairing is real, an activity takes one more item of the kind it runs — the case it has not asked for, the exception the section named. A teaching cell takes the example, the contrast or the note the section stopped short of, or an open-licence picture cropped to what the cell asks for and kept in <code>assets/</code> with its credit line.</li>
+<li>A question standing far taller than its neighbours in a <code>.qgrid</code> is the same imbalance: move it out of the grid onto its own line, and never shorten a question to fit a share of the page.</li>
+<li>Rewrap last. A line is not cut to reach a height, and a headline that comes out cut is reworded shorter — never left cut.</li>
+<li>Repeat until the pass prints no row above 30px, then run <code>npm run page</code> and <code>npm run build:lessons</code> again, and state the alignment result in the commit message.</li>
+</ul>
+<p>Run <code>build:lessons</code> before pushing: a page pushed without it is live but unlisted, and the hash it stamps is what fetches a changed stylesheet on the next load.</p>
+</div></div>
 
 <h2 id="games">The games — the index above picks one, and one entry below shows it</h2>
 <p class="dim">Every presentation takes the same authored item: a <code>.qitem</code> inside <code>.game-list</code>, its words in <code>.qstem</code>, its options as radio labels, and <code>data-a</code> naming the right one. <code>data-game</code> changes only how that item is shown, never what it says. So: choose a row from the table above for the job the section has, open that one entry below, and read no other — a page built from a presentation the lesson did not choose is the wrong picture with the right content in it.</p>
