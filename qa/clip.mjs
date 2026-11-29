@@ -432,12 +432,13 @@ function figure(track, slug, mode, meta, lines, opts) {
 
   if (mode === 'lines' || mode === 'dialog') {
     const cls = mode === 'lines' ? 'vz-lyrics is-window' : 'vz-script';
-    const anySp = lines.some(l => l.sp);
-    if (anySp && mode === 'dialog') {
-      out.push('  <!-- data-sp is the turn each line belongs to, as the captions marked it: a letter where the');
-      out.push('       capture only knows the speaker changed, a name where it names them -->');
+    if (opts.oneVoice) {
+      out.push('  <!-- one voice throughout: the speaker is named once, on the list -->');
+    } else if (lines.some(l => l.sp)) {
+      out.push('  <!-- data-sp is the turn each line belongs to, as the captions named it or as --sp declared');
+      out.push('       it; the tool never guesses a speaker from a bare change of turn -->');
     }
-    out.push('  <ol class="' + cls + '">');
+    out.push('  <ol class="' + cls + '"' + (opts.oneVoice ? ' data-sp="' + esc(opts.oneVoice) + '"' : '') + '>');
     for (const l of lines) {
       out.push('    <li' + (opts.linkOnly ? '' : ' data-t="' + l.t + '"') +
         (l.sp ? ' data-sp="' + esc(l.sp) + '"' : '') + '>' + esc(l.text) + '</li>');
@@ -557,30 +558,27 @@ const USAGE = [
     console.error('note: this window starts inside a spoken run — line ' + (a - 1) + ' is "' +
       loaded.rows[a - 2].text + '"; use --from=<line> to start earlier');
   }
-  /* WHO SAYS WHAT. A caption marks a change of speaker and sometimes names them; a line that marks
-     neither belongs to whoever spoke last. Letters are handed out in the order the turns appear. */
-  const usedSp = new Set();
-  const nextLetter = () => {
-    for (let i = 0; i < 26; i++) {
-      const letter = String.fromCharCode(65 + i);
-      if (!usedSp.has(letter)) { usedSp.add(letter); return letter; }
-    }
-    return '?';
-  };
+  /* WHO SPEAKS. A caption names a speaker sometimes ("Dennis: …") and that name is kept. Otherwise the
+     captions only say a turn changed, which is not an identity — so nothing is invented. When the author
+     knows the voices, `--sp="Roma,Diana"` declares them and each marked change takes the next name in the
+     list, cycling; a declared list of two never alternates a speaker who keeps talking, because only a
+     mark moves the pointer. A window with one name in it carries that name once, on the list, not on
+     every line. */
+  const declared = (arg('sp', '') || '').split(',').map(s => s.trim()).filter(Boolean);
   const spoken = [];
   let who = null;
+  let turn = 0;
   for (let i = a; i <= b; i++) {
     const r = loaded.rows[i - 1];
     if (r.name) who = r.name;
-    /* An unnamed change of speaker alternates between two voices: these scenes are two people talking,
-       and a third letter would claim a third person the captions never named. */
-    else if (r.speaker || !who) who = (who === 'A') ? 'B' : 'A';
+    else if (declared.length && (r.speaker || !who)) who = declared[turn++ % declared.length];
     spoken.push({ start: r.start, text: r.text, sp: who });
   }
-  /* A letter that never changes names nothing: when the window holds one voice, the marking is dropped
-     rather than printed as a column of the same letter. */
-  const distinctSp = new Set(spoken.map(l => l.sp));
-  const lines = distinctSp.size > 1 ? spoken : spoken.map(l => ({ start: l.start, text: l.text }));
+  const distinctSp = [...new Set(spoken.map(l => l.sp).filter(Boolean))];
+  const oneVoice = distinctSp.length === 1 ? distinctSp[0] : '';
+  const lines = oneVoice
+    ? spoken.map(l => ({ start: l.start, text: l.text }))
+    : spoken;
 
   const dir = flag('shared') ? 'shared' : track;
   const rel = 'assets/clips/' + dir + '/' + slug + '.mp4';
@@ -600,7 +598,9 @@ const USAGE = [
   console.log('\nclip: lines ' + a + '-' + b + ' of the transcript, ' + shown + 's' +
     (meta.measured ? '' : ' (not cut)'));
   if (!flag('link-only')) console.log('file: ' + rel + ' (' + Math.round(fs.statSync(abs).size / 1024) + ' KB)');
-  console.log('\n' + figure(track, slug, mode, meta, clipLines, { linkOnly: flag('link-only'), id: loaded.id, dir }));
+  console.log('\n' + figure(track, slug, mode, meta, clipLines,
+    { linkOnly: flag('link-only'), id: loaded.id, dir, oneVoice }));
+
 
   if (!flag('link-only')) {
     remember({ slug, track: dir, duration: +meta.measured.toFixed(2), lines: clipLines });

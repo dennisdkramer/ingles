@@ -2,6 +2,8 @@
 
 Nothing here is fetched at run time: a page that shows one of these files works offline and on a USB stick. `../assets/…` is the path from a lesson folder, the same depth convention as `../logo.png`.
 
+**Two folders, one rule each.** `assets/audio/` holds recordings (`node qa/audio.mjs` writes there) and `assets/clips/` holds video clips, one folder per track — `assets/clips/kids/`, `assets/clips/business/`, `assets/clips/adult/`, and `assets/clips/shared/` for a clip two tracks use. `node qa/clip.mjs` writes into the track's folder and records the cut in `data/clips.json`; nothing about a clip is transcribed by hand.
+
 **A recording is added with the tool, never by hand.** `node qa/audio.mjs` fetches, cuts, times and writes the file, and prints the player figure with its `data-t` values and the provenance row. Run it twice — once to see which upload it paired, then again with `--lrc-id` pinned — because the site's results move between calls. No `data-t` is ever edited by eye: a highlight that fires early or late is moved with `--cue-shift`, an excerpt sitting wrong inside the recording with `--early`, and either flag leaves the command that reproduces the file. The tool's figure is pasted onto the page unchanged.
 
 **Licence.** A file goes in only when its licence is known and stated below, and public domain is preferred for anything the page annotates — a marked-up derivative of a share-alike work inherits share-alike. The credit belongs on the page too (`<p class="vz-cite">`), because a printed page travels without this file.

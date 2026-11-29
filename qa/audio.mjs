@@ -354,7 +354,7 @@ if (lrcQuery || lrcId || lrcFile) {
     '): ' + take.map((r, i) => (first + i) + ' @ ' + r.t.toFixed(2)).join(' · '));
 }
 
-const outName = arg('out') || die('--out=<name> is required (it becomes assets/<name>.mp3)');
+const outName = arg('out') || die('--out=<name> is required (it becomes assets/audio/<name>.mp3)');
 if (arg('finds', '') && !lrcSel) die('--finds needs a timed sheet: add --lrc-id= / --lrc-file= / --search=');
 const lyrics = lrcSel ? lrcSel.lines.slice()
   : (arg('lyrics', '') || '').split('|').map(s => s.trim()).filter(Boolean);
@@ -907,8 +907,10 @@ if (lyrics.length && !givenTimes.length) {
 }
 if (cutAt > orig.duration) cutAt = orig.duration;
 
-const destRel = 'assets/' + outName + '.mp3';
+const destRel = 'assets/audio/' + outName + '.mp3';
 const destPath = path.join(ROOT, destRel);
+fs.mkdirSync(path.dirname(destPath), { recursive: true });
+
 const info = cutTo(fs.readFileSync(origPath), cutAt, destPath, fromAt);
 /* THE FADE, AND WHY IT IS A SECOND ENCODE. A copied MPEG frame carries its own amplitudes, so a fade
    cannot be written into the copy; the clip is decoded and re-encoded once by ffmpeg, with a fade of
@@ -989,7 +991,7 @@ if (cutM.probes && cutM.probes.length) {
    offset, so the repair is arithmetic instead of a listening session. */
 const verifyArg = arg('verify', '');
 const pagesReferencing = () => {
-  const asset = 'assets/' + outName + '.mp3';
+  const asset = 'assets/audio/' + outName + '.mp3';
   const hits = [];
   const walk = dir => {
     for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -1009,7 +1011,7 @@ const pagesReferencing = () => {
    (plus the `--verify` ones when both are given). */
 const verifyPaths = [...new Set([...(verifyArg ? verifyArg.split(',').map(s => s.trim()).filter(Boolean) : []),
   ...pagesReferencing()])];
-if (verifyPaths.length) console.log('  pages that play assets/' + outName + '.mp3: ' + verifyPaths.join(', '));
+if (verifyPaths.length) console.log('  pages that play assets/audio/' + outName + '.mp3: ' + verifyPaths.join(', '));
 for (const verifyPath of verifyPaths) {
   const abs = path.isAbsolute(verifyPath) ? verifyPath : path.join(ROOT, verifyPath);
   if (!fs.existsSync(abs)) die('page check: no such page (' + verifyPath + ')');

@@ -127,7 +127,7 @@
 <!-- #recipient · where a movement ends, and which of the two orders puts it there --><div class="rows" id="recipient"><div><p class="pos" style="text-align: center; margin-left: auto; margin-right: auto;"><span class="pos-n pos-subj">I</span> <span class="pos-m pos-v">gave</span> <span class="pos-n pos-i" data-side="right">her<i class="pos-i-arr" aria-hidden="true"><svg viewBox="0 0 20 18" fill="none"><path class="shaft" d="M18.5 1.8C12 2.2 7.2 6 6.4 13"></path><path class="head" d="M2.2 10.2 6.4 13.8 10.2 10.4"></path></svg></i></span> <span class="pos-adj">the</span> <span class="pos-n pos-o">book</span>.</p></div></div><div class="rows"><div><p style="text-align: center; margin-left: auto; margin-right: auto;"><button type="button" class="glossbtn" popovertarget="d1">Clock in</button> before eight.</p></div></div></div><div><div class="rows"><div><figure class="vz-play is-enhanced" style="border:2px solid var(--tan);border-radius:3px;padding:10px 12px">
 <h4>Take Me Home, Country Roads</h4>
 <p class="dim">John Denver, 1971</p>
-<audio class="vz-audio" src="../assets/country-roads.mp3" data-duration="29.71" controls preload="metadata"></audio>
+<audio class="vz-audio" src="../assets/audio/country-roads.mp3" data-duration="29.71" controls preload="metadata"></audio>
 <div class="vz-controls">
 <button class="vz-btn" type="button" aria-label="play" aria-pressed="false">▶</button>
 <span class="vz-time" data-now="">0:13</span>
@@ -165,9 +165,15 @@ the form heard inside a sentence. <code>dialog</code> prints the whole exchange 
 standing in for names the captions never gave. <code>none</code> prints nothing at all: the lesson asks about
 the words first, then reveals them with its own phonetics. A <code>none</code> clip that only illustrates is
 refused by the roadmap gate, because hiding the words with nothing to answer makes the clip decorative.</p>
-<p><b>What a cut must survive.</b> The taught line is in the clip, the exchange is whole rather than
-truncated at fifteen seconds, no event tag is read aloud as if it were speech, and a bleeped word is kept
-rather than tidied away — a lesson may want to ask what was said.</p></div></div>
+<p><b>What a cut must survive.</b> The taught line is in the clip; the exchange is whole. Fifteen seconds
+is a target, never a limit — an eight-second exchange that ends on its own full stop stays eight seconds,
+and a twenty-five-second one keeps its length rather than being clipped to fit a number. No event tag is
+read aloud as if it were speech, and a bleeped word is kept rather than tidied away, because a lesson may
+want to ask what was said.</p>
+<p><b>Who is speaking</b> is taken from the caption when it names a speaker, and declared by the author
+with <code>--sp="A,B"</code> when it does not: a caption's bare change of turn says the speaker changed,
+not who it was, so the tool never invents a letter. A window with one voice carries that name once, on
+the list, instead of a column of the same label.</p></div></div>
 <div class="rows">
 <div><figure class="vz-play">
 <video class="vz-video" src="../assets/clips/business/danger-test.mp4" data-duration="21.69" playsinline preload="metadata"></video>
@@ -205,7 +211,9 @@ rather than tidied away — a lesson may want to ask what was said.</p></div></d
 <li data-t="14.65" data-sp="A">I can do it. I did it.</li>
 </ol>
 </figure>
-<p class="dim"><b>dialog</b> — the script with its turns; A and B are turns, not names.</p></div>
+<p class="dim"><b>dialog</b> — the script with its turns, declared with <code>--sp="A,B"</code> because this
+capture names nobody.</p></div>
+
 <div><figure class="vz-play">
 <video class="vz-video" src="../assets/clips/adult/why-dont-you-stand-there.mp4" data-duration="14.93" playsinline preload="metadata"></video>
 <div class="vz-controls">
