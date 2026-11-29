@@ -297,7 +297,7 @@ passive.
    - Concepts: `substitution/it-that`, `substitution/one`, `substitution/so-auxiliary`, `question/echo`
    - Deepens: [6]
    - Uses: [6], [16]
-   - Vocabulary: "that one", "the other one", "so do I", "neither did I", "I thought so", "the same thing", "the what?", "what do you mean", "back to that", "long story"
+   - Vocabulary: "that one", "the other one", "so do I", "neither did I", "I thought so", "the same thing", "the what?", "what do you mean", "back to that", "long story", mine, yours, ours, theirs, his, hers
    - Examples: "The blue one, not the other one." / "So do I." / "Sorry, the what?"
    - Also carries: the echo question, and so do I against me too in a meeting
    - Real-world relevance: A fast exchange where repeating the noun would lose the turn.

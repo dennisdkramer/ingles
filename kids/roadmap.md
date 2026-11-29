@@ -130,7 +130,7 @@ lesson that needs them.
    - Concepts: `possessive/pronoun`, `pronoun/reflexive`, `possessive/of-s`
    - Deepens: [4]
    - Uses: [4], [5], [7]
-   - Vocabulary: cousin, neighbour, uncle, aunt, twin, brother, sister, group, favourite, "my bad", "your loss"
+   - Vocabulary: cousin, neighbour, uncle, aunt, twin, brother, sister, "my bad", "your loss", mine, yours, ours, theirs, our, their, its
    - Examples: "That's my cousin, she's a twin." / "The charger is mine, not yours." / "Give it to him — my bad."
    - Also carries: the 's owner against the of phrase, and the reflexive pointing back at the subject
    - Real-world relevance: Arguing over a charger, a seat or a controller.

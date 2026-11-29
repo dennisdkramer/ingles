@@ -267,7 +267,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Concepts: `possessive/s-genitive`, `possessive/mine-pronoun`, `pronoun/reflexive`
    - Deepens: [4]
    - Uses: [4], [14]
-   - Vocabulary: "my bad", "your call", "my ex", "my people", "a friend of mine", mine, yours, ours, "their place", "his fault"
+   - Vocabulary: "my bad", "your call", "my ex", "my people", "a friend of mine", mine, yours, ours, "their place", "his fault", his, our, theirs, its
    - Examples: "That's my charger, not yours." / "It's their place, not ours." / "My bad — that's your call."
    - Also carries: the 's owner against the of phrase, and the reflexive that points back at the subject
    - Real-world relevance: Whose thing it is, whose decision it was, and whose fault it is not.
