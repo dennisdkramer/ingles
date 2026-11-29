@@ -2,7 +2,7 @@
 <!-- build: 2026-10-20T00:00:00Z -->
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>English Opens Doors</title>
-<link rel="stylesheet" href="style.css?v=801c32b3cf">
+<link rel="stylesheet" href="style.css?v=3fdb5d7c3c">
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 </head><body class="landing">
 <header class="brand"><img src="logo.png" onerror="this.outerHTML='<div class=logoFallback>🐕‍</div>'"><h1>ENGLISH <span>OPENS DOORS</span></h1><p class="script">Let's go <span lang="pt">· Vamos lá</span></p></header>
@@ -22,6 +22,17 @@
 <script>
 const CLIENT_ID="872457390510-jsk9pooj688ogvp6hs9ca4js3iqk5n69.apps.googleusercontent.com";
 const SECRET="abreportas2025";
+/* MOTION IS CONTENT HERE, AND THE SWITCH IS OURS — the same block as engine1.js, and for the same reason:
+   the index is the one page that loads no engine, so it carries its own copy. Keep the two in step. */
+(function(){
+ function read(){try{return localStorage.getItem("eod-motion")}catch(e){return null}}
+ try{
+  var q=new URLSearchParams(location.search).get("motion");
+  if(q==="1"||q==="0"){try{localStorage.setItem("eod-motion",q)}catch(e){}}
+  var v=q==="1"||q==="0"?q:read();
+  if(v==="1")document.documentElement.classList.add("motion");
+ }catch(e){}
+})();
 const BACKPACK="https://script.google.com/macros/s/AKfycbxSR8UmOwosLIgn1-AGKhgXJvdqOVkzMqrTwdlWNF9kOkt-256TqTacOsQlo6JyHplR/exec";
 /* NO LESSON COUNT LIVES HERE: a track's lessons come from lessons.json, which build-lessons.mjs writes from
    the filenames, and a hand-kept count was a copy that could only drift ("kids said 30 while lesson31

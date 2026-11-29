@@ -69,7 +69,8 @@ window.GAMES4 = (function () {
   var nowMs = function () {
     return (window.performance && window.performance.now) ? window.performance.now() : Date.now();
   };
-  var reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+   && !document.documentElement.classList.contains('motion');
   /* THE HANDOVER IS ONE CROSSFADE, AND IT COSTS NO TIME (qa/NOTES.md, item [40]): a fade may never take the
      beat the swap used to take. An item still changes in the single frame it always did — the outgoing
      picture is left standing over the stage for XFADE ms while the new one is painted under it, and the two

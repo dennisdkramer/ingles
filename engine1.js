@@ -1,5 +1,20 @@
 /* MOTOR 1 — popup, gravação, caderno, realce por trecho (Ctrl), âncoras robustas, seleção */
 /* Behaviour contract: FUNCTION.md - read it before changing anything here. */
+/* MOTION IS CONTENT HERE, AND THE SWITCH IS OURS (owner report 2026-11-29: with the system set to reduce
+   motion, the reveal never faded, the row solver looked dead and the games stood still — the sheet honours
+   `prefers-reduced-motion` everywhere, which is right for a page whose motion is decoration and wrong for one
+   whose motion is the lesson). `html.motion` turns every one of the sheet's reduce blocks back off; it is set
+   from `?motion=1` (or cleared with `?motion=0`) and remembered per browser, and it is read here, in the first
+   script the page loads, so the class is on <html> before the first paint and before equalize.js runs. */
+(function(){
+ function read(){try{return localStorage.getItem("eod-motion")}catch(e){return null}}
+ try{
+  var q=new URLSearchParams(location.search).get("motion");
+  if(q==="1"||q==="0"){try{localStorage.setItem("eod-motion",q)}catch(e){}}
+  var v=q==="1"||q==="0"?q:read();
+  if(v==="1")document.documentElement.classList.add("motion");
+ }catch(e){}
+})();
 /* FOCUS RINGS ARE OPT-IN (owner report 2026-11-09: pressing Shift ringed the last-clicked button). The browser
    flips itself into "keyboard" mode on ANY keydown — including a bare modifier — which made the still-focused
    button match :focus-visible. Here only a real NAVIGATION key sets .kbd, style.css draws no outline at all

@@ -417,7 +417,7 @@
     84%{opacity:1}
     97%,100%{opacity:0}}
   @media (prefers-reduced-motion:reduce){
-    .pos-n.pos-i .pos-i-arr :is(.shaft,.head){animation:none;opacity:1;stroke-dashoffset:0}}
+    html:not(.motion) .pos-n.pos-i .pos-i-arr :is(.shaft,.head){animation:none;opacity:1;stroke-dashoffset:0}}
 
   /* .pos-m: a wash from 20% at the line to 0 at the top, over a dashed baseline */
   .pos-m{--m-c:color-mix(in srgb,var(--pos-purple) 80%,transparent);
@@ -815,19 +815,19 @@
   @keyframes tln-pp-erase{0%,12.5%{-webkit-mask-position:0 100%;mask-position:0 100%}
     32.5%,100%{-webkit-mask-position:0 0;mask-position:0 0}}
   @media (prefers-reduced-motion:reduce){
-    .tln-fly>.tln-tail{animation:none;transform:none}
-    .tln-fly>.tln-tip{animation:none;translate:0 var(--tln-gap)}
-    .tln-link[data-mark="dot"]::after{animation:none;opacity:1;transform:none}
-    .tlw>.tln-bar{animation:none;opacity:1}
-    .tln-bar::after{animation:none;background-position:50% 0}
-    .tlw>.tln>.tln-span{animation:none;opacity:1}
-    .tln-span::before{animation:none;opacity:.6}
-    .tlw[data-tense="simple-present"]>.tln-arc>.tln-fly{animation:none;
+    html:not(.motion) .tln-fly>.tln-tail{animation:none;transform:none}
+    html:not(.motion) .tln-fly>.tln-tip{animation:none;translate:0 var(--tln-gap)}
+    html:not(.motion) .tln-link[data-mark="dot"]::after{animation:none;opacity:1;transform:none}
+    html:not(.motion) .tlw>.tln-bar{animation:none;opacity:1}
+    html:not(.motion) .tln-bar::after{animation:none;background-position:50% 0}
+    html:not(.motion) .tlw>.tln>.tln-span{animation:none;opacity:1}
+    html:not(.motion) .tln-span::before{animation:none;opacity:.6}
+    html:not(.motion) .tlw[data-tense="simple-present"]>.tln-arc>.tln-fly{animation:none;
       -webkit-mask-image:none;mask-image:none}
-    .tlw[data-tense="simple-present"] .tln-curve path{animation:none;stroke-dashoffset:0}
-    .tln-out::after{animation:none;opacity:0}
-    .tln-gloss,.tln-mark{animation:none;opacity:1}
-    .tlw:has(>.tln-bar)>.tln-link{display:none}}
+    html:not(.motion) .tlw[data-tense="simple-present"] .tln-curve path{animation:none;stroke-dashoffset:0}
+    html:not(.motion) .tln-out::after{animation:none;opacity:0}
+    html:not(.motion) .tln-gloss,html:not(.motion) .tln-mark{animation:none;opacity:1}
+    html:not(.motion) .tlw:has(>.tln-bar)>.tln-link{display:none}}
   @media print{
     .tln-fly>.tln-tail{animation:none;transform:none}
     .tln-fly>.tln-tip{animation:none;translate:0 var(--tln-gap)}
@@ -859,9 +859,9 @@
   .tln[data-fill="ahead"] .tln-ahead{background-image:linear-gradient(currentColor,currentColor)}
   /* night: the halo is a literal, so the variable is restated here rather than in each label */
   .block[data-look="dark"] .tln{--halo:rgba(0,0,0,.9)}
-  @media (prefers-reduced-motion:reduce){.tln-star,.tln-end,.tln-ahead{animation:none}
-    .tln-that{animation:none;opacity:1}
-    .tln-before::after{animation:none;opacity:1}}
+  @media (prefers-reduced-motion:reduce){html:not(.motion) .tln-star,html:not(.motion) .tln-end,html:not(.motion) .tln-ahead{animation:none}
+    html:not(.motion) .tln-that{animation:none;opacity:1}
+    html:not(.motion) .tln-before::after{animation:none;opacity:1}}
   @media print{.tln-ahead{animation:none;background-image:none;background-color:currentColor;
       -webkit-mask-image:none;mask-image:none}
     .tln-star,.tln-end{animation:none}
@@ -964,9 +964,7 @@
   @keyframes eq-head-fallback{to{opacity:1}}
   @keyframes eq-content-fallback{to{opacity:1;visibility:visible}}
   @media (prefers-reduced-motion:reduce){
-    html.eq-ready body::after,html.eq-ready .page-container,html.eq-ready .page-container::after,
-    html.eq-ready .page-container::before,html.eq-ready .brand,
-    html.eq-ready .content-area{transition:none}}
+    html:not(.motion).eq-ready body::after,html:not(.motion).eq-ready .page-container,html:not(.motion).eq-ready .page-container::after,html:not(.motion).eq-ready .page-container::before,html:not(.motion).eq-ready .brand,html:not(.motion).eq-ready .content-area{transition:none}}
 
 
   .content-area>h1{margin:0 0 .35em;text-align:center}
@@ -1541,7 +1539,7 @@ p:has(>input.gap:only-child){text-align:center}
 }
 
 @media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;
+  html:not(.motion) *,html:not(.motion) *::before,html:not(.motion) *::after{animation-duration:.001s!important;animation-iteration-count:1!important;
     transition-duration:.001s!important}
 }
 
@@ -1996,8 +1994,8 @@ p:has(>input.gap:only-child){text-align:center}
 
   html.kbd .tswitch input:focus-visible~.tsw-track{outline:2px solid var(--tan);
     outline-offset:3px}
-  @media (prefers-reduced-motion:reduce){.tsw-track,.tsw-thumb{transition-duration:.01ms}}
-  @media (prefers-reduced-motion:reduce){.spinner{animation-duration:2.6s}}
+  @media (prefers-reduced-motion:reduce){html:not(.motion) .tsw-track,html:not(.motion) .tsw-thumb{transition-duration:.01ms}}
+  @media (prefers-reduced-motion:reduce){html:not(.motion) .spinner{animation-duration:2.6s}}
   @media print{
     body{background:white}
     body.printing>*:not(#printRoot){display:none!important}
@@ -2032,7 +2030,7 @@ p:has(>input.gap:only-child){text-align:center}
 .game-fade{position:absolute;inset:0;z-index:4;background:var(--paper);opacity:0;pointer-events:none;transition:opacity .5s ease}
 .target{position:absolute;left:0;top:0;width:118px;height:104px;padding:0;margin:0;background:transparent;border:0;box-shadow:none;cursor:crosshair;will-change:transform;z-index:2}
 html.kbd .target:focus-visible{outline:3px solid var(--tan);outline-offset:2px;border-radius:8px}
-@media (prefers-reduced-motion:reduce){.game-prompt{transition:none}.game-fade{transition:none}.g4-xghost{display:none}.g4-xin{animation:none}}
+@media (prefers-reduced-motion:reduce){html:not(.motion) .game-prompt{transition:none}html:not(.motion) .game-fade{transition:none}html:not(.motion) .g4-xghost{display:none}html:not(.motion) .g4-xin{animation:none}}
 @media print{.game-stage{display:none}.game.is-on .game-list{display:block}}
 @keyframes g4sway{0%,100%{transform:rotate(-3.4deg)}50%{transform:rotate(3.4deg)}}
 .target svg{display:block;width:118px;height:74px;color:#f3b23c}
@@ -2108,8 +2106,8 @@ html.kbd .target:focus-visible{outline:3px solid var(--tan);outline-offset:2px;b
 @keyframes g4petal{0%{transform:translate(0,0);opacity:0}12%{opacity:.95}80%{opacity:.9}
   100%{transform:translate(22px,86px);opacity:0}}
 @media (prefers-reduced-motion:reduce){
-  .g4-fx-bloom,.g4-fx-petal,.g4-fx-fly,.g4-fx-flap{animation:none}
-  .g4-fx-petal{opacity:.85}
+  html:not(.motion) .g4-fx-bloom,html:not(.motion) .g4-fx-petal,html:not(.motion) .g4-fx-fly,html:not(.motion) .g4-fx-flap{animation:none}
+  html:not(.motion) .g4-fx-petal{opacity:.85}
 }
 @keyframes g4flutter{from{transform:translate(-26px,4px) rotate(-7deg)}
   to{transform:translate(26px,-10px) rotate(7deg)}}
@@ -2279,7 +2277,7 @@ html.kbd .target:focus-visible{outline:3px solid var(--tan);outline-offset:2px;b
 .g4-target.no .g4-duck{filter:hue-rotate(-38deg) saturate(1.5) brightness(.96)}
 .g4-target.ok .g4-duck,.g4-target.no .g4-duck{animation:none}
 @media (prefers-reduced-motion:reduce){
-  .g4-duck-flap,.g4-duck-tail{animation:none}
+  html:not(.motion) .g4-duck-flap,html:not(.motion) .g4-duck-tail{animation:none}
 }
 .g4-target-t{position:absolute;left:50%;bottom:0;transform:translateX(-50%);padding:2px 8px;background:var(--paper);border:2px solid var(--ink);border-radius:8px;box-shadow:2px 2px 0 var(--tan);font:700 13px var(--ui-tight);line-height:1.18;white-space:nowrap}
 .g4-target:hover .g4-target-t{border-color:var(--blue)}
@@ -2297,7 +2295,7 @@ html.kbd .target:focus-visible{outline:3px solid var(--tan);outline-offset:2px;b
 /* reduced motion: the discs do not travel (the plugin places them in a row), the crosshair does not
    scale, and the ok/no state is still the colour change. */
 @media (prefers-reduced-motion:reduce){
-  .g4-target,.g4-cross,.g4-target.ok,.g4-target.no .g4-target-t{animation:none}
+  html:not(.motion) .g4-target,html:not(.motion) .g4-cross,html:not(.motion) .g4-target.ok,html:not(.motion) .g4-target.no .g4-target-t{animation:none}
 }
 /* the card hangs off the doorway with translateX(-50%), so its shake re-states that in every frame:
    a plain translateX shake would slide the word off its door for the length of the animation */
@@ -2676,8 +2674,8 @@ html.kbd .g4-pick-btn:focus-visible{outline:3px solid var(--tan);outline-offset:
 .g4-proj.burst{opacity:0;filter:brightness(2);transition:opacity .22s ease,filter .22s ease}
 .g4-slash{position:absolute;width:62px;height:62px;margin:-31px 0 0 -31px;border-radius:50%;border:5px solid rgba(255,255,255,.95);border-left-color:transparent;border-bottom-color:transparent;animation:g4slash .42s ease-out forwards}
 @media (prefers-reduced-motion:reduce){
-  .g4-hp-fill,.g4-pad{transition:none}
-  .g4-bossart.hurt,.g4-proj,.g4-proj.fire .g4-art,.g4-slash,.g4-acid-drop,.g4-hero.charge{animation:none;transition:none}
+  html:not(.motion) .g4-hp-fill,html:not(.motion) .g4-pad{transition:none}
+  html:not(.motion) .g4-bossart.hurt,html:not(.motion) .g4-proj,html:not(.motion) .g4-proj.fire .g4-art,html:not(.motion) .g4-slash,html:not(.motion) .g4-acid-drop,html:not(.motion) .g4-hero.charge{animation:none;transition:none}
 }
 @keyframes g4slash{0%{opacity:0;transform:rotate(-40deg) scale(.55)}
   35%{opacity:1}
@@ -2802,12 +2800,12 @@ html.kbd .g4-mole:focus-visible{outline:3px solid var(--tan);outline-offset:2px;
 .g4-mole.no .g4-mole-t{border-color:#c92a2a;background:#fdeaea;animation:g4shake .34s ease-in-out}
 .g4-mole.reveal .g4-mole-t{animation:g4pulse .7s ease-in-out 2}
 @media (prefers-reduced-motion:reduce){
-  .g4-mole{transition:none}
-  .g4-mole .g4-art,.g4-mole .g4-eyes{animation:none}
-  .g4-chip,.g4-bucket .g4-art{transition:none;animation:none}
-  .g4-mole.no .g4-mole-t,.g4-bucket.reveal .g4-bucket-t,.g4-mole.reveal .g4-mole-t{animation:none}
-  .g4-mole.cardin .g4-mole-t{animation:none}
-  .g4-prompt{transition:none}
+  html:not(.motion) .g4-mole{transition:none}
+  html:not(.motion) .g4-mole .g4-art,html:not(.motion) .g4-mole .g4-eyes{animation:none}
+  html:not(.motion) .g4-chip,html:not(.motion) .g4-bucket .g4-art{transition:none;animation:none}
+  html:not(.motion) .g4-mole.no .g4-mole-t,html:not(.motion) .g4-bucket.reveal .g4-bucket-t,html:not(.motion) .g4-mole.reveal .g4-mole-t{animation:none}
+  html:not(.motion) .g4-mole.cardin .g4-mole-t{animation:none}
+  html:not(.motion) .g4-prompt{transition:none}
 }
 .g4-tcard.picked{transform:translateY(-3px) scale(1.05);border-color:var(--blue);
   box-shadow:3px 3px 0 var(--blue);cursor:grabbing}
@@ -2911,10 +2909,8 @@ html.kbd .g4-tcard:focus-visible{outline:3px solid var(--tan);outline-offset:2px
 .g4-ttrain.jolt{animation:g4tjolt .9s ease-out forwards}
 .g4-tcar.tilt{animation:g4ttilt .7s ease-out forwards}
 @media (prefers-reduced-motion:reduce){
-  .g4-ttrain.in,.g4-ttrain.run,.g4-ttrain.pull,.g4-ttrain.jolt,.g4-tcar.tilt,.g4-tburst,
-  .g4-tbridge.hit .g4-tgirder,.g4-tbridge.hit .g4-tdeck,
-  .g4-tbridge.hit .g4-tsignl,.g4-tyard.fade .g4-ttrain{animation:none}
-  .g4-tload,.g4-tcard{transition:none}
+  html:not(.motion) .g4-ttrain.in,html:not(.motion) .g4-ttrain.run,html:not(.motion) .g4-ttrain.pull,html:not(.motion) .g4-ttrain.jolt,html:not(.motion) .g4-tcar.tilt,html:not(.motion) .g4-tburst,html:not(.motion) .g4-tbridge.hit .g4-tgirder,html:not(.motion) .g4-tbridge.hit .g4-tdeck,html:not(.motion) .g4-tbridge.hit .g4-tsignl,html:not(.motion) .g4-tyard.fade .g4-ttrain{animation:none}
+  html:not(.motion) .g4-tload,html:not(.motion) .g4-tcard{transition:none}
 }
 @media print{.g4-stage{display:none}.game-list{display:block !important}.g4-intro{display:none !important}}
 .g4-tburst{position:absolute;left:50%;top:0;width:46px;height:46px;margin:-23px 0 0 -23px;z-index:6;
