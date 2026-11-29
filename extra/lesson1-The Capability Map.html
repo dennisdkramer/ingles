@@ -14,11 +14,12 @@
 
 <div class="rows">
 <div>
-<div class="rows"><div><div class="rows"><div><p style="text-align: center; margin-left: auto; margin-right: auto;"><span class="c-ink2"><b>Optional introductory subheading</b>. PEDAGOGY-MAP.md directs the generation process and outranks this page where they conflict.</span></p></div></div></div></div>
+<div class="rows"><div><div class="rows"><div><p style="text-align: center; margin-left: auto; margin-right: auto;"><span class="c-ink2"><b>Optional introductory subheading</b>. LESSON_GENERATOR.md directs the generation process and outranks this page where they conflict.</span></p></div></div></div></div>
 </div>
 </div>
 
-<h2>Pass 2 — Style, Mechanics, Structure</h2>
+<div class="rows"><div><p class="dim"><b>The process, and which section each step reads.</b> <b>1 · Pass 2</b> builds the draft into a page — read <b>section 1</b> below, including the eight game entries at its end. <b>2 · Verify</b> — read <b>section 2</b>. <b>3 · Align</b> — read <b>section 3</b>, once, at the end of the batch. Nothing else on this page is part of a step: the examples above it show what an element looks like, and no example is a rule.</p></div></div>
+<h2 id="s1">1 · Pass 2 — Style, Mechanics, Structure</h2>
 
 <div class="rows"><div><div class="block">
 <h3>Sections divide concepts, blocks divide for organization</h3>
@@ -258,7 +259,7 @@ capture names nobody.</p></div></div></div>
 
 &lt;table class="poschart"&gt;…one column per group…&lt;/table&gt;</pre>
 <p class="dim"><code>data-rel</code>: add · contrast · alternative · cause · condition · time · place · comparison · content.</p>
-<p class="dim">Marks go on the words that carry the lesson's point, and on no others — the tagger will label a whole sentence, and a sentence whose every word is marked shows nothing. <b>If the marks do not land on the words the lesson teaches, leave the sentence unmarked and move on</b> — a sentence is never rewritten to suit the tagger. Where a page must show the parts without the marks, the part of speech goes in parentheses above the word.</p>
+<p class="dim">Marks go on the words that carry the lesson's point, and on no others — <code>node qa/pos.mjs "&lt;sentence&gt;"</code> labels a whole sentence and prints the spans, which are pasted and never typed by hand, and a sentence whose every word is marked shows nothing. <b>If the marks do not land on the words the lesson teaches, leave the sentence unmarked and move on</b> — a sentence is never rewritten to suit the tagger. Where a page must show the parts without the marks, the part of speech goes in parentheses above the word.</p>
 </div></div></details>
 <details class="reveal" open id="markup-recipient"><summary>Markup — #recipient · showing where a movement ends, and which of the two orders puts it there · both sentences, and the arrow</summary><div class="body"><div>
 <pre>&lt;!-- the recipient: no line of its own, an arrow from the side the direct object sits on --&gt;
@@ -1051,41 +1052,7 @@ I gave it to &lt;span class="pos-n pos-i" data-side="left"&gt;her…&lt;/span&gt
 
 
 
-<h2>Verify</h2>
-
-
-<div class="rows"><div>
-<p>Before the page is called finished:</p>
-<ul>
-<li>No option set leaves one option wrapped alone under the rest — four options read 4×1, 2×2 or 1×4.</li>
-<li>Check every block, class and attribute against this page. An element this page does not draw is not used, and a class remembered from another page is not used.</li>
-<li>Every translation reads as a Brazilian colleague would write it. A calque, a wrong tense or a missing subjunctive is a defect.</li>
-<li>A music section teaches something the sound carries.</li>
-<li>No asset comment is left in the page — <code>MUSIC_HERE</code>, <code>CLIP_HERE</code>, <code>MAP_HERE</code>. One still there means it was never built, or it was built and the comment was not deleted.</li>
-<li>Then run <code>npm run page</code> and <code>npm run build:lessons</code>, and repair any failure in its own lesson.</li>
-</ul>
-<p>The lesson is finished when that is clean. Go on to the next lesson; the alignment pass runs once, at the end of the batch, in this same task.</p>
-</div></div>
-
-<h2>Align</h2>
-
-
-<div class="rows"><div>
-<p>Run this once every lesson in the batch is finished and green — before the batch is committed:</p>
-<pre>npm run align -- --track=&lt;track&gt; --lessons=&lt;range&gt;</pre>
-<ul>
-<li>A row is uneven when its two cells differ by more than 30px of content. A row of one cell is not measured.</li>
-<li>Too narrow: break the row, or give the wide cell the line. Short of content: give it content.</li>
-<li>Put the repair in the shorter cell, and only after the pairing is checked. If the two cells were paired for size, balance or a filled line, the pairing was never a claim about content — break the row instead.</li>
-<li>Where the pairing is real, an activity takes one more item of the kind it runs — the case it has not asked for, the exception the section named. A teaching cell takes the example, the contrast or the note the section stopped short of, or an open-licence picture cropped to what the cell asks for and kept in <code>assets/</code> with its credit line.</li>
-<li>A question standing far taller than its neighbours in a <code>.qgrid</code> is the same imbalance: move it out of the grid onto its own line, and never shorten a question to fit a share of the page.</li>
-<li>Rewrap last. A line is not cut to reach a height, and a headline that comes out cut is reworded shorter — never left cut.</li>
-<li>Repeat until the pass prints no row above 30px, then run <code>npm run page</code> and <code>npm run build:lessons</code> again, and state the alignment result in the commit message.</li>
-</ul>
-<p>Run <code>build:lessons</code> before pushing: a page pushed without it is live but unlisted, and the hash it stamps is what fetches a changed stylesheet on the next load.</p>
-</div></div>
-
-<h2 id="games">The games — the index above picks one, and one entry below shows it</h2>
+<h3 id="games">The games — the index above picks one, and one entry below shows it</h3>
 <p class="dim">Every presentation takes the same authored item: a <code>.qitem</code> inside <code>.game-list</code>, its words in <code>.qstem</code>, its options as radio labels, and <code>data-a</code> naming the right one. <code>data-game</code> changes only how that item is shown, never what it says. So: choose a row from the table above for the job the section has, open that one entry below, and read no other — a page built from a presentation the lesson did not choose is the wrong picture with the right content in it.</p>
 <p class="dim">Levers on <code>.game</code>, all optional: <code>data-time</code> (ms per item, 0 = no deadline — this is the difficulty) · <code>data-limit</code> (seconds for the whole run) · <code>data-retry="0"</code> where the block is the page's quiz, because a replay would let the student edit the evidence · <code>data-shuffle</code> · <code>data-rounds</code> · <code>data-prompt</code> · <code>data-sound</code>.</p>
 <div class="rows"><div>
@@ -1253,6 +1220,40 @@ I gave it to &lt;span class="pos-n pos-i" data-side="left"&gt;her…&lt;/span&gt
 
 
 </div>
+<h2 id="s2">2 · Verify</h2>
+
+
+<div class="rows"><div>
+<p>Before the page is called finished:</p>
+<ul>
+<li>No option set leaves one option wrapped alone under the rest — four options read 4×1, 2×2 or 1×4.</li>
+<li>Check every block, class and attribute against this page. An element this page does not draw is not used, and a class remembered from another page is not used.</li>
+<li>Every translation reads as a Brazilian colleague would write it. A calque, a wrong tense or a missing subjunctive is a defect.</li>
+<li>A music section teaches something the sound carries.</li>
+<li>No asset comment is left in the page — <code>MUSIC_HERE</code>, <code>CLIP_HERE</code>, <code>MAP_HERE</code>. One still there means it was never built, or it was built and the comment was not deleted.</li>
+<li>Then run <code>npm run page</code> and <code>npm run build:lessons</code>, and repair any failure in its own lesson.</li>
+</ul>
+<p>The lesson is finished when that is clean. Go on to the next lesson; the alignment pass runs once, at the end of the batch, in this same task.</p>
+</div></div>
+
+<h2 id="s3">3 · Align</h2>
+
+
+<div class="rows"><div>
+<p>Run this once every lesson in the batch is finished and green — before the batch is committed:</p>
+<pre>npm run align -- --track=&lt;track&gt; --lessons=&lt;range&gt;</pre>
+<ul>
+<li>A row is uneven when its two cells differ by more than 30px of content. A row of one cell is not measured.</li>
+<li>Too narrow: break the row, or give the wide cell the line. Short of content: give it content.</li>
+<li>Put the repair in the shorter cell, and only after the pairing is checked. If the two cells were paired for size, balance or a filled line, the pairing was never a claim about content — break the row instead.</li>
+<li>Where the pairing is real, an activity takes one more item of the kind it runs — the case it has not asked for, the exception the section named. A teaching cell takes the example, the contrast or the note the section stopped short of, or an open-licence picture cropped to what the cell asks for and kept in <code>assets/</code> with its credit line.</li>
+<li>A question standing far taller than its neighbours in a <code>.qgrid</code> is the same imbalance: move it out of the grid onto its own line, and never shorten a question to fit a share of the page.</li>
+<li>Rewrap last. A line is not cut to reach a height, and a headline that comes out cut is reworded shorter — never left cut.</li>
+<li>Repeat until the pass prints no row above 30px, then run <code>npm run page</code> and <code>npm run build:lessons</code> again, and state the alignment result in the commit message.</li>
+</ul>
+<p>Run <code>build:lessons</code> before pushing: a page pushed without it is live but unlisted, and the hash it stamps is what fetches a changed stylesheet on the next load.</p>
+</div></div>
+
 <footer>MATERIAIS SIMPLES E INOVADORES · INGLES CERTO EUA</footer>
 </div>
 </main>

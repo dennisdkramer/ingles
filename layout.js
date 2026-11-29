@@ -114,7 +114,7 @@ window.LayoutEditor = (function () {
   }
 
   /* ---- the three levels, read off the markup ----------------------------------------
-     THE PAGE IS THREE ROWS DEEP ([1A] in PEDAGOGY-MAP): the section's row, the row inside one of
+     THE PAGE IS THREE ROWS DEEP ([1A] in LESSON_GENERATOR): the section's row, the row inside one of
      its cells, and the row inside that cell, whose only job is to let two short things stand side
      by side. Depth is the nesting itself, so nothing is marked and nothing is counted twice. */
   function isRow(n) { return !!(n && n.nodeType === 1 && n.classList && n.classList.contains('rows')); }

@@ -351,7 +351,7 @@
   }
 
   function run(selector) {
-    /* TWO LEVELS ARE SOLVED, THE THIRD IS NOT. A page is authored three rows deep (PEDAGOGY-MAP
+    /* TWO LEVELS ARE SOLVED, THE THIRD IS NOT. A page is authored three rows deep (LESSON_GENERATOR
        [1A]); level 3 exists only to put two short things side by side, and it has no spacing of
        its own, so there is nothing there to solve — solving it would only give a cell of a
        three-deep row a width it was never meant to have. Depth is the nesting count, so no marker

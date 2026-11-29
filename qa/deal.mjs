@@ -2,7 +2,7 @@
  * qa/deal.mjs — deal every matching's pairs and every chunks' chips into a full shuffle, by hand and on demand.
  *
  * Why: a matching whose rows sit in the pool's order, or an unscramble whose chips sit in the sentence's,
- * teaches nothing. The authoring rule (PEDAGOGY-MAP, "a full shuffle") is that no item keeps its answer
+ * teaches nothing. The authoring rule (LESSON_GENERATOR, "a full shuffle") is that no item keeps its answer
  * position, and one moved item is not a shuffle — so this tool re-deals the whole order. It is NOT wired:
  * no npm script, no member in qa/run.mjs, no build hook, and the build never runs it.
  *
