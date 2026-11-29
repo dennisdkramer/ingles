@@ -59,6 +59,10 @@
      as the cell it stands in: nothing carries a width of its own, and a narrower block stands
      beside something rather than being narrowed.
 
+     A DRAWING IS ONE CELL. What stands beside it — the sentence a chart is read against, the rule a
+     pair breaks, the paragraph that decodes a player — is authored into the same .rows, because the wrap
+     step wraps the nodes it is given and pairs nothing.
+
      HOW MANY ITEMS. A block is not opened until the teaching fills it. One or two questions join a
      block that already holds content; a set of six to ten earns a block of its own. One type or a
      mix, whichever the teaching needs — and the number starts again in each block. -->
@@ -96,6 +100,11 @@
 <tr><td><b>owe</b></td><td>still have to give it back</td><td><span lang="pt">dever</span> also means <i>must</i></td></tr>
 </tbody>
 </table></div></div>
+
+<div class="rows"><div><div class="rows"><div><figure class="tlw" data-tense="present-perfect" style="margin-inline:auto">
+  <p class="tlw-say"><span class="pos-n pos-subj">I</span> <span class="pos-m">'ve</span> <span class="pos-v an">lost</span> <span class="pos-adj">my</span> <span class="pos-n pos-o">keys</span>.</p>
+  <div class="tln"><b class="tln-before">before</b><i class="tln-past"></i><i class="tln-head"><svg class="tln-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 14.7 9.3 22 12l-7.3 2.7L12 22l-2.7-7.3L2 12l7.3-2.7Z"></path></svg><b>now</b></i><i class="tln-ahead"></i><i class="tln-end"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h13M11 7l5 5-5 5M16 7l5 5-5 5"></path></svg></i><b class="tln-then">then</b><i class="tln-span"></i><span class="tln-gloss" data-at="before">começou</span><span class="tln-gloss" data-at="now">o resultado</span></div>
+</figure></div></div></div></div>
 
 <div class="rows"><div><div class="rows"><div style="flex: 0 1 auto; text-align: center;"><table class="chart">
 <tbody>
@@ -222,6 +231,7 @@ I gave it to &lt;span class="pos-n pos-i" data-side="left"&gt;her…&lt;/span&gt
   &lt;/div&gt;
 &lt;/figure&gt;</pre>
 <p class="dim"><code>.tlgrid</code> holds a family — one line per tense, <code>&lt;h4&gt;</code> naming a cell. A bare <code>.tln</code> with no <code>.tlw</code> draws the axis alone. <code>data-grow="1"</code> fills the container, <code>data-grow="2"</code> takes the anchor string's width. Marks: <code>tln-span</code> · <code>tln-that</code> · <code>tln-bar</code> · <code>tln-gloss</code> · <code>tln-arc</code> · <code>tln-out</code> (the two on a <code>simple-present</code> figure, which carries no <code>tln-link</code>). <code>data-tense</code>: simple-present · present-continuous · present-perfect · simple-past · past-continuous · past-perfect · going-to · future-perfect.</p>
+<p class="dim">A perfect tense's mark is the band: <code>tln-span</code> runs from the past to NOW and does not travel — a band that travels says "again and again". <code>data-tense</code> on the figure places the line; the page never positions it.</p>
 </div></div></details>
 <details class="reveal" open id="markup-chart"><summary>Markup — #chart · many items that share columns, read as a set · the table, the split chart, and the labels beside it</summary><div class="body"><div>
 <pre>&lt;table class="chart"&gt;…&lt;/table&gt;</pre>
