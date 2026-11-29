@@ -22,15 +22,17 @@
 <script>
 const CLIENT_ID="872457390510-jsk9pooj688ogvp6hs9ca4js3iqk5n69.apps.googleusercontent.com";
 const SECRET="abreportas2025";
-/* MOTION IS CONTENT HERE, AND THE SWITCH IS OURS — the same block as engine1.js, and for the same reason:
-   the index is the one page that loads no engine, so it carries its own copy. Keep the two in step. */
+/* MOTION IS CONTENT HERE, AND THE SITE DOES NOT ASK THE SYSTEM FOR PERMISSION — the same block as engine1.js,
+   and for the same reason: the index is the one page that loads no engine, so it carries its own copy. Motion
+   is ON by default; `?motion=0` turns it off for this browser and `?motion=1` turns it back. Keep the two in
+   step. */
 (function(){
  function read(){try{return localStorage.getItem("eod-motion")}catch(e){return null}}
  try{
   var q=new URLSearchParams(location.search).get("motion");
   if(q==="1"||q==="0"){try{localStorage.setItem("eod-motion",q)}catch(e){}}
   var v=q==="1"||q==="0"?q:read();
-  if(v==="1")document.documentElement.classList.add("motion");
+  if(v!=="0")document.documentElement.classList.add("motion");
  }catch(e){}
 })();
 const BACKPACK="https://script.google.com/macros/s/AKfycbxSR8UmOwosLIgn1-AGKhgXJvdqOVkzMqrTwdlWNF9kOkt-256TqTacOsQlo6JyHplR/exec";

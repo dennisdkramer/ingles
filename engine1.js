@@ -1,18 +1,19 @@
 /* MOTOR 1 — popup, gravação, caderno, realce por trecho (Ctrl), âncoras robustas, seleção */
 /* Behaviour contract: FUNCTION.md - read it before changing anything here. */
-/* MOTION IS CONTENT HERE, AND THE SWITCH IS OURS (owner report 2026-11-29: with the system set to reduce
-   motion, the reveal never faded, the row solver looked dead and the games stood still — the sheet honours
-   `prefers-reduced-motion` everywhere, which is right for a page whose motion is decoration and wrong for one
-   whose motion is the lesson). `html.motion` turns every one of the sheet's reduce blocks back off; it is set
-   from `?motion=1` (or cleared with `?motion=0`) and remembered per browser, and it is read here, in the first
-   script the page loads, so the class is on <html> before the first paint and before equalize.js runs. */
+/* MOTION IS CONTENT HERE, AND THE SITE DOES NOT ASK THE SYSTEM FOR PERMISSION (owner decision 2026-11-29:
+   the fade, the row solver and the games must run for every student — a reduced-motion system setting must
+   never leave a lesson looking like a broken layout). `html.motion` is therefore ON by default; every one of
+   the sheet's fourteen reduce blocks is guarded with `html:not(.motion)`, so the system preference no longer
+   reaches them. `?motion=0` is the escape hatch for anyone who needs it, remembered per browser, and
+   `?motion=1` puts it back. Read here, in the first script the page loads, so the class is on <html> before
+   the first paint and before equalize.js runs. */
 (function(){
  function read(){try{return localStorage.getItem("eod-motion")}catch(e){return null}}
  try{
   var q=new URLSearchParams(location.search).get("motion");
   if(q==="1"||q==="0"){try{localStorage.setItem("eod-motion",q)}catch(e){}}
   var v=q==="1"||q==="0"?q:read();
-  if(v==="1")document.documentElement.classList.add("motion");
+  if(v!=="0")document.documentElement.classList.add("motion");
  }catch(e){}
 })();
 /* FOCUS RINGS ARE OPT-IN (owner report 2026-11-09: pressing Shift ringed the last-clicked button). The browser
