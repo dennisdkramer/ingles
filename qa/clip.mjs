@@ -87,6 +87,16 @@ const die = msg => { console.error('clip: ' + msg); process.exit(1); };
 
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const norm = s => s.toLowerCase().replace(/[’']/g, "'").replace(/\[[^\]]*\]/g, ' ').replace(/[^a-z0-9' ]+/g, ' ').replace(/\s+/g, ' ').trim();
+
+/* `--allow="Aang,Appa"` — the names the captions mangle. Auto-captions write "Yang" for Aang and "Apple"
+   for Appa, and a phrase containing one would otherwise never be found. An allowed word is removed from
+   both sides of the comparison, so the words that are actually taught still have to match exactly. */
+const allowList = () => arg('allow').split(',').map(w => norm(w)).filter(Boolean);
+const withAllowedGone = (s) => {
+  let out = ' ' + norm(s) + ' ';
+  for (const w of allowList()) out = out.split(' ' + w + ' ').join(' ');
+  return out.replace(/\s+/g, ' ').trim();
+};
 const clock = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
 
 async function ytDlp(target, opts) {
@@ -445,14 +455,14 @@ function printList(src, from, to) {
 
 
 function printFinds(src, phrase) {
-  const want = norm(phrase);
+  const want = withAllowedGone(phrase);
   if (!want) die('--finds needs the words of the line');
   /* A sentence does not respect a cue boundary: "I am the one who knocks" is split across two caption
      rows, so the search joins up to three rows before testing. The hit is reported at the first row of
      the run, which is where a window has to start. */
   const hits = [];
   for (let i = 0; i < src.rows.length; i++) {
-    const win = norm(src.rows.slice(i, i + 3).map(r => r.text).join(' '));
+    const win = withAllowedGone(src.rows.slice(i, i + 3).map(r => r.text).join(' '));
     if (win.includes(want)) hits.push(i + 1);
   }
   const first = hits.filter((n, i) => i === 0 || n - hits[i - 1] > 2);
@@ -639,6 +649,8 @@ const USAGE = [
   '      --from=<line>  where the exchange starts, when the anchor sits inside a spoken run',
   '      --mode=lines (4-line window) | dialog (script box) | none (the lesson asks instead)',
   '      --link-only ships no file; --shared puts the file in assets/clips/shared/',
+  '      --allow="Aang,Appa" names the words auto-captions mangle, so --finds still finds the phrase',
+  '      --fill="word,word" puts back the words the captions blanked, in the order the blanks appear',
   '      --height=240; --lead=0.25; --tail=0.5',
 ].join('\n');
 
@@ -758,6 +770,18 @@ const USAGE = [
   }
 
   const clipLines = lines.map(l => ({ t: +(l.start - meta.start).toFixed(2), text: l.text, sp: l.sp }));
+  if (arg('fill')) {
+    /* `--fill="word,word"` puts back the words the captions blanked, in the order the blanks appear in the
+       window. The recording is unchanged: only the printed line is transcribed, because a bleeped word the
+       lesson asked about is still a word the class should be able to read afterwards. */
+    const fillWords = arg('fill').split(',').map(w => w.trim()).filter(Boolean);
+    let k = 0;
+    for (const l of clipLines) {
+      l.text = l.text.replace(/\[__\]|\[bleep\]|_{2,}|·/g, () => (k < fillWords.length ? fillWords[k++] : '___'));
+    }
+    if (k < fillWords.length) console.log('note: ' + (fillWords.length - k) + ' fill word(s) unused — no blank left to put them in');
+    if (k) console.log('filled ' + k + ' blank(s) in the printed transcript');
+  }
 
   const shown = meta.measured ? meta.measured.toFixed(2) : (meta.end - meta.start).toFixed(2);
   console.log('\nclip: lines ' + a + '-' + b + ' of the transcript, ' + shown + 's' +

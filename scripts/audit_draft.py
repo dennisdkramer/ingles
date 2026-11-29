@@ -100,8 +100,6 @@ def audit_html_lesson(html_path: str, ledger_path: str, override_lesson_num: int
         raw_html = f.read()
 
     lesson_num = override_lesson_num if override_lesson_num is not None else ledger["current_lesson"]
-    train_count = len(re.findall(r"<!--\s*TRAIN_HERE", raw_html))
-    quiz_count = len(re.findall(r"<!--\s*QUIZ_HERE", raw_html))
     music_count = len(re.findall(r"<!--\s*MUSIC_HERE", raw_html))
 
     soup = BeautifulSoup(raw_html, "html.parser")
@@ -140,8 +138,29 @@ def audit_html_lesson(html_path: str, ledger_path: str, override_lesson_num: int
     en_ratio = (en_word_count / total_prose_words) if total_prose_words > 0 else 0.0
     min_ratio = get_min_en_ratio(lesson_num)
 
+    # Every question carries its answer. A gap input is answered by its `data-answer`; an activity
+    # item written as `Q: … | answer` is answered by the pipe. Both are read from the file, never
+    # inferred from a class name or a handler.
+    asked = 0
+    answered = 0
+    for el in soup.select("input"):
+        if (el.get("type") or "text").lower() in ("radio", "checkbox", "hidden", "submit", "button"):
+            continue  # an option is not a question: its group carries the answer
+        asked += 1
+        if (el.get("data-answer") or "").strip():
+            answered += 1
+        else:
+            for parent in el.parents:
+                if (parent.get("data-answer") or "").strip():
+                    answered += 1
+                    break
+    for line in re.findall(r"^\s*Q\d*\s*:[^\n]*$", raw_html, re.MULTILINE):
+        asked += 1
+        if "|" in line and line.split("|", 1)[1].strip():
+            answered += 1
+
     print(f"=== AUDIT REPORT: Lesson {lesson_num} ({ledger['track']}) ===")
-    print(f"TRAIN_HERE blocks: {train_count} · QUIZ_HERE blocks: {quiz_count}")
+    print(f"Questions with an answer: {answered} / {asked}")
     print(f"MUSIC_HERE blocks: {music_count}")
     print(f"Headings in English: {len(en_headings)} / {len(headings)}")
     print(f"English words: {en_word_count} / {total_prose_words} ({en_ratio:.1%})")
@@ -180,10 +199,17 @@ def audit_html_lesson(html_path: str, ledger_path: str, override_lesson_num: int
         )
         failed = True
 
+    if asked > answered:
+        print(
+            f"FAIL: {asked - answered} of {asked} question(s) carry no answer. A gap input needs its "
+            "`data-answer`; an activity item needs `| answer` after the stem."
+        )
+        failed = True
+
     if failed:
         sys.exit(1)
     else:
-        print("PASS: structural directives and the bilingual ratio verified.")
+        print("PASS: the bilingual ratio and every question's answer verified.")
 
 
 if __name__ == "__main__":
