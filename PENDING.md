@@ -18,6 +18,14 @@ A batch and its steps must be removed from this file when all of the batch steps
 
 - wire up pedagogoy-map.md to the new pass 1 system so one prompt can make a whole lesson start to finish
 
+## [B8] - Remaining work the roadmap pass exposed
+- [S1] kids clips: re-cut lesson 1 as "Is that even possible?" in lines, lesson 2 as "What's your name?", lesson 4 as "Birds on your head"; keep im-getting-old; delete as-an-airbender, perfect-timing, theres-our-ballast
+- [S2] qa/coverage.mjs: split on commas outside quotes, so the three residual counts stop being upper bounds
+- [S3] .clinerules: pass 1 writes training as real HTML — TRAIN_HERE / QUIZ_HERE / DIALOG_HERE / GAME_HERE come out of the file and out of scripts/audit_draft.py, which then counts .gap, option items, dialog turns and the closing quiz
+- [S4] seed one clip per lesson: read the roadmap's Clip line, run qa/clip.mjs against the pool, cut, record in data/clips.json, write the Clip line back
+- [S5] kids lesson 13 owns verb/preposition only beside in/on/at; decide whether it gets its own lesson when the kids track is regenerated
+
+
 ## [B4] - close every hole the concept-ordered rewrite opened — "I need the tracks to be comprehensive" — kids/business/adult roadmap.md
 - [S1] kids: 189 of 556 words have no home (186 lexical). By the lesson that used to teach them: facts about animals (cat, dog, spider, snake, bite, sting, slaps, hits different); app and device verbs (search, scroll, type, click, charge, log in, chat, lol, wtf); sense and opinion words (taste, sound, smell, opinion, truth, joke, secret); gift and favour nouns (gift, card, favor, prize, ride, winner, coin, tip, balloon); travel (weather, party, trip, crowd, line, beach, hill, farm, hotel); the future and plan set (reminder, group chat, selfie, movie, concert, camping, barbecue, fit check); perfect and experience (write, win, lose, hear, feel, send, spend, sell, tell, try, mountain, cave, island, jungle, snowboard, surf); time spans (age, childhood, high school, first time, last time, month, year, decade, anniversary, day one); ranking (champion, record, medal, trophy, legend, ranking, scoreboard, rival, season); reported speech (rumor, whisper, shout, reply, argument, apology, gossip); agreement (me neither, me too, same here, right?, seriously, for real, I guess); tone (emoji, meme, vibe, flex, brb, idk, tbh, ngl, dm).
 - [S2] kids: two systems, not only words, lost their home — verb+preposition (wait for, depend on, listen to, agree with, belong to, worry about, ask for, pay for, laugh at, think about) has no lesson, and the new past-simple lesson fills its list with regular verbs, so take, keep, leave, find, buy, bring, catch, throw, break, fall have nowhere. Give verb+preposition its own lesson after the prepositions one, and put the irregulars inside the past-simple lesson.
