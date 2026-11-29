@@ -6,4 +6,39 @@ A batch and its steps must be removed from this file when all of the batch steps
 
 # [CURRENT]
 
+ - make pass 1 give the right output - include quiz, not split the lesson up with a bunch of headlines
+ 
+ -video clip fetching and make a decision on music/video frequency
+ 
+ - guidance in pass 1 for how to integrate music/video
+ 
+ - specify inclusions in the roadmap
+ 
+- make sure the lesson tracks actually teach everything that the student needs (directions missing from business track)
 
+- wire up pedagogoy-map.md to the new pass 1 system so one prompt can make a whole lesson start to finish
+
+## [B4] - close every hole the concept-ordered rewrite opened — "I need the tracks to be comprehensive" — kids/business/adult roadmap.md
+- [S1] kids: 189 of 556 words have no home (186 lexical). By the lesson that used to teach them: facts about animals (cat, dog, spider, snake, bite, sting, slaps, hits different); app and device verbs (search, scroll, type, click, charge, log in, chat, lol, wtf); sense and opinion words (taste, sound, smell, opinion, truth, joke, secret); gift and favour nouns (gift, card, favor, prize, ride, winner, coin, tip, balloon); travel (weather, party, trip, crowd, line, beach, hill, farm, hotel); the future and plan set (reminder, group chat, selfie, movie, concert, camping, barbecue, fit check); perfect and experience (write, win, lose, hear, feel, send, spend, sell, tell, try, mountain, cave, island, jungle, snowboard, surf); time spans (age, childhood, high school, first time, last time, month, year, decade, anniversary, day one); ranking (champion, record, medal, trophy, legend, ranking, scoreboard, rival, season); reported speech (rumor, whisper, shout, reply, argument, apology, gossip); agreement (me neither, me too, same here, right?, seriously, for real, I guess); tone (emoji, meme, vibe, flex, brb, idk, tbh, ngl, dm).
+- [S2] kids: two systems, not only words, lost their home — verb+preposition (wait for, depend on, listen to, agree with, belong to, worry about, ask for, pay for, laugh at, think about) has no lesson, and the new past-simple lesson fills its list with regular verbs, so take, keep, leave, find, buy, bring, catch, throw, break, fall have nowhere. Give verb+preposition its own lesson after the prepositions one, and put the irregulars inside the past-simple lesson.
+- [S3] business: 290 of 524 have no home (234 lexical), and directions is a system. Restore directions as a lesson after the commands lesson (take a left, go straight, past the, at the end of, can't miss it, across from, next to, on the corner), then fold: time phrases into the deadlines lesson (until, by then, ago, during, within, for a week, in an hour, two days ago, at the latest); request frames into can/could/would (could you, would you mind, of course, sure, no problem, let me, help with, send me); work-regret into the unreal conditional (should have, could have, I'm afraid, a slight delay, it slipped, two weeks behind, keep you posted); reporting frames into reported speech (wanted to know, insist, clarify, pass on, check with, update you, in person); data terms into the figure lesson (average, target, share, at most, too early to say, ballpark figure); idioms into the idiom lesson (swing by, drop the ball, a level playing field, step up, call it, the final whistle); calendar words into the numbers lesson (hour, minute, week, month, year).
+- [S4] adult: 88 of 336 have no home, though the track now carries more vocabulary than before. Re-home the clusters still worth teaching: the result set (screwed, cooked, done for, fix, sort out, make it, figure out); duration (all day, all week, these days, for ages, at it, grind, hustle); quantity (plenty of, a bit of, tons of); place (in the middle of, on the corner, next to, across from, a few, no idea); catching up (long time no see, catch up, fill in, spill the beans, come clean, bring up, go through); and the four pragmatics that were lessons and must survive as vocabulary or Also carries: slang currency (basic, extra, sick, dope, bogus, hype), humour (storytime, just kidding, no but seriously, on a serious note), self-expression (straight up, no filter, real talk, to be honest), and AAVE respect with attribution.
+- [S5] American spellings: favourite, neighbour and rumour drifted into the kids and business files in a course whose register is American — favourite -> favorite, neighbour -> neighbor, rumour -> rumor.
+- [S6] re-run `node qa/coverage.mjs` on each track, reading the previous commit's file (`git show ba5685ec^:kids/roadmap.md`), until every remainder is a cut the roadmap states in its own words.
+
+## [B5] - retune the guidelines to the two-pass split — "pass 1 should be creating the training, authoring the dialog, directly; give pass 2 the power to choose any activity section to transform into a game" — .clinerules/.clinerules.md, PEDAGOGY-MAP.md, scripts/audit_draft.py
+- [S1] `.clinerules`: delete TRAIN_HERE, QUIZ_HERE, DIALOG_HERE and GAME_HERE (§13, §56-61, §65). Pass 1 writes the activity as its own HTML — the gap with its data-answer, the option set, the dialog turns — and keeps only MUSIC_HERE, the new CLIP_HERE and MAP_HERE, because those need an asset or a drawing that pass 2 owns.
+- [S2] `.clinerules`: pass 1 owes one activity per section and a closing quiz, and no new headline for every idea.
+- [S3] `scripts/audit_draft.py`: count the authored training instead of the directives — sections, gaps with data-answer, options, dialog turns, quiz items — and fail a section with no activity, a lesson with no closing quiz, and an item with no answer.
+- [S4] `PEDAGOGY-MAP.md`: restore the 46-line owner version from checkpoint 7316d2fb as the base, then take out every pass-1 mention that survives, so the map reads only as what the builder does with a finished draft.
+- [S5] `PEDAGOGY-MAP.md`: pass 2 may turn any activity cell into a game of its choosing, and may rewrite that activity's items and answers so they fit the game, with the change and its reason in the commit message.
+- [S6] one prompt runs pass 1, the audit, pass 2 and verify to a finished lesson.
+
+## [B6] - build the video clip tool — "i want actual video not just audio clipped out" — qa/clip.mjs, assets/, Capability Map
+- [S1] `qa/clip.mjs --search=` prints candidates with channel, duration and caption availability and writes nothing; `--id=` pins one.
+- [S2] captions (manual before auto) are pulled as VTT and parsed into timed rows; `--finds=` locates the line and refuses when the words are absent, so the transcript is always the source's.
+- [S3] the cut is video — mp4, at most 20 s, 480p or 720p, stream-copied where the keyframes allow and re-encoded otherwise — faded, duration-checked after decoding, with one `data-t` per transcript line.
+- [S4] prints the figure markup, the verified transcript as the lesson's dialog, and the provenance row for `assets/README.md`.
+- [S5] `--link-only` ships no file: a link that opens the source at the start time, lines with no `data-t`, and the credit line.
+- [S6] the Capability Map gains one video specimen and its CSS; a page two folders down reads `../../assets/<name>.mp4`.
+- [S7] the one-reference-per-lesson rule and the `Reference:` roadmap field land with B5.
