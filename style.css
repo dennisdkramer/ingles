@@ -1766,27 +1766,24 @@ p:has(>input.gap:only-child){text-align:center}
     border-radius:999px;padding:2px 12px;margin:2px 6px 2px 0;font-weight:600}
   .chips > span{font-style:italic}
   button:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
-  .vz-play{display:block;margin:0}
+  .vz-play{position:relative;display:block;width:fit-content;max-width:100%;margin:0}
   .vz-audio{display:block;width:100%}
-  /* A CLIP IS SMALL ON PURPOSE. The teaching is in the words beside the picture, and a 240px frame leaves
-     the script at reading width; `--clip-h` replaces the height where a lesson needs a bigger picture.
-     16/9 is the frame's shape, not the source's — a 4:3 upload is letterboxed inside it, never stretched. */
-  .vz-video{display:block;width:calc(var(--clip-h,240px) * 16 / 9);height:var(--clip-h,240px);
-    max-width:100%;background:#000;border:2px solid var(--ink);border-radius:3px;object-fit:contain}
+  /* A CLIP IS HALF THE IN-BLOCK ROW, less the 20px that keeps the next item off it. 1146px is that row at
+     the 1200px content width the sheet is built for, so the frame is 553px wide and 311px tall at 16/9 —
+     the same width class as the map beside it, which is how a black map and a clip stand side by side in
+     one row. `--clip-w` replaces the width where a lesson needs a wider or narrower picture. The height is
+     the source's own: a 4:3 upload is taller, never letterboxed inside a shape it does not have. */
+  .vz-video{display:block;width:var(--clip-w,553px);height:auto;max-width:100%;background:#000;
+    border:2px solid var(--ink);border-radius:3px;cursor:pointer}
   /* THE FOUR-LINE WINDOW. The list keeps one height and the lit line is scrolled to the middle, so the eye
      stays in one place instead of travelling down a list that grows as the clip plays. */
   .vz-lyrics.is-window{max-height:calc(4 * 1.55em);overflow:hidden}
-  /* THE SCRIPT FORM. The same lines, boxed like a dialog: the lesson reads the exchange aloud after
-     hearing it, so the box stays at reading width whatever the picture does. */
-  .vz-script{margin:10px 0 0;padding:12px 16px;background:#fff8ea;border:2px solid var(--tan);
-    border-radius:12px}
-  /* WHO SPEAKS. `data-sp` is the turn as the captions marked it — a letter when the capture only knows a
-     change of speaker, a name when it names them. The letter sits outside the words, so two students can
-     read the exchange without the code being confused for the dialogue. */
-  .vz-script li[data-sp]::before{content:attr(data-sp);font:700 11px var(--serif);color:#5c5347;
-    letter-spacing:.02em}
-  .vz-script li[data-sp]{padding-left:1.9em;text-indent:-1.9em}
-  .vz-script li[data-sp]::before{display:inline-block;width:1.9em;text-indent:0}
+  /* THE DIALOG FORM IS THE HOUSE DIALOG. The same `.seq` box a lesson's own conversation is drawn with —
+     `li[data-side]` for the speaker's side, `.who` naming the speaker, `.say` the words — so a clip's
+     exchange and a lesson's exchange are one object, and neither shows a line number. */
+  .vz-play .seq{margin:10px 0 0}
+  .vz-play .seq li[data-t]{cursor:pointer}
+  .vz-play .seq li.is-now{background:#fff8ea;box-shadow:inset 0 0 0 1px #b9854c}
 
   .vz-link{display:inline-block;font:600 14px var(--serif)}
 
@@ -1802,8 +1799,19 @@ p:has(>input.gap:only-child){text-align:center}
   .vz-map{position:relative;width:var(--map-w,533px);margin-inline:auto}
   @media (max-width:1024px){.vz-map{max-width:100%}}
   .vz-map>svg{display:block;width:100%;height:auto}
+  /* THE CONTROLS RIDE ON THE PICTURE. They are the only way to scrub a clip whose native control is
+     removed, so they fade instead of vanishing: visible while the clip is paused, gone one second after it
+     starts, and back the moment a click on the picture pauses it. A figure holding words instead of a
+     picture keeps the controls in the flow, where an absolute overlay would cover the first line. */
   .vz-controls{display:none;align-items:center;gap:10px;margin:8px 0 10px}
   .vz-play.is-enhanced .vz-controls{display:flex}
+  .vz-play:has(> .vz-video) .vz-controls{position:absolute;left:0;right:0;bottom:0;margin:0;
+    padding:9px 10px 10px;background:linear-gradient(to top,rgba(0,0,0,.72),rgba(0,0,0,0));
+    opacity:1;transition:opacity .25s linear}
+  .vz-play.is-idle .vz-controls{opacity:0;pointer-events:none}
+  .vz-play .vz-btn{background:rgba(255,255,255,.94)}
+  .vz-play .vz-time{color:#fff}
+  .vz-play .vz-bar{background:rgba(255,255,255,.34)}
   .vz-btn{flex:0 0 auto;width:38px;height:38px;border:2px solid var(--ink);border-radius:50%;
     background:var(--paper);color:var(--ink);font-size:14px;line-height:1;cursor:pointer;
     display:flex;align-items:center;justify-content:center}

@@ -46,16 +46,28 @@ const lit = [...first.querySelectorAll('.vz-lyrics li.is-now')];
 ok(lit.length === 1, 'exactly one line is lit at 5.0 s: ' + lit.length);
 ok(lit[0] && lit[0].textContent.trim().startsWith('guy opens his door'), 'the line lit is the one the clock is inside');
 
-const script = plays[1].querySelectorAll('.vz-script li');
-ok(script.length === 4, 'the script form lists the same words: ' + script.length);
+const script = plays[1].querySelectorAll('.seq li');
+ok(script.length === 4, 'the dialog form lists the same words: ' + script.length);
+ok(plays[1].querySelectorAll('.seq li[data-side]').length === 4, 'every turn carries its speaker side');
+const whos = [...plays[1].querySelectorAll('.seq li .who')].map(n => n.textContent.trim());
+ok(whos[0] === 'Walter' && whos[1] === 'Skyler', 'the speaker is named on the turn: ' + whos.join(', '));
 const scriptMedia = plays[1].querySelector('video');
 scriptMedia.pause = () => {};
 Object.defineProperty(scriptMedia, 'duration', { get: () => 21.69, configurable: true });
 let at2 = 10.2;
 Object.defineProperty(scriptMedia, 'currentTime', { get: () => at2, set: v => { at2 = v; }, configurable: true });
 scriptMedia.dispatchEvent(new window.Event('timeupdate'));
-const scriptLit = [...plays[1].querySelectorAll('.vz-script li.is-now')];
-ok(scriptLit.length === 1 && scriptLit[0].textContent.trim() === 'knocks', 'a script box lights its line too');
+const scriptLit = [...plays[1].querySelectorAll('.seq li.is-now')];
+ok(scriptLit.length === 1 && scriptLit[0].textContent.trim() === 'knocks', 'a dialog box lights its turn too');
+
+/* the controls ride on the picture and fade a second into playback, then come back on a pause */
+const overlay = plays[0];
+ok(!overlay.classList.contains('is-idle'), 'the controls are on the picture before playing');
+media.dispatchEvent(new window.Event('play'));
+await new Promise(r => setTimeout(r, 1150));
+ok(overlay.classList.contains('is-idle'), 'they fade one second into playback');
+media.dispatchEvent(new window.Event('pause'));
+ok(!overlay.classList.contains('is-idle'), 'a pause brings them back');
 
 ok(plays[2].querySelectorAll('li').length === 0, 'the third player prints no transcript at all');
 const barText = plays[0].querySelector('[data-dur]').textContent;

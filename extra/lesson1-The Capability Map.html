@@ -1,7 +1,7 @@
 <!doctype html><html lang="en" data-eq><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Extra · Lesson 1 — The Capability Map</title>
-<link rel="stylesheet" href="../style.css?v=3fdb5d7c3c">
+<link rel="stylesheet" href="../style.css?v=4e1e3430c0">
 </head><body>
 <div id="toast"></div>
 <header class="brand"><img src="../logo.png" onerror="this.outerHTML='<div class=logoFallback>🐕‍</div>'"><h1>EXTRA <span>DEMO 1</span></h1>
@@ -156,8 +156,10 @@
 <h3>Clips: the same exchange, three ways the words arrive</h3>
 <div class="rows"><div><div class="rows"><div><p>A clip is a real exchange — fifteen to twenty seconds of people talking, cut from a captioned
 upload by <code>qa/clip.mjs</code>, with the line proved to exist in the transcript before anything is cut.
-The frame is small on purpose: 240px tall by default, <code>--clip-h</code> where a lesson needs it bigger, because
-the teaching is in the words beside it and not in the picture.</p></div></div>
+The frame is half the in-block row less the 20px that keeps the next item off it — 553px wide, the same width
+as the map beside it, so a black map and a clip stand side by side in one row; <code>--clip-w</code> where a lesson
+needs it wider or narrower. The picture has no native control, so it is also the play button: a click pauses, and
+the bar and button ride on the picture and fade a second into playback.</p></div></div>
 <div class="rows"><div><p><b>To put a clip on a page, four steps, in this order.</b> <code>1.</code> the roadmap's <code>Clip:</code> line
 names it — <code>show/slug · mode · "the proved line" · purpose · what the lesson does around it</code>.
 <code>2.</code> cut it with <code>node qa/clip.mjs</code>, which prints the figure below with its <code>data-t</code>
@@ -165,16 +167,18 @@ values and its <code>data-duration</code> already measured. <code>3.</code> past
 beside the paragraph that reads it, and never retype a line. <code>4.</code> <code>node qa/roadmap.mjs</code> proves
 the slug exists and the quoted line is really in the clip's transcript.</p></div></div></div>
 <div><div class="rows"><div><p><b>Three modes, one element.</b> <code>lines</code> prints a four-line window that lights as it plays —
-the form heard inside a sentence. <code>dialog</code> prints the whole exchange as a script, and
-<code>data-sp</code> marks which turn each line belongs to, so two students can read it with the letters
-standing in for names the captions never gave. <code>none</code> prints no transcript at all, so the lesson supplies the words itself — it decodes them after the student has tried to hear them, or it asks what was said. Hiding the words is a lesson decision, and in the introductory lessons the words are always printed: a student with no English cannot decode a line they have never seen.</p></div></div>
+the form heard inside a sentence. <code>dialog</code> prints the whole exchange as the house dialog box — <code>.seq</code> with one
+<code>li[data-side]</code> per turn, <code>.who</code> naming the speaker and <code>.say</code> the words — so a clip's
+exchange and a lesson's own conversation are the same object, and neither shows a line number. <code>none</code> prints no transcript at all, so the lesson supplies the words itself — it decodes them after the student has tried to hear them, or it asks what was said. Hiding the words is a lesson decision, and in the introductory lessons the words are always printed: a student with no English cannot decode a line they have never seen.</p></div></div>
 <div class="rows"><div><p><b>Choosing the clip is not this page's business.</b> Which exchange, how fast it may be and how many of its
 words may be new are rules that sit at the top of <code>qa/clip.mjs</code>, where the choice is made. What this
 page fixes is the markup: the figure, its <code>data-t</code>, and the form its words arrive in.</p></div></div>
 <div class="rows"><div><p><b>Who is speaking</b> is taken from the caption when it names a speaker, and declared by the author
-with <code>--sp="A,B"</code> when it does not: a caption's bare change of turn says the speaker changed,
-not who it was, so the tool never invents a letter. A window with one voice carries that name once, on
-the list, instead of a column of the same label.</p></div></div></div></div>
+with <code>--sp="Jess,Mike"</code> when it does not: a caption's bare change of turn says the speaker changed,
+not who it was, so the tool never invents a name. The name goes in <code>.who</code>, and the side is the
+speaker's — the speaker who opens takes the left, the second the right, a third joins the left — never the
+line's place in the list. A window with one voice carries that name once, on the list, instead of a column of
+the same label.</p></div></div></div></div>
 <div class="rows">
 <div><div class="rows"><div><figure class="vz-play">
 <video class="vz-video" src="../assets/clips/business/danger-test.mp4" data-duration="21.69" playsinline preload="metadata"></video>
@@ -200,19 +204,19 @@ the list, instead of a column of the same label.</p></div></div></div></div>
 <div class="vz-bar" role="slider" tabindex="0" aria-label="Play position" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="vz-fill"></span><span class="vz-knob"></span></div>
 <span class="vz-time" data-dur="">0:20</span>
 </div>
-<ol class="vz-script">
-<li data-t="0.25" data-sp="A">That's not possible,</li>
-<li data-t="1.13" data-sp="A">guys. I got a cheating skill. Look, I</li>
-<li data-t="2.57" data-sp="B">already got Wait, what?</li>
-<li data-t="3.45" data-sp="B">Wait, how how did you get it? Wait.</li>
-<li data-t="6.89" data-sp="A">Oh, there is I thought</li>
-<li data-t="9.37" data-sp="B">How'd you do it,</li>
-<li data-t="11.05" data-sp="A">bro?</li>
-<li data-t="13.45" data-sp="B">Oh, I got it. I got it.</li>
-<li data-t="14.65" data-sp="A">I can do it. I did it.</li>
+<ol class="seq" data-mode="turns">
+<li data-t="0.25" data-side="left"><span class="who">A</span><span class="say">That's not possible,</span></li>
+<li data-t="1.13" data-side="left"><span class="who">A</span><span class="say">guys. I got a cheating skill. Look, I</span></li>
+<li data-t="2.57" data-side="right"><span class="who">B</span><span class="say">already got Wait, what?</span></li>
+<li data-t="3.45" data-side="right"><span class="who">B</span><span class="say">Wait, how how did you get it? Wait.</span></li>
+<li data-t="6.89" data-side="left"><span class="who">A</span><span class="say">Oh, there is I thought</span></li>
+<li data-t="9.37" data-side="right"><span class="who">B</span><span class="say">How'd you do it,</span></li>
+<li data-t="11.05" data-side="left"><span class="who">A</span><span class="say">bro?</span></li>
+<li data-t="13.45" data-side="right"><span class="who">B</span><span class="say">Oh, I got it. I got it.</span></li>
+<li data-t="14.65" data-side="left"><span class="who">A</span><span class="say">I can do it. I did it.</span></li>
 </ol>
 </figure></div></div>
-<div class="rows"><div><p class="dim"><b>dialog</b> — the script with its turns, declared with <code>--sp="A,B"</code> because this
+<div class="rows"><div><p class="dim"><b>dialog</b> — the house dialog box: one turn per line, its side from the speaker, <code>--sp="A,B"</code> naming them because this
 capture names nobody.</p></div></div></div>
 
 <div><div class="rows"><div><figure class="vz-play">
@@ -1271,7 +1275,7 @@ window.OPEN=true;
 <script src="../engine5.js"></script>
 <!-- BLOCK SCRIPTS ARE DECLARED BY THE HEADER OF THE CSS THEY USE -->
 <script src="../player.js"></script>
-<script src="../equalize.js?v=8925e2fa3d"></script>
+<script src="../equalize.js?v=19a5ebe81b"></script>
 <script>
 if(!window.__A)document.body.insertAdjacentHTML("afterbegin",'<div style="background:#a33327;color:#fff;padding:10px;text-align:center;font:600 14px system-ui">⚠ engine1.js não carregou — confira se o arquivo existe na raiz e está completo.</div>');
 else if(!window.__B)document.body.insertAdjacentHTML("afterbegin",'<div style="background:#a33327;color:#fff;padding:10px;text-align:center;font:600 14px system-ui">⚠ engine2.js não carregou — confira se o arquivo existe na raiz e está completo.</div>');

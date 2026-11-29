@@ -598,19 +598,39 @@ function figure(track, slug, mode, meta, lines, opts) {
   }
 
   if (mode === 'lines' || mode === 'dialog') {
-    const cls = mode === 'lines' ? 'vz-lyrics is-window' : 'vz-script';
-    if (opts.oneVoice) {
-      out.push('  <!-- one voice throughout: the speaker is named once, on the list -->');
-    } else if (lines.some(l => l.sp)) {
-      out.push('  <!-- data-sp is the turn each line belongs to, as the captions named it or as --sp declared');
-      out.push('       it; the tool never guesses a speaker from a bare change of turn -->');
+    /* THE DIALOG FORM IS THE HOUSE DIALOG BOX, so a clip's exchange and a lesson's own conversation are
+       drawn by the same markup: `.seq` with `li[data-side]`, `.who` naming the speaker and `.say` for the
+       words. THE SIDE IS THE SPEAKER'S, never the line's place in the list — the speaker who opens takes
+       the left, the second takes the right, and any third joins the first on the left. A line whose speaker
+       is unknown keeps its words and carries no side, rather than being given a label nobody said. */
+    const voices = [];
+    for (const l of lines) if (l.sp && !voices.includes(l.sp)) voices.push(l.sp);
+    const sideOf = sp => (voices.indexOf(sp) === 1 ? 'right' : 'left');
+    if (mode === 'dialog') {
+      out.push('  <!-- one <li> per turn; `data-side` is the speaker\'s side and `.who` the speaker as the');
+      out.push('       captions named it or as --sp declared it -->');
+      out.push('  <ol class="seq" data-mode="turns">');
+      for (const l of lines) {
+        const at = opts.linkOnly ? '' : ' data-t="' + l.t + '"';
+        const side = l.sp ? ' data-side="' + sideOf(l.sp) + '"' : '';
+        const who = l.sp ? '<span class="who">' + esc(l.sp) + '</span>' : '';
+        out.push('    <li' + at + side + '>' + who + '<span class="say">' + esc(l.text) + '</span></li>');
+      }
+      out.push('  </ol>');
+    } else {
+      if (opts.oneVoice) {
+        out.push('  <!-- one voice throughout: the speaker is named once, on the list -->');
+      } else if (lines.some(l => l.sp)) {
+        out.push('  <!-- data-sp is the turn each line belongs to, as the captions named it or as --sp declared');
+        out.push('       it; the tool never guesses a speaker from a bare change of turn -->');
+      }
+      out.push('  <ol class="vz-lyrics is-window"' + (opts.oneVoice ? ' data-sp="' + esc(opts.oneVoice) + '"' : '') + '>');
+      for (const l of lines) {
+        out.push('    <li' + (opts.linkOnly ? '' : ' data-t="' + l.t + '"') +
+          (l.sp ? ' data-sp="' + esc(l.sp) + '"' : '') + '>' + esc(l.text) + '</li>');
+      }
+      out.push('  </ol>');
     }
-    out.push('  <ol class="' + cls + '"' + (opts.oneVoice ? ' data-sp="' + esc(opts.oneVoice) + '"' : '') + '>');
-    for (const l of lines) {
-      out.push('    <li' + (opts.linkOnly ? '' : ' data-t="' + l.t + '"') +
-        (l.sp ? ' data-sp="' + esc(l.sp) + '"' : '') + '>' + esc(l.text) + '</li>');
-    }
-    out.push('  </ol>');
   } else {
     out.push('  <!-- transcript withheld: the lesson asks about these words in its own activity -->');
   }
@@ -647,7 +667,7 @@ const USAGE = [
   'node qa/clip.mjs --source=<id> --finds="<words>" --track=adult --out=<slug> --mode=lines',
   '      --count=3  lines in the first window (grows to --min=15 s, never across a pause over 2.5 s)',
   '      --from=<line>  where the exchange starts, when the anchor sits inside a spoken run',
-  '      --mode=lines (4-line window) | dialog (script box) | none (the lesson asks instead)',
+  '      --mode=lines (4-line window) | dialog (the house dialog box, speakers named) | none',
   '      --link-only ships no file; --shared puts the file in assets/clips/shared/',
   '      --allow="Aang,Appa" names the words auto-captions mangle, so --finds still finds the phrase',
   '      --fill="word,word" puts back the words the captions blanked, in the order the blanks appear',

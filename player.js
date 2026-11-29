@@ -19,11 +19,13 @@
  *     <ol class="vz-lyrics"><li data-t="4.98">line</li>…</ol>
  *   </figure>
  *
- * A CLIP IS THE SAME PLAYER. `<video class="vz-video" src="../assets/clips/<track>/<n>.mp4" data-duration="21.69"
+ * A CLIP IS THE SAME PLAYER. `<video class="vz-video" src="../../assets/clips/<track>/<n>.mp4" data-duration="21.69"
  * playsinline preload="metadata"></video>` takes the place of the `<audio>` and everything else is unchanged:
- * one element, one bar, one set of timed lines. The words may be printed three ways, and the lesson chooses:
+ * one element, one bar, one set of timed lines. The picture has no native control, so it is also the play
+ * button — a click pauses — and the bar rides on the picture and fades a second into playback. The words may
+ * be printed three ways, and the lesson chooses:
  *   .vz-lyrics.is-window   a four-line window that scrolls with the voice (song lines, clips)
- *   .vz-script             the whole exchange in a box, for reading aloud after hearing it
+ *   .seq                   the house dialog box: `li[data-side]`, `.who` naming the speaker, `.say` the words
  *   no list at all         the transcript is withheld because the lesson asks about those words instead
  *
  * `data-t` IS OPTIONAL AND IS SECONDS INTO THE TRACK. A line without it is still shown and read;
@@ -58,7 +60,7 @@
     var knob = bar.querySelector('.vz-knob');
     var now = root.querySelector('[data-now]');
     var dur = root.querySelector('[data-dur]');
-    var lines = Array.prototype.slice.call(root.querySelectorAll('.vz-lyrics li, .vz-script li'));
+    var lines = Array.prototype.slice.call(root.querySelectorAll('.vz-lyrics li, .seq li'));
     /* only a windowed list is scrolled; a full transcript stays where the student left it */
     var list = root.querySelector('.vz-lyrics.is-window');
 
@@ -132,6 +134,34 @@
     media.addEventListener("timeupdate", function () { paint(); light(); });
     media.addEventListener("loadedmetadata", function () { paint(); label(); });
     media.addEventListener("seeked", function () { paint(); light(); });
+
+    /* ---- the picture is the play button ------------------------------------------------ */
+    /* A CLIP HAS NO NATIVE CONTROL, so the picture itself is the target: a click or a tap pauses it and
+       brings the controls back, and a second one starts it again — the same toggle the button does. THE
+       CONTROLS GO AFTER ONE SECOND OF PLAYING and come back on any pause, so the frame is clean while the
+       student is watching and the scrub line is there the moment they want it. */
+    var idle = null;
+    function wake() {
+      clearTimeout(idle);
+      root.classList.remove('is-idle');
+    }
+    function settle() {
+      clearTimeout(idle);
+      idle = setTimeout(function () { root.classList.add('is-idle'); }, 1000);
+    }
+    function toggle() {
+      if (media.paused || media.ended) {
+        var p = media.play();
+        if (p && p.catch) p.catch(function () { /* a blocked play leaves the picture as it was */ });
+      } else {
+        media.pause();
+      }
+    }
+    if (media.tagName === 'VIDEO') media.addEventListener('click', toggle);
+    media.addEventListener('play', settle);
+    media.addEventListener('pause', wake);
+    media.addEventListener('ended', wake);
+    media.addEventListener('seeked', settle);
 
     /* ---- the bar: click, drag, and the keyboard ---------------------------------------- */
     function at(clientX) {
