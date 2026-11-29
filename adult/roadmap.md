@@ -1,483 +1,483 @@
-# ADULT-ROADMAP — real life, self-expression, and the language people actually speak
+# Adult — the roadmap
 
-*Vocabulary mix — about half the track's own working words, a quarter everyday life, a quarter from the wider world (culture, sport, travel, food, weather, news) — and always after the more important word: a basic the student will use tomorrow outranks a flavour word that illustrates the lesson. No lesson is all workplace, and the first lessons are the basics first.*
+One entry is one lesson, and one lesson is one system: a grammatical system, a phonological system, or a
+sentence operation. A system is taught whole — every use of the form standing together, and the form it
+is chosen against standing beside it — so nothing is learned twice, half-learned, or learned without the
+choice that makes it usable in a real conversation. The track's length follows its concepts: it is not
+padded to a round number and not trimmed to fit one.
 
+Order is decided by two things and gated by a third. **Utility**: how much an adult speaking to adults
+needs the thing — say what happened, read the tone of an answer, hold a boundary. **Difficulty for a
+Brazilian**: what maps onto Portuguese is easy, what looks the same and behaves differently is hard (the
+present where Portuguese would use the perfect, the past form that carries no past time), what Portuguese
+has no habit for is hard. The **gate** is prerequisites: nothing appears before the pieces it is built
+from, a contrast appears in the lesson where both halves exist, and a form a later structure depends on
+comes first — the participle before the passive, the past perfect before reported speech.
 
-## [1] - `sound/letter-vs-sound`, `sound/cognate-suffix-code`, `sound/reduction-preview` · name, day, work, home, water, food, friend, good, like, want · "This restaurant is a f---in' rip-off, bro."
+## Register
 
-   - Focus: open the track, show that English vowels have no fixed sound, and prove that Portuguese already hands you thousands of English words.
-   - Deepens: —
+This track teaches the language as adults actually speak it, including swearing, slang and sexual
+vocabulary. Two rules keep that honest rather than decorative:
+
+- A taboo word is taught with its strength and its room: what it means, who it is said in front of, and
+  what it costs to get it wrong. A word with no safe room — a slur — is taught as recognition only, named
+  in the vocabulary as the n-word or the f-slur, and never practised as usable language.
+- Slang is never a lesson of its own. It arrives as `Vocabulary:` and `Examples:` inside the lesson whose
+  scene it belongs to, and a word that will be dead before the student finishes is not taught at all.
+
+## Fields
+
+- `Focus:` what the lesson makes automatic, with every use of the form named in one place.
+- `Concepts:` the slugs the lesson owns. A concept is taught once, in the lesson that owns it.
+- `Deepens:` earlier lessons this one builds directly on.
+- `Uses:` earlier lessons this one needs at the level of an example or a contrast.
+- `Vocabulary:` the words the lesson teaches. A word is taught once in the track.
+- `Examples:` taught lines, not decoration. Every phrase here is language the lesson hands over, and the
+  street register of the track arrives this way, inside a scene.
+- `Also carries:` the cross-cutting features built into this lesson's material — tags, short answers,
+  weak forms, back-channels, masking — recorded where they are practised, so an integrated item is not
+  lost between lessons.
+- `Real-world relevance:` the scene the language is for.
+
+## Rules
+
+- A form is never split across lessons. All of its uses sit in one lesson, compared with each other and
+  with the form they are chosen against.
+- A sentence operation — negation, question, short answer, tag, backshift, passivisation, embedding — is
+  its own lesson where it applies to every verb, and is revisited only through `Also carries:`.
+- Tags, short answers, back-channels, reductions and chat abbreviations are never a lesson of their own:
+  each is carried by the lessons whose structures it flips, and written into `Also carries:`.
+- A lesson never exists only to list words. Vocabulary belongs to a scene.
+- An `Examples:` line may teach a new idiom — that is what makes it teachable — but its grammar is always
+  grammar an earlier lesson already built. No example leans on a structure the student has not met.
+- An exam is a milestone, not a lesson: it introduces nothing and occupies its number.
+
+## [1] - Letters Are Not Sounds, and the Portuguese Ending Is a Shortcut - A caption, a menu and a price tag
+   - Focus: an English letter has no fixed sound and a Portuguese ending tells you how an English word is said — so the words you already know are readable without a guess.
+   - Concepts: `sound/letter-vs-sound`, `sound/cognate-suffix`
+   - Deepens: none
+   - Uses: none
+   - Vocabulary: rip-off, scam, dude, bro, weird, grab, cheap, deal, fake, legit, brand
+   - Examples: "This place is a rip-off, bro." / "It's legit, not a scam." / "Grab that deal before it's gone."
+   - Also carries: the -tion, -sion, -able and -al endings, and stress moving back from the Portuguese cognate
+   - Real-world relevance: Reading a caption, a menu and a price tag without the Portuguese guess in your ear.
+
+## [2] - Vowel Pairs, the Six Cognates That Lie, and Where the Stress Lands - Words you already know said the wrong way
+   - Focus: two vowels together make one long sound, the pairs that decide meaning have to be heard apart, and six words that look Portuguese mean something else.
+   - Concepts: `sound/vowel-pairs`, `sound/false-friend`, `sound/cognate-stress`
+   - Deepens: [1]
+   - Uses: [1]
+   - Vocabulary: push, pull, college, library, actually, parents, pretend, meet, mean, ship, sheep, pool, beach
+   - Examples: "Don't push — it's a pull door." / "My parents actually went to college." / "I said sheep, not ship."
+   - Also carries: the false friends library, college, actually and pretend, and the ship/sheep pair as the test case
+   - Real-world relevance: The words you are sure you know, said once so the other person does not have to guess.
+
+## [3] - Word Order, be, and the Subject English Never Drops - The state you are in, said at a door
+   - Focus: an English sentence has a fixed order, be carries identity, description and place, and it and there fill the subject slot Portuguese leaves empty.
+   - Concepts: `word-order/skeleton`, `be/identity`, `be/description`, `be/place`, `pronoun/subject`, `existential/it-there`
+   - Deepens: [2]
+   - Uses: [1]
+   - Vocabulary: broke, drunk, tired, hungry, wasted, stoked, hungover, chill, done, annoyed, pumped
+   - Examples: "I'm broke, but I'm chill." / "He's wasted and she's hungover." / "It's cold — there's no heat in here."
+   - Also carries: the subject Portuguese drops, and contractions as the spoken form (I'm, he's, there's)
+   - Real-world relevance: How you are and how the night went, in one sentence at the door.
+
+## [4] - a, the, Nothing, and Saying a Place Exists - Introducing a place, then pointing at it
+   - Focus: a introduces something the listener does not know, the points back at one they do, no article speaks in general, there is says a thing exists, and this/that/these/those point at it.
+   - Concepts: `article/a`, `article/the`, `article/zero`, `existential/there-is`, `demonstrative/this-that`
+   - Deepens: [3]
+   - Uses: [3]
+   - Vocabulary: bar, corner, block, neighborhood, store, apartment, upstairs, downstairs, spot, "hole-in-the-wall"
+   - Examples: "There's a bar on the corner, a block from my apartment." / "The store downstairs closes at ten." / "This spot is a hole-in-the-wall."
+   - Also carries: there is against there are, and the article that changes when the thing becomes known
+   - Real-world relevance: Describing where something is so someone can actually find it.
+
+## [5] - Countable, Uncountable, and How Much There Is - Taking stock before people arrive
+   - Focus: a countable thing takes many and a number, a mass thing takes much and stays singular, some is positive, any is negative or a question, and a lot of survives almost everywhere.
+   - Concepts: `noun/countable`, `noun/uncountable`, `quantifier/much-many`, `quantifier/some-any`, `quantifier/a-lot-of`
+   - Deepens: [4]
+   - Uses: [4]
+   - Vocabulary: beer, ice, cash, liquor, weed, stash, plenty, tons, bunch, "a couple", enough
+   - Examples: "There's plenty of beer but no ice." / "I've got a bunch of cash." / "We've got enough — tons."
+   - Also carries: partitives (a couple of, a bunch of, a ton of), and a mass noun that keeps a singular verb
+   - Real-world relevance: What is in the fridge and what is missing, said before anyone has to ask.
+
+## [6] - The Simple Present: Fact, Habit, Routine, and the Trap - A working week that repeats
+   - Focus: the simple present states what is always true, what happens on a routine, and what the timetable says — never what is happening now — and only he, she and it add the -s.
+   - Concepts: `present-simple/fact`, `present-simple/habit`, `present-simple/timetable`, `present-simple/stative`, `present-simple/third-person-s`
+   - Deepens: [3]
+   - Uses: [5]
+   - Vocabulary: commute, "sleep in", "pass out", "eat out", routine, shift, roommate, chores, laundry, bills
+   - Examples: "She sleeps in on Sunday and commutes at six on Monday." / "My roommate does the laundry, I do the dishes." / "The shift starts at seven."
+   - Also carries: the frequency slot (always, never, usually), and the Portuguese habit of using this form for right now
+   - Real-world relevance: A week that repeats, described once so the other person can picture it.
+
+## [7] - be + -ing: Now, For Now, Changing, Arranged - A phone that is charging and a night going nowhere
+   - Focus: be + -ing carries what is happening now, what is true only for a while, what is changing, and what is already arranged; the state verbs refuse it.
+   - Concepts: `continuous/now`, `continuous/temporary`, `continuous/changing`, `continuous/arrangement`, `stative/vs-continuous`
+   - Deepens: [6]
+   - Uses: [3], [6]
+   - Vocabulary: "right now", "at the moment", currently, "hang on", "kick back", "pig out", "mess around", "work out", kidding, still
+   - Examples: "I'm charging my phone — hang on." / "He's pigging out and kicking back." / "I'm staying at my brother's at the moment."
+   - Also carries: the hard line against the simple present, and the stative verbs that never take -ing
+   - Real-world relevance: What is going on right now, against what is generally true about you.
+
+## [8] - Questions and Short Answers with be - Finding out what happened to someone
+   - Focus: be moves in front of the subject for a question, the wh-word goes before it, the short answer repeats be, and the tag flips it.
+   - Concepts: `question/be-inversion`, `question/wh-be`, `short-answer/be`, `tag/be`
+   - Deepens: [3]
+   - Uses: [3], [7]
+   - Vocabulary: "who's that", "you good", "what's up", "how's it going", "what's wrong", "how come", "what for", "where you at", "what happened", "you okay"
+   - Examples: "Who's that with you?" / "You good? What's wrong?" / "How come you're here?"
+   - Also carries: tags with be (it's cold, isn't it?), and the dropped words of a spoken question
+   - Real-world relevance: The three questions that open any conversation, asked fast enough to sound normal.
+
+## [9] - do-support: No, Question, Short Answer, Tag - Asking without sounding like a form
+   - Focus: every verb except be takes do or does for a negative, a question, a short answer and a tag, and the -s moves onto does while the main verb goes back to base.
+   - Concepts: `do-support/negation`, `do-support/question`, `wh-question/order`, `short-answer/do`, `tag/do`
+   - Deepens: [6], [8]
+   - Uses: [6], [8]
+   - Vocabulary: care, bother, "give a damn", "at all", "how often", "how much", "what the hell", even, "no way", brag
+   - Examples: "Do you even care?" / "I don't give a damn, no way." / "How often do you work out?"
+   - Also carries: tags with do (you work here, don't you?), and the short answer that ends the topic
+   - Real-world relevance: A question that gets a real answer, and a no that does not need a second sentence.
+
+## [10] - Commands, let's, and Stopping Someone - Breaking up a situation before it goes further
+   - Focus: the bare verb commands, don't forbids, let's includes the speaker, and the short forms are what actually get said.
+   - Concepts: `imperative/affirmative`, `imperative/negative`, `imperative/lets`
+   - Deepens: [9]
+   - Uses: [9]
+   - Vocabulary: "hold up", "knock it off", "cut it out", "give me a sec", "step back", "back off", "leave it", "drop it", "calm down", "let's"
+   - Examples: "Hold up — knock it off." / "Back off, give me a sec." / "Let's drop it."
+   - Also carries: the softener that keeps a command from becoming a fight (just, come on), and the imperative that is polite by tone alone
+   - Real-world relevance: The four words that stop an argument before it starts.
+
+## [11] - Numbers, Prices, Change and Plurals - Splitting a bill and reading a receipt
+   - Focus: a figure, a price, a clock time and a date each have their own spoken form, change is said in two parts, and the plural has its irregulars.
+   - Concepts: `number/counts-and-prices`, `number/clock`, `number/ordinal`, `noun/plural-forms`
+   - Deepens: [5]
+   - Uses: [5]
+   - Vocabulary: bucks, change, tip, tax, receipt, "half price", "for free", "on sale", "a fortune", overpriced, "worth it"
+   - Examples: "It's twenty bucks, tip included." / "Keep the change." / "Fifteen fifty for that? Overpriced, not worth it."
+   - Also carries: hundred against hundreds, and the plural that changes the vowel (man/men, foot/feet)
+   - Real-world relevance: A bill split four ways, and the receipt nobody wants to check twice.
+
+## [12] - The Past Simple: the Finished Event - Last night, told as one block
+   - Focus: the past simple is the finished event with a finished time; -ed has three sounds; the irregulars build their own form; did carries the negative and the question; was, were and there was are the past of be.
+   - Concepts: `past-simple/regular-ed`, `past-simple/irregular-set`, `past-simple/did`, `past-simple/was-were`, `past-simple/finished-time`, `sound/ed-endings`
+   - Deepens: [6], [9]
+   - Uses: [11]
+   - Vocabulary: "last night", yesterday, "the other day", "back then", "run into", "meet up", "break up", "end up", "come across", "make out"
+   - Examples: "Last night I ran into my ex." / "We broke up back then, then we met up again." / "Did you end up going?"
+   - Also carries: the three sounds of -ed, and did taking the tense so the verb returns to base
+   - Real-world relevance: Last night, told in the order it happened, to someone who was not there.
+
+## [13] - The Past Continuous: the Scene, the Interruption, and What Kept Happening - What you were doing when it kicked off
+   - Focus: was or were + -ing sets a scene already in progress, when drops the interruption, while holds two things in parallel, the simple past carries the finished event, and kept + -ing marks what would not stop.
+   - Concepts: `past-continuous/scene`, `past-continuous/interruption`, `past-continuous/while-when`, `past-continuous/vs-simple`, `past-continuous/repetition`
+   - Deepens: [12]
+   - Uses: [7], [12]
+   - Vocabulary: "was about to", "right then", "at that point", "keep doing", "blow up", "freak out", "lose it", "black out", "go off", "stand by"
+   - Examples: "I was about to leave when he blew up." / "She kept doing it, right then, at that point." / "I lost it and he freaked out."
+   - Also carries: when against while, and the scene that has to exist before the event lands
+   - Real-world relevance: A night that got out of hand, told so the listener can see where it turned.
+
+## [14] - The Present Perfect: Result, Experience, Duration, Unfinished - How long you have had it, and whether you have ever done it
+   - Focus: have + participle covers the result visible now, the experience, the thing that started before and is still true, and the period not yet over — with the continuous form for a duration in progress — while since marks the point and for the length, against the simple past, which needs a finished time.
+   - Concepts: `perfect/result`, `perfect/experience`, `perfect/duration`, `perfect/unfinished`, `perfect/since-for`, `perfect/vs-past-simple`, `perfect/continuous`, `perfect/participle`
+   - Deepens: [12]
+   - Uses: [11], [12]
+   - Vocabulary: lately, ever, never, already, yet, just, "so far", "up to now", "for a while", "since day one", "been", "gone"
+   - Examples: "I've been here for a while — since day one." / "Have you ever been to that place?" / "He's gone, and I've just noticed."
+   - Also carries: have been against have gone, the how-long question, and tags with have
+   - Real-world relevance: The Portuguese "trabalho aqui há cinco anos" said the English way, and the difference between been and gone.
+
+## [15] - The Future, All Four Shapes at Once - Plans made in a chat and a promise made out loud
+   - Focus: the future has four shapes — going to for the plan, will for the decision made while speaking, be + -ing for the arrangement already in a calendar, the simple present for a timetable — and the time word makes it audible.
+   - Concepts: `future/gonna-mode`, `future/will`, `future/decision`, `future/prediction`, `future/arrangement`, `future/timetable`, `future/time-marker`
+   - Deepens: [7], [14]
+   - Uses: [7], [14]
+   - Vocabulary: gonna, party, crash, bail, "hit the gym", "call it a night", "hook up", "show off", "in a bit", "later on"
+   - Examples: "We're gonna party, then crash at mine." / "I'll call it a night in a bit." / "Don't bail on me."
+   - Also carries: gonna as the spoken form of going to, and the difference between a plan and a decision made on the spot
+   - Real-world relevance: Plans that hold, plans that fall apart, and the sentence that tells which one this is.
+
+## [16] - can, could, would: Ability, Permission, and Getting Someone to Do Something - Asking for a favour and reading the answer
+   - Focus: can covers ability, permission and possibility, could is the past ability and the softer ask, would you is the softest, would you mind takes -ing, and be able to carries the tenses can cannot.
+   - Concepts: `modal/can-ability`, `modal/can-permission`, `modal/can-request`, `modal/could-polite`, `modal/would-request`, `modal/be-able-to`
+   - Deepens: [9], [10]
+   - Uses: [9], [10]
+   - Vocabulary: "be able to", "manage to", "get away with", let, allow, "go for it", "feel like", "up for", "down for", "no problem", "would you mind", "of course"
+   - Examples: "Can you manage tonight? — No problem." / "Would you mind grabbing a few beers?" / "I'm not able to, sorry."
+   - Also carries: short answers to a request, and the tone that decides whether a can sounds like an order
+   - Real-world relevance: A favour asked at the door, and the answer that is really a no.
+
+## [17] - Obligation, Advice, and the Two Negatives - What you have to do and what you can skip
+   - Focus: have to obliges from outside, must obliges from the speaker, should advises, had better warns, and the two negatives mean opposite things — mustn't forbids while don't have to frees.
+   - Concepts: `modal/obligation`, `modal/advice`, `modal/prohibition`, `modal/no-obligation`, `modal/had-better`
+   - Deepens: [16]
+   - Uses: [16]
+   - Vocabulary: "have to", gotta, oughta, "supposed to", "better off", "no choice", "my hands are tied", "have got to", gotcha, "in charge of"
+   - Examples: "I gotta go, I have to — no choice." / "You don't have to come, but you should." / "I'm supposed to, but my hands are tied."
+   - Also carries: had to as the past of both must and have to, and gotta as the spoken have got to
+   - Real-world relevance: A shift you cannot miss, a rule that is not yours, and the excuse that is true.
+
+## [18] - How Sure You Are: Deduction and Certainty - Saying what you think happened without claiming it
+   - Focus: must have, might have and can't have read one scale from three positions, and one adverb in front of the claim sets how strongly it is said.
+   - Concepts: `modal/deduction`, `modal/possibility`, `adverb/certainty`
+   - Deepens: [14], [17]
+   - Uses: [14], [17]
+   - Vocabulary: "must have", "might have", "can't have", "a bit", "slightly", honestly, "I'd say", "no doubt", arguably, "hands down", "to be fair", "kind of", "pretty"
+   - Examples: "He must have left already." / "It might have been the wrong number." / "Honestly, it's pretty obvious — no doubt."
+   - Also carries: the same adverbs as hedges in an argument, and intonation as the last degree of certainty
+   - Real-world relevance: A phone that is off, a story that does not add up, and a claim you will not fully own.
+
+## [19] - used to, would, and What Is Not True Any More - How it was before, and the way you tell it
+   - Focus: used to marks the habit and the state that are gone, would marks the repeated action inside a story, and neither is the same as being used to something.
+   - Concepts: `past/used-to`, `past/would-nostalgia`, `past-habit/vs-simple`, `confusion/be-used-to`
+   - Deepens: [12], [13]
+   - Uses: [12], [13]
+   - Vocabulary: "back in the day", "way back", "grow up", "move out", "settle down", "drop out", "keep up", "fall behind", "stay out", "get by"
+   - Examples: "Back in the day I used to stay out every weekend." / "We would get by on nothing." / "I grew up there, then I moved out."
+   - Also carries: be used to + -ing as the false twin, and the simple past for the single finished event
+   - Real-world relevance: Two people comparing how they grew up, and one of them still doing it.
+
+## [20] - Pronouns, Possessives, and Whose Fault It Is - An argument over a charger or a seat
+   - Focus: a pronoun changes shape by its job — subject, object, owner in front of a noun, owner standing alone — and 's or of attaches the owner to the thing.
+   - Concepts: `possessive/adjective`, `possessive/s-genitive`, `possessive/mine-pronoun`, `pronoun/object`, `pronoun/reflexive`
+   - Deepens: [3]
+   - Uses: [3], [12]
+   - Vocabulary: "my bad", "your call", "my ex", "my people", "a friend of mine", mine, yours, ours, "their place", "his fault"
+   - Examples: "That's my charger, not yours." / "It's their place, not ours." / "My bad — that's your call."
+   - Also carries: the 's owner against the of phrase, and the reflexive that points back at the subject
+   - Real-world relevance: Whose thing it is, whose decision it was, and whose fault it is not.
+
+## [21] - Adjectives: Where They Sit and How Hard They Land - One word that says how good or how bad
+   - Focus: an adjective sits before its noun or after be, several of them keep a fixed order, and one intensifier in front sets how strong the claim is.
+   - Concepts: `adjective/position`, `adjective/order`, `intensifier/very-so-really`, `intensifier/degree`
+   - Deepens: [3]
+   - Uses: [3], [20]
+   - Vocabulary: dead, mad, hella, super, totally, such, really, absolutely, insane, ridiculous
+   - Examples: "That was a hella good night." / "I'm dead serious, it was insane." / "She's absolutely ridiculous — super funny though."
+   - Also carries: the adjective after a linking verb, and the intensifier that cannot go with a strong adjective
+   - Real-world relevance: A night, a person and a decision, judged in three words or fewer.
+
+## [22] - Comparing Two, and Ranking All of Them - Which bar, which phone, which one is better
+   - Focus: -er or more builds the comparison and than follows it, the superlative takes the, as...as marks equality, the irregulars keep their forms, and much, way and a bit widen or narrow the gap.
+   - Concepts: `comparison/comparative-er`, `comparison/irregular`, `comparison/as-as`, `comparison/superlative`, `intensifier/much-way`
+   - Deepens: [21]
+   - Uses: [21]
+   - Vocabulary: "way better", "way worse", "way too", "a lot more", "just as", "not as", "the best", "the worst", suck, "blow away", "next level"
+   - Examples: "This bar is way better — that one sucks." / "It's not as loud as the other one." / "That set was next level, it blew me away."
+   - Also carries: less and fewer, and the difference between a comparison and a ranking
+   - Real-world relevance: Two options, one sentence, and no room left to argue.
+
+## [23] - EXAM: the First Block as One Night Out - From the door to the bill
+   - Focus: the block is crossed as one night out — say what you are doing now and what you do every week, ask and answer with be and do, plan the next move, narrate what happened last week, and compare two places — and each answer is scored by family, so a family that fails is re-asked inside a different scene before the lesson ends.
+   - Concepts: —
+   - Deepens: [1]–[22]
    - Uses: —
-   - Vocabulary: restaurant, problem, important, different, music, possible, conference
-   - Examples: "Music is f---in' important to me — that shi- is my whole life." · "My conference is different this year — last year was pure bullshi-." · "Television? Nah, I watch everything on my phone."
-   - Real-world relevance: These are the words the student already meets in every song, menu, meme and work email, so the first win is loud and instant.
+   - Vocabulary: —
+   - Examples: —
+   - Also carries: tags, short answers and reductions across the block
+   - Real-world relevance: A night that runs from the hello to the split bill.
 
-## [2] - `sound/vowel-pairs`, `sound/false-friend`, `sound/cognate-stress` · ship, sheep, pool · "Don't f---in' push, man — it's a pull door."
+## [24] - Prepositions: Meaning, and the One a Verb Keeps - The preposition that makes a sentence sound wrong
+   - Focus: in is a container or a stretch, on is contact or a day, at is a point or a clock time, to is direction, for is purpose, and each verb keeps its own preposition with a meaning of its own.
+   - Concepts: `preposition/to-vs-for`, `preposition/on-surface-and-days`, `preposition/in-inside-at-point`, `preposition/verb-plus-prep`
+   - Deepens: [4]
+   - Uses: [4], [9]
+   - Vocabulary: "depend on", "wait for", "talk to", "listen to", "look at", "go to", "belong to", "afraid of", "good at", "interested in"
+   - Examples: "I've been waiting for you for an hour." / "It depends on the day." / "That belongs to him, not me."
+   - Also carries: Portuguese para splitting into to and for, and the verb whose preposition changes its meaning
+   - Real-world relevance: The difference between a sentence that sounds foreign and one that does not.
 
-   - Focus: drill the vowel pairs that decide meaning and flag the cognates that look safe but set traps.
-   - Deepens: `sound/cognate-suffix-code` — now where the stress actually lands on a -tion/-ic/-ity word, just before the ending.
-   - Uses: `sound/letter-vs-sound`
-   - Vocabulary: pull, push, actually, parents, college, library, pretend
-   - Examples: "Pull up to the pool at nine — the whole crew's f---in' there." · "Actually, my parents would lose their shi- if they saw this." · "You pretend you don't know, but you f---in' do."
-   - Real-world relevance: The beach-beach/bitch, pull/push and actually/atualmente mix-ups blow up in real conversations, so they are drilled here before a friend corrects the student in public.
+## [25] - The get Family, and the Particle That Changes Everything - Getting out, getting over it, and getting along
+   - Focus: a verb plus a particle is a new verb, the particle carries the meaning, and a pronoun object sits in the middle when the verb allows it.
+   - Concepts: `get/wildcard`, `get/root-phrasal-family`, `phrasal/particle-meaning`, `phrasal/object-position`
+   - Deepens: [24]
+   - Uses: [7], [24]
+   - Vocabulary: "get back", "get out", "get on", "get over", "get along", "get used to", "get rid of", "get together", "get lost", "get it", "get away"
+   - Examples: "I want to get out of here." / "I can't get used to this city." / "We get along, so let's get together."
+   - Also carries: get used to against used to, and the pronoun inside the verb (get it out)
+   - Real-world relevance: One word that covers leaving, coping, meeting and understanding.
 
-## [3] - `word-order/skeleton`, `verb/be-identity`, `mode/empty-vs-filled` · guy, kid, buddy · "That guy is my f---in' buddy from the gym."
+## [26] - Two Verbs in a Row: -ing or to - Saying what you want, tried and stopped
+   - Focus: the first verb fixes the shape of the second — want, need, decide and hope take to, enjoy, avoid and finish take -ing — and stop, remember and try change meaning with the choice.
+   - Concepts: `verb/want-to-need-to`, `verb/like-enjoy-ing`, `verb-pattern/meaning-change`
+   - Deepens: [14]
+   - Uses: [14], [25]
+   - Vocabulary: "want to", "need to", like, enjoy, hate, stop, try, remember, forget, finish, avoid
+   - Examples: "I want to get out, but I need to finish this." / "He stopped drinking and stopped to talk." / "I remember locking it."
+   - Also carries: -ing after a preposition, and the two meanings that turn on one letter
+   - Real-world relevance: What you want, what you stopped, and what you cannot remember doing.
 
+## [27] - Telling It in Order: the Linkers of Any Story - Retelling a night so it lands
+   - Focus: a story is held together by its linkers — the order words, the cause words and the surprise word — and each sits where its meaning belongs.
+   - Concepts: `connector/time-order`, `connector/so-because`, `connector/surprise`
+   - Deepens: [13]
+   - Uses: [12], [13]
+   - Vocabulary: first, then, "after that", later, suddenly, "in the end", so, because, "all of a sudden", "long story short", anyway
+   - Examples: "First we were at the bar, then all of a sudden it kicked off." / "I left because it was dead." / "Long story short, we ended up at mine."
+   - Also carries: the closing move of a story, and the linker that has to be first in its clause
+   - Real-world relevance: The same night told well and told badly, and the difference is four words.
 
-   - Focus: lock the fixed word order and the be-verb identity sentences that let the student say who and how they are.
-   - Deepens: —
+## [28] - Saying Which One You Mean: who, that, where, and When to Drop It - Describing a person, a thing, a place
+   - Focus: who names a person, that or which names a thing, where names a place, when names a time, and the link disappears when it is the object of its own clause.
+   - Concepts: `relative/who-that`, `relative/where-when`, `relative/object-omission`
+   - Deepens: [27]
+   - Uses: [20], [24]
+   - Vocabulary: "the one who", "the thing that", "the place where", "somebody who", "something that", "the reason why", "the kind of", whatever, whoever, "such as"
+   - Examples: "That's the guy who never pays." / "It's the place where we met." / "The thing I hate is the waiting."
+   - Also carries: the contact clause (the thing I hate), and the clause that adds rather than identifies
+   - Real-world relevance: Someone whose name you do not have, described so the other person knows exactly who.
+
+## [29] - If It Happens: the Real Conditional - A plan with a condition attached
+   - Focus: a real condition puts the present in the if-half and will or going to in the result, will never follows if, unless is if-not, and when and as soon as are time rather than condition.
+   - Concepts: `condition/zero`, `condition/first`, `condition/unless`, `condition/when-vs-if`
+   - Deepens: [15]
+   - Uses: [15]
+   - Vocabulary: "in case", unless, "as long as", "or else", "either way", "no matter", "comes down to", "play it safe", "on the safe side", "screw it"
+   - Examples: "If it rains, we're staying in." / "Unless he calls, we go without him." / "Take an umbrella in case."
+   - Also carries: the zero conditional for a rule that is always true, and the difference between if and when
+   - Real-world relevance: A plan that depends on someone else, said so the fallback is already agreed.
+
+## [30] - If It Were True: the Unreal Conditional and Wish - What you would do, and what you regret
+   - Focus: an unreal present takes if + past and would + base, an unreal past takes if + had + participle and would have, the past form carries no past time, and wish, if only and would rather name what is not true.
+   - Concepts: `condition/second`, `condition/third`, `wish-past`, `modal/would-hypothetical`
+   - Deepens: [29]
+   - Uses: [29]
+   - Vocabulary: "would've", "could've", "if only", "I wish", "would rather", "what if", "in hindsight", otherwise, regret, "had I known"
+   - Examples: "If I had the money, I'd be out of here tomorrow." / "If I'd known, I would've said something." / "I wish I hadn't."
+   - Also carries: I were for every subject, and the mixed conditional that keeps the past in the if-half
+   - Real-world relevance: The decision you did not take, described precisely enough to hurt.
+
+## [31] - Passing On What Someone Said - Being the messenger, and getting it right
+   - Focus: reporting steps the verb back one tense, say and tell split by whether the listener is named, time and place words move with it, a reported question loses its inversion, and a reported request becomes asked plus to.
+   - Concepts: `report/backshift`, `report/say-vs-tell`, `report/time-and-place`, `report/reported-question`
+   - Deepens: [12], [30]
+   - Uses: [8], [9]
+   - Vocabulary: say, tell, ask, wonder, mention, claim, admit, deny, "point out", "touch on"
+   - Examples: "He said he was coming — he told me that." / "She asked whether I was going." / "He admitted he'd forgotten."
+   - Also carries: asked and told + to for a reported request, and the pronoun that has to move with the speaker
+   - Real-world relevance: Carrying a message between two people who are not speaking.
+
+## [32] - When the Doer Does Not Matter: the Passive - What got done, and who it happened to
+   - Focus: the passive puts the thing acted on in the subject position and drops the doer unless by names it, get + participle is the spoken form, and each tense keeps its own passive shape.
+   - Concepts: `passive/form`, `passive/by-agent`, `passive/why`, `passive/get-passive`
+   - Deepens: [12], [14]
+   - Uses: [14], [25]
+   - Vocabulary: "get done", "get paid", "be done", "be made", "get fired", "get dumped", "get caught", "be told", "be born", "get arrested"
+   - Examples: "The shi- got handled." / "Nothing gets done here." / "He got fired, then he got dumped."
+   - Also carries: be + participle against get + participle, and the by-phrase used only when the doer matters
+   - Real-world relevance: What happened to someone, said without saying who did it.
+
+## [33] - Telling It as a Story: Three Tenses in One Night - A story with a setup, a turn and a punchline
+   - Focus: a story sets its scene in the past continuous, moves with the past simple, and marks what happened earlier with had + participle, while meanwhile, before that and by the time order the switches between times.
+   - Concepts: `past/scene-then-event`, `narrative/flashback`, `past-perfect/form`, `past-perfect/by-the-time`
+   - Deepens: [13], [27]
+   - Uses: [27]
+   - Vocabulary: "at the same time", meanwhile, "by the time", "before that", "at first", "right after", eventually, "plot twist", "in the meantime"
+   - Examples: "We were already inside by the time he showed up." / "Meanwhile, his ex had arrived." / "Plot twist: he paid."
+   - Also carries: the flashback that has to be marked or the order is lost, and the punchline that rewards the listener
+   - Real-world relevance: A story that starts in the middle and still makes sense, which is how people actually tell them.
+
+## [34] - Keeping a Conversation Alive - Back-channels, the follow-up, and the tag that checks
+   - Focus: a conversation is held open by the short noises that show you are listening, by the follow-up question that returns the turn, and by the tag that checks agreement at the end of a statement.
+   - Concepts: `discourse/backchannel`, `discourse/follow-up-question`, `question/tag-check`
+   - Deepens: [8], [9]
+   - Uses: [8], [9]
+   - Vocabulary: "for real", "no shi-", "you know", seriously, "come on", "tell me", "go ahead", "fair enough", "right?", "I guess"
+   - Examples: "For real? No shi- — tell me everything." / "You were there, right?" / "Fair enough, I guess."
+   - Also carries: tags built from whatever auxiliary the sentence already has, and the back-channel that means keep going
+   - Real-world relevance: The listener's half of a story, which is the half that keeps it coming.
+
+## [35] - Fast Speech: Linking, Elision, Weak Forms - Why you understand nothing at speed
+   - Focus: fast English deletes and links — the small words flatten to a weak form, the final consonant jumps onto the next word, and the contractions are written down as the sounds they make.
+   - Concepts: `sound/linking`, `sound/elision`, `sound/weak-forms`, `sound/assimilation`
+   - Deepens: [1]
+   - Uses: [18]
+   - Vocabulary: lemme, betcha, coulda, shoulda, woulda, "c'mon", whatcha, dunno, gimme, "ain't", kinda, sorta
+   - Examples: "Whaddaya want? Gimme a sec, lemme see." / "Coulda told me earlier." / "I dunno, kinda."
+   - Also carries: the reduced form of the hedges from [18], and the one question that stops the guessing (say that again?)
+   - Real-world relevance: A film, a rap verse and a group voice note, all said at the speed you cannot slow down.
+
+## [36] - Chat and Text: Writing Speech Without a Voice - A group chat where the tone has to be typed
+   - Focus: a message writes speech in a shortened code, the tone is carried by punctuation, capitals, emoji and one abbreviation, and the same words can read as friendly or furious.
+   - Concepts: `text/abbreviations`, `text/tone`, `text/dm-conventions`, `text/masked-swear`
+   - Deepens: [34]
+   - Uses: [34], [35]
+   - Vocabulary: lol, brb, tbh, idk, ngl, omw, smh, wtf, wyd, lmao
+   - Examples: "ngl that's rough, lol, smh." / "omw, wyd?" / "idk tbh, brb."
+   - Also carries: the masked swear (f---, shi-) as written censorship, and the period that turns a short answer cold
+   - Real-world relevance: A chat where nobody can hear your face, and the message still has to land the way you meant it.
+
+## [37] - AAVE: the Grammar in the Music - Habitual be, stressed BEEN, finna and negative concord
+   - Focus: African-American English is a grammar with rules, not broken English: habitual be marks what is always true, stressed BEEN marks what happened long ago and still matters, finna and tryna mark the immediate future and the attempt, and negative concord is systematic.
+   - Concepts: `aave/habitual-be`, `aave/aspect-markers`, `aave/negative-concord`, `aave/remote-been`
+   - Deepens: [17], [35]
+   - Uses: [14], [15]
+   - Vocabulary: "y'all", finna, tryna, steady, "trippin'", salty, "big time", "on point", deadass, period, "say less", "on me"
+   - Examples: "He be working late; she be trippin'." / "We been knew, deadass." / "That's on me, big time."
+   - Also carries: who speaks it and who is borrowing it, and the difference between quoting a line and putting on a voice
+   - Real-world relevance: A lyric, a clip or a colleague, understood as grammar instead of as an accent.
+
+## [38] - Taboo: Strength, Camouflage and the Words You Do Not Say - Where a swear lands and where it ends you
+   - Focus: swear words have a strength and a room, masking keeps the letter and hides the word, the strongest words are unprintable in some company, and a slur is recognition only — heard, understood, never used.
+   - Concepts: `swear/core-verbs`, `swear/masked-forms`, `swear/where-not-to-use`, `taboo/slurs`, `taboo/relevance-advice`
+   - Deepens: [36]
+   - Uses: [36]
+   - Vocabulary: "crap", "damn", "f---", "shi-", "bullshi-", "the n-word", "the f-slur", "c---", "watch your mouth", "out of line", "off limits", "cross the line"
+   - Examples: "That party was lit — no bullshi-." / "Don't ever call her that — it's the n-word." / "Watch your mouth, that's out of line."
+   - Also carries: the masked forms used in text, and the rule that a word normal inside your group can end you outside it
+   - Real-world relevance: The one vocabulary a dictionary will not rank for you, and the mistake that is not corrected twice.
+
+## [39] - Tone: Sarcasm, Exaggeration, and the Roast - When the words are the opposite of the meaning
+   - Focus: sarcasm is made by the gap between the words and the facts plus the pitch that delivers them, exaggeration has a scale of its own, and a roast is a joke aimed at someone who is expected to give one back.
+   - Concepts: `sarcasm/markers`, `hyperbole/exaggeration`, `humor/roast`, `humor/self-deprecation`
+   - Deepens: [21], [34]
+   - Uses: [21], [34]
+   - Vocabulary: "yeah right", sure, "as if", literally, obviously, "not even", "oh great", "I'm dead", "shut up", "wait what", "make me"
+   - Examples: "Oh great, another meeting — sure, yeah right." / "I'm dead, that was too much." / "Shut up — wait what?"
+   - Also carries: the flat tone that signals sarcasm, and the self-deprecating joke that keeps a roast safe
+   - Real-world relevance: A compliment that is an insult, and the half-second that tells you which.
+
+## [40] - Sex, Dating and Consent - Flirting, asking, and stopping
+   - Focus: adults have a plain vocabulary and a slang vocabulary for the same thing, an approach has a sequence of verbs, and consent is a question that gets asked rather than assumed.
+   - Concepts: `sex/plain-terms`, `sex/slang-terms`, `sex/flirting-and-consent`, `sex/use-advice`
+   - Deepens: [26]
+   - Uses: [25], [26]
+   - Vocabulary: "ask out", "hit on", "make a move", "turn on", "one-night stand", "friends with benefits", "check out", "break it off", "kiss and tell", consent, boundary
+   - Examples: "He hit on her and asked her out." / "They hooked up — a one-night stand, nothing more." / "Ask first — consent is not a mood."
+   - Also carries: the register gap between the plain word and the slang word, and the phrase that ends something without a scene
+   - Real-world relevance: The vocabulary a course usually skips, taught with the part that matters attached to it.
+
+## [41] - Arguing: Escalation, Cooling, and the Boundary - Two people who are not listening yet
+   - Focus: an argument escalates through naming, blaming and repeating, and cools through lowering the volume, naming the actual issue, and stating a boundary as a line rather than a threat.
+   - Concepts: `argument/hard-disagreement`, `argument/escalation`, `argument/boundaries`, `argument/de-escalation`
+   - Deepens: [10], [30]
+   - Uses: [10], [17]
+   - Vocabulary: "pipe down", "calm the f--- down", "chill the f--- out", "walk away", "de-escalate", "drop the attitude", "watch it", "cut the crap", "full of it", "the f---"
+   - Examples: "You're full of it — cut the crap." / "Calm the f--- down, I'm talking." / "I'm walking away, we're done here."
+   - Also carries: the swear used as punctuation against the swear used as an attack, and the line that ends the exchange
+   - Real-world relevance: A fight in a kitchen, and the four sentences that get it out of the room.
+
+## [42] - Register: Friend, Stranger, Boss - The same sentence at three levels
+   - Focus: one meaning has a spoken form, a written form and a work form, the setting picks the form, and the work register has fixed frames that do most of the politeness for you.
+   - Concepts: `decorum/peer-to-peer`, `decorum/soft-disagreement`, `work/email-phrases`, `work/meeting-phrases`
+   - Deepens: [21], [36]
+   - Uses: [36], [39]
+   - Vocabulary: "circle back", "touch base", "take it offline", "reach out", "follow up", "loop in", "heads-up", "recap", "bandwidth", "per my last email"
+   - Examples: "Per my last email, just following up." / "Let's take it offline." / "I'll loop you in — heads-up first."
+   - Also carries: the soft disagreement that survives being forwarded, and the message that reads as annoyed when you did not mean it
+   - Real-world relevance: The same request to a friend, a stranger and a boss, and the version that keeps the job.
+
+## [43] - EXAM: the Second Block as One Adult Day - From the meeting to the bar to the argument
+   - Focus: the block is crossed as one day — report what someone said with the tense shifted, run the obligation family at the meeting, tell a scene-plus-interruption story from last night, handle a what-if about the future, decode a line of music with habitual be, catch a sarcastic compliment, and hold a boundary — and each answer is scored by family, so what fails is the grammar and not the topic.
+   - Concepts: —
+   - Deepens: [24]–[42]
    - Uses: —
-   - Vocabulary: bro, chill, tired, drunk, broke, hungry, done
-   - Examples: "I'm broke, bro — I'm f---in' done this week." · "The kid is tired as shi-, leave him alone." · "You're drunk, you're not chill — go the f--- home."
-   - Real-world relevance: The whole skeleton runs a bar scene, a group chat, and a family dinner, so ordering words right is the very first thing a stranger hears.
-
-## [4] - `present-simple/facts-not-now`, `present-simple/third-person-s`, `present-simple/pt-now-trap`, `adverb/frequency-position` · "wake up", "get up", shower · "She always f---in' sleeps in on Sunday, so don't call her."
-
-
-   - Focus: teach the simple present as facts and habits only, and kill the Portuguese habit of using it for the present moment.
-   - Deepens: —
-   - Uses: `word-order/skeleton`, `verb/be-identity`
-   - Vocabulary: commute, "hang out", gym, "sleep in", "pass out", "eat out", routine
-   - Examples: "He never eats out — the guy's broke as shi-." · "I wake up at six, hit the gym, and I'm done by nine." · "We usually hang out, then I pass the f--- out on the couch."
-   - Real-world relevance: First dates and office small talk run almost entirely on routines, so getting the -s and the fact-not-now rule right is the difference between sounding fluent and sounding translated.
-
-## [5] - `present-continuous/now`, `present-continuous/temporary`, `present-simple/vs-continuous-now` · "chill out", "mess around", "work out" · "What the f--- are you doing right now?"
-
-
-   - Focus: put the student inside the moment with be + -ing, and draw the hard line against the simple present.
-   - Deepens: `present-simple/facts-not-now` — the same scene now split by meaning: in general takes the simple, this minute takes the continuous.
-   - Uses: `present-simple/pt-now-trap`, `sound/letter-vs-sound`
-   - Vocabulary: "hang on", "kick back", "pig out", "right now", currently, "at the moment", "be kidding"
-   - Examples: "I'm just chilling out, so come the f--- over." · "You're f---in' kidding me — at the moment? Seriously?" · "We're pigging out, so don't f---in' judge me."
-   - Real-world relevance: Answering "what are you doing?" wrong is the single most common tell of a Portuguese speaker, so this is drilled in texts, calls and doorways.
-
-## [6] - `question/be-inversion`, `question/short-answer`, `question/wh-be` · "what's up", "how's it going", "what's going on" · "What's up, you good? What the f--- happened to you?"
-
-
-   - Focus: build questions and short answers with be, the one verb that never borrows do.
-   - Deepens: `verb/be-identity` — the same am/is/are statement, now flipped into a question and a two-word answer.
-   - Uses: `word-order/skeleton`
-   - Vocabulary: "who's that", "you good", "you okay", "what's wrong", "how come", "what for", "where you at"
-   - Examples: "Who the hell is that guy, what's wrong with him?" · "How come you're here, bro — where you at?" · "What's going on with her? She's not okay, no shi-."
-   - Real-world relevance: These are the exact openers of a group chat, a bar hello and a worried check-in, so a student who can't flip be into a question can't start a conversation.
-
-## [7] - `question/do-support`, `question/wh-do`, `negation/dont-doesnt`, `mode/marker-moves` · "give a shi-", "give a damn", mind · "Do you even care, or do you not give a shi-?"
-
-
-   - Focus: give every non-be verb its question and negative with do/does, and move the -s onto the helper.
-   - Deepens: `present-simple/third-person-s` — the -s leaves the verb now and lives on does/don't.
-   - Uses: `word-order/skeleton`, `present-simple/facts-not-now`
-   - Vocabulary: care, bother, even, "at all", "what the hell", "how often", "how much"
-   - Examples: "Why the hell do you bother — how often do you two fight?" · "She doesn't mind, she doesn't give a damn." · "I don't give a damn — I don't like it at all."
-   - Real-world relevance: The everyday fight, the group-chat poll and the nosy relative all arrive as a do-question, so a student who forgets the helper sounds foreign in every argument.
-
-## [8] - `future/gonna-mode`, `verb/go-to-place`, `future/gonna-vs-going-to` · gonna, "gonna be", "gonna get" · "We're gonna get f---ed up tonight, so don't bail on me."
-
-
-   - Focus: teach [be] gonna + verb as the natural spoken future and separate it cleanly from go + place.
-   - Deepens: `sound/reduction-preview` — the squeezed form previewed in lesson one is now the real spoken future.
-   - Uses: —
-   - Vocabulary: party, crash, bail, "hit the gym", "call it a night", "hook up", "show off"
-   - Examples: "I'm gonna call it a night — I'm crashing at your place, no shi-." · "He's gonna try to hook up, so f---in' watch him show off." · "I'm going to the office, I'm gonna be late."
-   - Real-world relevance: Plans made out loud at a bar, a party or in a DM are nearly all gonna, and mixing it up with "going to the office" is a classic beginner slip.
-
-## [9] - `future/will`, `future/wont`, `future/gonna-vs-will` · promise, swear, dare · "I won't f---in' tell anyone, I swear."
-
-
-   - Focus: add will/won't as the future of promises, offers and decisions made in the moment.
-   - Deepens: `future/gonna-mode` — will joins gonna as a second future: one for a plan, one for decided-now.
-   - Uses: —
-   - Vocabulary: "no way", "for sure", definitely, probably, maybe, deal, fine
-   - Examples: "I dare you to say that shi- to her face." · "I'll get the next round, for sure — probably." · "No way — f--- that, I'll do it tomorrow."
-   - Real-world relevance: Promises, dares and last-minute "I'll do it" decisions are the currency of friendships, so distinguishing will from gonna keeps the student from sounding stiff or unreliable.
-
-## [10] - `verb/want-to-need-to`, `verb/like-enjoy-ing`, `get/wildcard`, `get/root-phrasal-family` · "get back", "get out", "get on" · "I want to get the f--- out of here — I can't get used to this city."
-
-
-   - Focus: pair the preference verbs with their to/-ing shapes, then hand over get as the one word that does everything.
-   - Deepens: —
-   - Uses: `word-order/skeleton`
-   - Vocabulary: "get over", "get along", "get it", "get used to", "get rid of", "get together", "get lost"
-   - Examples: "Do you get it? Get rid of that garbage." · "We get along, so let's get together later, no shi-." · "Get back to me, and don't get f---in' lost."
-   - Real-world relevance: Get appears in nearly every casual plan and complaint, so owning it plus the want/need/like shapes unlocks real requests fast.
-
-## [11] - `preposition/to-vs-for`, `preposition/on-surface-and-days`, `preposition/in-inside-at-point`, `preposition/verb-plus-prep` · "depend on", "wait for", "talk to" · "I've been waiting for you for an hour — f---, talk to me."
-
-
-   - Focus: give each core preposition one meaning, split "para" into to/for, and glue the right preposition to its verb.
-   - Deepens: —
-   - Uses: —
-   - Vocabulary: "listen to", "look at", "go to", "belong to", "afraid of", "good at", "interested in"
-   - Examples: "I'm interested in her, but I'm too f---in' scared to talk to her." · "I depend on this job, and I'm good at it." · "Listen to this shi- — look at that on the table."
-   - Real-world relevance: The "para" split and shaky verb+preposition pairs are the most persistent error a Brazilian makes, so they are drilled with real verbs from the very start.
-
-## [12] - `question/tag-check`, `discourse/backchannel`, `discourse/follow-up-question` · "for real", "no shi-", right · "For real? No shi- — tell me everything."
-
-   - Focus: keep a conversation alive with back-channel noises, check-tags and a follow-up that returns the turn.
-   - Deepens: `question/short-answer` — the short answer grows into a whole back-channel: an echo plus a check-tag.
-   - Uses: `question/be-inversion`
-   - Vocabulary: "you know", really, seriously, "come on", "tell me", "go ahead", "fair enough"
-   - Examples: "Come on, you're f---in' kidding me, right?" · "Yeah, right — for real though, go ahead." · "Fair enough, so what the hell happened?"
-   - Real-world relevance: Real talk is 50% listening noises and 50% questions; a student who only answers and never fills the gaps kills every conversation.
-
-## [13] - `past-simple/regular-ed`, `past-simple/irregular-set`, `past-simple/empty-mode-marker`, `past/recounting-sequence` · "last night", yesterday, "the other day" · "Last night I ran into my ex — we broke up back then, it was a f---in' mess."
-
-   - Focus: put events in the past with -ed and the core irregulars, then chain them in order.
-   - Deepens: `mode/empty-vs-filled` — the empty mode now carries a past marker instead of a present one.
-   - Uses: `word-order/skeleton`
-   - Vocabulary: "back then", "meet up", "break up", "make out", "end up", "come across", "run into"
-   - Examples: "The other day I met up with the guys and we ended up f---in' wasted." · "I came across her profile, we made out once, whatever." · "Yesterday? I worked, I crashed — that's f---in' it."
-   - Real-world relevance: Every story about a night out, a fight or a hookup is a run of past simples, so the irregulars are memorized through gossip rather than tables.
-
-## [14] - `question/did-support`, `negation/didnt`, `past-simple/was-were` · "how was", "what happened", "where were you" · "Where the f--- were you last night? What happened?"
-
-   - Focus: run past questions and negatives off did, and keep was/were as the exception.
-   - Deepens: `question/do-support` — the same helper move reused in the past, with the verb back to base.
-   - Uses: `past-simple/irregular-set`
-   - Vocabulary: "long time no see", "catch up", "fill in", "spill the beans", "come clean", "bring up", "go through"
-   - Examples: "Did you f---in' spill the beans? Don't bring it up again." · "Long time no see — catch me up, fill me in." · "It was a mess, we went through a lot of shi-, don't ask."
-   - Real-world relevance: Interrogating a friend about a night out is a did-question drill by nature, and the -ed slip ("did you went") is the loudest tell there is.
-
-## [15] - `past/used-to`, `past/would-nostalgia`, `past/used-to-vs-simple` · "back in the day", "way back", "grow up" · "Back in the day I used to get f---ed up every weekend."
-
-   - Focus: add used to and would as the shapes for habits and nostalgia that stopped.
-   - Deepens: `past-simple/empty-mode-marker` — a third past shape now sits beside the plain past: a habit that stopped.
-   - Uses: `past-simple/irregular-set`
-   - Vocabulary: "move out", "settle down", "drop out", "keep up", "fall behind", "stay out", "get by"
-   - Examples: "We would drink on the beach, way back, before anyone f---in' settled down." · "I dropped out, it was hard to keep up — I f---in' fell behind." · "I grew up there, then I moved out, and we got by."
-   - Real-world relevance: Nostalgia talk with friends and family runs on used to and would, and mixing the two up (or using would for states) marks a learner instantly.
-
-## [16] - `noun/countable-uncountable`, `noun/much-many`, `quantifier/a-lot-of`, `quantifier/some-any` · "a couple of", "a bunch of", "loads of" · "There's a shi- ton of beer, plenty of ice — we're f---in' fine."
-
-   - Focus: split count and mass nouns and give each its quantifiers, then teach a lot of as the safe default.
-   - Deepens: —
-   - Uses: —
-   - Vocabulary: "plenty of", "a bit of", enough, "tons of", "a shi- ton of", beer, cash
-   - Examples: "I've got loads of cash, and a bunch of f---in' people are coming." · "A bit of music, a couple of games, enough for tonight." · "Any f---in' beer? Some cash? We need tons of it."
-   - Real-world relevance: Ordering, shopping and splitting a bill all force the count/mass choice, so it is drilled on beers and cash, the two things an adult actually counts.
-
-## [17] - `number/counts-and-prices`, `noun/plural-forms`, `contrast/this-that-these-those` · bucks, change, "rip off" · "Fifteen fifty for that? A f---in' rip-off, not worth it."
-
-
-   - Focus: say numbers and prices correctly and stack the demonstratives so pointing actually works.
-   - Deepens: `noun/countable-uncountable` — the numbers and plurals now ride on top of the count/mass split.
-   - Uses: `quantifier/a-lot-of`
-   - Vocabulary: "for free", "on sale", "half price", "a fortune", "worth it", overpriced, cheap
-   - Examples: "These drinks are f---in' overpriced — those are for free." · "I got it on sale, half price — a fortune saved, no shi-." · "Got change? This shirt is cheap, but it's garbage."
-   - Real-world relevance: A bar tab, a market and a group chat splitting the bill all run on prices and bucks, and getting the plural wrong makes the number sound wrong.
-
-## [18] - `there/existential`, `there/negative-question`, `article/a-the-zero` · "there's", "over there", "around here" · "There's a f---in' bar on the corner, next to the one across from mine."
-
-
-   - Focus: introduce things into the room with there is/are, then negate and question it, and pick the right article.
-   - Deepens: `preposition/on-surface-and-days` — the place words now sit inside an existence sentence.
-   - Uses: `word-order/skeleton`
-   - Vocabulary: "in the middle of", "on the corner", "next to", "across from", "a few", "a lot", "no idea"
-   - Examples: "Are there any f---in' seats? There isn't — try over there." · "A few people, a lot of noise, in the middle of nowhere." · "There's no f---in' beer around here, and I've got no idea."
-   - Real-world relevance: Finding a table, a bathroom or a party is all there is/are plus a place phrase, so this is the exact language of arriving somewhere new.
-
-## [19] - `possessive/adjective`, `possessive/s-genitive`, `possessive/mine-pronoun` · "my bad", "your call", "my ex" · "My bad — that's your f---in' call, it's their place, not ours."
-
-
-   - Focus: cover the possessive adjectives, the 's/of split and the standalone possessive pronouns.
-   - Deepens: —
-   - Uses: `verb/be-identity`
-   - Vocabulary: "my people", "a friend of mine", mine, yours, "ours", "their place", "his fault"
-   - Examples: "A friend of mine hooked up with my ex — it's a whole f---in' mess." · "That's mine, this one is yours." · "My people are coming; it's his f---in' fault they're late."
-   - Real-world relevance: Claiming, blaming and inviting all need possession (my bad, your call, their place), so this is the grammar of the group chat and the shared apartment.
-
-## [20] - `adjective/position`, `adjective/order`, `intensifier/very-so-really`, `intensifier/swear-booster` · dead, mad, "f---in'" · "That was a f---in' good night, I'm dead serious."
-
-
-   - Focus: place and order adjectives, then load them with intensity, including the taboo boosters.
-   - Deepens: —
-   - Uses: `verb/be-identity`
-   - Vocabulary: hella, super, pretty, kinda, sorta, totally, such
-   - Examples: "She's mad cool, hella funny, super chill, no shi-." · "It's kinda late, sorta cold — such a f---in' long day." · "That's a pretty big deal — so worth it, I'm dead."
-   - Real-world relevance: Real opinions are almost never neutral, so a student who can't say "hella good", "dead tired" or "f---in' perfect" sounds like a textbook read aloud.
-
-## [21] - `comparison/comparative-er`, `comparison/irregular`, `comparison/as-as`, `intensifier/much-way` · "way better", "way worse", "way too" · "This bar is way better — that one sucks."
-
-
-   - Focus: build comparatives and superlatives, mark equality, then widen the gap with much/way/a bit.
-   - Deepens: `intensifier/very-so-really` — those boosters now sit before a comparative to widen the gap.
-   - Uses: `adjective/position`
-   - Vocabulary: "a lot more", "just as", "not as", "the best", "the worst", suck, "blow away"
-   - Examples: "The new job is way worse, a lot more f---in' work." · "It's just as loud, not as cheap — the worst deal." · "Their food blows mine away, way too f---in' good."
-   - Real-world relevance: Ranking bars, jobs, exes and food is what friends do for fun, so comparisons have to come out fast and street-ready, not in a grammar table.
-
-## [22] - `connector/time-order`, `connector/so-because`, `past/scene-then-event` · first, then, "after that" · "First we were at the bar, then all of a sudden it f---in' kicked off."
-
-
-   - Focus: chain events with time connectors, give causes and results, and set a scene before dropping the event.
-   - Deepens: `past-simple/irregular-set` — the past verb now chains events in order instead of naming one.
-   - Uses: `past-simple/was-were`, `past/recounting-sequence`
-   - Vocabulary: later, suddenly, "in the end", so, because, "all of a sudden", "long story short"
-   - Examples: "We were broke, so we left, because nobody f---in' paid." · "Later we ate, after that we crashed, and in the end it was fine." · "Long story short: the shi- hit the fan."
-   - Real-world relevance: Gossip, complaints and excuses all live or die on ordering and cause, so this is the first lesson where the student can actually hold the floor with a story.
-
-## [23] - `sound/linking`, `sound/elision`, `sound/weak-forms`, `sound/assimilation` · whaddaya, dunno, gimme · "Whaddaya want? Gimme a f---in' sec, lemme see."
-
-   - Focus: teach linking, elision, weak forms and assimilation so the student hears real fast speech, not dictionary English.
-   - Deepens: `sound/vowel-pairs` — now whole phrases move their sounds, not just single vowels.
-   - Uses: `sound/letter-vs-sound`
-   - Vocabulary: lemme, betcha, coulda, shoulda, woulda, "c'mon", whatcha
-   - Examples: "Dunno — coulda been worse, shoulda f---in' called." · "Betcha woulda stayed, c'mon, whatcha doing?" · "I dunno, gimme five minutes — what's the f---in' rush?"
-   - Real-world relevance: Nobody says "what do you want" — they say "whaddaya want", so a student who only learned the full forms can't follow a fast friend or a song.
-
-## [24] - `swear/core-verbs`, `swear/where-not-to-use`, `swear/masked-forms`, `slang/street-basics` · "f---", "shi-", "bullshi-" · "That party was lit — no bullshi-, it was a f---in' great night."
-
-   - Focus: teach the core swears, mask them correctly, and give the honest where-you-can-say-it advice.
-   - Deepens: `intensifier/swear-booster` — the swears are now the words themselves, with their weight and their no-go zones.
-   - Uses: —
-   - Vocabulary: "crap", "damn", lit, sketchy, flex, "low-key", "high-key"
-   - Examples: "This bar is sketchy, low-key I'd rather leave, high-key." · "Shi-, I forgot my wallet — crap." · "He's flexing again, low-key annoying."
-   - Real-world relevance: Friends swear constantly and music is soaked in it, so a student who freezes at f--- or misreads the masking in a subtitle is locked out of the very scenes this course is built on.
-
-## [25] - EXAM — can the student hold a casual night out, from sound to swearing
-
-   - Focus: a single running scene (a night out with friends) where each family is crossed by a task, not one label per question — describe the routine and the right-now in the same breath, then flip be and do questions on the fly, plan the next move with gonna and will, run a get family, place to/for/on/in/at correctly inside it, narrate what happened last week in the past, rank the bars, and finally drop one swear in the right place and one in the wrong place to prove they know the difference.
-   - Uses: `present-simple/facts-not-now`, `present-continuous/now`, `question/do-support`, `future/gonna-mode`, `get/wildcard`, `preposition/to-vs-for`, `past-simple/irregular-set`, `past-simple/was-were`, `comparison/comparative-er`, `swear/where-not-to-use`
-
-## [26] - `present-perfect/duration-for-since`, `present-perfect/ever-never`, `present-perfect/vs-past-simple`, `present-perfect/already-just-yet` · "for a while", "since day one", "so far" · "I've f---in' had it — five years in this job, since day one."
-
-   - Focus: teach have/has + participle for an action that runs from the past to now, and kill the "trabalho aqui há 5 anos" trap.
-   - Deepens: `past-simple/empty-mode-marker` — a new shape where a helper, not the verb, carries the link to now.
-   - Uses: `past-simple/irregular-set`
-   - Vocabulary: lately, ever, never, already, yet, just, "up to now"
-   - Examples: "Have you ever f---ed up that bad? Never, not yet." · "I've already eaten — I just got home, no shi-." · "So far, up to now, I've had enough of this shi-."
-   - Real-world relevance: This is the single biggest Portuguese-to-English correction there is, so it is drilled with real jobs, relationships and streaks a friend would actually ask about.
-
-## [27] - `present-perfect/result-now`, `present-perfect/been-gone`, `present-perfect/pt-divide` · "mess up", "screw up", "blow" · "I've f---ed up big time — I'm screwed, I'm cooked."
-
-   - Focus: use the perfect for a past action whose result is visible now, and separate have been from have gone.
-   - Deepens: `present-perfect/duration-for-since` — from pure duration to the result that is staring you in the face.
-   - Uses: `present-perfect/vs-past-simple`
-   - Vocabulary: "screwed", "cooked", "done for", fix, "sort out", "make it", "figure out"
-   - Examples: "She's f---in' blown it, we're done for." · "Have you figured it out yet? Sort it out." · "We've f---in' made it — it's over."
-   - Real-world relevance: The excuse, the panic and the "I'm cooked" text all hinge on a result-now perfect, so this turns apology and disaster into fluent English.
-
-## [28] - `past-continuous/scene`, `past-continuous/while-when`, `past-continuous/vs-simple`, `past/kept-doing` · "was about to", "right then", "at that point" · "I was about to leave when he blew up — he f---in' freaked out."
-
-   - Focus: set a past scene with was/were + -ing, drop an interruption with when, and mark repeated past annoyance with kept + -ing.
-   - Deepens: `past/scene-then-event` — the scene is now a full continuous tense, not just was/were.
-   - Uses: `past-simple/irregular-set`, `past-simple/was-were`
-   - Vocabulary: "keep doing", "blow up", "freak out", "lose it", "black out", "go off", "stand by"
-   - Examples: "She kept doing it, and right then I f---in' lost it." · "At that point he blacked out, the guy f---in' went off." · "I was just standing by while all that shi- happened."
-   - Real-world relevance: Every dramatic story ("I was just standing there when he went off") is scene-plus-interruption, so this is the tense of real gossip and real fights.
-
-## [29] - `present-perfect/continuous`, `present-perfect/continuous-vs-simple`, `present-perfect/continuous-pt` · "been trying", "been meaning to", "been putting off" · "I've been trying to call you all f---in' day."
-
-   - Focus: use have been + -ing for a recent ongoing activity and its visible result, and map "estou ... há" onto it.
-   - Deepens: `present-perfect/duration-for-since` — from counting time to feeling the activity still running.
-   - Uses: `present-perfect/result-now`, `present-continuous/now`
-   - Vocabulary: "all day", "all week", "these days", "for ages", "at it", grind, hustle
-   - Examples: "I've been meaning to sort it out, but I've been putting it off for f---in' ages." · "These days I've been grinding, hustling all week — I'm f---in' wrecked." · "I've been at it since morning, no shi-."
-   - Real-world relevance: The apology, the excuse and the grind update ("I've been grinding all week") are all perfect continuous, so it carries both complaint and flex.
-
-## [30] - `modal/can-could-ability`, `modal/be-able-to`, `modal/could-polite`, `modal/permission` · "be able to", "manage to", "get away with" · "Can you f---in' manage tonight? — Yeah, no problem."
-
-   - Focus: teach can/could for ability and requests, be able to for the other tenses, and permission with tone advice.
-   - Deepens: —
-   - Uses: —
-   - Vocabulary: let, allow, "go for it", "feel like", "up for", "down for", "no problem"
-   - Examples: "Could you keep the music down? I'm trying to f---in' sleep." · "I'm up for it, I'm down for it — let's f---in' go for it." · "I'll be able to make it if you let me crash at your place."
-   - Real-world relevance: Asking a favour, getting away with a rule and saying yes or no are everyday moves, and could versus can is exactly the politeness dial a stranger hears.
-
-## [31] - `modal/must-have-to`, `modal/should-advice`, `modal/dont-have-to-vs-mustnt`, `modal/had-better` · "have to", gotta, oughta · "I gotta f---in' go, I have to — no choice."
-
-   - Focus: split must from have to, give advice with should, and separate don't have to from mustn't, then warn with had better.
-   - Deepens: `modal/can-could-ability` — a second modal family: obligation and advice instead of ability.
-   - Uses: `verb/want-to-need-to`
-   - Vocabulary: "supposed to", "better off", "no choice", "my hands are tied", "have got to", gotcha, "in charge of"
-   - Examples: "You oughta tell her, you should — you'd f---in' better." · "You're supposed to be in charge of this shi- — gotcha." · "My hands are tied, I've got to; I'm better off saying nothing."
-   - Real-world relevance: Rules, excuses and "you should just text him" advice run on this set, so a student who can't tell have to from must hears the wrong level of pressure every time.
-
-## [32] - `condition/zero`, `condition/first`, `condition/unless`, `condition/when-vs-if` · "in case", unless, "as long as" · "If it rains, we're staying in — f--- it."
-
-
-   - Focus: teach the zero and first conditionals, unless as if-not, and the when-versus-if choice.
-   - Deepens: `future/gonna-mode` — a plan now lives inside an if-clause.
-   - Uses: `future/will`, `present-simple/facts-not-now`
-   - Vocabulary: "or else", "either way", "screw it", "no matter", "comes down to", "play it safe", "on the safe side"
-   - Examples: "If you don't f---in' answer, I'm leaving, or else." · "Unless you text me first, I'm not f---in' coming." · "No matter what, play it safe and bring cash, in case."
-   - Real-world relevance: Plans, warnings and "if you don't answer I'm leaving" texts are all first conditional, so it is the grammar of making plans with people who flake.
-
-## [33] - `condition/second`, `condition/third`, `condition/wish-past`, `modal/would-hypothetical` · "would've", "could've", "if only" · "If I had the money, I'd be out of this shi- tomorrow."
-
-   - Focus: teach the second and third conditionals, would for the imagined, and I wish for regret.
-   - Deepens: `condition/first` — from a real future to an imagined present and an unreal past.
-   - Uses: `past-simple/was-were`, `past-simple/irregular-set`
-   - Vocabulary: "I wish", "would rather", "what if", "in hindsight", otherwise, regret, "had I known"
-   - Examples: "I wish I'd never f---in' met him." · "I would've called, I swear — in hindsight I should've." · "I'd rather stay home, if I had the choice."
-   - Real-world relevance: Regret and hypotheticals are where friends process breakups and bad nights ("I should've stayed home"), so this is the grammar of late-night talk.
-
-## [34] - `report/backshift`, `report/say-vs-tell`, `report/time-and-place`, `report/reported-question` · say, tell, ask · "He said he was coming — he f---in' told me that, I swear."
-
-
-   - Focus: backshift reported speech, split say from tell, shift the time words, and report questions as statements.
-   - Deepens: `past-simple/regular-ed` — reporting pushes the verb one step further back.
-   - Uses: `past-simple/irregular-set`
-   - Vocabulary: wonder, mention, claim, admit, deny, "point out", "touch on"
-   - Examples: "She claimed she didn't do it, then she admitted the whole shi-." · "He asked where the f--- I was, so I told him." · "She said she was over it — bullshi-, she's still mad."
-   - Real-world relevance: Gossip is reported speech from start to finish ("she said, then he told me"), so a student who can't shift the tense turns every story into confusion.
-
-## [35] - `passive/form`, `passive/by-agent`, `passive/why-use` · "get done", "get paid", "be done" · "The shi- got handled — nothing f---in' gets done here."
-
-
-   - Focus: build be/get + past participle, add by only when the doer matters, and use the passive to background blame.
-   - Deepens: `past-simple/irregular-set` — the participle now rides with be instead of standing alone as a past verb.
-   - Uses: `past-simple/was-were`
-   - Vocabulary: "be made", "get fired", "get dumped", "get caught", "be told", "be born", "get arrested"
-   - Examples: "She got dumped, he got fired, they got caught — no shi-." · "He got f---ed over by his own brother." · "I was born here, and I was told to leave."
-   - Real-world relevance: Gossip and news both hide the doer ("he got fired", "it got sorted"), so the passive is how adults say what happened without naming who did it.
-
-## [36] - `relative/who-that`, `relative/where-when`, `relative/object-omission` · "the one who", "the thing that", "the place where" · "That's the guy who f---ed me over — the one who never pays."
-
-   - Focus: join ideas with who/that/which/where/when, and drop the object pronoun when the meaning holds.
-   - Deepens: —
-   - Uses: `word-order/skeleton`
-   - Vocabulary: "somebody who", "something that", "the reason why", "the kind of", whatever, whoever, "such as"
-   - Examples: "The thing that bugs me is the f---in' price, that's the reason why I left." · "The guy who runs it is a real asshole." · "Whatever you want, whoever shows up — I don't give a shi-."
-   - Real-world relevance: Describing a person, a bar or a grudge needs relative clauses, so this is what turns two flat sentences into one adult one.
-
-## [37] - `text/abbreviations`, `text/tone-in-text`, `text/dm-conventions`, `text/masked-swear` · lol, brb, tbh · "ngl that's rough, lol, smh."
-
-
-   - Focus: teach the core abbreviations, how tone flips in text, DM conventions, and masked swearing in messages.
-   - Deepens: `swear/masked-forms` — the masking now moves off the page and into texts and captions.
-   - Uses: `discourse/backchannel`
-   - Vocabulary: idk, ngl, omw, smh, wtf, wyd, lmao
-   - Examples: "omw — brb, tbh idk yet." · "wyd? wtf happened lmao." · "this shi- again? smh, ngl I'm done."
-   - Real-world relevance: Half a friendship now lives in DMs and captions, so a student who can't read ngl or omw inside a joke is reading the words but missing the message.
-
-## [38] - `slang/internet-set`, `slang/use-advice`, `music/lyric-reduction`, `music/figurative` · slap, vibe, "no cap" · "This track f---in' slaps — no cap, it's fire."
-
-
-   - Focus: teach the current internet slang set, the use-it advice, and how lyrics lean on reductions and figurative language.
-   - Deepens: `slang/street-basics` — from street basics to the internet-and-music layer that turns over every year.
-   - Uses: `sound/elision`
-   - Vocabulary: bet, mid, sus, bussin, fire, "rent free", "hit different"
-   - Examples: "That take is mid as f---, kinda sus." · "It lives in my head rent free, it hits different." · "Bet — the vibe is immaculate, no shi-."
-   - Real-world relevance: The student's stated goal is understanding music and internet culture, so this is the lesson where the slang they already hear stops being noise.
-
-## [39] - `aave/habitual-be`, `aave/aspect-markers`, `aave/negative-concord`, `aave/context-and-respect` · "ain't", finna, tryna · "He be working late; she be f---in' trippin'."
-
-   - Focus: teach habitual be, the done/been aspect markers and negative concord as accurate grammar, plus who speaks it and how a learner borrows it with respect.
-   - Deepens: —
-   - Uses: `present-simple/third-person-s`
-   - Vocabulary: "y'all", bout, steady, "trippin'", salty, "big time", "on point"
-   - Examples: "I done told you, I been knew — y'all ain't f---in' listening." · "I don't know nothing about it, big time." · "That outfit is on point — finna copy it."
-   - Real-world relevance: Music and online speech are full of AAVE, so it is taught as language people actually speak and are owed credit for, never as a joke or as broken English.
-
-## [40] - `sarcasm/markers`, `hyperbole/exaggeration`, `humor/roast`, `humor/self-deprecation` · "shut up", "wait what", "I'm dead" · "Oh great, another f---in' meeting — sure, yeah right."
-
-   - Focus: teach how tone flips meaning, how exaggeration carries a joke, and how to roast a friend and take one back.
-   - Deepens: `intensifier/swear-booster` — exaggeration now runs a whole joke, not just one adjective.
-   - Uses: `discourse/backchannel`
-   - Vocabulary: "yeah right", sure, "make me", "as if", literally, obviously, "not even"
-   - Examples: "Shut the f--- up, I'm dead, literally." · "You roasted me? As if — make me." · "I'm not even mad — wait what."
-   - Real-world relevance: Friends and coworkers live on dry jokes and exaggeration, so a student who only reads sentences literally is constantly confused or offended by accident.
-
-## [41] - `imperative/command`, `imperative/negative`, `politeness/could-would-mind`, `politeness/softeners` · "hold up", "knock it off", "give me a sec" · "Hold up — knock that shi- off, calm down."
-
-   - Focus: command with a bare verb, forbid with don't, then soften it all with could/would you and the little softeners.
-   - Deepens: `mode/empty-vs-filled` — the empty subject is now deliberate: a command aimed at you.
-   - Uses: `modal/could-polite`
-   - Vocabulary: "would you mind", "could you", "step back", "back off", "leave it", "drop it", "calm down"
-   - Examples: "Step the f--- back, back off, leave it, drop it." · "Would you mind giving me a sec? Could you?" · "Don't do that — just wait a f---in' minute."
-   - Real-world relevance: Every crowded bar, shared kitchen and tense group chat runs on orders and softened requests, so the ability to say "back off" or "could you give me a sec" without a fight is daily survival.
-
-## [42] - `sex/plain-terms`, `sex/slang-terms`, `sex/flirting-and-consent`, `sex/use-advice` · "get with", "hit on", "ask out" · "He f---in' hit on her, asked her out, made his move."
-
-   - Focus: teach the plain and the slang terms for bodies and sex, how adults flirt and ask, and exactly where this language belongs.
-   - Deepens: `swear/where-not-to-use` — the same use-it / don't-use-it line, now drawn around the bedroom words.
-   - Uses: `swear/core-verbs`
-   - Vocabulary: "turn on", "one-night stand", "friends with benefits", "check out", "make a move", "break it off", "kiss and tell"
-   - Examples: "They're friends with benefits — a one-night stand, whatever." · "She turns me on; I'd get with her, but no kiss and tell." · "Check her out if you want, but if she says no, back off and respect it."
-   - Real-world relevance: Dating, hookups and consent are ordinary adult life, and a student who can't say any of it in English is stuck reading between the lines of every chat.
-
-## [43] - `taboo/worst-words`, `taboo/slurs`, `taboo/censor-policy`, `taboo/relevance-advice` · "c---", "cross the line", "out of line" · "Don't ever call her that — c--- is the hardest word in English, and you don't get to use it."
-
-   - Focus: explain the least acceptable slurs: n----- (and how it is reclaimed as n---a), fa----(and its common use to mean "really shitty person" independent from sexuality), c--- (and how it is unacceptable in the US but normal in daily use in the UK). Give the hard relevance advice about reputation.
-   - Deepens: `swear/masked-forms` — the masking rules now stretch to the worst words, with slurs explained and never spoken here.
-   - Uses: `swear/where-not-to-use`
-   - Vocabulary: "off limits", "watch your mouth", "no-go", taboo, offensive, insult, respect
-   - Examples: "He called me a piece of shi- — that was f---in' out of line." · "That joke crossed the f---in' line — off limits." · "Watch your mouth in that room — it's a total no-go."
-   - Real-world relevance: Subtitles, lyrics and strangers' mouths are full of the worst words, so the student needs to know their weight and their walls — and why a reputation is the price of getting it wrong.
-
-## [44] - `decorum/peer-to-peer`, `decorum/soft-disagreement`, `work/email-phrases`, `work/meeting-phrases`, `discourse/opinion-frames` · "circle back", "touch base", "take it offline" · "Per my last email, just following up — I kept it polite."
-
-   - Focus: teach the wording you switch to around strangers, the general public and at work, soft disagreement, and the fixed email and meeting phrases.
-   - Deepens: `politeness/could-would-mind` — the softened request now scales up to email and the general public.
-   - Uses: `swear/where-not-to-use`
-   - Vocabulary: bandwidth, "reach out", "follow up", "per my last email", "loop in", heads-up, recap
-   - Examples: "'Per my last email' is just polite for 'you f---ed up again'." · "I hear you, but I see it differently — let's take it offline." · "Heads-up: the boss is in a shi- mood, so no bullshi- in that meeting."
-   - Real-world relevance: The same person who says f--- with friends has to write to a boss and talk to a cop, and this is the ceiling where the street voice has to stop.
-
-## [45] - EXAM — can the student carry a whole adult day, from the meeting to the bar to the argument
-
-   - Focus: one continuous day (a work morning, an evening out, a late-night talk) where each family is crossed by a task rather than one label per question — report what the boss said with the tense shifted, run the obligation family at the meeting, tell a scene-plus-interruption story from last night, handle a second-conditional "what if" about the future, describe a person with a relative clause, decode a habitual-be line in a lyric, catch a sarcastic compliment, name a result-now perfect, and finally use the sexual/taboo slang correctly in the right room and the wrong room to prove the ceiling is understood.
-   - Uses: `present-perfect/duration-for-since`, `present-perfect/continuous`, `past-continuous/while-when`, `modal/must-have-to`, `condition/second`, `report/backshift`, `relative/who-that`, `aave/habitual-be`, `sarcasm/markers`, `sex/slang-terms`
-
-## [46] - `aave/remote-been`, `aave/finna-tryna`, `aave/culture-attribution` · "we been", "she be", "finna go" · "We been knew, deadass — y'all be late every f---in' time."
-
-   - Focus: deepen AAVE with stressed BEEN and finna/tryna, then draw the appreciation-versus-appropriation line plainly.
-   - Deepens: `aave/aspect-markers` — from done/been as plain markers to stressed BEEN carrying remote time.
-   - Uses: `aave/habitual-be`
-   - Vocabulary: "tryna see", "on me", deadass, period, "say less", word, facts
-   - Examples: "I'm finna go, tryna see what's up; this shi-'s dead." · "Say less, that's on me." · "Word, facts — she be on it."
-   - Real-world relevance: This is the language of the music and creators the student follows, and the lesson keeps it accurate, credited, and honestly framed.
-
-## [47] - `argument/hard-disagreement`, `argument/escalation`, `argument/boundaries` · "the f---", "full of it", "cut the crap" · "You're full of it — cut the crap, pipe down."
-
-   - Focus: escalate and de-escalate a real fight: hard disagreement, the swears inside it, the cooling lines, and the boundary.
-   - Deepens: `swear/where-not-to-use` — the swears now show up mid-fight, with their full cost named.
-   - Uses: `swear/core-verbs`, `imperative/command`
-   - Vocabulary: "pipe down", "calm the f--- down", "chill the f--- out", "walk away", "de-escalate", "drop the attitude", "watch it"
-   - Examples: "Calm the f--- down, chill the f--- out." · "The f---? Watch it, drop the attitude." · "De-escalate, walk away — it's not worth it."
-   - Real-world relevance: Fights in a relationship or a bar are where a learner most needs both the heat and the brake, so this is the language of not losing a friend or a night.
-
-## [48] - `slang/borrowing`, `slang/dated-slang`, `slang/regional` · "old school", "so last year", cringe · "That fit is so last year — kinda cringe, basic."
-
-   - Focus: teach who can borrow slang, how to spot dated slang, and the regional splits, so a word lands instead of exposing the speaker.
-   - Deepens: `slang/use-advice` — from who can say a word to when a word is already dead or from the wrong country.
-   - Uses: `slang/internet-set`
-   - Vocabulary: basic, extra, sick, dope, legit, bogus, hype
-   - Examples: "Old school dope is still sick, legit — f--- what they say." · "Bogus f---in' excuse, all hype, extra drama." · "That's a cringe take — not gonna lie."
-   - Real-world relevance: Slang is the fastest way to sound either native or ridiculous, so the student needs the borrowing rules before they drop a dead word in a live conversation.
-
-## [49] - `humor/callback`, `story/tension`, `discourse/tone-shift` · punchline, "inside joke", "got you" · "Storytime: plot twist at the end, and the punchline? He f---in' paid."
-
-   - Focus: build a longer joke with setup and tension, reward the listener with a callback, and switch from joking to serious and back cleanly.
-   - Deepens: `humor/roast` — from a quick roast to a whole story built to land a punchline.
-   - Uses: `connector/time-order`
-   - Vocabulary: "you had to be there", "just kidding", "just messing", storytime, "plot twist", "no but seriously", "on a serious note"
-   - Examples: "It's an inside joke — you had to be there, no shi-." · "Just messing — no but seriously, on a serious note." · "That callback f---in' got you, just kidding."
-   - Real-world relevance: The friend who can hold a group with a story and then read the room is the one people invite out, so this is the social payoff of the whole course.
-
-## [50] - `discourse/self-expression`, `discourse/idiom-bank`, `discourse/tone-word-position`, `discourse/capstone-integration` · "speak your mind", "own it", "keep it real" · "I'm gonna speak my f---in' mind — keep it real, no filter."
-
-   - Focus: pull the whole toolkit into the student's own voice: opinions, idioms under pressure, and choosing the right level on the spot with no one telling them which.
-   - Deepens: `discourse/tone-shift` — from switching tone on purpose to owning the whole voice at once.
-   - Uses: `argument/boundaries`, `slang/borrowing`
-   - Vocabulary: "tell it like it is", "mean it", "straight up", "no filter", "heart to heart", "real talk", "to be honest"
-   - Examples: "Straight up, no filter: real talk, that shi- was weak." · "Heart to heart, to be honest — I mean it." · "Own it and say it like you f---in' mean it."
-   - Real-world relevance: By the end the student is the one texting, arguing, flirting, joking and apologizing in their own voice, in whatever room they walk into, with no teacher in the room to pick the level.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+   - Vocabulary: —
+   - Examples: —
+   - Also carries: reductions, chat abbreviations, masking and register choices across the block
+   - Real-world relevance: A whole day in English, including the two hours nobody puts in a textbook.
