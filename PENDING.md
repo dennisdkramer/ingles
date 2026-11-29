@@ -20,3 +20,6 @@ A batch and its steps must be removed from this file when all of the batch steps
 - [S3] lesson 4: re-cut from source 20:39-20:46 (And I am bored / Master Toph, there is a bird on your head / It looks like it has a message, 6.9 s, 2.77 words a second, zero unfamiliar nouns). Replaces `theres-our-ballast`, which measured 3.43 words a second with four nouns outside the course.
 - [S4] `qa/coverage.mjs`: split on commas outside quotes, then re-run all three tracks against `git show ba5685ec^:<track>/roadmap.md` and record every remainder that is a hole rather than a stated cut.
 - [S5] kids lesson 13 owns verb/preposition only beside in/on/at; decide whether it gets its own lesson when the kids track is regenerated.
+
+## [B8] - the citations the file sweep left behind - engine4.js
+- [S1] `engine4.js` has 79 comments citing `qa/NOTES.md` item numbers (`item [40]`, `31: the miss sound 50% quieter`, `item [37]` …) and the file is deleted. Each comment still states its rule, so nothing is lost by leaving them, but the citations now point at nothing. Strip the parentheticals — they come in three shapes, so it is a careful pass, not one regex.

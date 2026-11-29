@@ -7,16 +7,16 @@ A `<TRACK>/roadmap.md` for one track: what is taught at which lesson, and which 
 # Process
 
 ## INPUT AND OBJECTIVE
-- Inputs: `PEDAGOGY.md` + `<TRACK>-REGISTER.md`. Withheld: all other files.
+- Inputs: `PEDAGOGY.md` + this track's own entry in `prompts/02_track_voices.md`. Withheld: all other files.
 - Helper/verification files exist in `ROADMAP GENERATION` folder
 - `ROADMAP GENERATION/Test-Roadmap.ps1` is the mechanical half of this file's own check list: run it after the labels exist, then every ~5 lessons, then at the end with `-Report`. It exits 1 on any failure, so it is a test, not a suggestion.
 - Working state (spine, labels, item ledger) lives in `ROADMAP GENERATION/work/` — see WORKING FILES below. Do not hold it in memory and do not park it in the roadmap file.
 - One entry per lesson, 1–50. 25 and 45 are EXAMS and their entries here should be summary explanations of how best to test the student's skills with the most important learned concepts up to that point — that explanation is the exam's `Focus:` line, since an exam has no other fields to carry it. An exam's `uses:` names the 10 primary labels it diagnoses, never the whole block.
 
 ## Register — the tone of the whole course, and a source of content
-`<TRACK>-REGISTER.md` is an input with the same weight as `PEDAGOGY.md`. Both are binding.
+This track's entry in `prompts/02_track_voices.md` — its `[KIDS]`, `[BUSINESS]` or `[ADULT]` section — is an input with the same weight as `PEDAGOGY.md`. Both are binding.
 
-- **It sets the tone.** The register the file names as primary — register a) where the file lists them that way, unless its `Persona & goals` line points elsewhere — is the default voice of the whole course: contexts, carriers, jokes, stakes, vocabulary. If the file leaves it genuinely open, the persona's stated priority decides, and the choice is written into the `Tone:` line. A roadmap that teaches the right grammar in a neutral textbook voice has failed this section even with zero checker failures — the checker cannot see tone, so nothing will catch it for you.
+- **It sets the tone.** The register the entry names as primary — its **Target English Register** line, unless its `Explainer Voice` line points elsewhere — is the default voice of the whole course: contexts, carriers, jokes, stakes, vocabulary. If the file leaves it genuinely open, the persona's stated priority decides, and the choice is written into the `Tone:` line. A roadmap that teaches the right grammar in a neutral textbook voice has failed this section even with zero checker failures — the checker cannot see tone, so nothing will catch it for you.
 - **It sets the content.** Everything the file names is something to be *taught*: the slang, the text-speak, the jargon, the swearing, the taboo words, the formulaic politeness — whichever of those that file actually asks for. They are not decoration on a grammar syllabus and they are not optional. A course that never teaches the register's own required language is a critical failure of the deliverable, whatever else it gets right.
 - **A named variety or dialect is content too.** If the file names AAVE, regional speech or another variety, it is taught accurately and attributed — as language people speak, never as a joke, never as "bad English", never silently dropped because it looks harder to grade. If the file sets a censoring policy (how far to mask a swear, whether a slur is explained rather than used), that policy is followed exactly.
 - **The flavour comes from the file, never from this generator.** One register file may name youth slang and text-speak, another swearing and taboo language, another business-casual phrasing with slang as a sidenote. This file prescribes no flavour of its own: it prescribes that whatever that file names is copied faithfully — its rowdiness, its politeness ceiling, its brevity, its humour.
@@ -88,7 +88,7 @@ Rules:
 - No forward reference in `deepens:`/`uses:`; no lesson names its own labels or items there; no item repeated from another lesson without its name appearing in that lesson's `deepens:` line.
 - Every teaching lesson ≥10 items: no bare particle, no split chunk, no slot-as-item. Exams 25/45 carry neither `teaches:` nor new items, and their `uses:` is exactly 10 primary labels.
 - Every count quoted in `## Decisions` came out of `Test-Roadmap.ps1 -Counts`, not out of memory.
-- **Register audit, done by hand:** reread `Examples:` and `Real-world relevance:` in ten lessons spread across the blocks. If fewer than half of them could have been written by the student `<TRACK>-REGISTER.md` describes, in that file's own settings and at that file's politeness ceiling, the tone failed the register file. Rewrite the carriers; the labels were never the problem.
+- **Register audit, done by hand:** reread `Examples:` and `Real-world relevance:` in ten lessons spread across the blocks. If fewer than half of them could have been written by the student that voice entry describes, in that entry's own settings and at its politeness ceiling, the tone failed the register. Rewrite the carriers; the labels were never the problem.
 - **The register's required language is in the course:** it appears in `vocabulary:` and/or as labels, finished before the last exam, in more than one lesson and more than one block. None of it anywhere is a critical failure, not a small gap.
 - **Nothing in the output names a register:** no `register` label, no `register/*` area, no per-lesson register field, and no `## Decisions` line that assigns a register to a lesson. The tone lives in the words or it does not exist.
 - No entry names a page, a class, a width or a section order.
@@ -106,7 +106,7 @@ Rules:
                   the primary register's favour whenever the topic allows
    · Examples: carriers for the content — suggestions, not a required list, written in the student's
                voice and not the teacher's
-   · Real-world relevance: where the student `<TRACK>-REGISTER.md` describes actually meets this — in
+   · Real-world relevance: where the student that voice entry describes actually meets this — in
                that file's own settings — rather than a linguist's reason for teaching it
 
 ## Decisions
@@ -120,7 +120,7 @@ Rules:
    One line per ruling a later reader could otherwise re-open: item budget, label budget, exam-uses
    budget, repeated-vocabulary policy, tail policy. Any number quoted here comes from `-Counts` output.
 
-   A ruling settles an ambiguity inside this generator. It may never overturn `<TRACK>-REGISTER.md`:
+   A ruling settles an ambiguity inside this generator. It may never overturn that voice entry:
    "the slang dates fast, so it goes in the tail", "register is context colour", "we kept the
    vocabulary neutral so it ages well", "an exam will never ask for it" are not rulings. Each of them
    is the failure the Register section exists to prevent, and writing one down does not make it a

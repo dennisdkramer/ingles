@@ -1,5 +1,5 @@
 /**
- * player.js — the musicPlayer primitive (CONTENT_EXAMPLES.md [PRIMITIVES]).
+ * player.js — the musicPlayer primitive.
  *
  * WHAT IT IS FOR. A lesson that teaches from a song needs the track, a way to sit on one line of
  * it, and the words in front of the student. The markup ships `<audio controls>`, so with no

@@ -19,7 +19,7 @@ loadDotEnv();
 const MODEL = 'deepseek-chat';
 const openai = new OpenAI({ baseURL: 'https://api.deepseek.com', apiKey: process.env.DEEPSEEK_API_KEY });
 
-// ---- canonical ground truth (HANDOFF §9) ----
+// ---- canonical ground truth ----
 const CANON = [
   ['nothing', 'nə-th[i]n[g]'],
   ['everything', 'ev-ry-th[i]n[g]'],

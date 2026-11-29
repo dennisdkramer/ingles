@@ -2782,8 +2782,8 @@ function say(text, lang) {
     function show(item) {
       clear();
       cur = item;
-      /* the lesson decides how many targets there are — one per option, 2 to 6 (CONTENT_EXAMPLES.md
-         §`skeetRange`) — and a seventh is dropped rather than piled onto the rack */
+      /* the lesson decides how many targets there are — one per option, 2 to 6 — and a seventh
+         is dropped rather than piled onto the rack */
       var opts = item.opts.slice(0, 6);
       var n = Math.max(1, opts.length);
       var flight = throwTime();
