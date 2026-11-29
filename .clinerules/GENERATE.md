@@ -46,6 +46,7 @@ When populating `_shell.html` placeholders, use these exact values per track:
 
 ### 3. Author Lesson Content Directly into Shell HTML
 - Locate the main `<h1>` tag in `<track>/lessons/lesson_<NN>.html` (after replacing `{{LESSON_TITLE}}`) and insert all authored lesson content immediately below the closing `</h1>` tag.
+- **One editor call per section, never one per block.** A lesson is written section by section — each call writes a whole `<section>` with its blocks, activities and headings in it — because every extra call is another model round-trip and a lesson written block by block costs thirty of them. Never delete a draft and start again: repair it in place.
 - **Split by high-level concept, not by what you can name.** One section is the default: Split only where the split earns its place in clarity. Meaning, formation and contraction are aspects of one ability, not three sections: teach *to be* as one thing he can use, and let am/is/are and I'm/he's sit inside it - Section divisions are conceptual, block divisions are organizational. **A headline you write is not by itself a new section**: those headlines may be used as they stand, rewritten, or omitted, depending on how the content is grouped and organised.
 - Strictly follow every teaching rule in `prompts/01_pedagogical_core.md`.
 - **Keep Deep L1 Traps in Portuguese:** a contrast or a trap the student has in Portuguese stays in natural Portuguese.
@@ -64,7 +65,8 @@ When populating `_shell.html` placeholders, use these exact values per track:
 - Explicitly connect new material to what earlier lessons taught, where relevant: the headings `qa/entry.mjs` printed name what each lesson was about, and `unlocked_lemmas` is the vocabulary the course already owns.
 
 ### 4. Record the Vocabulary
-- Before the audit, write the English words this lesson actually teaches into `<track>/track_ledger.json`: record them under `lessons` keyed by the lesson number you are writing (`"51": ["harbor", "pier"]`), and increment `current_lesson` by `1` so the next request picks up the following lesson.
+- Before the audit, write the English words this lesson actually teaches into `<track>/track_ledger.json`. One command does it — put this lesson's words in the list and run it as it stands:
+  `python -c "import io,json;p='<track>/track_ledger.json';d=json.load(io.open(p,encoding='utf-8'));w=[<the words>];d['lessons'][str(<NN>)]=w;d['unlocked_lemmas']=sorted(set(d['unlocked_lemmas'])|set(w));d['current_lesson']=<NN>+1;io.open(p,'w',encoding='utf-8').write(json.dumps(d,indent=2)+'\n')"`
 - The ledger holds `track`, `current_lesson`, `unlocked_lemmas` and `lessons`, and nothing else.
 
 ### 4b. Present the Vocabulary

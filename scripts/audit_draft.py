@@ -119,11 +119,13 @@ def audit_html_lesson(html_path: str, ledger_path: str, override_lesson_num: int
     blocks = soup.find_all(PROSE_TAGS)
     headings = soup.find_all(["h2", "h3"])
     en_headings = [el for el in headings if is_english_clause(english_only(el))]
+    pt_headings = [el for el in headings if el not in en_headings]
 
     total_prose_words = 0
     pt_word_count = 0
     en_word_count = 0
     tacked_on_blocks = 0
+    heaviest = []         # the paragraphs carrying the most Portuguese, worst first
 
     for el in blocks:
         total, portuguese = block_counts(el)
@@ -133,6 +135,9 @@ def audit_html_lesson(html_path: str, ledger_path: str, override_lesson_num: int
         en_word_count += english
         if el.name == "p" and lesson_num <= 22 and total >= 25 and english / total > 0.85:
             tacked_on_blocks += 1
+        if el.name == "p" and portuguese >= 6:
+            heaviest.append((portuguese, getattr(el, "sourceline", 0), el.get_text(" ", strip=True)[:80]))
+    heaviest.sort(reverse=True)
 
     full_prose = " ".join(el.get_text(" ", strip=True) for el in blocks).lower()
     en_ratio = (en_word_count / total_prose_words) if total_prose_words > 0 else 0.0
@@ -143,6 +148,7 @@ def audit_html_lesson(html_path: str, ledger_path: str, override_lesson_num: int
     # inferred from a class name or a handler.
     asked = 0
     answered = 0
+    missing = []          # what is unanswered, by line, so the fix needs no search
     for el in soup.select("input"):
         if (el.get("type") or "text").lower() in ("radio", "checkbox", "hidden", "submit", "button"):
             continue  # an option is not a question: its group carries the answer
@@ -154,10 +160,16 @@ def audit_html_lesson(html_path: str, ledger_path: str, override_lesson_num: int
                 if (parent.get("data-answer") or "").strip():
                     answered += 1
                     break
-    for line in re.findall(r"^\s*Q\d*\s*:[^\n]*$", raw_html, re.MULTILINE):
+            else:
+                label = el.get("name") or el.get("id") or el.get("class") or el.get("placeholder") or "input"
+                missing.append(f"line {el.sourceline}: <input> {label}")
+    for m in re.finditer(r"^\s*Q\d*\s*:[^\n]*$", raw_html, re.MULTILINE):
+        line = m.group(0)
         asked += 1
         if "|" in line and line.split("|", 1)[1].strip():
             answered += 1
+        else:
+            missing.append(f"line {raw_html.count(chr(10), 0, m.start()) + 1}: {line.strip()[:90]}")
 
     print(f"=== AUDIT REPORT: Lesson {lesson_num} ({ledger['track']}) ===")
     print(f"Questions with an answer: {answered} / {asked}")
@@ -184,6 +196,10 @@ def audit_html_lesson(html_path: str, ledger_path: str, override_lesson_num: int
             f"FAIL: At Lesson {lesson_num}, at least half of <h2>/<h3> headings must be in English "
             f"(currently {len(en_headings)}/{len(headings)}). Write complete, natural English headings using unlocked_lemmas + cognates."
         )
+        for h in pt_headings[:8]:
+            print(f"  line {getattr(h, 'sourceline', 0)}: <{h.name}> {h.get_text(' ', strip=True)[:80]}")
+        if len(pt_headings) > 8:
+            print(f"  … and {len(pt_headings) - 8} more")
         failed = True
 
     if tacked_on_blocks > 0:
@@ -193,10 +209,14 @@ def audit_html_lesson(html_path: str, ledger_path: str, override_lesson_num: int
         )
 
     if lesson_num > 1 and en_ratio < min_ratio:
+        short = max(0, int(min_ratio * pt_word_count / (1 - min_ratio)) - en_word_count + 1)
         print(
             f"FAIL: English prose ratio ({en_ratio:.1%}) is below the {min_ratio:.0%} minimum for Lesson {lesson_num}. "
+            f"{short} more English word(s) are needed, or that many Portuguese ones less. "
             "Replace existing Portuguese rule sentences IN PLACE with sensible, complete English sentences."
         )
+        for words, line, text in heaviest[:5]:
+            print(f"  line {line}: {words} Portuguese word(s) — {text}")
         failed = True
 
     if asked > answered:
@@ -204,6 +224,10 @@ def audit_html_lesson(html_path: str, ledger_path: str, override_lesson_num: int
             f"FAIL: {asked - answered} of {asked} question(s) carry no answer. A gap input needs its "
             "`data-answer`; an activity item needs `| answer` after the stem."
         )
+        for m in missing[:10]:
+            print(f"  {m}")
+        if len(missing) > 10:
+            print(f"  … and {len(missing) - 10} more")
         failed = True
 
     if failed:

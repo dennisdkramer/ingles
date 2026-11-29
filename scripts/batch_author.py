@@ -14,7 +14,10 @@ Usage
   python scripts/batch_author.py <track> <count>            both passes per lesson, then align
   python scripts/batch_author.py <track> <count> --pass1    drafts only (stops before pass 2)
   python scripts/batch_author.py <track> <count> --pass2    builds the drafts that exist
-  python scripts/batch_author.py <track> <count> --no-align skip the alignment step of the batch
+  python scripts/batch_author.py <track> <count> --no-align both passes, align by hand later
+
+Alignment is pass 2's closing step, never a pass of its own: a --pass1 run leaves drafts that were
+never built, so there is no layout to measure and align is skipped without being asked.
 
 Every pass writes its own log under logs/, so a failure names the pass that failed.
 """
@@ -174,11 +177,15 @@ if __name__ == "__main__":
         print(__doc__)
         sys.exit(1)
     only1, only2 = "--pass1" in flags, "--pass2" in flags
+    do_pass2 = only2 or not only1
     run_batch(
         args[0],
         int(args[1]),
         do_pass1=only1 or not only2,
-        do_pass2=only2 or not only1,
-        do_align="--no-align" not in flags,
+        do_pass2=do_pass2,
+        # align is pass 2's closing step: a --pass1 run has nothing to align, because a draft that
+        # was never built has no layout to measure. --no-align stays useful for a full run whose
+        # alignment is done by hand.
+        do_align=do_pass2 and "--no-align" not in flags,
     )
 
