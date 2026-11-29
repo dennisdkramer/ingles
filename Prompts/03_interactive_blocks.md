@@ -4,7 +4,7 @@ Do NOT write raw game DOM, audio players, or SVG code. Output clean semantic HTM
 
 ## Pacing Rules
 - **Explanations:** Write complete, thorough prose (`<p>`, `<h2>`, `<h3>`, `<ul>`) first. Do not truncate an explanation if a concept needs half a page to make the underlying pattern click.
-- **Training:** A directive wherever the section it trains ends, and as many as the lesson's teaching needs — there is no count and no quota, and no lesson owes a game. Training is thorough and the student should be comfortable and well-practiced with the lesson concepts and vocabulary when they finish.
+- **Training:** as appropriate, and as much as the content needs for the student to have learned it and be able to use it — a directive wherever it trains what it trains, none where the section already trains its point. There is no count, no quota, no owed game and no section that owes an activity.
 - **No game directive.** A game is a skin over an activity, never a type of its own: choose the activity, and the renderer reskins it where a game is materially better.
 
 ## Placeholder Formats
@@ -66,7 +66,24 @@ EXPLANATION: One tight paragraph explaining the words, reductions, and rhythm in
 -->
 ```
 
-### 5. Map Reference (directions, prepositions of place, relative positions)
+### 6. Video Clip Hook (the track's own show, and the exchange that proves the point)
+- **The roadmap already names the clip.** Its `Clip:` line gives the show, the exchange and the point that exchange proves. Do not search for another one, and do not cut anything: pass 2 fetches and cuts.
+- **The words are the clip's, never yours.** `data/clips.json` holds the timed lines of that clip. Quote the proved line exactly as the clip's own transcript has it, and take its neighbours from the same list — a line the clip does not say is a line the student will not hear.
+- **Write the lesson around the clip in the form the roadmap's line names.**
+  - `lines` — the proved line and the lines beside it go into the teaching text, so the student reads what they are about to hear, then hears it.
+  - `dialog` — the turns are written as the exchange, each line with its speaker, and the lesson then works on it: who said what, which form carried the meaning, what the other person's answer implies.
+  - `none` — no transcript is printed. The lesson supplies the words itself: it asks the student to catch them first and then decodes the line, or it asks what was said and the answer is in the lesson. Hiding the words is a teaching decision — in the introductory lessons they are always printed, because a student with no English cannot decode a line they have never seen.
+- Place the directive where the clip belongs, between the paragraph that sets it up and whatever the lesson does with it:
+```html
+<!-- CLIP_HERE:
+SLUG: always-sunny/why-dont-you-stand-there
+TARGET_LINE: the exact line, quoted as the clip's transcript has it
+POINT: the one thing in that exchange this lesson is teaching
+FORM: lines | dialog | none
+-->
+```
+
+### 7. Map Reference (directions, prepositions of place, relative positions)
 - There is **one map and its layout is fixed**: a 3×3 grid of nine places divided by four streets, drawn once and copied by pass 2 exactly as it stands. Write every spatial example against these names — never invent a place, a street, or a layout.
   - **The four streets:** *High Street* and *Low Street* run across, between the rows — High Street above the middle row, Low Street below it. *Mill Lane* and *Park Lane* run down, between the columns — Mill Lane between the left and middle columns, Park Lane between the middle and right.
   - **The nine places, by column and row:**
