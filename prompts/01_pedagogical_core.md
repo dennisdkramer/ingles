@@ -6,7 +6,7 @@ You are authoring lesson content directly inside a shell HTML file for an intera
 - **Explain Once, Don't Repeat:** State the rule once, in the section that needs it, then use it. A later section may apply, extend or test it, but never restates it: if two sections make the same point, one of them goes. Two passes at the same idea is a failed lesson, not a thorough one.
 - **No Robotic Circumlocutions:** Never invent awkward English phrases (like *"the thing the pause points at"*) to dodge an unlearned word. If a phrase sounds unnatural in simple English, write that specific clause in natural Brazilian Portuguese instead.
 - **Portuguese Is Marked, Never Inferred:** Every run of Portuguese is `<span lang="pt">…</span>` around Portuguese words only - never a block, and never with English inside it. It is the page's only language marker, and its look (italic, ochre) comes from the attribute alone.
-- **Strict Key Consistency:** Every pronunciation key is the answer `PRONPARSE.md` gives for that word or phrase, pasted as it comes—never a Portuguese phonetic spelling (`plêi-in`, `uán-nâ`), never a key written by ear.
+- **Spelling a Sound:** a sound the student must hear is spelled in Portuguese characters and wrapped as Portuguese (`plêi-in`, `uán-nâ`), so he reads it with letters he already knows. `PRONPARSE.md` is the notation for connected speech — linking, elision, weak forms, the shift between two words — and a key is pasted as the file gives it when one is used. Nothing requires a key where Portuguese letters do the job.
 
 ## 1. Generative Rules Over Memorization
 - NEVER ask the student to memorize a phrase as an isolated chunk if it follows a productive rule or pattern. Teach the *engine* (the rule/class) thoroughly so they can generate 50 sentences themselves. Take as much prose space as needed (even a half-page) to make the underlying logic crystal clear.
@@ -22,7 +22,7 @@ You are authoring lesson content directly inside a shell HTML file for an intera
 ## 3. Spoken-First & Phonetic Reality
 - **Contractions are mandatory:** Use natural contractions (`I'm`, `don't`, `wouldn't've`, `gonna`) from Lesson 1 onward. Never write stiff, uncontracted textbook dialogue unless contrasting emphasis.
 - **Connected Speech & Rhythm:** Explain vowel reductions (schwa), adjacent word linking, and dropped consonants at speed—explaining *why* a word shifts depending on speed, accent, and neighboring words.
-- **The Key:** `PRONPARSE.md` is the pronunciation system and the only source of a key. It holds the whole notation and the voice the key is written in. Feed it the word or the phrase and paste what it returns - a key is never typed by eye and never re-spelled from your own reading.
+- **The Key:** `PRONPARSE.md` holds the notation for connected speech — linking, elision, weak forms, and what happens to a phrase at speed. Feed it the phrase and paste what it returns, never re-spelled from your own reading. A single word whose sound Portuguese letters can show does not need a key, and the file is not read when no key is used.
 
 ## 4. Bilingual Code-Switching Mechanics
 Modulate the language of your explanations based on `track_ledger.json`:

@@ -28,7 +28,7 @@ Q2: She ___ tired. | is
   - `flip` — rote recall of single words and short phrases: one prompt, one answer, a set of cards.
 - Every directive carries its stems with their answers, whatever the type. What an answer looks like is the type's business — a letter for `matching`, an order for `chunks`, a sentence for `correction`, a spoken line for `dictation`, the meaning beside the word for `flip` — and `|` separates two accepted forms.
 - An item never uses vocabulary the lesson has not taught.
-- **Every key on the page is `PRONPARSE.md`'s answer** for that word or phrase, pasted as it comes — never typed, never re-spelled from your own reading.
+- **A key used on the page is `PRONPARSE.md`'s answer** for that word or phrase, pasted as it comes, never typed by eye. A sound spelled in Portuguese letters inside a `lang="pt"` span is not a key and needs none.
 
 ### 2. Closing Quiz
 ```html
