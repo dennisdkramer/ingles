@@ -4,7 +4,7 @@ Do NOT write raw game DOM, audio players, or SVG code. Output clean semantic HTM
 
 ## Pacing Rules
 - **Explanations:** Write complete, thorough prose (`<p>`, `<h2>`, `<h3>`, `<ul>`) first. Do not truncate an explanation if a concept needs half a page to make the underlying pattern click.
-- **Training:** as appropriate, and as much as the content needs for the student to have learned it and be able to use it — a directive wherever it trains what it trains, none where the section already trains its point. There is no count, no quota, no owed game and no section that owes an activity.
+- **Training:** as appropriate, and as much as the content needs for the student to have learned it and be able to use it. **Where it goes is the decision**: straight after the point, while it is still in front of the student, or gathered at the lesson's end. Two ideas taught against each other are one movement — drilling the first inside it breaks what the pair teaches — but an idea the student cannot follow without training first makes going on the worse choice. Read it off this lesson's content; there is no rule that settles it.
 - **No game directive.** A game is a skin over an activity, never a type of its own: choose the activity, and the renderer reskins it where a game is materially better.
 
 ## Placeholder Formats
