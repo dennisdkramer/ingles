@@ -1782,6 +1782,14 @@ p:has(>input.gap:only-child){text-align:center}
      hearing it, so the box stays at reading width whatever the picture does. */
   .vz-script{margin:10px 0 0;padding:12px 16px;background:#fff8ea;border:2px solid var(--tan);
     border-radius:12px}
+  /* WHO SPEAKS. `data-sp` is the turn as the captions marked it — a letter when the capture only knows a
+     change of speaker, a name when it names them. The letter sits outside the words, so two students can
+     read the exchange without the code being confused for the dialogue. */
+  .vz-script li[data-sp]::before{content:attr(data-sp);font:700 11px var(--serif);color:#5c5347;
+    letter-spacing:.02em}
+  .vz-script li[data-sp]{padding-left:1.9em;text-indent:-1.9em}
+  .vz-script li[data-sp]::before{display:inline-block;width:1.9em;text-indent:0}
+
   .vz-link{display:inline-block;font:600 14px var(--serif)}
 
   /* An in-block drawing is the builder's to size: `--map-w` replaces the default width (any CSS length).

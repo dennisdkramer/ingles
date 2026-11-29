@@ -148,6 +148,76 @@
 
 
 <!-- #audio · a song's own words, heard and read at once -->
+<!-- #clip · a real exchange, cut and proved: the three ways its words can arrive -->
+
+<h3>Clips: the same exchange, three ways the words arrive</h3>
+<div class="rows"><div><p>A clip is a real exchange — fifteen to twenty seconds of people talking, cut from a captioned
+upload by <code>qa/clip.mjs</code>, with the line proved to exist in the transcript before anything is cut.
+The frame is small on purpose: 240px tall by default, <code>--clip-h</code> where a lesson needs it bigger, because
+the teaching is in the words beside it and not in the picture.</p>
+<p>The roadmap entry names the clip and the form its words must take:
+<code>- Clip: show/slug · mode · "the proved line" · purpose · what the lesson does around it</code>. Pass 1 writes
+the lesson's text around the clip in that form; pass 2 builds the figure below and never rewrites the words,
+which come from the caption track.</p></div>
+<div><p><b>Three modes, one element.</b> <code>lines</code> prints a four-line window that lights as it plays —
+the form heard inside a sentence. <code>dialog</code> prints the whole exchange as a script, and
+<code>data-sp</code> marks which turn each line belongs to, so two students can read it with the letters
+standing in for names the captions never gave. <code>none</code> prints nothing at all: the lesson asks about
+the words first, then reveals them with its own phonetics. A <code>none</code> clip that only illustrates is
+refused by the roadmap gate, because hiding the words with nothing to answer makes the clip decorative.</p>
+<p><b>What a cut must survive.</b> The taught line is in the clip, the exchange is whole rather than
+truncated at fifteen seconds, no event tag is read aloud as if it were speech, and a bleeped word is kept
+rather than tidied away — a lesson may want to ask what was said.</p></div></div>
+<div class="rows">
+<div><figure class="vz-play">
+<video class="vz-video" src="../assets/clips/business/danger-test.mp4" data-duration="21.69" playsinline preload="metadata"></video>
+<div class="vz-controls">
+<button class="vz-btn" type="button" aria-label="play" aria-pressed="false">▶</button>
+<span class="vz-time" data-now="">0:00</span>
+<div class="vz-bar" role="slider" tabindex="0" aria-label="Play position" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="vz-fill"></span><span class="vz-knob"></span></div>
+<span class="vz-time" data-dur="">0:21</span>
+</div>
+<ol class="vz-lyrics is-window">
+<li data-t="0.25">not in danger Skyler I am the danger a</li>
+<li data-t="4.09">guy opens his door and gets shot and you</li>
+<li data-t="5.77">think that of me no I am the one who</li>
+<li data-t="9.49">knocks</li>
+</ol>
+</figure>
+<p class="dim"><b>lines</b> — the words light as they are said.</p></div>
+<div><figure class="vz-play">
+<video class="vz-video" src="../assets/clips/kids/how-did-you-get-it.mp4" data-duration="20.03" playsinline preload="metadata"></video>
+<div class="vz-controls">
+<button class="vz-btn" type="button" aria-label="play" aria-pressed="false">▶</button>
+<span class="vz-time" data-now="">0:00</span>
+<div class="vz-bar" role="slider" tabindex="0" aria-label="Play position" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="vz-fill"></span><span class="vz-knob"></span></div>
+<span class="vz-time" data-dur="">0:20</span>
+</div>
+<ol class="vz-script">
+<li data-t="0.25" data-sp="A">That's not possible,</li>
+<li data-t="1.13" data-sp="A">guys. I got a cheating skill. Look, I</li>
+<li data-t="2.57" data-sp="B">already got Wait, what?</li>
+<li data-t="3.45" data-sp="B">Wait, how how did you get it? Wait.</li>
+<li data-t="6.89" data-sp="A">Oh, there is I thought</li>
+<li data-t="9.37" data-sp="B">How'd you do it,</li>
+<li data-t="11.05" data-sp="A">bro?</li>
+<li data-t="13.45" data-sp="B">Oh, I got it. I got it.</li>
+<li data-t="14.65" data-sp="A">I can do it. I did it.</li>
+</ol>
+</figure>
+<p class="dim"><b>dialog</b> — the script with its turns; A and B are turns, not names.</p></div>
+<div><figure class="vz-play">
+<video class="vz-video" src="../assets/clips/adult/why-dont-you-stand-there.mp4" data-duration="14.93" playsinline preload="metadata"></video>
+<div class="vz-controls">
+<button class="vz-btn" type="button" aria-label="play" aria-pressed="false">▶</button>
+<span class="vz-time" data-now="">0:00</span>
+<div class="vz-bar" role="slider" tabindex="0" aria-label="Play position" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="vz-fill"></span><span class="vz-knob"></span></div>
+<span class="vz-time" data-dur="">0:14</span>
+</div>
+</figure>
+<p class="dim"><b>none</b> — nothing printed; the lesson asks about these words instead.</p></div>
+</div>
+
 
 </div></div>
 </div>

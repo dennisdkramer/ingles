@@ -30,39 +30,87 @@
    "lines": [
     {
      "t": 0.25,
-     "text": "That's not possible,"
+     "text": "That's not possible,",
+     "sp": "A"
     },
     {
      "t": 1.13,
-     "text": "guys. I got a cheating skill. Look, I"
+     "text": "guys. I got a cheating skill. Look, I",
+     "sp": "A"
     },
     {
      "t": 2.57,
-     "text": "already got Wait, what?"
+     "text": "already got Wait, what?",
+     "sp": "B"
     },
     {
      "t": 3.45,
-     "text": "Wait, how how did you get it? Wait."
+     "text": "Wait, how how did you get it? Wait.",
+     "sp": "B"
     },
     {
      "t": 6.89,
-     "text": "Oh, there is I thought"
+     "text": "Oh, there is I thought",
+     "sp": "A"
     },
     {
      "t": 9.37,
-     "text": "How'd you do it,"
+     "text": "How'd you do it,",
+     "sp": "B"
     },
     {
      "t": 11.05,
-     "text": "bro?"
+     "text": "bro?",
+     "sp": "A"
     },
     {
      "t": 13.45,
-     "text": "Oh, I got it. I got it."
+     "text": "Oh, I got it. I got it.",
+     "sp": "B"
     },
     {
      "t": 14.65,
-     "text": "I can do it. I did it."
+     "text": "I can do it. I did it.",
+     "sp": "A"
+    }
+   ]
+  },
+  {
+   "slug": "why-dont-you-stand-there",
+   "track": "adult",
+   "duration": 14.93,
+   "lines": [
+    {
+     "t": 0.25,
+     "text": "Uh, uh."
+    },
+    {
+     "t": 1.21,
+     "text": "He's doing like-- it's like a Frankenstein."
+    },
+    {
+     "t": 3.63,
+     "text": "He's Frank, you know, Frankenstein."
+    },
+    {
+     "t": 7.88,
+     "text": "Why don't you stand right-- right"
+    },
+    {
+     "t": 8.98,
+     "text": "about there, yeah, that's good."
+    },
+    {
+     "t": 10.13,
+     "text": "I'm gonna puke."
+    },
+    {
+     "t": 11.49,
+     "text": "Choke it down."
+    },
+    {
+     "t": 12.91,
+     "text": "Choke it the fuck down."
     }
    ]
   }

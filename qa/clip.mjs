@@ -37,7 +37,9 @@ import { promisify } from 'util';
 const run = promisify(execFile);
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')), '..');
 const CACHE = path.join(ROOT, '.cache', 'clips');
-const CACHE_V = 3;   /* bump when the parser changes, so a stale index is rebuilt rather than trusted */
+const CACHE_V = 5;   /* bump when the parser changes, so a stale index is rebuilt rather than trusted */
+
+
 
 
 const MANIFEST = path.join(ROOT, 'data', 'clips.json');
@@ -111,9 +113,13 @@ function parseVtt(vtt) {
       .replace(/<[^>]+>/g, '')
       .replace(/&nbsp;/g, ' ')
       .replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&#39;/g, "'");
-    /* `>>` marks a change of speaker in YouTube captions — useful for a dialog, meaningless in a line */
-    const speaker = /^\s*>>/.test(text);
-    text = text.replace(/\s*>>\s*/g, ' ');
+    /* WHO IS TALKING. `>>` marks a change of speaker in YouTube captions, and an official scene's
+       caption often names the speaker outright ("Dennis: …"). Both are kept: the first as a turn that
+       changes hands, the second as a name. A cue with neither belongs to whoever spoke last. */
+    const named = text.match(/^\s*\[?([A-Z][A-Za-z .'-]{1,24})\]?\s*:\s+/) || text.match(/^\s*([A-Z][A-Za-z .'-]{1,24}):\s+/);
+    const speaker = /^\s*>>/.test(text) || !!named;
+    const name = named ? named[1].trim() : '';
+    text = text.replace(/\s*>>\s*/g, ' ').replace(/^\s*\[?[A-Z][A-Za-z .'-]{1,24}\]?\s*:\s+/, '');
     /* Events are not speech. `[music]`, `[applause]`, `[laughter]` and their friends are removed wherever
        they sit in a cue; a blanked word (`[__]`) is kept, because a lesson may want to ask what was said. */
     text = text
@@ -121,7 +127,8 @@ function parseVtt(vtt) {
       .replace(/\s+/g, ' ')
       .trim();
     if (!text || /^\[[^\]]+\]$/.test(text)) continue;
-    cues.push({ start: span.start, end: span.end, text, speaker });
+    cues.push({ start: span.start, end: span.end, text, speaker, name });
+
 
   }
 
@@ -136,10 +143,21 @@ function parseVtt(vtt) {
     const fresh = words.slice(overlap).join(' ').trim();
     carry = words;
     if (!fresh) {
-      if (rows.length) rows[rows.length - 1].end = Math.max(rows[rows.length - 1].end, c.end);
+      if (rows.length) {
+        const prev = rows[rows.length - 1];
+        prev.end = Math.max(prev.end, c.end);
+      }
       continue;
     }
-    rows.push({ start: c.start, end: c.end, text: fresh, blank: /\[[^\]]*\]|__/.test(fresh) });
+    rows.push({
+      start: c.start,
+      end: c.end,
+      text: fresh,
+      blank: /\[[^\]]*\]|__/.test(fresh),
+      speaker: c.speaker,
+      name: c.name,
+    });
+
   }
   return rows.filter(r => r.end - r.start > 0.15);
 }
@@ -312,16 +330,23 @@ function printList(src, from, to) {
 function printFinds(src, phrase) {
   const want = norm(phrase);
   if (!want) die('--finds needs the words of the line');
+  /* A sentence does not respect a cue boundary: "I am the one who knocks" is split across two caption
+     rows, so the search joins up to three rows before testing. The hit is reported at the first row of
+     the run, which is where a window has to start. */
   const hits = [];
-  src.rows.forEach((r, i) => { if (norm(r.text).includes(want)) hits.push(i + 1); });
-  if (!hits.length) {
+  for (let i = 0; i < src.rows.length; i++) {
+    const win = norm(src.rows.slice(i, i + 3).map(r => r.text).join(' '));
+    if (win.includes(want)) hits.push(i + 1);
+  }
+  const first = hits.filter((n, i) => i === 0 || n - hits[i - 1] > 2);
+  if (!first.length) {
     /* The guard: a phrase the captions do not contain is not a clip. It is also how a misheard caption is
        caught before it becomes a lesson's teaching line. */
     die('"' + phrase + '" is not in this source\'s captions — the line is not there to teach');
   }
-  console.log('"' + phrase + '" is at line ' + hits.join(', ') + ' of ' + src.rows.length);
-  for (const n of hits.slice(0, 4)) printList(src, n - 2, n + 2);
-  return hits;
+  console.log('"' + phrase + '" is at line ' + first.join(', ') + ' of ' + src.rows.length);
+  for (const n of first.slice(0, 4)) printList(src, n - 2, n + 3);
+  return first;
 }
 
 /* ---- the window, the cut, the file --------------------------------------------------------- */
@@ -407,9 +432,15 @@ function figure(track, slug, mode, meta, lines, opts) {
 
   if (mode === 'lines' || mode === 'dialog') {
     const cls = mode === 'lines' ? 'vz-lyrics is-window' : 'vz-script';
+    const anySp = lines.some(l => l.sp);
+    if (anySp && mode === 'dialog') {
+      out.push('  <!-- data-sp is the turn each line belongs to, as the captions marked it: a letter where the');
+      out.push('       capture only knows the speaker changed, a name where it names them -->');
+    }
     out.push('  <ol class="' + cls + '">');
     for (const l of lines) {
-      out.push('    <li' + (opts.linkOnly ? '' : ' data-t="' + l.t + '"') + '>' + esc(l.text) + '</li>');
+      out.push('    <li' + (opts.linkOnly ? '' : ' data-t="' + l.t + '"') +
+        (l.sp ? ' data-sp="' + esc(l.sp) + '"' : '') + '>' + esc(l.text) + '</li>');
     }
     out.push('  </ol>');
   } else {
@@ -526,8 +557,30 @@ const USAGE = [
     console.error('note: this window starts inside a spoken run — line ' + (a - 1) + ' is "' +
       loaded.rows[a - 2].text + '"; use --from=<line> to start earlier');
   }
-  const lines = [];
-  for (let i = a; i <= b; i++) lines.push({ start: loaded.rows[i - 1].start, text: loaded.rows[i - 1].text });
+  /* WHO SAYS WHAT. A caption marks a change of speaker and sometimes names them; a line that marks
+     neither belongs to whoever spoke last. Letters are handed out in the order the turns appear. */
+  const usedSp = new Set();
+  const nextLetter = () => {
+    for (let i = 0; i < 26; i++) {
+      const letter = String.fromCharCode(65 + i);
+      if (!usedSp.has(letter)) { usedSp.add(letter); return letter; }
+    }
+    return '?';
+  };
+  const spoken = [];
+  let who = null;
+  for (let i = a; i <= b; i++) {
+    const r = loaded.rows[i - 1];
+    if (r.name) who = r.name;
+    /* An unnamed change of speaker alternates between two voices: these scenes are two people talking,
+       and a third letter would claim a third person the captions never named. */
+    else if (r.speaker || !who) who = (who === 'A') ? 'B' : 'A';
+    spoken.push({ start: r.start, text: r.text, sp: who });
+  }
+  /* A letter that never changes names nothing: when the window holds one voice, the marking is dropped
+     rather than printed as a column of the same letter. */
+  const distinctSp = new Set(spoken.map(l => l.sp));
+  const lines = distinctSp.size > 1 ? spoken : spoken.map(l => ({ start: l.start, text: l.text }));
 
   const dir = flag('shared') ? 'shared' : track;
   const rel = 'assets/clips/' + dir + '/' + slug + '.mp4';
@@ -541,7 +594,8 @@ const USAGE = [
     meta = await cut(loaded, a, b, abs, lead, tail, height);
   }
 
-  const clipLines = lines.map(l => ({ t: +(l.start - meta.start).toFixed(2), text: l.text }));
+  const clipLines = lines.map(l => ({ t: +(l.start - meta.start).toFixed(2), text: l.text, sp: l.sp }));
+
   const shown = meta.measured ? meta.measured.toFixed(2) : (meta.end - meta.start).toFixed(2);
   console.log('\nclip: lines ' + a + '-' + b + ' of the transcript, ' + shown + 's' +
     (meta.measured ? '' : ' (not cut)'));
