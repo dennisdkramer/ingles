@@ -110,6 +110,8 @@ lesson that needs them.
    - Uses: [3], [6]
    - Vocabulary: know, need, speak, care, mind, worry, bother, "no way", "not really", "sleep on"
    - Examples: "Do you know my username?" / "I don't care — no way." / "You speak English, don't you?"
+   - Clip: kids/how-did-you-get-it · dialog · "how did you get it" · read aloud · hear the exchange once, then the class reads the two friends' parts and swaps; ask which word carries the question, and why *How'd you do it* is the same question said fast
+
    - Also carries: tags with do, short answers, and the wh-word pushed in front of the helper
    - Real-world relevance: Joining a lobby, swapping handles and finding out the score.
 
