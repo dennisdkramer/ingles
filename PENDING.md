@@ -21,7 +21,7 @@ A batch and its steps must be removed from this file when all of the batch steps
 ## [B8] - Remaining work the roadmap pass exposed
 - [S1] kids clips: re-cut lesson 1 as "Is that even possible?" in lines, lesson 2 as "What's your name?", lesson 4 as "Birds on your head"; keep im-getting-old; delete as-an-airbender, perfect-timing, theres-our-ballast
 - [S2] qa/coverage.mjs: split on commas outside quotes, so the three residual counts stop being upper bounds
-- [S3] .clinerules: pass 1 writes training as real HTML — TRAIN_HERE / QUIZ_HERE / DIALOG_HERE / GAME_HERE come out of the file and out of scripts/audit_draft.py, which then counts .gap, option items, dialog turns and the closing quiz
+- [S3] .clinerules: pass 1 writes training as real HTML — done in 2ef215a8 (the directive list is down to MUSIC_HERE, CLIP_HERE and MAP_HERE, and the activity sample is no longer a directive). Left: scripts/audit_draft.py still prints TRAIN_HERE and QUIZ_HERE counts that can only be zero, and fails only on a song mentioned with no MUSIC_HERE, which is correct.
 - [S4] seed one clip per lesson: read the roadmap's Clip line, run qa/clip.mjs against the pool, cut, record in data/clips.json, write the Clip line back
 - [S5] kids lesson 13 owns verb/preposition only beside in/on/at; decide whether it gets its own lesson when the kids track is regenerated
 
