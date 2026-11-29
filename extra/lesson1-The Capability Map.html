@@ -18,7 +18,7 @@
 </div>
 </div>
 
-<div class="rows"><div><p class="dim"><b>The process, and which section each step reads.</b> <b>1 · Pass 2</b> builds the draft into a page — read <b>section 1</b> below, including the eight game entries at its end. <b>2 · Verify</b> — read <b>section 2</b>. <b>3 · Align</b> — read <b>section 3</b>, once, at the end of the batch. Nothing else on this page is part of a step: the examples above it show what an element looks like, and no example is a rule.</p></div></div>
+<div class="rows"><div><div class="rows"><div><div class="rows"><div><p class="dim"><b>The process, and which section each step reads.</b> <b>1 · Pass 2</b> builds the draft into a page — read <b>section 1</b> below, including the eight game entries at its end. <b>2 · Verify</b> — read <b>section 2</b>. <b>3 · Align</b> — read <b>section 3</b>, once, at the end of the batch. Nothing else on this page is part of a step: the examples above it show what an element looks like, and no example is a rule.</p></div></div></div></div></div></div>
 <h2 id="s1">1 · Pass 2 — Style, Mechanics, Structure</h2>
 
 <div class="rows"><div><div class="block">
@@ -1053,10 +1053,10 @@ I gave it to &lt;span class="pos-n pos-i" data-side="left"&gt;her…&lt;/span&gt
 
 
 <h3 id="games">The games — the index above picks one, and one entry below shows it</h3>
-<p class="dim">Every presentation takes the same authored item: a <code>.qitem</code> inside <code>.game-list</code>, its words in <code>.qstem</code>, its options as radio labels, and <code>data-a</code> naming the right one. <code>data-game</code> changes only how that item is shown, never what it says. So: choose a row from the table above for the job the section has, open that one entry below, and read no other — a page built from a presentation the lesson did not choose is the wrong picture with the right content in it.</p>
-<p class="dim">Levers on <code>.game</code>, all optional: <code>data-time</code> (ms per item, 0 = no deadline — this is the difficulty) · <code>data-limit</code> (seconds for the whole run) · <code>data-retry="0"</code> where the block is the page's quiz, because a replay would let the student edit the evidence · <code>data-shuffle</code> · <code>data-rounds</code> · <code>data-prompt</code> · <code>data-sound</code>.</p>
+<div class="rows"><div><div class="rows"><div><div class="rows"><div><p class="dim">Every presentation takes the same authored item: a <code>.qitem</code> inside <code>.game-list</code>, its words in <code>.qstem</code>, its options as radio labels, and <code>data-a</code> naming the right one. <code>data-game</code> changes only how that item is shown, never what it says. So: choose a row from the table above for the job the section has, open that one entry below, and read no other — a page built from a presentation the lesson did not choose is the wrong picture with the right content in it.</p></div></div></div></div></div></div>
+<div class="rows"><div><div class="rows"><div><div class="rows"><div><p class="dim">Levers on <code>.game</code>, all optional: <code>data-time</code> (ms per item, 0 = no deadline — this is the difficulty) · <code>data-limit</code> (seconds for the whole run) · <code>data-retry="0"</code> where the block is the page's quiz, because a replay would let the student edit the evidence · <code>data-shuffle</code> · <code>data-rounds</code> · <code>data-prompt</code> · <code>data-sound</code>.</p></div></div></div></div></div></div>
 <div class="rows"><div>
-<details class="reveal" id="game-skeetRange"><summary>skeetRange — telling the right word from near misses, fast</summary><div class="body"><div>
+<div class="rows"><div><div class="rows"><div><details class="reveal" id="game-skeetRange"><summary>skeetRange — telling the right word from near misses, fast</summary><div class="body"><div>
 <pre>&lt;div class="game" data-game="skeetRange" data-time="6000"&gt;
   &lt;p class="game-how"&gt;one line: how to play&lt;/p&gt;
   &lt;div class="game-list"&gt;
@@ -1073,10 +1073,10 @@ I gave it to &lt;span class="pos-n pos-i" data-side="left"&gt;her…&lt;/span&gt
   &lt;button class="game-start" type="button"&gt;▶ Play&lt;/button&gt;
 &lt;/div&gt;</pre>
 <p class="dim">Two to four options per item, one disc each; <code>data-time</code> is both the deadline and the flight time, and the range runs it 30% slower than written.</p>
-</div></div></details>
+</div></div></details></div></div></div></div>
 </div></div>
 <div class="rows"><div>
-<details class="reveal" id="game-whackMole"><summary>whackMole — recognition under a clock</summary><div class="body"><div>
+<div class="rows"><div><div class="rows"><div><details class="reveal" id="game-whackMole"><summary>whackMole — recognition under a clock</summary><div class="body"><div>
 <pre>&lt;div class="game" data-game="whackMole" data-time="5000"&gt;
   &lt;p class="game-how"&gt;Hit the right word before it ducks.&lt;/p&gt;
   &lt;div class="game-list"&gt;
@@ -1093,10 +1093,10 @@ I gave it to &lt;span class="pos-n pos-i" data-side="left"&gt;her…&lt;/span&gt
   &lt;button class="game-start" type="button"&gt;▶ Play&lt;/button&gt;
 &lt;/div&gt;</pre>
 <p class="dim">One mole per option — the options are what surfaces from the holes, so two options make a thin garden; <code>data-time</code> is the deadline for the hit.</p>
-</div></div></details>
+</div></div></details></div></div></div></div>
 </div></div>
 <div class="rows"><div>
-<details class="reveal" id="game-mineGrid"><summary>mineGrid — one answer among four doors, and three snakes</summary><div class="body"><div>
+<div class="rows"><div><div class="rows"><div><details class="reveal" id="game-mineGrid"><summary>mineGrid — one answer among four doors, and three snakes</summary><div class="body"><div>
 <pre>&lt;div class="game" data-game="mineGrid"&gt;
   &lt;p class="game-how"&gt;Pick the door with the right answer. Three snakes end the run.&lt;/p&gt;
   &lt;div class="game-list"&gt;
@@ -1115,10 +1115,10 @@ I gave it to &lt;span class="pos-n pos-i" data-side="left"&gt;her…&lt;/span&gt
   &lt;button class="game-start" type="button"&gt;▶ Play&lt;/button&gt;
 &lt;/div&gt;</pre>
 <p class="dim"><b>Exactly four options</b> — the street holds four doors, and a block written for this game writes four, not two or three. The question is drawn by the game on its own board, so it does not also appear on the HUD line.</p>
-</div></div></details>
+</div></div></details></div></div></div></div>
 </div></div>
 <div class="rows"><div>
-<details class="reveal" id="game-wordleBoard"><summary>wordleBoard — spelling one word letter by letter, from its clue</summary><div class="body"><div>
+<div class="rows"><div><div class="rows"><div><details class="reveal" id="game-wordleBoard"><summary>wordleBoard — spelling one word letter by letter, from its clue</summary><div class="body"><div>
 <pre>&lt;div class="game" data-game="wordleBoard" data-lives="2"&gt;
   &lt;p class="game-how"&gt;Type the word the clue describes, then press Enter.&lt;/p&gt;
   &lt;div class="game-list"&gt;
@@ -1131,10 +1131,10 @@ I gave it to &lt;span class="pos-n pos-i" data-side="left"&gt;her…&lt;/span&gt
   &lt;button class="game-start" type="button"&gt;▶ Play&lt;/button&gt;
 &lt;/div&gt;</pre>
 <p class="dim">No options: the word is <code>data-answer</code> on the item and the clue is its <code>.qstem</code>. Every word in one block holds the same length, because the board's tiles are built once for the first word. <code>data-lives</code> on the block (default 2) — a word missed costs one. Green is the right letter in the right place, amber the right letter in the wrong one; guessing the word answers the item.</p>
-</div></div></details>
+</div></div></details></div></div></div></div>
 </div></div>
 <div class="rows"><div>
-<details class="reveal" id="game-crosswordBoard"><summary>crosswordBoard — a set of words that cross, each clued</summary><div class="body"><div>
+<div class="rows"><div><div class="rows"><div><details class="reveal" id="game-crosswordBoard"><summary>crosswordBoard — a set of words that cross, each clued</summary><div class="body"><div>
 <pre>&lt;div class="game" data-game="crosswordBoard"&gt;
   &lt;p class="game-how"&gt;Fill the grid from the clues.&lt;/p&gt;
   &lt;div class="game-list"&gt;
@@ -1151,11 +1151,11 @@ I gave it to &lt;span class="pos-n pos-i" data-side="left"&gt;her…&lt;/span&gt
   &lt;button class="game-start" type="button"&gt;▶ Play&lt;/button&gt;
 &lt;/div&gt;</pre>
 <p class="dim">No options: <b>every</b> item carries <code>data-answer</code> (the word) and <code>.qstem</code> (its clue). The board lays the whole set out at once — the first word across, each later one placed where it crosses an existing letter, and anything that cannot cross dropped to its own row — so the set wants words that share letters, and a shared letter is typed once and fills both.</p>
-</div></div></details>
+</div></div></details></div></div></div></div>
 </div></div>
 
 <div class="rows"><div>
-<details class="reveal" id="game-bingoCard"><summary>bingoCard — hearing a word once and finding it before the curtain falls</summary><div class="body"><div>
+<div class="rows"><div><div class="rows"><div><details class="reveal" id="game-bingoCard"><summary>bingoCard — hearing a word once and finding it before the curtain falls</summary><div class="body"><div>
 <pre>&lt;div class="game" data-game="bingoCard"&gt;
   &lt;p class="game-how"&gt;Press Begin Round, listen once, and click the word you heard.&lt;/p&gt;
   &lt;div class="game-list"&gt;
@@ -1173,10 +1173,10 @@ I gave it to &lt;span class="pos-n pos-i" data-side="left"&gt;her…&lt;/span&gt
   &lt;button class="game-start" type="button"&gt;▶ Play&lt;/button&gt;
 &lt;/div&gt;</pre>
 <p class="dim"><code>data-a</code> is the right option, or the item may leave it off and let a <code>.listen</code> chip's <code>data-say</code> name the answer. Leave <code>data-time</code> at 0 — this game has its own countdown, and nothing is said until the student presses Begin, so the one chance at the word is their decision. The tiles are the item's options plus decoys from the rest of the block.</p>
-</div></div></details>
+</div></div></details></div></div></div></div>
 </div></div>
 <div class="rows"><div>
-<details class="reveal" id="game-ladderRun"><summary>ladderRun — one rung per right answer, climbing to the question itself</summary><div class="body"><div>
+<div class="rows"><div><div class="rows"><div><details class="reveal" id="game-ladderRun"><summary>ladderRun — one rung per right answer, climbing to the question itself</summary><div class="body"><div>
 <pre>&lt;div class="game" data-game="ladderRun"&gt;
   &lt;p class="game-how"&gt;Every right answer is one rung. A miss slides you back.&lt;/p&gt;
   &lt;div class="game-list"&gt;
@@ -1194,10 +1194,10 @@ I gave it to &lt;span class="pos-n pos-i" data-side="left"&gt;her…&lt;/span&gt
   &lt;button class="game-start" type="button"&gt;▶ Play&lt;/button&gt;
 &lt;/div&gt;</pre>
 <p class="dim"><code>.qitem</code> per rung, options are the answers. The <code>.qstem</code> is drawn as a board at the top of the rail — what the student climbs toward is the question. A wrong answer keeps what was earned and slides back to every fifth rung, so the top is reached only when every answer was right.</p>
-</div></div></details>
+</div></div></details></div></div></div></div>
 </div></div>
 <div class="rows"><div>
-<details class="reveal" id="game-bossRaid"><summary>bossRaid — a long drill with a fight around it</summary><div class="body"><div>
+<div class="rows"><div><div class="rows"><div><details class="reveal" id="game-bossRaid"><summary>bossRaid — a long drill with a fight around it</summary><div class="body"><div>
 <pre>&lt;div class="game" data-game="bossRaid" data-time="8000"&gt;
   &lt;p class="game-how"&gt;Every right answer is your fighter's attack.&lt;/p&gt;
   &lt;div class="game-list"&gt;
@@ -1215,7 +1215,7 @@ I gave it to &lt;span class="pos-n pos-i" data-side="left"&gt;her…&lt;/span&gt
   &lt;button class="game-start" type="button"&gt;▶ Play&lt;/button&gt;
 &lt;/div&gt;</pre>
 <p class="dim"><code>.qitem</code> per question, options are the answers, <code>data-time</code> the deadline. The student picks one of three fighters on the intro card and the right answer lands as that fighter's attack; a wrong one is the boss's turn, and three hits taken end the run. Nothing about the fighter is authored.</p>
-</div></div></details>
+</div></div></details></div></div></div></div>
 </div></div>
 
 
@@ -1224,25 +1224,25 @@ I gave it to &lt;span class="pos-n pos-i" data-side="left"&gt;her…&lt;/span&gt
 
 
 <div class="rows"><div>
-<p>Before the page is called finished:</p>
-<ul>
+<div class="rows"><div><div class="rows"><div><p>Before the page is called finished:</p></div></div></div></div>
+<div class="rows"><div><div class="rows"><div><ul>
 <li>No option set leaves one option wrapped alone under the rest — four options read 4×1, 2×2 or 1×4.</li>
 <li>Check every block, class and attribute against this page. An element this page does not draw is not used, and a class remembered from another page is not used.</li>
 <li>Every translation reads as a Brazilian colleague would write it. A calque, a wrong tense or a missing subjunctive is a defect.</li>
 <li>A music section teaches something the sound carries.</li>
 <li>No asset comment is left in the page — <code>MUSIC_HERE</code>, <code>CLIP_HERE</code>, <code>MAP_HERE</code>. One still there means it was never built, or it was built and the comment was not deleted.</li>
 <li>Then run <code>npm run page</code> and <code>npm run build:lessons</code>, and repair any failure in its own lesson.</li>
-</ul>
-<p>The lesson is finished when that is clean. Go on to the next lesson; the alignment pass runs once, at the end of the batch, in this same task.</p>
+</ul></div></div></div></div>
+<div class="rows"><div><div class="rows"><div><p>The lesson is finished when that is clean. Go on to the next lesson; the alignment pass runs once, at the end of the batch, in this same task.</p></div></div></div></div>
 </div></div>
 
 <h2 id="s3">3 · Align</h2>
 
 
 <div class="rows"><div>
-<p>Run this once every lesson in the batch is finished and green — before the batch is committed:</p>
-<pre>npm run align -- --track=&lt;track&gt; --lessons=&lt;range&gt;</pre>
-<ul>
+<div class="rows"><div><div class="rows"><div><p>Run this once every lesson in the batch is finished and green — before the batch is committed:</p></div></div></div></div>
+<div class="rows"><div><div class="rows"><div><pre>npm run align -- --track=&lt;track&gt; --lessons=&lt;range&gt;</pre></div></div></div></div>
+<div class="rows"><div><div class="rows"><div><ul>
 <li>A row is uneven when its two cells differ by more than 30px of content. A row of one cell is not measured.</li>
 <li>Too narrow: break the row, or give the wide cell the line. Short of content: give it content.</li>
 <li>Put the repair in the shorter cell, and only after the pairing is checked. If the two cells were paired for size, balance or a filled line, the pairing was never a claim about content — break the row instead.</li>
@@ -1250,8 +1250,8 @@ I gave it to &lt;span class="pos-n pos-i" data-side="left"&gt;her…&lt;/span&gt
 <li>A question standing far taller than its neighbours in a <code>.qgrid</code> is the same imbalance: move it out of the grid onto its own line, and never shorten a question to fit a share of the page.</li>
 <li>Rewrap last. A line is not cut to reach a height, and a headline that comes out cut is reworded shorter — never left cut.</li>
 <li>Repeat until the pass prints no row above 30px, then run <code>npm run page</code> and <code>npm run build:lessons</code> again, and state the alignment result in the commit message.</li>
-</ul>
-<p>Run <code>build:lessons</code> before pushing: a page pushed without it is live but unlisted, and the hash it stamps is what fetches a changed stylesheet on the next load.</p>
+</ul></div></div></div></div>
+<div class="rows"><div><div class="rows"><div><p>Run <code>build:lessons</code> before pushing: a page pushed without it is live but unlisted, and the hash it stamps is what fetches a changed stylesheet on the next load.</p></div></div></div></div>
 </div></div>
 
 <footer>MATERIAIS SIMPLES E INOVADORES · INGLES CERTO EUA</footer>

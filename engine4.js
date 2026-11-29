@@ -71,7 +71,7 @@ window.GAMES4 = (function () {
   };
   var reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)
    && !document.documentElement.classList.contains('motion');
-  /* THE HANDOVER IS ONE CROSSFADE, AND IT COSTS NO TIME (qa/NOTES.md, item [40]): a fade may never take the
+  /* THE HANDOVER IS ONE CROSSFADE, AND IT COSTS NO TIME : a fade may never take the
      beat the swap used to take. An item still changes in the single frame it always did — the outgoing
      picture is left standing over the stage for XFADE ms while the new one is painted under it, and the two
      fades run together. There is no "fade out, then swap, then fade in" left in the runner: that turned one
@@ -231,7 +231,7 @@ window.GAMES4 = (function () {
       /* the recorded two (see CLIPS): played only where they are what the moment actually is */
       clip: clip,
       /* the shot: the disc was hit and the gun went off. Both levels came down on the owner's note
-         (qa/NOTES.md 31: the miss sound 50% quieter, the gunshot 30%): a fired shot is loud already,
+         (the miss sound 50% quieter, the gunshot 30%): a fired shot is loud already,
          and the verdict underneath it does not need to shout to be heard. */
       shot: function (on) { if (on) clip('gunshot', 0, 0.42); },
       /* a wrong shot: the buzzer at HALF the level it played at, and never played on its own (the
@@ -345,7 +345,7 @@ window.GAMES4 = (function () {
       + '<path d="M22 9.4v5.2M20 10.6h4M20 13.4h4" stroke="#4f8a2c" stroke-width="1.2" stroke-linecap="round"/>'
       + '</svg>',
     /* ladderRun: the OPEN BRIEFCASE OF CASH that stands on the prompt card at the end of a perfect run
-       (qa/NOTES.md, item [37]) — lid thrown back, notes standing out of it, in the same greens as the
+        — lid thrown back, notes standing out of it, in the same greens as the
        banknote he throws */
     case: '<svg class="g4-art" viewBox="0 0 64 40" aria-hidden="true" focusable="false">'
       + '<path d="M7 17 10 6h44l3 11z" fill="#8a5a2c" stroke="#4d3016" stroke-width="2" stroke-linejoin="round"/>'
@@ -370,14 +370,14 @@ window.GAMES4 = (function () {
       + '</svg>',
     /* trainOrder's distance: two ridges of hills behind the yard, the far one hazed and the near one
        darker, with snow on the two high peaks — a place the train is travelling THROUGH, not a flat
-       backdrop (qa/NOTES.md 89) */
+       backdrop  */
     mountains: '<svg viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true" focusable="false">'
       + '<path d="M0 118V70l46-40 46 38 38-24 46 34 38-44 44 38 38-24 44 32 42-40 18 22v48z" fill="#a9bccd"/>'
       + '<path d="M132 44l14-14 14 14-6 10-8-4-8 4z" fill="#f2f7fb"/>'
       + '<path d="M214 34l18-18 18 18-8 12-10-5-10 5z" fill="#f2f7fb"/>'
       + '<path d="M0 118V96l54-34 50 30 46-22 60 30 58-34 58 32 74-24v44z" fill="#8d9fb0"/>'
       + '</svg>',
-    /* THE FACE SAYS HOW BAD IT IS (qa/NOTES.md, item [33]): whole, then a flat brow over a flat mouth once a
+    /* THE FACE SAYS HOW BAD IT IS : whole, then a flat brow over a flat mouth once a
        life has gone, then the mad brows he has always worn with a frown when one life is all that is left.
        The white bandage the hurt face used to wear across it is gone: a plaster was never what losing a life
        looked like. Drawn here, beside `hero`, so both share the body and only the face differs. */
@@ -526,7 +526,7 @@ window.GAMES4 = (function () {
       + '<path d="M6 30h48" stroke="#6b4520" stroke-width="2"/>'
       + '</svg>',
     /* trainOrder's LOCOMOTIVE, drawn facing LEFT (the train runs out to the left, so the engine leads).
-       Redrawn AGAIN after seeing it on screen (qa/NOTES.md 94): the first redraw was still a dark blue
+       Redrawn AGAIN after seeing it on screen : the first redraw was still a dark blue
        smudge against blue-grey hills with wheels smaller than the flatbeds'. This one is a BRICK-RED
        engine with a black smokebox, brass fittings and driving wheels as big as the wagons' own — six
        fat shapes, thick dark outlines, and nothing inside them that has to be resolved at 90px wide. */
@@ -905,7 +905,7 @@ window.GAMES4 = (function () {
       return own.indexOf(n) < 0 && n.className.indexOf('g4-xghost') < 0;
     });
   };
-  /* FURNITURE (qa/NOTES.md, item [51]): a node marked `g4-keep` is part of the place the game happens in — the
+  /* FURNITURE : a node marked `g4-keep` is part of the place the game happens in — the
      pots, the molehills, the street, the arena, the sky, the yard — and it is built once and drawn once. It is
      therefore never in the ghost and never given the fade: the crossfade is for what is REDRAWN, and nothing
      else. Only the presentation knows which of its nodes those are, so it says so with the class. */
@@ -919,11 +919,11 @@ window.GAMES4 = (function () {
     if (!node.querySelector || !node.querySelector('.g4-keep')) { node.classList.add('g4-xin'); return; }
     [].forEach.call(node.children, this.paintIn.bind(this));
   };
-  /* THE PICTURE THAT IS LEAVING (qa/NOTES.md, item [40]): a copy of the presentation’s own nodes and of the
+  /* THE PICTURE THAT IS LEAVING : a copy of the presentation’s own nodes and of the
      prompt, laid over the stage for the length of one fade while the new item is painted underneath it. It
      is aria-hidden, it takes no pointer and no tab, and no id is copied — so it can never shadow the live
      stage it is fading off. Reduced motion gets no ghost at all: nothing fades, and nothing waits either.
-     Furniture is left out of the copy (qa/NOTES.md, item [51]): it is not going anywhere, so it must not
+     Furniture is left out of the copy : it is not going anywhere, so it must not
      fade out with the item that is. */
   Runner.prototype.ghost = function () {
     if (this.reduced) return null;
@@ -946,7 +946,7 @@ window.GAMES4 = (function () {
     this.stage.appendChild(g);
     return g;
   };
-  /* THE SWAP, IN ONE FRAME (qa/NOTES.md, item [40]): the ghost is taken FIRST, because after clear() there is
+  /* THE SWAP, IN ONE FRAME : the ghost is taken FIRST, because after clear() there is
      nothing left to copy; then the queue steps exactly as it did before any fade existed, and the new picture
      is given its own fade under the ghost. Both start in this same frame, so the hand-over adds no time to
      the run. The ghost is removed by a plain timer, not a runner one: it must die even if the next item has
@@ -978,7 +978,7 @@ window.GAMES4 = (function () {
     if (this.hearBtn) this.hearBtn.style.display = (clip && !mine) ? '' : 'none';
     if (clip && !mine && this.sound) say(clip);
   };
-  /* THE OPTIONS ARRIVE WITH THEIR QUESTION (qa/NOTES.md 28, and item [40] for the timing): the options are
+  /* THE OPTIONS ARRIVE WITH THEIR QUESTION : the options are
      built in the frame their own prompt goes up — the picture that was there a moment ago is a fading ghost
      over them, so an option can never be read off the question before its own */
   Runner.prototype.step = function () {
@@ -1049,7 +1049,7 @@ window.GAMES4 = (function () {
        echoPads' three wrong pads) does not have to know about it — spending the last one here is enough. The
        run is over for real, so the misses are not replayed afterwards. */
     if (this.livesLeft() === 0) this.dead = true;
-    /* THE SWAP IS ONE FRAME (qa/NOTES.md, item [40]): `advance` takes the ghost of the picture that is
+    /* THE SWAP IS ONE FRAME : `advance` takes the ghost of the picture that is
        leaving, clears it, and steps the queue in the same frame it always did — the fade is drawn over the
        swap, never waited for before it. The beat before it is the one the marks were drawn for, 620 on a
        hit and 1000 on a miss: exactly what the hand-over cost before any fade existed, so the crossfade
@@ -1290,10 +1290,10 @@ window.GAMES4 = (function () {
         var f = el('span', 'g4-bloom');
         f.innerHTML = ART.flower;
         /* A LATER BLOOM IS A BIGGER BLOOM, so "the biggest flower in the garden" is a thing the garden
-           can have (qa/NOTES.md 83). The pot that was watered most holds the winner, and two pots level
+           can have . The pot that was watered most holds the winner, and two pots level
            on blooms is the tie the girl settles by picking one at random. */
         var s = 0.72 + i * 0.07;
-        /* THE BLOOM IS TWICE THE SIZE IT WAS (qa/NOTES.md, item [29]): the base is 36 x 92 where it was 18 x 46.
+        /* THE BLOOM IS TWICE THE SIZE IT WAS : the base is 36 x 92 where it was 18 x 46.
            These inline sizes are what the pot actually draws - the stylesheet one is only the poster fallback -
            so the doubling has to happen HERE, or nothing on the stage changes. */
         f.style.width = Math.round(36 * s) + 'px';
@@ -1423,7 +1423,7 @@ window.GAMES4 = (function () {
         c.classList.add(hit ? 'caught' : 'spilled');
       });
       /* the run is over when this was the last item: the garden is as full as it will get, so the girl
-         walks in and takes the biggest flower in it (qa/NOTES.md 83). The wait lets the last bloom grow
+         walks in and takes the biggest flower in it . The wait lets the last bloom grow
          before she arrives. */
       if (r.queue.length <= 1) r.later(harvest, r.reduced ? 60 : 700);
     }
@@ -1480,7 +1480,7 @@ window.GAMES4 = (function () {
     var stage = r.stage;
     var grid = el('div', 'g4-grid');
     stage.appendChild(grid);
-    /* THE GARDEN IS BUILT ONCE (qa/NOTES.md, item [28]): six molehills, made here at init and never
+    /* THE GARDEN IS BUILT ONCE : six molehills, made here at init and never
        removed — not when an item ends, not between items, not on a restart — so the start screen, every
        question and the end of the run all show the same six nodes. Only the moles come and go.
        `order` is ONE deal of those six holes, made here rather than per item, so a mole's hole is fixed
@@ -1551,7 +1551,7 @@ window.GAMES4 = (function () {
           m.style.setProperty('--rise-t', (70 + k * 95) + 'ms');
           m.classList.add('rise');
         }
-        /* THE WORD FADES IN WITH ITS OWN MOLE (qa/NOTES.md, item [28], and item [40] for the rule): the fade
+        /* THE WORD FADES IN WITH ITS OWN MOLE : the fade
            starts on the same beat as the rise, so the word is read as the mole surfaces instead of after the
            whole row has — a fade may never be the reason a student has to wait to read an option */
         m.style.setProperty('--card-t', (r.reduced ? 0 : 70 + k * 95) + 'ms');
@@ -1562,7 +1562,7 @@ window.GAMES4 = (function () {
     function mark(item, hit, value) {
       live = false;
       if (idle) { clearTimeout(idle); idle = 0; }
-      /* NOBODY DUCKS WHEN THE ANSWER SHOWS (qa/NOTES.md, item [28]): the moles that were not chosen stay up where
+      /* NOBODY DUCKS WHEN THE ANSWER SHOWS : the moles that were not chosen stay up where
          they are, in the holes they came out of. Only the colours change - and the right answer pulses, which moves
          nothing - so a revealed answer never takes a mole down, away, or somewhere else. */
       moles.forEach(function (m) {
@@ -1776,7 +1776,7 @@ window.GAMES4 = (function () {
       }
       /* the bricks run the whole frame and nothing else: the board's own backing is drawn by the DOM tile, so a
          painted rectangle here would stretch with the art and leave a ghost slab behind the real board
-         (qa/NOTES.md 32) */
+          */
       return frame('<rect width="400" height="260" fill="url(#g4-brick)"/>'
         + '<g stroke="#7d4526" stroke-width="2" opacity=".55">' + bricks + '</g>');
     },
@@ -1903,7 +1903,7 @@ window.GAMES4 = (function () {
       box.appendChild(tray);
     },
     whackMole: function () {
-      /* NO STILL OF ITS OWN (qa/NOTES.md, item [28]): the garden the game plays in is built once, at
+      /* NO STILL OF ITS OWN : the garden the game plays in is built once, at
          plugin init, and stands in the stage from the first paint — so the six molehills behind the
          intro card ARE the six the game plays in, not a second set drawn on top of them. No moles are
          drawn either: a mole's card is the first item's options, and a block nobody has started asks
@@ -2168,7 +2168,7 @@ function say(text, lang) {
     var roof = el('div', 'g4-roof');
     var pads = el('div', 'g4-towerpads');
     var flag = el('div', 'g4-flag');
-    /* A MARIO FLAGPOLE, not a flag emoji (qa/NOTES.md 36): a pole with a knob on top and a pennant that
+    /* A MARIO FLAGPOLE, not a flag emoji : a pole with a knob on top and a pennant that
        waves for as long as it is standing. He runs along the top of the finished tower and jumps at it. */
     flag.innerHTML = '<span class="g4-pole"></span><span class="g4-pennant"></span>';
     var coin = el('div', 'g4-coin'); coin.textContent = '🪙';
@@ -2211,7 +2211,7 @@ function say(text, lang) {
       AH = Math.max(19, Math.min(48, AH));
       view.style.bottom = '27px';
       /* the block height is published for the CSS: the answer cards in the tray take it, so an option and
-         the block it becomes are the same height before the flight starts (qa/NOTES.md 30) */
+         the block it becomes are the same height before the flight starts  */
       box.style.setProperty('--ah', AH + 'px');
     }
     /* the roof the tower is built TO. It is fixed the moment the tray tells us how tall a block is, at the
@@ -2234,7 +2234,7 @@ function say(text, lang) {
       coin.classList.remove('pop');
     }
     /* the finish, all answers right: he runs along the finished tower and jumps at the flag, and the coin it
-       knocks out pops up. THE RUN IS MEASURED, not a fixed 112px (qa/NOTES.md 37): the jump lands him at
+       knocks out pops up. THE RUN IS MEASURED, not a fixed 112px : the jump lands him at
        the pole wherever the pole actually stands, so a narrow stage and a wide one both finish on the pole. */
     function runToFlag() {
       if (r.reduced) { flag.classList.add('on'); return; }
@@ -2330,7 +2330,7 @@ function say(text, lang) {
       var tx = sb.left - bb.left + sb.width / 2;
       var ty = viewH - top + d - AH;                  /* where the new block's top edge will be */
       /* the block's own width: the ledge is as wide as the bottom block and each level up is 20px
-         narrower, so the flight aims at the size the card will actually become (qa/NOTES.md 30) */
+         narrower, so the flight aims at the size the card will actually become  */
       var lvl = Math.round(top / (AH + GAP));
       var blockW = Math.max(60, sb.width - lvl * 20);
       fly.style.transform = 'translate(' + (tx - x0).toFixed(0) + 'px,'
@@ -2459,16 +2459,16 @@ function say(text, lang) {
        nothing expires, the stream just keeps coming */
     var CROSS = 2800;
     var raf = 0, live = false, y = 0, vy = 0, t0 = 0, speed = 0.06;
-    /* A WALL IS AN OBJECT IN FLIGHT, not a state of the stage (qa/NOTES.md 60). Each one is cut once, flies
+    /* A WALL IS AN OBJECT IN FLIGHT, not a state of the stage . Each one is cut once, flies
        from the right edge to past the left one at the stream's own pace, and is retired when it is gone -
        never rebuilt: every question in the block was cut at init (`prepare`), so the flight is continuous and
-       a hand-over costs nothing but a wall floating in (qa/NOTES.md, item [31]). */
+       a hand-over costs nothing but a wall floating in . */
     var prepared = [], prepH = 0, judgedWall = null, target = '', left = 3;
     function stop() { live = false; if (raf && window.cancelAnimationFrame) window.cancelAnimationFrame(raf); raf = 0; }
     function home() { return ((box.clientHeight || 280) / 2) - BH / 2; }
     function reset() { left = 3; }
     /* CUT ONE WALL FOR ONE ITEM: the gaps are holes in the bricks and their words are text inside the
-       holes. This runs once per question, at init - never on the hand-over (qa/NOTES.md, item [31]). */
+       holes. This runs once per question, at init - never on the hand-over . */
     function cutOne(item, h) {
       var w = { el: el('div', 'g4-walls'), gaps: [], judged: true, built: false, x: 0, item: item };
       w.el.style.transform = 'translateX(9999px)';
@@ -2493,7 +2493,7 @@ function say(text, lang) {
       box.insertBefore(w.el, bird);     /* behind the bird, which is z-index 3 */
       return w;
     }
-    /* EVERY QUESTION IS LOADED AT ONCE (qa/NOTES.md, item [31]): the whole block is cut into the sky before
+    /* EVERY QUESTION IS LOADED AT ONCE : the whole block is cut into the sky before
        the first question is asked, one wall per item, all parked off the right edge. A hand-over then only
        floats the next one in, with the timing and the positions it always had. */
     function prepare() {
@@ -2503,7 +2503,7 @@ function say(text, lang) {
       r.items.forEach(function (it) { prepared.push(cutOne(it, prepH)); });
     }
     function clear() {
-      /* ONE CONTINUOUS FLIGHT (qa/NOTES.md 31): between two questions nothing is reset — the bird keeps its
+      /* ONE CONTINUOUS FLIGHT : between two questions nothing is reset — the bird keeps its
          height and its climb, and the wall it just flew through keeps flying while the next question is cut
          into a wall behind it. A reset here put him back in the middle of the sky between every answer,
          which is what made the run read as a series of restarts. The only things that end a flight are
@@ -2540,20 +2540,20 @@ function say(text, lang) {
       r.later(function () { if (r.running) r.restartRun(); }, 620);
       return true;
     }
-    /* SHOW LAUNCHES A WALL THAT WAS CUT LONG AGO (qa/NOTES.md, item [31]): the question is already standing in
+    /* SHOW LAUNCHES A WALL THAT WAS CUT LONG AGO : the question is already standing in
        the sky at translateX(9999px), so showing it is one transform - never a wall built between questions.
-       What keeps the flight continuous is that the wall he flew through is NOT touched here (qa/NOTES.md 60) */
+       What keeps the flight continuous is that the wall he flew through is NOT touched here  */
     function show(item) {
       target = item.key;
       var W = box.clientWidth || 600, h = box.clientHeight || 280;
-      /* THE WALLS ARE ALL CUT ALREADY (qa/NOTES.md, item [31]) - unless the stage has been resized since they
+      /* THE WALLS ARE ALL CUT ALREADY  - unless the stage has been resized since they
          were, the one case that needs new cuts, because the gaps are laid out in the sky own pixels. So a
          hand-over floats an existing wall in from the right and rebuilds nothing. */
       if (!prepared.length || h !== prepH) prepare();
       var w = null;
       for (var i = 0; i < prepared.length; i++) { if (prepared[i].item === item) { w = prepared[i]; break; } }
       if (!w) { w = cutOne(item, h); prepared.push(w); }
-      /* THE WALL HE JUST FLEW THROUGH KEEPS FLYING (qa/NOTES.md 60): only a wall that is still in the air
+      /* THE WALL HE JUST FLEW THROUGH KEEPS FLYING : only a wall that is still in the air
          and was never judged - a leftover from an attempt a brick cut short - is put away here. The marks the
          last flight left on the wall being launched come off with no rebuild of its bricks. */
       prepared.forEach(function (o) {
@@ -2567,7 +2567,7 @@ function say(text, lang) {
       /* one wall's crossing of the stage is the whole clock this game has (noTimer): a fixed pace, so the
          words come round again and again until one is flown through */
       speed = (W - BX) / CROSS;
-      /* THE BIRD OPENS IN THE MIDDLE OF THE SKY (qa/NOTES.md, item [31]): `y` starts at 0, and nothing placed
+      /* THE BIRD OPENS IN THE MIDDLE OF THE SKY : `y` starts at 0, and nothing placed
          him before the first frame, so the very first flight began in the top-left corner and climbed from
          there. `clear()` puts him at `home()` on every restart, but the first run of the page never passes
          through it — so the flight opens on the same height it is restarted to. */
@@ -2619,7 +2619,7 @@ function say(text, lang) {
           var right = picked.value === target;
           picked.gap.classList.add(right ? 'ok' : 'no');
           bird.classList.add(right ? 'ok' : 'no');
-          /* NO DASH FORWARD (qa/NOTES.md 31): the bird stays where it is and keeps flying. It used to leap
+          /* NO DASH FORWARD : the bird stays where it is and keeps flying. It used to leap
              150px right and fade out on a right gap, which read as the bird being reset rather than carrying
              on — and left it invisible for the rest of the run, since that animation was `forwards`. */
           r.pick(picked.value);
@@ -2648,7 +2648,7 @@ function say(text, lang) {
       if (e.key === ' ' || e.key === 'ArrowUp' || e.key === 'Enter') { e.preventDefault(); flap(); }
     });
     function mark(item, hit, value) {
-      /* THE FLIGHT IS NOT STOPPED HERE (qa/NOTES.md 60): the wall he flew through keeps going and the next
+      /* THE FLIGHT IS NOT STOPPED HERE : the wall he flew through keeps going and the next
          one is already on its way, so a run is one continuous flight through every gate in it. */
       var w = judgedWall;
       if (w) {
@@ -2787,7 +2787,7 @@ function say(text, lang) {
       var opts = item.opts.slice(0, 6);
       var n = Math.max(1, opts.length);
       var flight = throwTime();
-      /* THE RACK IS THE WAY IT WAS (qa/NOTES.md 31: the discs were spread far too much and the owner
+      /* THE RACK IS THE WAY IT WAS (the discs were spread far too much and the owner
          asked for the old positioning back): every disc enters at the left edge, a few px apart, on the
          lanes the options decide. */
       opts.forEach(function (o, i) {
@@ -2891,7 +2891,7 @@ function say(text, lang) {
 
     /* a restart begins with three lives: run state, so the runner resets it on start — and the question
        board goes blank, because the last run's question is not this run's */
-    /* HIS FACE SAYS HOW BAD IT IS (qa/NOTES.md, item [33]): the whole man while all three lives are his, a
+    /* HIS FACE SAYS HOW BAD IT IS : the whole man while all three lives are his, a
        flat brow over a flat mouth once one is gone, and the mad brows with a frown when one life is all he
        has left. The white bandage the hurt face used to wear across it is gone. */
     function faceFor(n) { return n >= 3 ? ART.hero : (n >= 2 ? ART.heroFlat : ART.heroMad); }
@@ -2916,8 +2916,8 @@ function say(text, lang) {
       hero.style.setProperty('--dx', dx + 'px');
     }
     /* he goes in: the step through the doorway and the fade are one movement, then the answer is taken
-       so the radio is written by the runner. The street itself NEVER leaves the stage (qa/NOTES.md 76,
-       "make the graphics not disappear and reappear at the beginning of each round"): the held beat is
+       so the radio is written by the runner. The street itself NEVER leaves the stage
+       ("make the graphics not disappear and reappear at the beginning of each round"): the held beat is
        the door closing behind him, not the frontage fading out and back in. */
     function goIn(d, value) {
       d.classList.add('ok');
@@ -3028,7 +3028,7 @@ function say(text, lang) {
     box.appendChild(clue); box.appendChild(main); box.appendChild(msg);
     stage.appendChild(box);
     /* a wall of faint tiles behind the board: the game reads as a board, not a form. The grid is drawn by
-       the stylesheet in CSS pixels (qa/NOTES.md 32) — squared-off tiles at any stage size — so nothing is
+       the stylesheet in CSS pixels  — squared-off tiles at any stage size — so nothing is
        injected here. */
     var back = el('div', 'g4-wbg');
     stage.insertBefore(back, box);
@@ -3091,7 +3091,7 @@ function say(text, lang) {
     }
     function clear() {
       entry.value = ''; guesses = []; word = ''; done = false;
-      /* THE WALL STAYS ON SCREEN (qa/NOTES.md, item [32]): nothing on the grid is touched here — the rows,
+      /* THE WALL STAYS ON SCREEN : nothing on the grid is touched here — the rows,
          the tiles and the last word's letters are all still standing when the handover starts, and the
          letters fade out later, when the NEXT prompt is up (`retire`, called from show). */
     }
@@ -3279,7 +3279,7 @@ function say(text, lang) {
           var cell = el('div', 'g4-xcell' + (size < 24 ? ' small' : ''));
           var inp = document.createElement('input');
           inp.className = 'g4-gap';
-          /* NO `maxlength` (qa/NOTES.md 34): a one-character limit stops a filled square from taking a new
+          /* NO `maxlength` : a one-character limit stops a filled square from taking a new
              letter at all, so typing over a letter needed a Backspace first. The value is clamped to one
              character in type() instead, and the caret selects what is there, so typing overwrites it. */
           inp.setAttribute('autocomplete', 'off');
@@ -3340,14 +3340,14 @@ function say(text, lang) {
       }
     }
     function type(inp) {
-      if (inp.readOnly) return;                  /* a solved word is locked (qa/NOTES.md 34) */
+      if (inp.readOnly) return;                  /* a solved word is locked  */
       var v = (inp.value || '').replace(/[^a-zA-Z]/g, '').slice(-1).toUpperCase();
       inp.value = v;
       if (v) nextIn(inp);
       check();
     }
 
-    /* THERE ARE NO WRONG ANSWERS ON THIS BOARD (qa/NOTES.md 72). A full word typed wrongly is not a miss
+    /* THERE ARE NO WRONG ANSWERS ON THIS BOARD . A full word typed wrongly is not a miss
        and is not answered: the letters stay exactly where the student put them, nothing is scored, and
        they keep at it until the word goes green. A right word is a POINT, and five of them wins the board;
        a board that never reaches five simply stays open with whatever it has, because this game has no
@@ -3428,7 +3428,7 @@ function say(text, lang) {
     var box = el('div', 'g4-echo');
     var sayLine = el('div', 'g4-echo-say');
     var pads = el('div', 'g4-pads');
-    /* no audio and no hint (qa/NOTES.md 35): the sentence and the pads are the whole game. The spoken
+    /* no audio and no hint : the sentence and the pads are the whole game. The spoken
        button and the "Next word:" line were both a second voice over a board that already says what it
        wants, and the lives are the hearts in the HUD, not a sentence under the pads. */
     box.appendChild(sayLine); box.appendChild(pads);
@@ -3436,16 +3436,16 @@ function say(text, lang) {
 
     var queue = [], at = 0, parts = [], given = '', lives = 3, top = 3, busy = false;
     /* TWO DIFFICULTY LEVELS, decided by the lesson the page declares and never shown to the student
-       (qa/NOTES.md 53): a lesson numbered 20 or above is level 2. LEVEL 1 is the game as it always
+       : a lesson numbered 20 or above is level 2. LEVEL 1 is the game as it always
        was. LEVEL 2 HAS NO HINT AT ALL — the word that fits has to be read off the sentence, not off a
        card — and its items must then hold nothing that could be put there: every other pad is
-       impossible in that position, not merely unlikely (qa/NOTES.md 54, an authoring rule this engine
+       impossible in that position, not merely unlikely (an authoring rule this engine
        cannot test). */
     function level() {
       try { return typeof L === 'number' ? L : 0; } catch (e) { return 0; }
     }
     function hard() { return level() >= 20; }
-    /* the prompt card belongs to a RUN: it is not on the stage before the game starts (qa/NOTES.md 52) */
+    /* the prompt card belongs to a RUN: it is not on the stage before the game starts  */
     box.className += ' off';
 
     function sentence() { return (given + ' ' + parts.join(' ')).replace(/\s+/g, ' ').trim(); }
@@ -3540,7 +3540,7 @@ function say(text, lang) {
      content, so this one presentation turns the shuffle off rather than fighting it. */
   PLUGINS.echoPads.noShuffle = true;
 /* the start card's own line (see the runner's `startText`): the level-2 warning, which is the game's
-   whole demand — read the sentence instead of trusting a similar-looking word (qa/NOTES.md 55) */
+   whole demand — read the sentence instead of trusting a similar-looking word  */
 PLUGINS.echoPads.startText = 'Build a sentence - Dont get distracted by similar words!';
 
   /* ---------------- bingoCard: the caller says it once, then the curtain opens ----------------
@@ -3628,7 +3628,7 @@ PLUGINS.echoPads.startText = 'Build a sentence - Dont get distracted by similar 
       tick(lead, 3, function () {
         box.classList.add('open');
         open = true;
-        /* the card is up: SEVEN seconds to stamp it (qa/NOTES.md 43), then the curtain falls on the item */
+        /* the card is up: SEVEN seconds to stamp it , then the curtain falls on the item */
         tick(rush, 7, function () {
           if (r.phase !== 'play' || !open) return;
           open = false;
@@ -3649,7 +3649,7 @@ PLUGINS.echoPads.startText = 'Build a sentence - Dont get distracted by similar 
       cells.forEach(function (c) {
         /* THE CELL IS THE BUTTON; THE CARD IS THE FACE INSIDE IT. The cell keeps the grid track it always
            had and the face sits 10px in from every edge, so the tiles get smaller while the grid, the card
-           wrap, the curtain and the deadline stay exactly where they were measured from (qa/NOTES.md [36]).
+           wrap, the curtain and the deadline stay exactly where they were measured from .
            The face carries the paper, the border and every state; the poster still is a plain `div.g4-btile`
            and is not a cell, so it draws what it always drew. */
         var t = el('button', 'g4-btcell');
@@ -3669,7 +3669,7 @@ PLUGINS.echoPads.startText = 'Build a sentence - Dont get distracted by similar 
       });
       placeRush();
       /* the round is ARMED, not running: the word is said when Begin is pressed, and not before.
-         The label names the round it starts (qa/NOTES.md 45-46), read off the run's own progress so a
+         The label names the round it starts , read off the run's own progress so a
          restart begins again at the start label instead of counting on from the last attempt. */
       armed = 'ready';
       begin.disabled = false;
@@ -3680,7 +3680,7 @@ PLUGINS.echoPads.startText = 'Build a sentence - Dont get distracted by similar 
       if (r.phase !== 'play' || armed !== 'ready') return;
       armed = 'run';
       begin.disabled = true;
-      /* the word follows the press by half a second (qa/NOTES.md 36), so the student hears it as a
+      /* the word follows the press by half a second , so the student hears it as a
          consequence of pressing rather than as something already happening; `said` is spent at once, so
          a second press inside that half second cannot say it twice. */
       if (phrase && !said) {
@@ -3712,7 +3712,7 @@ PLUGINS.echoPads.startText = 'Build a sentence - Dont get distracted by similar 
      A wrong answer keeps what was safely earned: the climber slides back to the last safe rung, every
      fifth, which is what makes a ladder a ladder and not a list. A rung only ever comes from a right
      answer, so he reaches the top only when every answer was right.
-     TWO ENDINGS, and the run's own answers decide which (qa/NOTES.md 65). The graffiti is gone:
+     TWO ENDINGS, and the run's own answers decide which . The graffiti is gone:
        every answer right   he climbs on top of the prompt card, walks to its centre, and THROWS MONEY out
                             — the notes fall and land on the answer cards below;
        a point missed       a dog runs past and knocks the ladder over, and the ladder and the climber both
@@ -3730,7 +3730,7 @@ PLUGINS.echoPads.startText = 'Build a sentence - Dont get distracted by similar 
     box.appendChild(track); box.appendChild(opts);
     stage.appendChild(box);
     var built = 0, climb = 0, safe = 0, ended = false;
-    /* LADDER RUN'S OWN TIMERS (qa/NOTES.md, item [37]): the finish outlives the runner — finish() clears
+    /* LADDER RUN'S OWN TIMERS : the finish outlives the runner — finish() clears
        every r.later timer — so the walk to the case, the bills and the beat after the money lands are
        held here, and reset() clears them together with the props. */
     var own = [], caseEl = null, moneyOn = false, moneyDone = false, settleFn = null, holdUntil = 0;
@@ -3801,10 +3801,10 @@ PLUGINS.echoPads.startText = 'Build a sentence - Dont get distracted by similar 
         SFX.miss(r.sound);
       }
       /* the run is over on the last item. Every answer right has already started the money finish from
-         step(); a point missed is the dog's turn (qa/NOTES.md 65). */
+         step(); a point missed is the dog's turn . */
       if (r.queue.length <= 1 && climb < r.total) dogWreck();
     }
-    /* THE MONEY FINISH (qa/NOTES.md 65, item [37]): he climbs onto the prompt card, crosses it to the OPEN
+    /* THE MONEY FINISH : he climbs onto the prompt card, crosses it to the OPEN
        BRIEFCASE that stands 100px clear of the ladder, and throws the notes out of it — every bill leaves
        at the same instant and floats down onto an answer card, where it stays. */
     function jackpot() {
@@ -3864,7 +3864,7 @@ PLUGINS.echoPads.startText = 'Build a sentence - Dont get distracted by similar 
       notes.forEach(function (n2) { n2.classList.add('float'); });
       ownLater(function () {
         moneyDone = true;
-        /* THE PLAY AGAIN WAITS 2s AFTER THE MONEY LANDS (qa/NOTES.md, item [37]): the money sits on the
+        /* THE PLAY AGAIN WAITS 2s AFTER THE MONEY LANDS : the money sits on the
            cards for a beat before the run's own card comes back over it — nothing appears and takes the
            moment away */
         holdUntil = (window.performance && performance.now ? performance.now() : Date.now()) + 2000;
@@ -3882,7 +3882,7 @@ PLUGINS.echoPads.startText = 'Build a sentence - Dont get distracted by similar 
       }
       ownLater(function () { if (settleFn) settleFn(); }, 6000);   /* a net: the stage is always handed back */
     }
-    /* THE DOG FINISH (qa/NOTES.md 65): a point was missed, so a dog runs past, knocks the ladder over,
+    /* THE DOG FINISH : a point was missed, so a dog runs past, knocks the ladder over,
        and the ladder and the climber both go down with it. */
     function dogWreck() {
       if (ended) return;
@@ -4179,7 +4179,7 @@ PLUGINS.echoPads.startText = 'Build a sentence - Dont get distracted by similar 
   var CARDH = 26, CARD_RISE = 9;
   /* the step between two positions of the sentence: the bed on the car grows by it per position and the card
      that stands on that car shrinks by it, so the two together are one height down the whole train
-     (qa/NOTES.md, item [39]) */
+      */
   var CARD_STEP = 8;
 
   function yardGame(r) {
@@ -4187,7 +4187,7 @@ PLUGINS.echoPads.startText = 'Build a sentence - Dont get distracted by similar 
 
     var yard = tag('g4-yard');
     /* a sky above and hills in the distance, so the yard is a place on the ground rather than a beige
-       field (qa/NOTES.md 89) */
+       field  */
     var mts = tag('g4-tmount g4-keep'); mts.innerHTML = ART.mountains;
     yard.appendChild(tag('g4-tsky g4-keep'));
     yard.appendChild(mts);
@@ -4245,7 +4245,7 @@ PLUGINS.echoPads.startText = 'Build a sentence - Dont get distracted by similar 
       var loco = tag('g4-tloco');
       loco.innerHTML = ART.engine;
       train.appendChild(loco);
-      /* ONE CAR PER ADJECTIVE (qa/NOTES.md 89-108): the block's own word count decides the train's length,
+      /* ONE CAR PER ADJECTIVE : the block's own word count decides the train's length,
          two to eight, so a lesson at an early level runs a short train and a later one a long one. The
          cars are ordered by the slot each word belongs to, so the front car is the earliest slot in this
          train's own set — two words that share a slot get two cars, and either of them is the right place
@@ -4261,7 +4261,7 @@ PLUGINS.echoPads.startText = 'Build a sentence - Dont get distracted by similar 
         var car = tag('g4-tcar');
         car.style.left = (k * 100 / n) + '%';
         car.style.width = 'calc(' + (100 / n) + '% - 4px)';
-        /* THE CAR'S OWN POSITION, as a number the stylesheet can read (qa/NOTES.md, item [39]): the light brown
+        /* THE CAR'S OWN POSITION, as a number the stylesheet can read : the light brown
            bed on top of each flatbed is 8px taller per position and the card that lands on it is 8px shorter
            per position, so the bed + the card is the same height on every car. `--k` is 0 on the front car, so
            the first position is exactly the bed it has always been. */
@@ -4277,12 +4277,12 @@ PLUGINS.echoPads.startText = 'Build a sentence - Dont get distracted by similar 
         cars.push(car);
       }
       /* ONE LOADER PER CAR, standing in front of his flatbed with his arms out to take the adjective off the
-         dock. He is the DROP TARGET (qa/NOTES.md 94-98): a card is given to a man, not to a wagon, and each
+         dock. He is the DROP TARGET : a card is given to a man, not to a wagon, and each
          man is placed on the pitch of the car he serves, so "the man you gave it to" and "the car in front of
          him" are the same answer — which is what he throws it onto once every card is out.
          THE CREW IS NOT PART OF THE TRAIN: it is its own row in the YARD, on the train's own left/width so the
          men stand under their cars to the pixel, but outside the train's box — so when the train pulls out
-         they stay where they are, on the ground, and watch it go (qa/NOTES.md 99). */
+         they stay where they are, on the ground, and watch it go . */
       crew.innerHTML = '';
       guys = [];
       for (var g = 0; g < n; g++) {
@@ -4302,7 +4302,7 @@ PLUGINS.echoPads.startText = 'Build a sentence - Dont get distracted by similar 
     function buildDock() {
       dock.innerHTML = '';
       words = [];
-      /* THE DOCK IS SCRAMBLED (qa/NOTES.md, item [39]): the adjectives are dealt in a random order, so where a
+      /* THE DOCK IS SCRAMBLED : the adjectives are dealt in a random order, so where a
          word stands on the dock says nothing about where it goes on the train. The ITEMS themselves keep the
          lesson's order — the train is grouped from them and the cars are read off their slots — so what is
          shuffled here is this dock's own copy, not the queue. It stops at eight, the same ceiling build() puts
@@ -4377,7 +4377,7 @@ PLUGINS.echoPads.startText = 'Build a sentence - Dont get distracted by similar 
       if (over >= 0) handTo(over);
     }
 
-    /* A CARD IS GIVEN TO A MAN (qa/NOTES.md 94-98). He takes it, holds it up in his hands, and waits: the
+    /* A CARD IS GIVEN TO A MAN . He takes it, holds it up in his hands, and waits: the
        wagons are only loaded once the whole crew has a card each, and then they throw them. One man holds one
        card — a second drop on a man who already has one is refused, so every wagon gets exactly one word. */
     function handTo(g) {
@@ -4440,7 +4440,7 @@ PLUGINS.echoPads.startText = 'Build a sentence - Dont get distracted by similar 
       var hit = w.home === slotOf[k];
       /* further back than its slot allows = the load needs more headroom than the deck it landed on */
       var late = slotOf[k] - w.home;
-      /* A CARD'S HEIGHT FOLLOWS THE WORD'S POSITION IN THE SENTENCE (qa/NOTES.md, item [39]): the last word of
+      /* A CARD'S HEIGHT FOLLOWS THE WORD'S POSITION IN THE SENTENCE : the last word of
          the sentence keeps the plain card height, and each earlier word is `CARD_STEP` taller, because the bed it
          lands on is `CARD_STEP` taller on the car before it. So on a right answer — the card on the car its
          position names — the bed plus the card is the same height on every car, and the roofs line up. A word
@@ -4505,7 +4505,7 @@ PLUGINS.echoPads.startText = 'Build a sentence - Dont get distracted by similar 
         if (r.sound) { SFX.horn(r.sound); r.later(function () { SFX.chuff(r.sound); }, 280); }
       }
       burstCar = -1;
-      /* A WRECK DOES NOT END THE BLOCK WHILE A HEART IS LEFT (qa/NOTES.md 199): the same train is laid
+      /* A WRECK DOES NOT END THE BLOCK WHILE A HEART IS LEFT : the same train is laid
          again with its cars empty and the words are handed out afresh. The hearts are the ATTEMPTS, so the
          run ends when the last one is spent — otherwise "one train, two hearts" would have meant that a
          single wrong adjective finished the block and the second heart was decoration. */
@@ -4559,7 +4559,7 @@ PLUGINS.echoPads.startText = 'Build a sentence - Dont get distracted by similar 
       setTimeout(function () { if (cb) cb(); }, r.reduced ? 320 : 1150);
     }
 
-    /* THE QUESTION IS THE NOUN'S FRAME (qa/NOTES.md 89): "That's a _______ [noun]", with the noun the
+    /* THE QUESTION IS THE NOUN'S FRAME : "That's a _______ [noun]", with the noun the
        adjectives describe. `data-noun` on the block carries it; without one the frame still shows, with
        the blank and nothing after it. The card belongs to the GAME, not to an item — every adjective on
        the train fills the same sentence — so the runner is told not to rewrite it per item. */

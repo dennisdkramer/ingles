@@ -733,6 +733,13 @@ function balance(src) {
    holding items, so another container around the page — or around the whole site — moves no
    assertion. `added` is the writer's own answer to "what is still outside a cell", so the gate and
    the fix can never disagree about what is left. */
+/* A MARKUP BOX IS A CELL, and the sheet names the shape: `style.css` #65 states it as
+   `.rows.markup-row > details.reveal` — the boxes gathered at the foot of a section, each one its own
+   line. So a `<details class="reveal">` standing directly in a `.markup-row` is that row's cell and not
+   an unwrapped item; anywhere else the rule stands as written. */
+const isMarkupBox = (child, row) =>
+  child.tag === 'details' && classes(child).includes('reveal') && classes(row).includes('markup-row');
+
 function audit(src) {
   const { tree, report } = wrapPage(src);
   const all = walk(tree, [], 0);
@@ -742,7 +749,7 @@ function audit(src) {
     for (const c of n.children) {
       if (c.kind !== 'el') continue;
       if (isRow(c)) bad.push({ rule: 'row-in-row', detail: 'a .rows holds a .rows directly — a row is a cell\'s child, never a row\'s' });
-      else if (c.tag !== 'div') bad.push({ rule: 'row-child', detail: 'a .rows holds a <' + c.tag + '> — a row\'s children are cells' });
+      else if (c.tag !== 'div' && !isMarkupBox(c, n)) bad.push({ rule: 'row-child', detail: 'a .rows holds a <' + c.tag + '> — a row\'s children are cells' });
     }
   }
   return { added: report.added, error: report.error, bad, rows: all.filter(isRow).length };

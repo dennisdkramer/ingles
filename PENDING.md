@@ -21,8 +21,3 @@ A batch and its steps must be removed from this file when all of the batch steps
 - [S4] `qa/coverage.mjs`: split on commas outside quotes, then re-run all three tracks against `git show ba5685ec^:<track>/roadmap.md` and record every remainder that is a hole rather than a stated cut.
 - [S5] kids lesson 13 owns verb/preposition only beside in/on/at; decide whether it gets its own lesson when the kids track is regenerated.
 
-## [B8] - the citations the file sweep left behind - engine4.js
-- [S1] `engine4.js` has 79 comments citing `qa/NOTES.md` item numbers (`item [40]`, `31: the miss sound 50% quieter`, `item [37]` …) and the file is deleted. Each comment still states its rule, so nothing is lost by leaving them, but the citations now point at nothing. Strip the parentheticals — they come in three shapes, so it is a careful pass, not one regex.
-- [S2] extra/lesson1-The Capability Map.html — tag: <div> is never closed (`check2` · `tag` · fix)
-- [S3] extra/lesson1-The Capability Map.html — tag: <div> is never closed (`check2` · `tag` · fix)
-
