@@ -164,9 +164,7 @@ the slug exists and the quoted line is really in the clip's transcript.</p></div
 <div><div class="rows"><div><p><b>Three modes, one element.</b> <code>lines</code> prints a four-line window that lights as it plays —
 the form heard inside a sentence. <code>dialog</code> prints the whole exchange as a script, and
 <code>data-sp</code> marks which turn each line belongs to, so two students can read it with the letters
-standing in for names the captions never gave. <code>none</code> prints nothing at all: the lesson asks about
-the words first, then reveals them with its own phonetics. A <code>none</code> clip that only illustrates is
-refused by the roadmap gate, because hiding the words with nothing to answer makes the clip decorative.</p></div></div>
+standing in for names the captions never gave. <code>none</code> prints no transcript at all, so the lesson supplies the words itself — it decodes them after the student has tried to hear them, or it asks what was said. Hiding the words is a lesson decision, and in the introductory lessons the words are always printed: a student with no English cannot decode a line they have never seen.</p></div></div>
 <div class="rows"><div><p><b>Choosing the clip is not this page's business.</b> Which exchange, how fast it may be and how many of its
 words may be new are rules that sit at the top of <code>qa/clip.mjs</code>, where the choice is made. What this
 page fixes is the markup: the figure, its <code>data-t</code>, and the form its words arrive in.</p></div></div>
@@ -259,7 +257,7 @@ capture names nobody.</p></div></div></div>
 
 &lt;table class="poschart"&gt;…one column per group…&lt;/table&gt;</pre>
 <p class="dim"><code>data-rel</code>: add · contrast · alternative · cause · condition · time · place · comparison · content.</p>
-<p class="dim">Apply the marks to the modal, the verb, the noun and the preposition only. <b>If the marks do not land on the words the lesson teaches, leave the sentence unmarked and move on</b> — a sentence is never rewritten to suit the tagger. Where a page must show the parts without the marks, the part of speech goes in parentheses above the word.</p>
+<p class="dim">Marks go on the words that carry the lesson's point, and on no others — the tagger will label a whole sentence, and a sentence whose every word is marked shows nothing. <b>If the marks do not land on the words the lesson teaches, leave the sentence unmarked and move on</b> — a sentence is never rewritten to suit the tagger. Where a page must show the parts without the marks, the part of speech goes in parentheses above the word.</p>
 </div></div></details>
 <details class="reveal" open id="markup-recipient"><summary>Markup — #recipient · showing where a movement ends, and which of the two orders puts it there · both sentences, and the arrow</summary><div class="body"><div>
 <pre>&lt;!-- the recipient: no line of its own, an arrow from the side the direct object sits on --&gt;
@@ -322,7 +320,7 @@ I gave it to &lt;span class="pos-n pos-i" data-side="left"&gt;her…&lt;/span&gt
   &lt;/tbody&gt;
 &lt;/table&gt;</pre>
 <p class="dim">A chart carries no title of its own: the sentence beside it names it, and the chart wears no frame but its own. <code>tr.bare</code> collapses a nameless header row to a <b>3px</b> rule, never deleted — headings are authored only where the student needs them to read the table. <code>th.vlab</code> puts a family label outside the frame: only where the table holds <b>two or more families</b>, <code>rowspan</code> counting that family's own items, so it changes with the list; never for a single family, where the label only repeats the sentence beside it, and the cell the chart stands in gives the label its 48px. <b>A chart that carries a <code>th.vlab</code> is as wide as its own items</b> — never stretched to its cell. <code>tr.note</code> is one remark row across the chart. <code>data-structure="pair"</code> &gt; <code>.sides</code> &gt; two <code>.side</code>, the same number of children in each.</p>
-<p class="dim">A set of words with one job is a chart and nothing else: the pronouns are three columns (who does it · who it happens to · whose it is) and one row per person; the irregular past is base beside past; the particles are the verb and what each particle does to it. The chart is half the teaching — the sentence in the next cell says what the set is <i>for</i>, and a chart with no such sentence is a list the student has no reason to learn. A word that belongs to one sentence stays in that sentence.</p>
+<p class="dim">A chart holds any set the student reads as a set — a word beside its translation, the options an activity draws from, a table the lesson explains a paragraph later, the reference a student comes back to. Any number of columns; one column is a chart. What it owes the page is a reason to be there: beside it, above it, or in the lesson's own promise to explain it.</p>
 <pre>&lt;div class="rows"&gt;
   &lt;div&gt;…the sentence, and the chart it reads…&lt;/div&gt;
   &lt;div&gt;
@@ -1089,7 +1087,7 @@ I gave it to &lt;span class="pos-n pos-i" data-side="left"&gt;her…&lt;/span&gt
 <li>Check every block, class and attribute against this page: an element this page does not draw is not used, and a class remembered from another page is not used.</li>
 <li>For a music section: its recording has a provenance row in <code>assets/README.md</code>, and the section teaches something the sound carries.</li>
 <li>Every translation reads as a Brazilian colleague would write it — a calque, a wrong tense or a missing subjunctive is a defect.</li>
-<li>Read the source for a directive comment left in the page — <code>TRAIN_HERE</code>, <code>QUIZ_HERE</code>, <code>MUSIC_HERE</code>, <code>MAP_HERE</code>, <code>DIALOG_HERE</code>: it was never built, or it was built and the comment never deleted.</li>
+<li>Read the source for an asset comment left in the page — <code>MUSIC_HERE</code>, <code>CLIP_HERE</code>, <code>MAP_HERE</code>: it was never built, or it was built and the comment never deleted.</li>
 </ul></div></div></div></div><div class="rows"><div><div class="rows"><div><p>The batch's mechanical checks follow — <code>npm run page</code>, <code>npm run build:lessons</code> — and a failure is repaired in its own lesson. <b>The lesson is finished when this is clean, and it is not opened again in the task; alignment is the batch's, at the end.</b></p></div></div></div></div>
 </div>
 </div>
