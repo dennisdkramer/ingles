@@ -290,10 +290,13 @@ function figure(track, slug, mode, meta, lines, opts) {
     out.push('  <video class="vz-video" src="../../assets/clips/' + track + '/' + slug + '.mp4" data-duration="' +
       dur + '" playsinline preload="metadata"></video>');
   }
-  out.push('  <div class="vz-controls"><button class="vz-btn">▶</button>');
-  out.push('    <span class="vz-time" data-now>0:00</span>');
-  out.push('    <div class="vz-bar" role="slider" tabindex="0" aria-label="seek" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="vz-fill"></span><span class="vz-knob"></span></div>');
-  out.push('    <span class="vz-time" data-dur>0:00</span></div>');
+  if (!opts.linkOnly) {
+    out.push('  <div class="vz-controls"><button class="vz-btn">▶</button>');
+    out.push('    <span class="vz-time" data-now>0:00</span>');
+    out.push('    <div class="vz-bar" role="slider" tabindex="0" aria-label="seek" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="vz-fill"></span><span class="vz-knob"></span></div>');
+    out.push('    <span class="vz-time" data-dur>0:00</span></div>');
+  }
+
   if (mode === 'lines' || mode === 'dialog') {
     const cls = mode === 'lines' ? 'vz-lyrics is-window' : 'vz-script';
     out.push('  <ol class="' + cls + '">');
@@ -368,7 +371,15 @@ const USAGE = [
   const lead = +arg('lead', 0.25);
   const tail = +arg('tail', 0.5);
 
-  const { a, b } = windowFor(loaded, anchor, count, min);
+  const { a: grewFrom, b } = windowFor(loaded, anchor, count, min);
+  /* `--from` overrides where the exchange starts: the captions have no sentence marks, so the window is
+     set by ear, and a start that lands inside a spoken run is reported rather than quietly shipped. */
+  const asked = +arg('from', 0);
+  const a = asked ? Math.max(1, Math.min(asked, b)) : grewFrom;
+  if (a > 1 && loaded.rows[a - 1].start - loaded.rows[a - 2].end < 0.4) {
+    console.error('note: this window starts inside a spoken run — line ' + (a - 1) + ' is "' +
+      loaded.rows[a - 2].text + '"; use --from=<line> to start earlier');
+  }
   const lines = [];
   for (let i = a; i <= b; i++) lines.push({ start: loaded.rows[i - 1].start, text: loaded.rows[i - 1].text });
 
