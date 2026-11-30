@@ -1429,15 +1429,24 @@ p:has(>input.gap:only-child){text-align:center}
   .flip>input:checked+.card3d{rotate:y 180deg}
   html.kbd .flip>input:focus-visible+.card3d{outline:2.5px solid var(--accent);outline-offset:3px;
     border-radius:var(--r1)}
+  /* A CARD WEARS THE OUTLINE LOOK: the accent edge at --edge-w and the page's own drop shadow, with
+     the paper showing through — no tint of its own, so the correct/red wash an answer paints is the
+     only colour a card ever carries. Both faces match: a turned card is the same card, read. */
   .flip .face{position:absolute;inset:0;backface-visibility:hidden;border-radius:var(--r1);
-    border:1px solid var(--line-2);background-color:var(--surface-2);padding:14px 16px;
-    display:grid;align-content:center;gap:6px;box-shadow:var(--shadow-1)}
+    border:var(--edge-w) solid var(--accent);background-color:var(--paper);
+    box-shadow:var(--shadow-2);padding:14px 16px;
+    display:grid;align-content:center;gap:6px}
   .flip .face::after{content:"↻";position:absolute;right:10px;bottom:8px;color:var(--ink-2);
     font-family:var(--sans);opacity:.6}
-  .flip .back{rotate:y 180deg;background-color:var(--accent-soft);border-color:var(--accent-line)}
+  .flip .back{rotate:y 180deg}
+  /* the part of speech is drawn only where the deck earns it, so an empty .dim must take no room:
+     it is a grid row of its own and an empty row would open a gap under the word */
+  .flip .face .dim:empty{display:none}
   /* the card block's prompt: the h4 is the sentence the student answers, so it reads 4px larger than
-     every other h4 on the page — this one selector and nowhere else */
-  .flip-ask{font-size:calc(var(--s-1) + 6px)}
+     every other h4 on the page — this one selector and nowhere else. It also crossfades: the engine
+     fades it out, swaps the text, and fades it back, so the next prompt arrives rather than replaces. */
+  .flip-ask{font-size:calc(var(--s-1) + 6px);transition:opacity .2s ease}
+  html:not(.motion) .flip-ask{transition:none}
 }
 
 /* #95 PRINT — @media print rules for .block, .reveal, .flip, .mark, .meter. Vary: none */

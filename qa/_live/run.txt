@@ -1,34 +1,44 @@
 · repo   C:\Users\denni\Documents\GitHub\ingles   (node v24.21.0)
-· page   http://127.0.0.1:50232/business/lesson1.html   as live.qa@ingles.test
+· page   http://127.0.0.1:53617/business/lessons/lesson1-The-English-You-Already-Know.html   as live.qa@ingles.test
 · chrome C:\Program Files\Google\Chrome\Application\chrome.exe   [headless=new]
-· runner landing
+· runner bf4
 
 
-################### scenario landing ###################
+################### scenario bf4 ###################
 
-================ LANDING · three per row, no reflow, text fits ================
-   · columns: 390px 390px 390px   cards: 9   rows: 3
-   · Kids 🛹 ▾=19.33px  Business 💼 ▾=19.33px  Adulto 🔞 ▾=19.33px  Advanced STEM 🔬 ▾=19.33px  Advanced AAVE 🎤 ▾=19.33px  Memelord Mogger 😎 ▾=19.33px  English → Basic Portuguese 🔁 ▾=18.83px  Gramática e Redação ✍️ ▾=19.33px  Linguagem Figurativa e Giria 🎭 ▾=17.83px
-   ✅ the FIRST paint already shows every track (this is the reflow report)
-   ✅ nothing is added after the network answers (no reflow)
-   ✅ exactly three columns
-   ✅ every card is the SAME whole-pixel width (no fractional tracks)
-   ✅ a column is 390px and the grid fills the fixed 1200px content area exactly
-   ✅ nine tracks sit in three rows of three
-   ✅ no track name overflows its button (nothing wraps, nothing is cut off)
-   ✅ every trigger keeps its label on one line
-   ✅ the long names SHRANK rather than wrapping
-      📷 C:\Users\denni\Documents\GitHub\ingles\qa\_live\landing-grid.png
-   · resize: 800px→3col/390px/3row   1280px→3col/390px/3row   2400px→3col/390px/3row
-   ✅ resizing the window never changes the column count
-   ✅ resizing the window never changes a card width
-   ✅ resizing the window never reflows a row
-   · teacher: 593px 593px in 1200px, dropdowns 380/380/380/380/380/380/380/380/380, 3 row(s)
-   ✅ the teacher dropdowns are a fixed 380px, three per row inside the card
-   ✅ the teacher panel is two equal fixed columns filling 1200px
-   ✅ nine dropdowns wrap on a fixed count, three per row
-   · scenario landing finished in 3s
+================ B-F4 · OVERLAPPING SAVES (cut / split marks) ================
+
+ step 1 — a recording across a phrase PAIR (one mark over <b>…</b> = <i>…</i>)
+   · fixtures: pair ["Water","váter"] · after "não tem" · before "but"
+   · drag "Water" → "váter"  sel="Water não se fala como váter"
+   ✅ the recording’s selection was made
+  bp ← POST add rec 1795825715753_124 rows=1
+   ── the recording, before any overlap
+      marks   : [{"a":"Water não se fala como váter","cls":"nb has-rec","txt":"Water não se fala como váter","b":40,"o":62,"kids":4,"doc":[1018,836,293,20]}]
+      hlr     : []
+      hlList  : []
+      layer   : [{"id":"1795825715753_124","type":"rec","anchor":"Water não se fala como váter","data":"{\"b\":40,\"o\":62}","fileId":"FAKE_1795825715753_124.webm"}]
+      nbLocal : ["1795825715753_124|rec|Water não se fala como váter"]
+      pending : ["1795825715753_124|add|11s"]
+      popup   : null
+   ✅ the recording is ONE mark covering the whole pair
+   ✅ ONE rec row, anchored to exactly what the mark paints
+   · the recording row is anchored to "Water não se fala como váter"
+   ✅ recording only: every anchor is painted by exactly ONE mark
+   ✅ recording only: every mark still covers exactly its own anchor text
+
+ step 2 — THE GESTURE: a NOTE starting inside the recording and ending on the NEXT pair
+   · drag "váter" → "não tem"  sel="váter. Business não tem"
+   ✅ the note’s selection was made
+  bp ← POST add note 1795825717129_7027 rows=2
+  bp ← POST add answer 1795825717935_3122 rows=3
+   ❌ scenario bf4 threw: TIMEOUT waiting for: the editor closing on Save
+          at Live.wait (file:///C:/Users/denni/Documents/GitHub/ingles/qa/checks.mjs:1937:39)
+          at async saveNote (file:///C:/Users/denni/Documents/GitHub/ingles/qa/checks.mjs:2211:3)
+   · scenario bf4 finished in 18s
 
 ──────────────────────────────────────────────────────────────────────────────
-✅ live harness: 15 checks passed, 0 failed
+❌ live harness: 1 failed, 6 passed
+   failures:
+     · bf4 (threw): TIMEOUT waiting for: the editor closing on Save
    log  : C:\Users\denni\Documents\GitHub\ingles\qa\_live\run.txt
