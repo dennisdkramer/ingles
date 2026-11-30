@@ -323,7 +323,7 @@
                   <div>
                     <div class="rows">
                       <div style="flex: 0 1 auto; text-align: center;">
-                        <table class="chart">
+                        <table class="chart" id="chart">
                           <tbody>
                             <tr class="bare">
                               <th colspan="3"></th>
@@ -395,7 +395,7 @@
                   <div>
                     <div class="rows">
                       <div>
-                        <div class="pair-stack" style="text-align: center; margin-left: auto; margin-right: auto;">
+                        <div class="pair-stack" id="pair" style="text-align: center; margin-left: auto; margin-right: auto;">
                           <div class="side" data-state="wrong">
                             <p>
                               <i class="mark"></i> I <b>am knowing</b> the answer. 
@@ -411,16 +411,16 @@
                     </div>
                     <div class="rows">
                       <div>
-                        <!-- #key-sound · how a word is said, syllable by syllable, above it -->
-                        <p style="text-align: center; margin-left: auto; margin-right: auto;">
+                        <!-- #ruby-sound · how a word is said, syllable by syllable, above it -->
+                        <p style="text-align: center; margin-left: auto; margin-right: auto;" id="ruby-sound">
                           <ruby>The<rp>(</rp><rt>Thə</rt><rp>)</rp></ruby> <ruby>library<rp>(</rp><rt>li·br<span class="pr-g">e</span>·ry</rt><rp>)</rp></ruby> <ruby>closes<rp>(</rp><rt>clo·s<span class="pr-g">e</span>s</rt><rp>)</rp></ruby> <ruby>at<rp>(</rp><rt>ət</rt><rp>)</rp></ruby> <ruby>six<rp>(</rp><rt>six</rt><rp>)</rp></ruby>. 
                         </p>
                       </div>
                     </div>
                     <div class="rows">
                       <div>
-                        <!-- #key · a translation read in place, above the word it explains -->
-                        <p style="text-align: center; margin-left: auto; margin-right: auto;">
+                        <!-- #ruby-translation · a translation read in place, above the word it explains -->
+                        <p style="text-align: center; margin-left: auto; margin-right: auto;" id="ruby-translation">
                           I ca<span class="pr-g">n't</span> <ruby>r<span class="pr-g">ə</span>·cord<rp>(</rp><rt><span lang="pt">gravar</span></rt><rp>)</rp></ruby> i<span class="pr-g">t</span> t<span class="pr-g">o</span>·night. 
                         </p>
                       </div>
@@ -428,8 +428,11 @@
                     <div class="rows">
                       <div>
                         <p style="text-align: center; margin-left: auto; margin-right: auto;">
-                          <button type="button" class="glossbtn" popovertarget="d1">Clock in</button> before eight. 
+                          <button type="button" class="glossbtn" id="gloss" popovertarget="d1">Clock in</button> before eight. 
                         </p>
+                        <div class="defcard" popover id="d1">
+                          <b>clock in</b> bater o ponto — the punch clock at work, not <i>entrar</i>.
+                        </div>
                       </div>
                     </div>
                   </div>
@@ -569,7 +572,7 @@
                     <div class="rows">
                       <div>
                         <p class="pos" style="text-align: center; margin-left: auto; margin-right: auto;">
-                          <span class="pos-n pos-subj">I</span> <span class="pos-m pos-v">gave</span> <span class="pos-n pos-i" data-side="right">her<i class="pos-i-arr" aria-hidden="true">
+                          <span class="pos-n pos-subj">I</span> <span class="pos-m pos-v">gave</span> <span class="pos-n pos-i" id="recipient" data-side="right">her<i class="pos-i-arr" aria-hidden="true">
                             <svg viewBox="0 0 20 18" fill="none">
                               <path class="shaft" d="M18.5 1.8C12 2.2 7.2 6 6.4 13"></path>
                               <path class="head" d="M2.2 10.2 6.4 13.8 10.2 10.4"></path>
@@ -840,7 +843,7 @@
                         <p class="qstem" style="text-align:center">
                           <span style="font-weight: normal;">The map should be used as a teaching reference, and as a training tool with questions that reference its locations. Never drawn more than once for teaching and once for training in the same lesson.</span>
                         </p>
-                        <div class="vz-map">
+                        <div class="vz-map" id="map">
                           <svg
                             viewBox="0 0 360 240"
                             role="img"
@@ -983,7 +986,7 @@
                 </div>
               </div>
             </div>
-            <div class="block" data-look="stripes">
+            <div class="block" data-look="stripes" id="dialog">
               <!-- #dialoggap · answering inside a conversation the lesson wrote -->
               <h3>
                 Dialog&nbsp; 
@@ -992,7 +995,7 @@
                 <div>
                   <div class="rows">
                     <div>
-                      <ol class="seq" data-mode="turns" style="text-align:center;margin-inline:auto;width:100%">
+                      <ol class="seq" data-mode="turns" style="text-align:center;margin-inline:auto;width:100%" id="dialoggap">
                         <li data-side="left">
                           <span class="who">
                             Jess 
@@ -1006,7 +1009,7 @@
                             Mike 
                           </span>
                           <span class="say" style="position:relative">
-                            <span class="qnum" style="position:absolute;right:calc(100% + 8px);top:2px">1.</span>Three times. I <input class="gap" data-answer="have|'ve" style="--gap-w:3.5em"> already posted it. 
+                            <span class="qnum" style="position:absolute;right:calc(100% + 8px);top:2px">1.</span>Three times. I <input class="gap" data-answer="have|'ve" style="--gap-w:3.5em" id="gap"> already posted it. 
                           </span>
                         </li>
                         <li data-side="left">
@@ -1099,7 +1102,7 @@
           </div>
           <div class="rows">
             <div>
-              <div class="block" data-look="stripes">
+              <div class="block" data-look="stripes" id="chunks">
                 <h3>
                   Chunks 
                 </h3>
@@ -1134,7 +1137,7 @@
                 </div>
               </div>
             </div>
-            <div class="block" data-look="stripes">
+            <div class="block" data-look="stripes" id="correction">
               <h3>
                 Correction 
               </h3>
@@ -1165,7 +1168,7 @@
             </div>
           </div>
           <div class="rows">
-            <div class="block" data-look="stripes">
+            <div class="block" data-look="stripes" id="fill">
               <h3>
                 Fill in the blank 
               </h3>
@@ -1182,7 +1185,7 @@
                 </div>
               </div>
             </div>
-            <div class="block" data-look="stripes">
+            <div class="block" data-look="stripes" id="mc">
               <h3>
                 Multiple choice 
               </h3>
@@ -1219,7 +1222,7 @@
             </div>
           </div>
           <div class="rows">
-            <div class="block" data-look="stripes">
+            <div class="block" data-look="stripes" id="dictation">
               <h3>
                 Dictation 
               </h3>
@@ -1293,7 +1296,7 @@
           </div>
           <div class="rows">
             <div>
-              <div class="block">
+              <div class="block" id="controls">
                 <h3>
                   The Games 
                 </h3>
@@ -1674,7 +1677,7 @@
           <div class="rows markup-row">
             <details class="reveal" id="markup-clip">
               <summary>
-                Markup — #clip · the figure, and the three forms its words arrive in 
+                Markup — #clip-how-did-you-get-it · the figure, and the three forms its words arrive in 
               </summary>
               <div class="body">
                 <div>
@@ -1747,9 +1750,9 @@
                 </div>
               </div>
             </details>
-            <details class="reveal" id="markup-key">
+            <details class="reveal" id="markup-ruby-translation">
               <summary>
-                Markup — #key · a translation read in place, above the word it explains · the ruby, and the fallback text 
+                Markup — #ruby-translation · a translation read in place, above the word it explains · the ruby, and the fallback text 
               </summary>
               <div class="body">
                 <div>
@@ -1757,9 +1760,9 @@
                 </div>
               </div>
             </details>
-            <details class="reveal" id="markup-key-sound">
+            <details class="reveal" id="markup-ruby-sound">
               <summary>
-                Markup — #key-sound · how a word is said, syllable by syllable, above it · the ruby, and the key it is pasted from 
+                Markup — #ruby-sound · how a word is said, syllable by syllable, above it · the ruby, and the key it is pasted from 
               </summary>
               <div class="body">
                 <div>
@@ -1833,7 +1836,7 @@
             </details>
             <details class="reveal" id="markup-audio">
               <summary>
-                Markup — #audio · a song's own words, heard and read at once · the player, the timed lyrics, and the credit line 
+                Markup — #music-country-roads · a song's own words, heard and read at once · the player, the timed lyrics, and the credit line 
               </summary>
               <div class="body">
                 <div>
@@ -1876,7 +1879,7 @@
             </details>
             <details class="reveal" id="markup-dialoggap">
               <summary>
-                Markup — #dialoggap · answering inside a conversation the lesson already wrote · the turns, each gap numbered 
+                Markup — #dialog · the same turns with each gap numbered — answering inside a conversation the lesson already wrote 
               </summary>
               <div class="body">
                 <div>
