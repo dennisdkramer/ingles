@@ -78,6 +78,15 @@
   /* the cell must be at least as wide as its table's widest nowrap row. `.chart` is
      width:100%;max-width:100%, so both are cleared for the measure and put back after. */
   function getTableFloor(col) {
+    /* A CHART WITH VERTICAL LABELS IS A DRAWING, NOT A SHAPE. It is drawn at the width its own labels
+       need, so its floor is that width — measuring it by nowrap instead reads the cell the chart is
+       sitting in, and a chart moved into a wide cell would then ask for that whole width and make the
+       row overflow. The band of padding on its left is part of the floor; MIN_CELL still applies. */
+    if (col.querySelector(".chart:has(>tbody>tr>th.vlab)")) {
+      var tw = fixedFrameWidth(col);
+      if (tw) return Math.max(MIN_CELL, tw + chromeTo(col.querySelector(".chart:has(>tbody>tr>th.vlab)"), col)
+        + (col.offsetWidth - col.clientWidth) + 12);
+    }
     var table = col.querySelector("table");
     if (!table) {
       var fw = fixedFrameWidth(col) || blockFloor(col);
