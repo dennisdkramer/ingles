@@ -238,7 +238,7 @@ function roadmapFacts(track, lesson) {
   const entries = text.split(/^## /m).slice(1).map(chunk => {
     const head = chunk.split('\n')[0].trim();
     const n = +(head.match(/^\[(\d+)\]/) || [])[1];
-    const raw = (chunk.match(/^- Vocabulary:(.*)$/m) || [, ''])[1];
+    const raw = (chunk.match(/^\s*-\s*Vocabulary:(.*)$/m) || [, ''])[1];
     const words = raw.split(',').map(w => w.trim().replace(/^"|"$/g, '').toLowerCase()).filter(Boolean);
     return { n, head, words };
   }).filter(e => e.n);
@@ -264,16 +264,40 @@ const CLOSED = new Set(('a an the this that these those some any no not so and o
   'very too just also only then than as well all both each every more most much many few little ' +
   'oh yeah ok okay oh hey hi yes right now s t re ll ve d m').split(/\s+/));
 
+/* A WORD COUNTS AS KNOWN IN ANY OF ITS ORDINARY FORMS. `makes` is `make`, `found` is `find`, `trips` is
+   `trip`: the roadmap lists lemmas, a clip says inflections, and comparing the two literally would call a
+   known word new. So each known word is expanded once into the forms the course will meet, and a window word
+   is known if that set holds it. */
+function inflect(base) {
+  const out = new Set([base]);
+  const add = w => { if (w.length > 1) out.add(w); };
+  add(base + 's'); add(base + 'es'); add(base + 'ed'); add(base + 'ing');
+  if (/e$/.test(base)) { add(base + 'd'); add(base.slice(0, -1) + 'ing'); }
+  if (/y$/.test(base)) { add(base.slice(0, -1) + 'ies'); add(base.slice(0, -1) + 'ied'); }
+  /* the irregulars the course actually teaches */
+  const IRREG = { find: ['found'], take: ['took', 'taken'], keep: ['kept'], leave: ['left'], buy: ['bought'],
+    bring: ['brought'], catch: ['caught'], throw: ['threw', 'thrown'], break: ['broke', 'broken'],
+    fall: ['fell', 'fallen'], go: ['went', 'gone'], come: ['came'], eat: ['ate', 'eaten'], see: ['saw', 'seen'],
+    say: ['said'], tell: ['told'], make: ['made'], get: ['got'], give: ['gave', 'given'], put: ['put'],
+    read: ['read'], run: ['ran'], win: ['won'], lose: ['lost'], send: ['sent'], spend: ['spent'],
+    sell: ['sold'], hear: ['heard'], feel: ['felt'], write: ['wrote', 'written'], meet: ['met'],
+    sit: ['sat'], stand: ['stood'], pay: ['paid'], teach: ['taught'], think: ['thought'], hold: ['held'],
+    have: ['had'], do: ['did', 'done'], be: ['was', 'were', 'been'], good: ['better', 'best'],
+    bad: ['worse', 'worst'] };
+  (IRREG[base] || []).forEach(add);
+  return out;
+}
+
 function measure(spoken, seconds, track, lesson) {
   const words = spoken.map(l => l.text).join(' ').toLowerCase()
     .replace(/[^a-z' ]+/g, ' ').split(/\s+/).filter(Boolean);
   const out = { words: words.length, seconds, pace: seconds > 0 ? words.length / seconds : 0 };
   if (!lesson) return out;
   const { last, known } = roadmapFacts(track, lesson);
-  const loose = w => w.replace(/'s$/, '').replace(/(ing|ed|es|s)$/, '');
-  const knownLoose = new Set([...known].map(loose));
   const allowed = new Set(allowList());
-  const unknown = words.filter(w => !CLOSED.has(w) && !allowed.has(w) && !known.has(w) && !knownLoose.has(loose(w)) && w.length > 1);
+  const forms = new Set();
+  known.forEach(w => inflect(w).forEach(f => forms.add(f)));
+  const unknown = words.filter(w => !CLOSED.has(w) && !allowed.has(w) && !forms.has(w) && w.length > 1);
   const cap = 2.7 + (3.7 - 2.7) * Math.max(0, Math.min(1, (lesson - 1) / Math.max(1, last - 1)));
   out.lesson = lesson;
   out.last = last;

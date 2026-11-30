@@ -98,7 +98,7 @@ lesson that needs them.
    - Concepts: `verb/have`, `verb/do`, `verb/make`, `verb/go`, `collocation/fixed-object`
    - Deepens: [3]
    - Uses: [3], [5]
-   - Vocabulary: chore, homework, dish, mess, room, project, money, job, idea, "have fun", drip, glow-up
+   - Vocabulary: chore, homework, dish, mess, room, project, money, job, idea, make, "have fun", drip, glow-up
    - Examples: "I do my homework and I make my bed." / "I have a job, so I do the dishes for money." / "That drip is a glow-up."
    - Also carries: the do/make split against Portuguese fazer, and go + place without to
    - Real-world relevance: Chores, schoolwork and pocket money at home.
@@ -210,7 +210,7 @@ lesson that needs them.
    - Concepts: `comparison/comparative`, `comparison/superlative`, `comparison/as-as`, `comparison/irregular`, `comparison/too-enough`
    - Deepens: [7]
    - Uses: [16]
-   - Vocabulary: fast, slow, big, small, easy, hard, cheap, expensive, funny, loud, "built different", fire, champion, record, medal, trophy, legend, ranking, scoreboard, rival, season, goated, mid, goat
+   - Vocabulary: fast, slow, big, small, easy, hard, cheap, expensive, funny, loud, best, "built different", fire, champion, record, medal, trophy, legend, ranking, scoreboard, rival, season, goated, mid, goat
    - Examples: "This phone is cheaper and faster than mine." / "He's the funniest, built different." / "It's too loud, it isn't good enough."
    - Also carries: much, way and a bit placed before a comparative
    - Real-world relevance: Phones, teams and prices in a school corridor.
