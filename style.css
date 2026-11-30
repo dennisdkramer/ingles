@@ -1229,22 +1229,17 @@ p:has(>input.gap:only-child){text-align:center}
 }
 
 /* #65 MARKUP ROW — every markup box a builder copies, taken out of the teaching flow and gathered at
-   the foot of its section as one line each: .rows.markup-row > details.reveal. Each box is OPEN, so
-   its code is rendered and read by whatever reads the page — the markup the builder is handed — while
-   the body is folded shut by the rule below, so the page shows the label and nothing else. The label
-   is the pointer naming the element the box draws. A box hugs its label and the row fills the line; a
-   label too long for its share ellipsizes rather than wrapping to a second line. Vary: --cw (length) */
+   the foot of the section, two to a line: .rows.markup-row > details.reveal. Each box is SHUT, so the
+   page shows the label and nothing else, and the code is read by opening the box. The label is the
+   pointer naming the element the box draws. A box takes half the line and the label is one line, so a
+   label too long for its half ellipsizes rather than wrapping to a second line. Vary: --cw (length) */
 @layer control{
-  .markup-row{gap:10px}
-  .markup-row>details.reveal{flex:1 1 auto;min-width:0;margin:0}
+  .markup-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .markup-row>details.reveal{min-width:0;margin:0}
   .markup-row>details.reveal>summary{padding:6px 10px;white-space:nowrap;overflow:hidden;
     text-overflow:ellipsis}
-  /* open, but folded: the body keeps its height at zero, and the label keeps the look of a shut box */
-  .markup-row>details.reveal>.body,
-  .markup-row>details.reveal[open]>.body{grid-template-rows:0fr}
   .markup-row>details.reveal>summary{border-bottom:0}
   .markup-row>details.reveal[open]>summary{color:var(--ink-2)}
-  .markup-row>details.reveal[open]>summary::before{rotate:none}
 }
 @media print{ .markup-row{display:none} }
 
