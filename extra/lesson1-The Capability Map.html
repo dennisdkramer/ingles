@@ -1609,7 +1609,13 @@
 &lt;!-- none: the figure alone, no list at all --&gt;
 
 &lt;!-- --sp="Jess,Mike" names the speakers when the capture names nobody; .who carries the name --&gt;
-&lt;!-- data-duration is the length the file really has, measured at cut time: never estimate it --&gt;</pre>
+&lt;!-- data-duration is the length the file really has, measured at cut time: never estimate it --&gt;
+
+&lt;!-- WHETHER THE PICTURE OPENS ON A STILL IS player.js's JOB: `preload="metadata"` decodes no frame, and every
+     clip opens on a fade from black, so the player parks it half a second in and the browser paints that
+     frame — the bar still reads 0:00 and playback starts at the clip's first frame. Write `preload="metadata"`
+     and nothing else — no poster image, no preload="auto" (a clip is 0.2–1.8 MB and `auto` downloads it on
+     page draw) --&gt;</pre>
                 </div>
               </div>
             </details>
