@@ -40,7 +40,7 @@
     /* a `.block` is a frame, never a box sized by a drawing inside it: a block that is its own
        row would otherwise collapse onto the map it holds */
     if (col.classList && col.classList.contains("block")) return 0;
-    var els = col.querySelectorAll(".vz-map, .chartwrap, .chart:has(>tbody>tr>th.vlab), .chart[data-fit]"), best = 0;
+    var els = col.querySelectorAll(".vz-map, .chartwrap, .chart:has(>tbody>tr>th.vlab), .chart[data-fit], .vz-play"), best = 0;
     for (var i = 0; i < els.length; i++) {
       /* a drawing inside a `.block` this cell wraps is not this cell's own content — the cell holds a
          block, and the block is as wide as the row; only a drawing the cell carries directly counts */
@@ -266,8 +266,13 @@
     var maxW = cols.map(function (c, i) {
       /* a player and the words printed beside it are one object: the cell is as wide as the figure, or
          as the longest printed line where that is wider, and never wider — surplus would be blank space
-         around a box that has already stopped growing */
-      if (c.querySelector(".vz-play, [data-play]")) return Math.max(PROSE_FLOOR, getProseMaxWidth(c));
+         around a box that has already stopped growing. A figure authored in px (a recording at its own
+         width, a clip at --clip-w) is that width, so the cell is capped at it instead of at the prose. */
+      if (c.querySelector(".vz-play, [data-play]")) {
+        var ownW = fixedFrameWidth(c);
+        if (ownW) return ownW + (c.offsetWidth - c.clientWidth);
+        return Math.max(PROSE_FLOOR, getProseMaxWidth(c));
+      }
       var mediaCap = getMediaMaxWidth(c);
       if (mediaCap !== Infinity || !hasAbsorber) return mediaCap;
       /* a drawing that widths itself is not an absorber: its cell is capped at the drawing's own
