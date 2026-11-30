@@ -15,6 +15,8 @@ Usage
   python scripts/batch_author.py <track> <count> --pass1    drafts only (stops before pass 2)
   python scripts/batch_author.py <track> <count> --pass2    builds the drafts that exist
   python scripts/batch_author.py <track> <count> --no-align both passes, align by hand later
+  python scripts/batch_author.py <track> <count> --lesson=<n>
+                                                            start at lesson <n>, not the ledger cursor
 
 Alignment is pass 2's closing step, never a pass of its own: a --pass1 run leaves drafts that were
 never built, so there is no layout to measure and align is skipped without being asked.
@@ -110,19 +112,29 @@ def prompt_align(track: str, first: int, last: int) -> str:
     )
 
 
-def run_batch(track: str, count: int, do_pass1: bool, do_pass2: bool, do_align: bool) -> None:
+def run_batch(track: str, count: int, do_pass1: bool, do_pass2: bool, do_align: bool,
+              start: int = None) -> None:
     binary = cline()
     os.makedirs("logs", exist_ok=True)
     ledger_path = os.path.join(track, "track_ledger.json")
     authored = []
 
-    for i in range(count):
+    # current_lesson is pass 1's cursor, so it is read once for the batch and the lessons are counted
+    # from there: a pass 1 that increments it twice, or another run that moves it mid-batch, would
+    # otherwise shift which lesson this batch authors next. --lesson names the first lesson instead,
+    # which is how an aborted batch is resumed at the lesson whose pass 2 never ran.
+    if start is None:
         with open(ledger_path, "r", encoding="utf-8") as f:
-            number = json.load(f)["current_lesson"]
+            start = json.load(f)["current_lesson"]
+
+    for i in range(count):
+        number = start + i
 
         print(f"\n=== [{i + 1}/{count}] {track.upper()} lesson {number} ===")
 
         if do_pass1:
+            with open(ledger_path, "r", encoding="utf-8") as f:
+                before = json.load(f)["current_lesson"]
             draft = lesson_path(track, number) or f"{track}/lessons/lesson_{number:02d}.html"
             code = run_pass(
                 binary,
@@ -135,9 +147,10 @@ def run_batch(track: str, count: int, do_pass1: bool, do_pass2: bool, do_align: 
                 sys.exit(1)
             with open(ledger_path, "r", encoding="utf-8") as f:
                 moved = json.load(f)["current_lesson"]
-            if moved <= number:
-                print(f"FAILED: current_lesson is still {moved} after lesson {number}. The ledger is the "
-                      f"batch's cursor; a pass 1 that does not move it repeats the lesson.")
+            if moved != before + 1:
+                print(f"FAILED: current_lesson went {before} -> {moved} while authoring lesson {number}; "
+                      f"pass 1 owns exactly one step of the cursor, so any other move repeats a lesson or "
+                      f"skips one.")
                 sys.exit(1)
 
         if do_pass2:
@@ -183,6 +196,18 @@ if __name__ == "__main__":
         sys.exit(1)
     only1, only2 = "--pass1" in flags, "--pass2" in flags
     do_pass2 = only2 or not only1
+    if "--lesson" in flags:
+        print("--lesson takes its number inline: --lesson=<n>")
+        sys.exit(1)
+    start = None
+    for flag in flags:
+        if flag.startswith("--lesson="):
+            value = flag.split("=", 1)[1]
+            try:
+                start = int(value)
+            except ValueError:
+                print(f"FAILED: --lesson={value} is not a lesson number.")
+                sys.exit(1)
     run_batch(
         args[0],
         int(args[1]),
@@ -192,5 +217,6 @@ if __name__ == "__main__":
         # was never built has no layout to measure. --no-align stays useful for a full run whose
         # alignment is done by hand.
         do_align=do_pass2 and "--no-align" not in flags,
+        start=start,
     )
 
