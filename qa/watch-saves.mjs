@@ -280,16 +280,54 @@ function authoredState(inner, destInner) {
   return out;
 }
 
+/* A TAG ENDS AT A `>` THAT IS OUTSIDE ITS QUOTES. Every scanner below used to find tags with `<[^>]*>`,
+   so a selector written `data-mk-for=".chart:has(> tbody > tr > th.vlab)"` was cut at its first `>`: the
+   attribute lost its tail, the element lost its close, and every box after it was read as content and
+   reparented — the markup boxes and the footer ended up outside the page. A quoted `>` is text, so this
+   scan tracks the quotes, and the stowing of quoted runs is gone with the scanners that needed it. */
+function scanTags(html) {
+  const out = [];
+  const n = html.length;
+  let i = 0;
+  while (i < n) {
+    const lt = html.indexOf('<', i);
+    if (lt < 0) break;
+    if (html.startsWith('<!--', lt)) {
+      const k = html.indexOf('-->', lt + 4);
+      i = k < 0 ? n : k + 3; continue;
+    }
+    if (html.startsWith('<!', lt) || html.startsWith('<?', lt)) {
+      const k = html.indexOf('>', lt);
+      i = k < 0 ? n : k + 1; continue;
+    }
+    let j = lt + 1, q = null;
+    while (j < n) {
+      const ch = html[j];
+      if (q) { if (ch === q) q = null; }
+      else if (ch === '"' || ch === "'") q = ch;
+      else if (ch === '>') { j++; break; }
+      j++;
+    }
+    const raw = html.slice(lt, j);
+    const m = /^<\s*\/?\s*([a-zA-Z][\w:-]*)/.exec(raw);
+    out.push({ start: lt, end: j, raw: raw, name: m ? m[1].toLowerCase() : '',
+      closing: /^<\s*\//.test(raw), self: /\/\s*>$/.test(raw) });
+    i = j;
+  }
+  return out;
+}
+
 function contentInner(html) {
-  const open = /<div\b[^>]*class="[^"]*\bcontent-area\b[^"]*"[^>]*>/i.exec(html);
-  if (!open) return null;
-  const start = open.index + open[0].length;
-  const tagRe = /<div\b[^>]*>|<\/div>/gi;
-  tagRe.lastIndex = start;
-  let depth = 1, m;
-  while ((m = tagRe.exec(html))) {
-    if (m[0][1] === '/') { depth--; if (!depth) return { inner: html.slice(start, m.index), after: m.index, before: start }; }
-    else depth++;
+  const all = scanTags(html);
+  let depth = 0, start = 0, openAt = 0;
+  for (const t of all) {
+    if (t.name !== 'div') continue;
+    if (!depth) {
+      if (!t.closing && /\bcontent-area\b/.test(t.raw)) { depth = 1; openAt = t.start; start = t.end; }
+      continue;
+    }
+    if (t.closing) { depth--; if (!depth) return { inner: html.slice(start, t.start), after: t.start, before: openAt }; }
+    else if (!t.self) depth++;
   }
   return null;
 }
@@ -309,8 +347,57 @@ const GT = '\u0001';
 const stow = s => String(s).replace(/"[^"]*"|'[^']*'/g, q => (q.indexOf('>') < 0 ? q : q.split('>').join(GT)));
 const unstow = s => s.split(GT).join('>');
 
+/* A SAVE MAY NOT REARRANGE THE STRUCTURE. A save is an edit to text inside `.content-area`: the blocks
+   and their arrangement are the page. When a pass cuts a tag in the wrong place, the damage is quiet —
+   the attribute keeps its name and loses its tail, one element is left unclosed, and the boxes after it
+   are reparented, so the next reader finds markup boxes and the footer outside the page. Every tag's
+   open-minus-close count must therefore be the SAME before and after; a pass that changes one of them
+   is refused instead of written, and the download stays where it is so the save can be taken again. */
+const BALANCE = ['div', 'details', 'summary', 'section', 'article', 'table', 'thead', 'tbody', 'tr', 'td',
+  'th', 'ol', 'ul', 'li', 'pre', 'figure', 'blockquote', 'p', 'main', 'span', 'a', 'label'];
+function balanceDrift(before, after) {
+  const tally = s => {
+    const m = new Map();
+    for (const tag of BALANCE) {
+      const o = (s.match(new RegExp('<' + tag + '\\b', 'gi')) || []).length;
+      const c = (s.match(new RegExp('</' + tag + '\\s*>', 'gi')) || []).length;
+      m.set(tag, o - c);
+    }
+    return m;
+  };
+  const A = tally(before), B = tally(after);
+  for (const [tag, d] of A) if ((B.get(tag) || 0) !== d) return '<' + tag + '> went ' + d + ' -> ' + (B.get(tag) || 0);
+  /* a swallowed attribute value loses a quote with it, and an edit never changes the count by one */
+  const q = s => (s.match(/"/g) || []).length;
+  if ((q(after) - q(before)) % 2 !== 0) return 'quotes ' + q(before) + ' -> ' + q(after);
+  return '';
+}
+
 function git(args) {
   return cp.execFileSync('git', args, { cwd: ROOT, encoding: 'utf8' });
+}
+
+/* A SAVE THAT DROPS A TAG IS NOT A SAVE. An attribute value holding `>` — `data-mk-for=".chart:has(> tbody
+   > tr > th.vlab)"` — was cut at its first `>` twice: once losing the value's tail, once swallowing the
+   nodes that followed it into the attribute, which closed a `<details>` early and pulled the markup boxes
+   and the footer out of the page. Whichever side does the damage, the file must not receive it: the tag
+   counts of the document about to be written are compared with the file's own, and a mismatch stops the
+   save before the write and before the commit. */
+const PAIRED = ['div', 'details', 'summary', 'section', 'ol', 'ul', 'table', 'figure', 'pre', 'p'];
+function unbalanced(html) {
+  const out = [];
+  for (const t of PAIRED) {
+    const o = (html.match(new RegExp('<' + t + '\\b', 'g')) || []).length;
+    const c = (html.match(new RegExp('</' + t + '>', 'g')) || []).length;
+    if (o !== c) out.push(t + ' ' + o + '/' + c);
+  }
+  /* a value that swallowed the markup after it, or that was cut at a `>` inside it — checked on the
+     attributes that carry a selector or a value, never on an `on*=` handler, which may hold markup */
+  const ate = html.match(/ (?:data-[a-z-]+|class|id|style|href|src)="[^"\n]*<[^"\n]*"/i);
+  if (ate) out.push('attribute holding markup: ' + ate[0].slice(0, 60));
+  const cut = html.match(/ (?:data-[a-z-]+|class|id|style|href|src)="[^"]*>"(?=[\s>])/i);
+  if (cut) out.push('attribute cut at >: ' + cut[0].slice(0, 60));
+  return out;
 }
 
 function land(file, by) {
@@ -331,6 +418,8 @@ function land(file, by) {
   /* the browser writes `class=""`, `style=""`, `popover=""`, closes empty SVG elements as pairs and
      reports a details' open state: quiet() puts all three back into the shape the file is written in */
   const inner = authoredState(quiet(saved.inner, now.inner), now.inner);
+  const drift = balanceDrift(unstow(now.inner), unstow(inner));
+  if (drift) return 'REFUSED — the save would break the page structure (' + drift + '); nothing written, the download is kept';
   const same = inner.replace(/\s+/g, ' ').trim() === now.inner.replace(/\s+/g, ' ').trim();
   if (same) return 'unchanged — ' + rel + ' already holds this content';
   if (DIFF) {
@@ -347,6 +436,10 @@ function land(file, by) {
   if (DRY) return 'would land in ' + rel + ' — dry run, nothing written';
   const next = unstow(splice(current, inner));
   if (!next) return 'could not splice ' + rel;
+  /* THE ONE CHECK BEFORE THE WRITE: a document whose tags do not pair up is refused, and the download is
+     kept so the page it came from can be looked at. */
+  const bad = unbalanced(next);
+  if (bad.length) { console.error('  REFUSED ' + rel + ' — unbalanced ' + bad.join(' · ') + ' — nothing written, download kept at ' + file); return 'refused: unbalanced ' + bad.join(', '); }
   fs.writeFileSync(dest, next);
   git(['add', '--', rel]);
   git(['commit', '-m', 'save: ' + rel + ' (edit mode, ' + new Date().toISOString().slice(0, 16).replace('T', ' ') + ')']);
