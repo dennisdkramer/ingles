@@ -67,19 +67,21 @@ EXPLANATION: One tight paragraph explaining the words, reductions, and rhythm in
 ```
 
 ### 6. Video Clip Hook (the track's own show, and the exchange that proves the point)
-- **The roadmap already names the clip.** Its `Clip:` line gives the show, the exchange and the point that exchange proves. Do not search for another one, and do not cut anything: pass 2 fetches and cuts.
+- **The roadmap already names the clip, and the clip is already cut.** Its `Clip:` line gives the file, the form, the exchange and the point that exchange proves. Do not search for another one, do not cut anything, and do not offer a different scene: `qa/clip.mjs` decided the window and measured it.
 - **The words are the clip's, never yours.** `data/clips.json` holds the timed lines of that clip. Quote the proved line exactly as the clip's own transcript has it, and take its neighbours from the same list — a line the clip does not say is a line the student will not hear.
+- **The clip is an element of the lesson, not a container for vocabulary and not a passing mention.** The lesson says something *about* those lines: what the exchange shows happening, which form carried the meaning and what the other form would have claimed, what the other person's answer implies, what the speaker would have said if the point had not held. A clip the page introduces and then never returns to is a decoration with a video in it.
+- **The vocabulary it brings is taught like any other vocabulary.** The words the clip uses are on the lesson's `Vocabulary:` line; they are introduced, used and practised where the lesson puts them, in the chart or the paragraph that makes the set worth learning.
 - **Write the lesson around the clip in the form the roadmap's line names.**
-  - `lines` — the proved line and the lines beside it go into the teaching text, so the student reads what they are about to hear, then hears it.
-  - `dialog` — the turns are written as the exchange, each line with its speaker, and the lesson then works on it: who said what, which form carried the meaning, what the other person's answer implies.
-  - `none` — no transcript is printed. The lesson supplies the words itself: it asks the student to catch them first and then decodes the line, or it asks what was said and the answer is in the lesson. Hiding the words is a teaching decision — in the introductory lessons they are always printed, because a student with no English cannot decode a line they have never seen.
+  - `subs` — the words arrive as timed subtitles over the picture: the student reads the line as it is said. The teaching text names what to listen for in it.
+  - `dialog` — the turns are written as the exchange, each line with its speaker, and the lesson then works on it: who said what, which form carried the meaning, what the answer implies.
+  - `none` — no words are printed. The lesson supplies them itself: it asks the student to catch them first and then decodes the line, or it asks what was said and the answer is in the lesson. Hiding the words is a teaching decision — in the introductory lessons they are always printed, because a student with no English cannot decode a line they have never seen.
 - Place the directive where the clip belongs, between the paragraph that sets it up and whatever the lesson does with it:
 ```html
 <!-- CLIP_HERE:
 SLUG: always-sunny/why-dont-you-stand-there
 TARGET_LINE: the exact line, quoted as the clip's transcript has it
 POINT: the one thing in that exchange this lesson is teaching
-FORM: lines | dialog | none
+FORM: subs | dialog | none
 -->
 ```
 
