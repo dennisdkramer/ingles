@@ -1832,6 +1832,11 @@ p:has(>input.gap:only-child){text-align:center}
      conversation is drawn with — `li[data-side]` for the speaker's side, `.who` naming the speaker, `.say` the
      words — with no keys, no cursor and no highlight: a transcript to read, not a scrubber. It sits OUTSIDE
      the player and names it with `data-play` only so a page can find which figure it belongs to. */
+  /* EVERY CONVERSATION IS A BOX ON THE SHEET. The frame comes with the element — the tan 2px rule at the
+     sheet's smallest radius, the frame the player and the map wear — so a lesson writes
+     `<ol class="seq" data-mode="turns">` and gets the box, and no copy of the markup carries a border of
+     its own. A clip's transcript is the exception below: the same box in the house dialog's rose. */
+  .seq[data-mode="turns"]{padding:10px 12px;border:2px solid var(--tan);border-radius:3px}
   /* THE WORDS SIT IN A BOX, and it is the same box the sheet already draws a conversation in: `.dialog`'s
      border colour (`--rose`), background, radius, padding and 14px block margin. Two things are its own: it
      is as wide as the picture it belongs to, and it has no list indent — the lines start where the box's
@@ -1856,8 +1861,11 @@ p:has(>input.gap:only-child){text-align:center}
      only thing that gives the wrapper its height) so the tick labels laid over it in % stay on their places
      at every width. */
   /* THE DRAWING IS AN OBJECT ON THE SHEET, like a chart: the map casts the sheet's shadow, so it reads as
-     a panel laid on the page rather than ink printed into it */
-  .vz-map{position:relative;width:var(--map-w,533px);margin-inline:auto;box-shadow:var(--shadow-3)}
+     a panel laid on the page rather than ink printed into it. ITS FRAME COMES WITH THE ELEMENT — the tan
+     2px rule at the sheet's smallest radius, the frame the player wears — so no copy of the markup writes
+     a border of its own around the wrapper. */
+  .vz-map{position:relative;width:var(--map-w,533px);margin-inline:auto;
+    border:2px solid var(--tan);border-radius:3px;box-shadow:var(--shadow-3)}
   @media (max-width:1024px){.vz-map{max-width:100%}}
   .vz-map>svg{display:block;width:100%;height:auto}
   /* THE CONTROLS RIDE ON THE PICTURE, 4px off its bottom edge. They are the only way to scrub a clip whose
