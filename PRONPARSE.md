@@ -22,11 +22,33 @@ The word's letters are **never reordered**, and vowel rendering as ə and the be
 
 ### [SUBSTITUTIONS] Of consonants (su-, -tion, -ought/-aught, -ough) in these specific phonetic edge cases to aid Brazilian learners
 **NO OTHER SUBSTITUTION OR REMOVAL OF CONSONANTS IS ALLOWED**
+
+A **capital** is a substitution: it stands for the sound the word's own letters cannot show a Brazilian reader. Capitals appear nowhere else in the markup.
+
+```
+  X    → the /ʃ/ that the letters s or su write        sure → XR,     sugar → X·gər
+  XN   → that /ʃ/ plus the reduced /ən/ of a
+         -tion / -sion / -xion ending, as one block    nation → na·XN, station → sta·XN
+                                                       education → e·du·ca·XN
+  O    → the /oʊ/ that ough writes with no /t/ after   dough → dO,    though → thO
+  OT   → the /ɔt/ of -ought and -aught, always,
+         the gh counted as nothing                     ought → OT,     thought → thOT
+                                                       bought → bOT,   taught → tOT
+                                                       caught → cOT
+  AF   → the /ʌf/ of ough before gh                    rough → rAF,    enough → e·nAF
+```
+
+- **`ought` is `OT`, with no exception** — that is why the pair is one substitution and not an `O` followed by a letter: the gh in `-ought`/`-aught` is never heard.
+- **`gh` is not silent by itself.** The substitution belongs to the `-ough` / `-aught` / `-ought` cluster and nowhere else. Everywhere else `gh` keeps its letters, and it can be a hard `/g/` — `ghoul`, `ghost`, `spaghetti` — which is written plainly, never substituted. Where a `gh` outside that cluster is not heard, it is greyed like any other silent letter: `ni<span class="pr-g">gh</span>t`, `dau<span class="pr-g">gh</span>ter`.
+- **These letters read the same in every Brazilian accent.** Each one is a sound Portuguese has country-wide — the `x` of *xícara*, the `o` of *avô*, the `f` of *faca* — so the notation never assumes a region.
+- **No other respelling, ever.** A key never writes a Portuguese approximation of the sound — no `"shan"`, no `ék`, no `fêi-mâs`, no `ví-di-ou`. A word with no substitution keeps its own letters, with `[ ]` marking what is not heard at full value and `ə` marking the reduced vowel.
+
 ```
 Sure, sugar. → <span lang="pt">XR</span>, <span lang="pt">X</span>·g<span class="pr-g">ə</span>r.
 Nation, station, education. → Na·<span lang="pt">XN</span>, sta·<span lang="pt">XN</span>, e·du·ca·<span lang="pt">XN</span>.
-I thought we taught that we'd had a drought → I th<span lang="pt">O<span class="pr-g">T</span></span> we t<span lang="pt">O<span class="pr-g">T</span></span> tha<span class="pr-g">t</span> w<span class="pr-g">e</span>'d <span class="pr-g">h</span>ad a dr<span lang="pt">O<span class="pr-g">T</span></span>
+I thought we taught that we'd had a drought → I th<span lang="pt">OT</span> we t<span lang="pt">OT</span> tha<span class="pr-g">t</span> w<span class="pr-g">e</span>'d <span class="pr-g">h</span>ad a dr<span lang="pt">OT</span>
 The dough was rough though. → The d<span lang="pt">O</span> was r<span lang="pt">AF</span> th<span lang="pt">O</span>.
+A ghoul at the ghost house. → A ghoul a<span class="pr-g">t</span> the gho<span class="pr-g">s</span>t hou<span class="pr-g">se</span>.
 ```
 
 ### [REDUCTIONS] The everyday case - greyed letters, ə, and syllable breaks
