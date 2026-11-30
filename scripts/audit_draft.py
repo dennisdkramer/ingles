@@ -7,8 +7,11 @@ never guesses which language a sentence is, so a Portuguese sentence is never
 counted as English and an English one is never mistaken for Portuguese.
 
 Pronunciation notation lives in `lang="pt"` spans too (PRONPARSE.md returns
-those spans). A key never spans two words, so a marked run with no whitespace
-inside it is notation, not prose, and it is dropped from both counts.
+those spans). A key is markup, not prose: it carries greyed letters
+(`class="pr-g"`), with or without spaces — a key for a phrase holds both
+(`Gra<span class="pr-g">b</span> thə ba<span class="pr-g">ll</span>`). `·` is
+also used as a gloss separator in Portuguese prose, so it counts as notation
+only in a run with no whitespace. Notation is dropped from both counts.
 """
 
 import json
@@ -77,6 +80,21 @@ def outermost_pt(el):
     return found
 
 
+def is_notation(node) -> bool:
+    """A pronunciation key, not prose.
+
+    A key shows what is dropped, so it carries greyed letters — that is the reliable mark and
+    a key for a phrase may hold spaces. Bare syllable breaks are the only other thing a key
+    adds, and `·` is also used as a gloss separator inside Portuguese prose, so a `·` marks
+    notation only where the whole run is one word.
+    """
+
+    text = node.get_text("", strip=False)
+    if node.select(".pr-g"):
+        return True
+    return "\u00b7" in text and not any(ch.isspace() for ch in text)
+
+
 def block_counts(el):
     """(all words, Portuguese words) in one block, notation already removed."""
 
@@ -140,9 +158,10 @@ def audit_html_lesson(html_path: str, ledger_path: str, override_lesson_num: int
     for rt in soup.find_all("rt"):
         rt.decompose()
 
-    # Notation: a `lang="pt"` run with no whitespace in it is a key, never a phrase.
+    # Notation: a `lang="pt"` run that is a key, never a phrase — it carries greyed letters
+    # or a `·` syllable break. A Portuguese word carries neither, whatever its length.
     for node in soup.find_all(attrs={"lang": True}):
-        if marked_pt(node) and not any(ch.isspace() for ch in node.get_text("", strip=False)):
+        if marked_pt(node) and is_notation(node):
             node.decompose()
 
     blocks = soup.find_all(PROSE_TAGS)
