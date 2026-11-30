@@ -55,13 +55,34 @@
     return best;
   }
 
+  /* the horizontal padding a cell adds around what it holds: a drawing inside a `.block` is drawn at its
+     own width inside that block's padding, so the block's floor is the drawing plus the block's own edges */
+  function selfPadding(col) {
+    var cs = getComputedStyle(col);
+    return (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0);
+  }
+
+  /* a cell that IS a block carries a drawing the block around it pads, so it cannot be measured as prose:
+     its floor is the widest drawing inside it plus the padding between that drawing and the cell's edge.
+     Without this the cell comes out narrower than what it draws and the drawing spills over the block. */
+  function blockFloor(col) {
+    if (!col.classList || !col.classList.contains("block")) return 0;
+    var els = col.querySelectorAll(".vz-map, .chartwrap, .chart:has(>tbody>tr>th.vlab)"), best = 0;
+    for (var i = 0; i < els.length; i++) {
+      var w = parseFloat(getComputedStyle(els[i]).width) || 0;
+      if (w > best) best = w + chromeTo(els[i], col);
+    }
+    return best;
+  }
+
   /* the cell must be at least as wide as its table's widest nowrap row. `.chart` is
      width:100%;max-width:100%, so both are cleared for the measure and put back after. */
   function getTableFloor(col) {
     var table = col.querySelector("table");
     if (!table) {
-      var fw = fixedFrameWidth(col);
-      return fw ? Math.max(MIN_CELL, fw + (col.offsetWidth - col.clientWidth)) : PROSE_FLOOR;
+      var fw = fixedFrameWidth(col) || blockFloor(col);
+      if (!fw) return PROSE_FLOOR;
+      return Math.max(MIN_CELL, fw + (col.offsetWidth - col.clientWidth) + selfPadding(col));
     }
     var s = table.style, prev = [s.whiteSpace, s.width, s.maxWidth];
     s.whiteSpace = "nowrap";
@@ -234,6 +255,10 @@
       return (c.querySelector("table") && !fixedFrameWidth(c)) || visual(c);
     }) && cols.some(function (c) { return fixedFrameWidth(c); });
     var maxW = cols.map(function (c, i) {
+      /* a player and the words printed beside it are one object: the cell is as wide as the figure, or
+         as the longest printed line where that is wider, and never wider — surplus would be blank space
+         around a box that has already stopped growing */
+      if (c.querySelector(".vz-play, [data-play]")) return Math.max(PROSE_FLOOR, getProseMaxWidth(c));
       var mediaCap = getMediaMaxWidth(c);
       if (mediaCap !== Infinity || !hasAbsorber) return mediaCap;
       /* a drawing that widths itself is not an absorber: its cell is capped at the drawing's own

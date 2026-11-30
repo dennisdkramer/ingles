@@ -1794,11 +1794,10 @@ p:has(>input.gap:only-child){text-align:center}
     background:rgba(0,0,0,.4);width:100%;max-width:100%}
   /* THE RECORDING'S CREDIT LINE IS CENTRED under its title: an author and a year, not a paragraph. */
   .vz-play h4+p{text-align:center}
-  /* THE WORDS WRAP INSIDE THE PLAYER'S WIDTH instead of setting it. A transcript next to a recording does
-     not ask for a column: it takes the width the figure collapsed to and wraps its lines there, so the two
-     stay one column without the words dictating it. `contain:inline-size` is what stops the box from
-     contributing its own width to the cell. */
-  .rows:has(.vz-play > .vz-audio) [data-play]{contain:inline-size}
+  /* THE WORDS TAKE THE WIDTH OF WHAT THEY SIT UNDER, never more. The transcript is a sibling of the figure
+     in one cell and fills that cell: beside a recording the cell is the figure's own width, beside a picture
+     it is the picture's `--clip-w`, and a line longer than either is what widens the cell, so the figure and
+     the words stay one column and the words never reserve width they do not use. */
 
   /* A CLIP IS HALF THE IN-BLOCK ROW, less the 20px that keeps the next item off it. 1146px is that row at
      the 1200px content width the sheet is built for, so the frame is 553px wide and 311px tall at 16/9 —
@@ -1835,14 +1834,19 @@ p:has(>input.gap:only-child){text-align:center}
   /* EVERY CONVERSATION IS A BOX ON THE SHEET. The frame comes with the element — the tan 2px rule at the
      sheet's smallest radius, the frame the player and the map wear — so a lesson writes
      `<ol class="seq" data-mode="turns">` and gets the box, and no copy of the markup carries a border of
-     its own. A clip's transcript is the exception below: the same box in the house dialog's rose. */
-  .seq[data-mode="turns"]{padding:10px 12px;border:2px solid var(--tan);border-radius:3px}
+     its own. It casts the sheet's shadow, like the chart and the player, and its inner margin is 5px on
+     every side: the rule has to be `!important` because an unlayered `.rows>div>:is(ul,ol)` sets a
+     1.2em list indent on the box, and a conversation is a box, not an indented list. A clip's transcript
+     is the exception below: the same box in the house dialog's rose, with the padding that box wants. */
+  .seq[data-mode="turns"]{padding:5px!important;border:2px solid var(--tan);border-radius:3px;
+    box-shadow:var(--shadow-3)}
   /* THE WORDS SIT IN A BOX, and it is the same box the sheet already draws a conversation in: `.dialog`'s
      border colour (`--rose`), background, radius, padding and 14px block margin. Two things are its own: it
-     is as wide as the picture it belongs to, and it has no list indent — the lines start where the box's
-     text starts, not where a browser puts an `<ol>`. The level-3 reset later in this sheet zeroes the block
-     margins of a cell's children, so the margin is restated at that weight. */
-  .seq[data-play],.vz-lyrics[data-play]{width:var(--clip-w,553px);max-width:100%;
+     fills the cell it stands in — the picture's width, the recording's width beside it, or its own longest
+     line where that is the wider of the three — and it has no list indent, so the lines start where the
+     box's text starts, not where a browser puts an `<ol>`. The level-3 reset later in this sheet zeroes the
+     block margins of a cell's children, so the margin is restated at that weight. */
+  .seq[data-play],.vz-lyrics[data-play]{width:100%;max-width:100%;
     margin-block:14px!important;padding:12px 16px!important;background:#fff8ea;list-style:none;
     border:2px solid var(--rose);border-radius:12px;box-shadow:var(--shadow-3)}
   .vz-lyrics[data-play] li{padding-left:0;padding-right:0}
