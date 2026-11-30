@@ -220,6 +220,9 @@
        brings the controls back, and a second one starts it again — the same toggle the button does. THE
        CONTROLS GO AFTER ONE SECOND OF PLAYING and come back on any pause, so the frame is clean while the
        student is watching and the scrub line is there the moment they want it. */
+    /* A PAUSED CLIP KEEPS ITS CONTROLS. Only PLAYING hides them: a clip standing still with no bar on it
+       is a photograph, and the student has no way to know it plays. The park's own seek fires `seeked`, so
+       the timer is armed by a paused element too — the guard is on the media's state, never on the event. */
     var idle = null;
     function wake() {
       clearTimeout(idle);
@@ -227,8 +230,11 @@
     }
     function settle() {
       clearTimeout(idle);
+      if (media.paused || media.ended) return;   /* nothing is playing, so there is nothing to get out of the way */
       idle = setTimeout(function () { root.classList.add('is-idle'); }, 1000);
     }
+    /* the pointer over the picture brings the bar back, and keeps it while it moves */
+    root.addEventListener('pointermove', function () { wake(); settle(); });
     function toggle() {
       if (media.paused || media.ended) {
         unpark();   /* the still is where the picture was parked, not where playback starts */
@@ -306,5 +312,6 @@
     paint();
     label();
     light();
+    wake();   /* the page draws with the bar on the picture, always */
   });
 }());
