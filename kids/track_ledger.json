@@ -19,7 +19,6 @@
     "college",
     "conference",
     "cooked",
-    "corner",
     "court",
     "currently",
     "dead",
@@ -39,7 +38,6 @@
     "hungry",
     "important",
     "invention",
-    "island",
     "it",
     "its",
     "late",
@@ -53,7 +51,6 @@
     "my",
     "name",
     "natural",
-    "new",
     "nothing",
     "our",
     "parents",
@@ -75,9 +72,7 @@
     "sign",
     "slay",
     "snack",
-    "soccer",
     "stream",
-    "street",
     "their",
     "them",
     "they",
@@ -85,7 +80,6 @@
     "us",
     "video",
     "we",
-    "world",
     "you",
     "your"
   ],
@@ -178,13 +172,7 @@
       "at home",
       "baddie",
       "side",
-      "nothing",
-      "new",
-      "street",
-      "corner",
-      "soccer",
-      "island",
-      "world"
+      "nothing"
     ]
   }
 }
