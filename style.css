@@ -1762,6 +1762,11 @@ p:has(>input.gap:only-child){text-align:center}
   /* THE VOCABULARY CHART IS AS WIDE AS ITS ITEMS. Every other chart fills its cell; this one is a thin
      list, so it takes the width of the words in it and leaves the rest of the row to its neighbour. */
   .chart:has(>tbody>tr>th.vlab){width:fit-content;max-width:100%}
+  /* A CHART OF WORDS IS AS WIDE AS ITS WORDS. `data-fit="content"` is the writer's declaration for a
+     chart whose columns hold a word, a form or a short example: the chart takes the width of its own
+     contents and its cell gives the rest of the row to its neighbour, instead of the columns soaking up
+     the slack as blank paper. A chart carrying sentences declares nothing and fills its cell as before. */
+  .chart[data-fit="content"]{width:fit-content;max-width:100%}
   .chart.center th,.chart.center td{text-align:center}
   .thsub{display:block;font-weight:400;font-size:.78em;letter-spacing:0;opacity:.82}
   /* alternating row tint. A chart with more than one section bands by section instead of by row: one

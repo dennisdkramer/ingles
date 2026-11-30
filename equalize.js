@@ -40,7 +40,7 @@
     /* a `.block` is a frame, never a box sized by a drawing inside it: a block that is its own
        row would otherwise collapse onto the map it holds */
     if (col.classList && col.classList.contains("block")) return 0;
-    var els = col.querySelectorAll(".vz-map, .chartwrap, .chart:has(>tbody>tr>th.vlab)"), best = 0;
+    var els = col.querySelectorAll(".vz-map, .chartwrap, .chart:has(>tbody>tr>th.vlab), .chart[data-fit]"), best = 0;
     for (var i = 0; i < els.length; i++) {
       /* a drawing inside a `.block` this cell wraps is not this cell's own content — the cell holds a
          block, and the block is as wide as the row; only a drawing the cell carries directly counts */
