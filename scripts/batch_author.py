@@ -30,6 +30,11 @@ import subprocess
 import sys
 import time
 
+# A redirected stdout on Windows defaults to the ANSI code page, and cline draws its tool results
+# with characters cp1252 has no slot for: the first such line kills print() and takes the run with
+# it, one pass after the ledger has already moved on. Pin the stream to UTF-8 instead.
+sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+
 LESSON_FILE = re.compile(r"lesson[_ ]?0*(\d+)(?!\d)", re.I)
 
 
