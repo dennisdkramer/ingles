@@ -8,8 +8,8 @@
 
 ## [PROCESS] —
 1. **[Pass 1]** `.clinerules/GENERATE.md` 
-2. **[Pass 2]** `extra/lesson1-The Capability Map.html` Section 1 only
-3. **[Verify]** `extra/lesson1-The Capability Map.html` Section 2 only
+2. **[Pass 2]** `extra/lesson1-The Capability Map.html` Section 1 only. Pass 2 automatically triggers step 3 verify for that lesson file when complete.
+3. **[Verify]** `extra/lesson1-The Capability Map.html` Section 2 only. When all lessons in the task are verified, step 4 align begins for the batch.
 4. At the end of the batch of lessons or task, each lesson that was authored is **[Aligned]** (`extra/lesson1-The Capability Map.html` Section 3 only) committed, and pushed.
 
 ## [LEVEL] — The pass 1 process determines the level of its authored content independently. This level definition is auxilliary and should roughly match with its results. Pass 2 references level here as necessary.
