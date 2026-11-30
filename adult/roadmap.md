@@ -212,6 +212,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Uses: [8], [14]
    - Vocabulary: "was about to", "right then", "at that point", "keep doing", "blow up", "freak out", "lose it", "black out", "go off", "stand by"
    - Examples: "I was about to leave when he blew up." / "She kept doing it, right then, at that point." / "I lost it and he freaked out."
+   - Clip: adult/i-was-working · subs · "But Charlie was in the bathroom cleaning it out. I was working, I'm like, dude, take it out to the alley." · was + -ing setting the scene, and the event that lands on top of it · play it, then ask what was already happening when he spoke, and which verb would have to change shape if the scene started first
    - Also carries: when against while, and the scene that has to exist before the event lands
    - Real-world relevance: A night that got out of hand, told so the listener can see where it turned.
 
@@ -222,6 +223,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Uses: [13], [14]
    - Vocabulary: lately, ever, never, already, yet, just, "so far", "up to now", "for a while", "since day one", "been", "gone", "all day", "all week", "these days", "for ages", "at it", grind, hustle
    - Examples: "I've been here for a while — since day one." / "Have you ever been to that place?" / "He's gone, and I've just noticed."
+   - Clip: adult/weve-already-been-fired · subs · "'Cause we've already been fired. We've lost our jobs?" · have + participle for a result that is already true now, with already marking it and the past simple fenced off · play it, then ask when it happened and why the answer is not "we were fired"; the class names the moment the result became visible
    - Also carries: have been against have gone, the how-long question, and tags with have
    - Real-world relevance: The Portuguese "trabalho aqui há cinco anos" said the English way, and the difference between been and gone.
 
@@ -232,6 +234,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Uses: [8], [16]
    - Vocabulary: gonna, party, crash, bail, "hit the gym", "call it a night", "hook up", "show off", "in a bit", "later on"
    - Examples: "We're gonna party, then crash at mine." / "I'll call it a night in a bit." / "Don't bail on me."
+   - Clip: adult/going-to-see-her · subs · "I'm going to see her. She's going to see me." · going to for a plan that is already decided, said with the subject in front of it · play it, then ask whether the plan was made this second or before, and have the class say the same night with will and hear what changes
    - Also carries: gonna as the spoken form of going to, and the difference between a plan and a decision made on the spot
    - Real-world relevance: Plans that hold, plans that fall apart, and the sentence that tells which one this is.
 
@@ -242,6 +245,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Uses: [10], [12]
    - Vocabulary: "be able to", "manage to", "get away with", let, allow, "go for it", "feel like", "up for", "down for", "no problem", "of course"
    - Examples: "Can you manage tonight? — No problem." / "Would you mind grabbing a few beers?" / "I'm not able to, sorry."
+   - Clip: adult/can-i-kiss-sam · subs · "Can I kiss Sam? That's something that happens later." · can for permission asked, and the answer that refuses without saying no · play it, then rank the same ask as could I and would you mind, and have the class hear which one the refusal would not dare to be short with
    - Also carries: short answers to a request, and the tone that decides whether a can sounds like an order
    - Real-world relevance: A favour asked at the door, and the answer that is really a no.
 
@@ -252,6 +256,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Uses: [18]
    - Vocabulary: "have to", gotta, oughta, "supposed to", "better off", "no choice", "my hands are tied", "have got to", gotcha, "in charge of", "or else"
    - Examples: "I gotta go, I have to — no choice." / "You don't have to come, but you should." / "I'm supposed to, but my hands are tied."
+   - Clip: adult/you-got-to-promise-me · subs · "But you got to promise me something. You got to say, yes, Chef, no, Chef," · got to as the spoken have to, obliging from outside the speaker, repeated until it is a rule · play it, then ask who set the rule and whether it is his or his boss's; the class swaps got to for have to and for must and says who each one sounds like
    - Also carries: had to as the past of both must and have to, and gotta as the spoken have got to
    - Real-world relevance: A shift you cannot miss, a rule that is not yours, and the excuse that is true.
 
@@ -262,6 +267,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Uses: [16], [19]
    - Vocabulary: "must have", "might have", "can't have", "a bit", "slightly", honestly, "I'd say", "no doubt", arguably, "hands down", "to be fair", "kind of", "pretty"
    - Examples: "He must have left already." / "It might have been the wrong number." / "Honestly, it's pretty obvious — no doubt."
+   - Clip: adult/might-have-hugged-him · subs · "It's just I think I might have hugged him a little too hard, just kind of smothered him a bit." · might have for the claim the speaker will not fully own, hedged twice more with kind of and a bit · play it, then ask what he actually admits and what he leaves unsaid; the class moves the same claim up to must have and down to can't have and says what each one costs him
    - Also carries: the same adverbs as hedges in an argument, and intonation as the last degree of certainty
    - Real-world relevance: A phone that is off, a story that does not add up, and a claim you will not fully own.
 

@@ -2569,6 +2569,174 @@
      "sp": null
     }
    ]
+  },
+  {
+   "slug": "might-have-hugged-him",
+   "track": "adult",
+   "duration": 12.4,
+   "lines": [
+    {
+     "t": 2,
+     "text": "He was alive at-- at one point, you know.",
+     "sp": null
+    },
+    {
+     "t": 3.86,
+     "text": "I'm not crazy.",
+     "sp": null
+    },
+    {
+     "t": 5.64,
+     "text": "It's just I think I might have hugged",
+     "sp": null
+    },
+    {
+     "t": 7.91,
+     "text": "him a little too hard, just kind of smothered him a bit.",
+     "sp": null
+    }
+   ]
+  },
+  {
+   "slug": "i-was-working",
+   "track": "adult",
+   "duration": 10.1,
+   "lines": [
+    {
+     "t": 2,
+     "text": "But Charlie was in the bathroom cleaning it out.",
+     "sp": null
+    },
+    {
+     "t": 4.68,
+     "text": "I was working, I'm like, dude, take it out to the alley.",
+     "sp": null
+    },
+    {
+     "t": 6.71,
+     "text": "And then I guess he's out in the alley.",
+     "sp": null
+    }
+   ]
+  },
+  {
+   "slug": "weve-already-been-fired",
+   "track": "adult",
+   "duration": 10.2,
+   "lines": [
+    {
+     "t": 2,
+     "text": "We're not gonna get fired."
+    },
+    {
+     "t": 3.46,
+     "text": "We're not?"
+    },
+    {
+     "t": 4.27,
+     "text": "'Cause we've already been fired."
+    },
+    {
+     "t": 6.82,
+     "text": "We've lost our jobs?"
+    }
+   ]
+  },
+  {
+   "slug": "can-i-kiss-sam",
+   "track": "adult",
+   "duration": 8.63,
+   "lines": [
+    {
+     "t": 2,
+     "text": "Can I kiss Sam?",
+     "sp": null
+    },
+    {
+     "t": 2.88,
+     "text": "That's something that happens later.",
+     "sp": null
+    },
+    {
+     "t": 4.15,
+     "text": "Kissing her is not real.",
+     "sp": null
+    },
+    {
+     "t": 5.46,
+     "text": "She has to kiss him back.",
+     "sp": null
+    }
+   ]
+  },
+  {
+   "slug": "you-got-to-promise-me",
+   "track": "adult",
+   "duration": 12.9,
+   "lines": [
+    {
+     "t": 2,
+     "text": "I'll do this for you, Dee. I will.",
+     "sp": null
+    },
+    {
+     "t": 3.38,
+     "text": "But you got to promise me something.",
+     "sp": null
+    },
+    {
+     "t": 4.64,
+     "text": "You got to say, yes, Chef, no, Chef,",
+     "sp": null
+    },
+    {
+     "t": 6.56,
+     "text": "on your left, Chef, corner, Chef.",
+     "sp": null
+    },
+    {
+     "t": 8,
+     "text": "These kind of things, it's got to work that way, Dee.",
+     "sp": null
+    },
+    {
+     "t": 9.77,
+     "text": "It's got to work that way!",
+     "sp": null
+    }
+   ]
+  },
+  {
+   "slug": "going-to-see-her",
+   "track": "adult",
+   "duration": 12.8,
+   "lines": [
+    {
+     "t": 2,
+     "text": "Either way, good feelings are going to get sparked up.",
+     "sp": null
+    },
+    {
+     "t": 3.96,
+     "text": "I'm going to see her. She's going to see me.",
+     "sp": null
+    },
+    {
+     "t": 5.54,
+     "text": "You guys, you guys, you guys, you guys, you",
+     "sp": null
+    },
+    {
+     "t": 7.04,
+     "text": "guys, Brad Fisher, Brad Fisher.",
+     "sp": null
+    },
+    {
+     "t": 8.75,
+     "text": "He is not going to be happy to see me",
+     "sp": null
+    }
+   ]
   }
  ]
 }
