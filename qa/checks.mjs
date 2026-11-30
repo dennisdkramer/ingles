@@ -129,7 +129,7 @@ const LESSON_NAME = /^lesson[_-]?(\d+)(?:[-_](.*))?\.html$/;
  */
 const QA = {
   all: false,
-  fn: { check2: false, wrap: false, align: false, live: false, games: false },
+  fn: { check2: false, wrap: false, mk: false, align: false, live: false, games: false },
 };
 
 /**
@@ -820,6 +820,59 @@ return { wrap, audit, balance };
 
 })();
 /* =====================================================================================
+   [MK] — the reverse index a build reads: a drawn element, and the boxes that come with it
+   ===================================================================================== */
+export const { mk } = (() => {
+  /* THE BOX IS WRITTEN FOR THE DRAWING, and this is the direction the build needs: it has an element
+     in hand and must know what documents it. `data-mk-for` on the box is the only statement of that
+     relation, so the index is derived from it — never guessed from the classes a specimen happens to
+     show, which picks up `dim` and `qnum` and hands back four boxes for a paragraph. */
+  async function mk(opts = {}) {
+    if (qaOff('mk')) return;
+    const { JSDOM } = await import('jsdom');
+    const argv = flags(opts);
+    const json = argv.includes('--json');
+    const files = argv.filter(a => !a.startsWith('--'));
+    const pages = files.length ? files : ['extra/lesson1-The Capability Map.html'];
+    let bad = 0;
+    const report = [];
+    for (const rel of pages) {
+      const abs = path.isAbsolute(rel) ? rel : path.join(ROOT, rel);
+      const document = new JSDOM(fs.readFileSync(abs, 'utf8')).window.document;
+      const area = document.querySelector('.content-area') || document.body;
+      const claims = [...document.querySelectorAll('.markup-row details[id]')].map(box => ({
+        box: box.id.replace(/^markup-/, ''),
+        fns: (box.getAttribute('data-mk-for') || '').split(',').map(s => s.trim()).filter(Boolean)
+          .map(s => { try { document.querySelector(s); return el => el.matches(s); } catch { return null; } })
+          .filter(Boolean),
+      }));
+      if (!claims.length) { console.log(rel + ' — no markup box: nothing to index'); bad++; continue; }
+      const used = new Map(), rows = new Map();
+      for (const el of area.querySelectorAll('*')) {
+        if (el.closest('.markup-row')) continue;
+        const hit = claims.filter(c => c.fns.some(f => f(el))).map(c => c.box);
+        if (!hit.length) continue;
+        for (const b of hit) used.set(b, (used.get(b) || 0) + 1);
+        const cls = (el.getAttribute('class') || '').trim().split(/\s+/).filter(Boolean).join('.');
+        const key = el.tagName.toLowerCase() + (cls ? '.' + cls : '') + (el.id ? '#' + el.id : '') + ' → ' + hit.join(', ');
+        rows.set(key, (rows.get(key) || 0) + 1);
+      }
+      const idle = claims.map(c => c.box).filter(b => !used.has(b));
+      if (idle.length) bad++;
+      report.push({ page: rel, boxes: claims.length, rows: [...rows.entries()].map(([k, n]) => ({ at: k, n })), idle });
+      if (!json) {
+        console.log(rel + ' — ' + claims.length + ' box(es) · ' + rows.size + ' distinct drawing(s)'
+          + (idle.length ? ' · ' + idle.length + ' box(es) claim nothing: ' + idle.join(', ') : ''));
+        for (const [k, n] of rows) console.log('  ' + k + (n > 1 ? '  ×' + n : ''));
+      }
+    }
+    if (json) console.log(JSON.stringify(report, null, 1));
+    return bad ? 1 : 0;
+  }
+  return { mk };
+})();
+
+/* =====================================================================================
    [CHECK 2] — the page: its markup, its running state, and the one count of its words
    ===================================================================================== */
 export const { check2 } = (() => {
@@ -897,17 +950,26 @@ function staticRules(p, src, ctx) {
   const markup = area.querySelector('.markup-row');
   if (markup) {
     if (p.track) fails.push('a markup box on a lesson page — a markup box is a build tool, never content');
-    /* A BOX POINTS AT A REAL ELEMENT. The token a box opens with names the element the box documents,
-       and that element carries the token as its id — so the box, the drawing and the id are one fact,
-       and a builder holding the box can find the thing it describes. A token that resolves to nothing
-       is the defect this catches: it is what a rename leaves behind, and it reads as authoritative
-       while leading nowhere. */
+    /* A DRAWN ELEMENT NAMES ITS BOXES. A box documents something the page draws, and the build works
+       the other way round: it sees a drawing, and asks which boxes must come with it. `data-mk-for` is
+       that relation — a selector list, matched against the running page — so the answer is one
+       `el.matches()` per box instead of a reading of the prose. The token the box opens with stays as
+       the human-readable name of the thing documented; it is prose, and the page is not required to
+       hold it as an id, because a box may state a RULE (`#controls` reaches every player's controls
+       and the lesson's own buttons, which no single element could name). */
     for (const box of area.querySelectorAll('.markup-row details[id]')) {
+      const sel = (box.getAttribute('data-mk-for') || '').trim();
+      if (!sel) { fails.push('markup box ' + box.id + ' names no drawn element — data-mk-for is what the build reads'); continue; }
+      for (const one of sel.split(',').map(s => s.trim()).filter(Boolean)) {
+        let n = 0;
+        try { n = dom.querySelectorAll(one).length; }
+        catch (e) { fails.push('markup box ' + box.id + ': `' + one + '` is not a selector — ' + e.message); continue; }
+        if (!n) fails.push('markup box ' + box.id + ': `' + one + '` matches nothing on the page — a renamed class leaves the box pointing nowhere');
+      }
       const summary = box.querySelector('summary');
       const tok = ((summary ? summary.textContent : '').match(/Markup\s*—\s*(#[a-z0-9][a-z0-9-]*)/) || [])[1];
-      if (!tok) continue;
-      if (!dom.getElementById(tok.slice(1)))
-        fails.push('markup box ' + box.id + ' opens with ' + tok + ' — no element on the page carries that id');
+      if (tok && !dom.getElementById(tok.slice(1)))
+        warns.push('markup box ' + box.id + ' opens with ' + tok + ' — no element carries that id (allowed: the token may name a rule)');
     }
     for (const pre of area.querySelectorAll('.markup-row pre')) {
       if (pre.children.length) fails.push('a <pre> holds parsed markup, not escaped tags: ' + pre.firstElementChild.outerHTML.slice(0, 40));
@@ -4247,12 +4309,12 @@ function queueFindings(list, ctx = {}) {
    [CLI] — the call surface: `node qa/checks.mjs <fn> …`
    ===================================================================================== */
 
-const FUNCTIONS = { check2, wrap, align, live, games, index };
+const FUNCTIONS = { check2, wrap, mk, align, live, games, index };
 
 async function cli(argv = process.argv.slice(2)) {
   const name = argv[0];
   if (!name || !FUNCTIONS[name]) {
-    console.log('qa/checks.mjs — name one function: check2, wrap, align, live, games, index.');
+    console.log('qa/checks.mjs — name one function: check2, wrap, mk, align, live, games, index.');
     return 1;
   }
   return (await FUNCTIONS[name]({ argv: argv.slice(1) })) || 0;
