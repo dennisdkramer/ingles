@@ -433,7 +433,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Uses: [29]
    - Vocabulary: "at the same time", meanwhile, "by the time", "before that", "at first", "right after", eventually, "plot twist", "in the meantime"
    - Examples: "We were already inside by the time he showed up." / "Meanwhile, his ex had arrived." / "Plot twist: he paid."
-   - Clip: — · no clip · the pool holds no window with a by-the-time switch or a had + participle flashback, and a story told in one tense would teach nothing this lesson owns
+   - Clip: adult/after-i-had-already-invented · subs · "She actually came up with that after I had already invented this. You invented that? Yeah. I invented this first and then she copied me." · had already + participle marks what came first, and first and then says the order again in plain words · play it, then ask which of the two things happened earlier and which word says so; the class tells the same story in past simple only and hears the order go ambiguous
    - Also carries: the flashback that has to be marked or the order is lost, and the punchline that rewards the listener
    - Real-world relevance: A story that starts in the middle and still makes sense, which is how people actually tell them.
 
