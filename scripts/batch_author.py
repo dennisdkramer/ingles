@@ -61,6 +61,32 @@ def lesson_path(track: str, number: int) -> str:
     return best
 
 
+def write_spec() -> str:
+    """The activity markup, printed out of the capability map before pass 1 runs.
+
+    Pass 1 writes activity blocks itself, and their markup is the map's (`#markup-controls` and the
+    ten activity boxes). Pass 1 may not read the map, so the markup is printed once per batch into
+    `.cache/activity.md` and handed to the author as an input. Anything the spec cannot print stops
+    the batch here, where the failure names the map rather than a lesson.
+    """
+    os.makedirs(".cache", exist_ok=True)
+    path = os.path.join(".cache", "activity.md")
+    spec = subprocess.run(
+        [shutil.which("node") or "node", "qa/spec.mjs"],
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        errors="replace",
+    )
+    if spec.returncode != 0 or not (spec.stdout or "").strip():
+        print("FAILED: `node qa/spec.mjs` printed no activity markup — fix the map's markup boxes first.")
+        print((spec.stderr or "").strip()[:400])
+        sys.exit(1)
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(spec.stdout)
+    return path
+
+
 def run_pass(binary: str, prompt: str, log_path: str, markers) -> int:
     os.makedirs(os.path.dirname(log_path), exist_ok=True)
     start = time.time()
@@ -83,10 +109,12 @@ def run_pass(binary: str, prompt: str, log_path: str, markers) -> int:
         proc.wait()
     return proc.returncode
 
-def prompt_pass1(track: str, number: int, path: str) -> str:
+def prompt_pass1(track: str, number: int, path: str, spec: str) -> str:
     return (
         f"Author Lesson {number} for the {track} track: LESSON_GENERATOR.md step 1, which is "
-        f"`.clinerules/GENERATE.md` — read only the inputs that file names. Write the draft into "
+        f"`.clinerules/GENERATE.md` — read only the inputs that file names. The activity markup those "
+        f"inputs call for is already printed at {spec} (`node qa/spec.mjs`): read it before you write "
+        f"training and copy each block from it. Write the draft into "
         f"{path}. Run `python scripts/audit_draft.py {path} {track}/track_ledger.json {number}` until it "
         f"passes, record the lesson's vocabulary in {track}/track_ledger.json and increment "
         f"current_lesson, then stop. Do not build the page: pass 2 does that."
@@ -119,6 +147,10 @@ def run_batch(track: str, count: int, do_pass1: bool, do_pass2: bool, do_align: 
     ledger_path = os.path.join(track, "track_ledger.json")
     authored = []
 
+    # Pass 1 writes activity blocks itself, and their markup is the map's: it is printed once here,
+    # into `.cache/activity.md`, so every lesson of the batch is authored against the same spec.
+    spec = write_spec() if do_pass1 else ""
+
     # current_lesson is pass 1's cursor, so it is read once for the batch and the lessons are counted
     # from there: a pass 1 that increments it twice, or another run that moves it mid-batch, would
     # otherwise shift which lesson this batch authors next. --lesson names the first lesson instead,
@@ -138,7 +170,7 @@ def run_batch(track: str, count: int, do_pass1: bool, do_pass2: bool, do_align: 
             draft = lesson_path(track, number) or f"{track}/lessons/lesson_{number:02d}.html"
             code = run_pass(
                 binary,
-                prompt_pass1(track, number, draft),
+                prompt_pass1(track, number, draft, spec),
                 f"logs/{track}_lesson_{number:02d}_pass1.log",
                 ("AUDIT", "PASS", "FAIL", "OOV", "ledger", "Error"),
             )

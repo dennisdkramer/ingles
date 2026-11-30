@@ -32,7 +32,9 @@ WORD = re.compile(r"\b\w+\b")
 # A turn names its speaker (`Nina: …`) and an item may be numbered (`Q3: …`). Neither is part
 # of the sentence, so both come off before the sentence is compared with the page.
 SPEAKER = re.compile(r"^\s*[A-Z][\w'\u2019 .-]{0,24}:\s*")
-TRAIN_BLOCK = re.compile(r"<!--\s*TRAIN_HERE:(.*?)-->", re.DOTALL)
+# Directives for activities were retired: an activity is a block the author writes, and a draft that
+# still carries one of these has no item markup in it at all — every check below would read zero.
+RETIRED = re.compile(r"<!--\s*(TRAIN_HERE|QUIZ_HERE|DIALOG_HERE)")
 
 
 def get_min_en_ratio(lesson_num: int) -> float:
@@ -148,6 +150,7 @@ def audit_html_lesson(html_path: str, ledger_path: str, override_lesson_num: int
 
     lesson_num = override_lesson_num if override_lesson_num is not None else ledger["current_lesson"]
     music_count = len(re.findall(r"<!--\s*MUSIC_HERE", raw_html))
+    retired = RETIRED.findall(raw_html)
 
     soup = BeautifulSoup(raw_html, "html.parser")
 
@@ -191,13 +194,13 @@ def audit_html_lesson(html_path: str, ledger_path: str, override_lesson_num: int
     en_ratio = (en_word_count / total_prose_words) if total_prose_words > 0 else 0.0
     min_ratio = get_min_en_ratio(lesson_num)
 
-    # Every question carries its answer. A gap input is answered by its `data-answer`; an activity
-    # item written as `Q: … | answer` is answered by the pipe. Both are read from the file, never
-    # inferred from a class name or a handler.
+    # Every question carries its answer. A gap or a written field is answered by its `data-answer`; a
+    # choice item by `data-a` on its `.qitem`, naming the right option's `value`. Both are read from
+    # the file, never inferred from a class name or a handler.
     asked = 0
     answered = 0
     missing = []          # what is unanswered, by line, so the fix needs no search
-    for el in soup.select("input"):
+    for el in soup.select("input, textarea.write"):
         if (el.get("type") or "text").lower() in ("radio", "checkbox", "hidden", "submit", "button"):
             continue  # an option is not a question: its group carries the answer
         asked += 1
@@ -211,30 +214,43 @@ def audit_html_lesson(html_path: str, ledger_path: str, override_lesson_num: int
             else:
                 label = el.get("name") or el.get("id") or el.get("class") or el.get("placeholder") or "input"
                 missing.append(f"line {el.sourceline}: <input> {label}")
-    for m in re.finditer(r"^\s*Q\d*\s*:[^\n]*$", raw_html, re.MULTILINE):
-        line = m.group(0)
+    # A `.qitem` whose answer is a choice: `data-a` names the right input's `value`. A `.qitem` holding
+    # a gap is answered by that input's `data-answer`, and the input loop above already counted it.
+    for q in soup.select(".qitem"):
+        opts = q.select("input[type=radio], input[type=checkbox]")
+        if not opts:
+            continue
         asked += 1
-        if "|" in line and line.split("|", 1)[1].strip():
+        key = (q.get("data-a") or "").strip()
+        if not key:
+            missing.append(f"line {q.sourceline}: .qitem holds options but no data-a")
+        elif any(o.get("value") == key for o in opts):
             answered += 1
         else:
-            missing.append(f"line {raw_html.count(chr(10), 0, m.start()) + 1}: {line.strip()[:90]}")
+            missing.append(f"line {q.sourceline}: .qitem data-a=\"{key}\" names no option's value")
 
     # AN ITEM NEVER PRINTS ITS OWN ANSWER. The sentence an item completes is searched in the page's
     # own text: if the student can read it while he answers, the item tests copying, not the form.
-    # Both shapes are read, because pass 2 turns one into the other: the authored directive on a
-    # draft, and the rendered `data-answer` gap on a built page.
+    # Both shapes an item takes are read: a choice whose stem carries the gap, and a typed gap.
     page_text = as_sentence(soup.get_text(" ", strip=True))
     printed = []          # items whose sentence already stands on the page, by line
 
-    for block in TRAIN_BLOCK.finditer(raw_html):
-        first_line = raw_html.count("\n", 0, block.start(1)) + 1
-        for offset, line in enumerate(block.group(1).split("\n")):
-            if "|" not in line:
-                continue
-            stem, answer = line.split("|", 1)
-            sentence = completed_sentence(stem, answer)
-            if sentence and sentence in page_text:
-                printed.append(f"line {first_line + offset}: {line.strip()[:90]}")
+    for q in soup.select(".qitem[data-a]"):
+        stem_el = q.select_one(".qstem")
+        key = (q.get("data-a") or "").strip()
+        chosen = next((o for o in q.select("input[type=radio], input[type=checkbox]")
+                       if o.get("value") == key), None)
+        if stem_el is None or chosen is None:
+            continue
+        stem = stem_el.get_text(" ", strip=True)
+        for marker in stem_el.select(".qnum"):
+            stem = stem.replace(marker.get_text(" ", strip=True), " ", 1)
+        if "___" not in stem:
+            continue      # a choice item whose stem is not a sentence to complete
+        label = chosen.parent.get_text(" ", strip=True) if chosen.parent else ""
+        sentence = completed_sentence(stem, label)
+        if sentence and sentence in page_text:
+            printed.append(f"line {q.sourceline}: {sentence.strip()[:90]}")
 
     seen_parents = set()
     for el in soup.find_all("input"):
@@ -268,6 +284,14 @@ def audit_html_lesson(html_path: str, ledger_path: str, override_lesson_num: int
 
     if ("🎧" in raw_html or "música" in full_prose or "faixa" in full_prose) and music_count == 0:
         print("FAIL: Lesson references a song/music in prose without a <!-- MUSIC_HERE --> directive block.")
+        failed = True
+
+    if retired:
+        print(
+            f"FAIL: {len(retired)} retired directive(s) — {', '.join(sorted(set(retired)))}. An activity, "
+            "a quiz and a dialog are blocks written into the page; only the map, the song and the clip "
+            "are directives. Run `node qa/spec.mjs` and write the block."
+        )
         failed = True
 
     if lesson_num == 1 and en_word_count > 0:
@@ -306,8 +330,8 @@ def audit_html_lesson(html_path: str, ledger_path: str, override_lesson_num: int
 
     if asked > answered:
         print(
-            f"FAIL: {asked - answered} of {asked} question(s) carry no answer. A gap input needs its "
-            "`data-answer`; an activity item needs `| answer` after the stem."
+            f"FAIL: {asked - answered} of {asked} question(s) carry no answer. A gap or written field needs "
+            "its `data-answer`; a choice item needs `data-a` on its `.qitem`."
         )
         for m in missing[:10]:
             print(f"  {m}")

@@ -72,24 +72,16 @@
                 </div>
               </div>
             </div>
-            <div>
-              <div class="rows"><div><div class="rows"><div><h3>
+            <div class="block" data-look="float">
+              <h3>
                 The Process
-              </h3></div></div></div></div>
-              <div class="rows">
-                <div>
-                  <div class="rows"><div><p style="text-align: left; margin-left: auto; margin-right: auto;">
-                    <span class="f-serif">Text that applies to the whole section may live outside of a block like the examples above, or it may be&nbsp;<code>data-look="float"</code>&nbsp;and have a heading like this block. Declare data-look on the block, never infer it from what it holds.</span>
-                  </p></div></div>
-                  <div class="rows">
-                    <div>
-                      <p class="dim">
-                        <b>Read this section as instruction, and read every element as the markup that builds it.</b> Copy an element's markup — or its alternative as presented in its linked markup box — and never copy its item count (unless directed), its specific positioning, or its prose style: those belong to the example.&nbsp;
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              </div>
+              </h3>
+              <div class="rows"><div><div class="rows"><div><p>
+                <span class="f-serif">Text that applies to the whole section may be a bare <code>&lt;p&gt;</code> in the section's first row, or it may be a block with <code>data-look="float"</code> and a heading, like this one. Float changes the paint, not the grouping: the block stays in the flow, transparent, with no frame drawn around it. Declare the look on the block, never infer it from what the block holds.</span>
+              </p></div></div></div></div>
+              <div class="rows"><div><div class="rows"><div><p class="dim">
+                <b>Read this section as instruction, and read every element as the markup that builds it.</b> Copy an element's markup — or its alternative as presented in its linked markup box — and never copy its item count (unless directed), its specific positioning, or its prose style: those belong to the example.
+              </p></div></div></div></div>
             </div>
           </div>
           <div class="rows">
@@ -1766,7 +1758,7 @@
               </summary>
               <div class="body">
                 <div>
-                  <pre>&lt;ol class="seq" data-mode="turns"&gt;  &lt;li data-side="left"&gt;&lt;span class="who"&gt;Jess&lt;/span&gt;&lt;span class="say"&gt;Did you post it?&lt;/span&gt;&lt;/li&gt;  &lt;li data-side="right"&gt;&lt;span class="who"&gt;Mike&lt;/span&gt;&lt;span class="say"&gt;Three times.&lt;/span&gt;&lt;/li&gt;&lt;!-- the drawn conversation is this same list with a gap in it (#dialoggap): drop the .qnum and the     input and this is the plain form a DIALOG_HERE asks for --&gt;&lt;!-- a line's side is its SPEAKER's side, never its place in the list: every line carries data-side; the     speaker who opens the dialog takes the left, the second speaker takes the right, and any further speaker     joins the first on the left. A line that follows another by the SAME speaker keeps its .who and     style.css hides it --&gt;</pre>
+                  <pre>&lt;ol class="seq" data-mode="turns"&gt;  &lt;li data-side="left"&gt;&lt;span class="who"&gt;Jess&lt;/span&gt;&lt;span class="say"&gt;Did you post it?&lt;/span&gt;&lt;/li&gt;  &lt;li data-side="right"&gt;&lt;span class="who"&gt;Mike&lt;/span&gt;&lt;span class="say"&gt;Three times.&lt;/span&gt;&lt;/li&gt;&lt;!-- the drawn conversation is this same list with a gap in it (#dialoggap): drop the .qnum and the     input and this is the plain form the #dialog block is --&gt;&lt;!-- a line's side is its SPEAKER's side, never its place in the list: every line carries data-side; the     speaker who opens the dialog takes the left, the second speaker takes the right, and any further speaker     joins the first on the left. A line that follows another by the SAME speaker keeps its .who and     style.css hides it --&gt;</pre>
                 </div>
               </div>
             </details>

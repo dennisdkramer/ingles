@@ -928,6 +928,14 @@ function staticRules(p, src, ctx) {
     if (nested) fails.push(nested + ' block(s) nested inside a block — a block is never a second block');
   }
 
+  /* a look the sheet does not know draws nothing: the block renders as the default one and the page
+     reads as untouched, which is how a lost or misspelled data-look hides. The six are style.css #70. */
+  const LOOKS = new Set(['tint', 'outline', 'stripes', 'tape', 'float', 'dark']);
+  for (const b of blocks) {
+    const look = (b.getAttribute('data-look') || '').trim();
+    if (look && !LOOKS.has(look)) fails.push('.block data-look="' + look + '" is not a look style.css draws');
+  }
+
   /* every answer has a key, and every key names an option */
   for (const el of area.querySelectorAll('[data-answer]'))
     if (!el.getAttribute('data-answer').trim()) fails.push('empty data-answer on a <' + el.tagName.toLowerCase() + '>');
