@@ -1,5 +1,36 @@
 {
-  "kids": [],
+  "kids": [
+    {
+      "n": 1,
+      "title": "A Letra Engana, o Final Entrega",
+      "file": "lessons/lesson_01.html",
+      "i": 1
+    },
+    {
+      "n": 2,
+      "title": "The Silent E, the Two Vowels and the Words That Lie",
+      "file": "lessons/lesson_02.html",
+      "i": 2
+    },
+    {
+      "n": 3,
+      "title": "To Be: One Verb for Who You Are, Where You Are, and How You're Doing",
+      "file": "lessons/lesson_03.html",
+      "i": 3
+    },
+    {
+      "n": 4,
+      "title": "I, Me, My: Who Does It, Who Gets It, and Whose It Is",
+      "file": "lessons/lesson_04.html",
+      "i": 4
+    },
+    {
+      "n": 5,
+      "title": "A, the, or Nothing: What's Out There on Your Street",
+      "file": "lessons/lesson_05.html",
+      "i": 5
+    }
+  ],
   "business": [
     {
       "n": 1,
