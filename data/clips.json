@@ -53,116 +53,6 @@
    ]
   },
   {
-   "slug": "im-getting-old",
-   "track": "kids",
-   "duration": 7.8,
-   "lines": [
-    {
-     "t": 0.25,
-     "text": "I'm getting old, you know.",
-     "sp": null
-    },
-    {
-     "t": 2.28,
-     "text": "My body doesn't move like it used to.",
-     "sp": null
-    },
-    {
-     "t": 4.52,
-     "text": "I'm kind of in the middle of something.",
-     "sp": null
-    }
-   ]
-  },
-  {
-   "slug": "perfect-timing",
-   "track": "kids",
-   "duration": 4.71,
-   "lines": [
-    {
-     "t": 0.25,
-     "text": "Oh, perfect timing. Huh?",
-     "sp": null
-    },
-    {
-     "t": 2.61,
-     "text": "Mind giving me a lift?",
-     "sp": null
-    }
-   ]
-  },
-  {
-   "slug": "as-an-airbender",
-   "track": "kids",
-   "duration": 16.43,
-   "lines": [
-    {
-     "t": 0.25,
-     "text": "Aang, as an Airbender,",
-     "sp": null
-    },
-    {
-     "t": 2.25,
-     "text": "it's important that you know when to show restraint.",
-     "sp": null
-    },
-    {
-     "t": 6.92,
-     "text": "Even if you have the power to win,",
-     "sp": null
-    },
-    {
-     "t": 9.89,
-     "text": "you are the Avatar.",
-     "sp": null
-    },
-    {
-     "t": 10.79,
-     "text": "A lot of people are going to rely on you.",
-     "sp": null
-    }
-   ]
-  },
-  {
-   "slug": "theres-our-ballast",
-   "track": "kids",
-   "duration": 7.59,
-   "lines": [
-    {
-     "t": 0.25,
-     "text": "Okay, let's see. Here's our rudder,",
-     "sp": null
-    },
-    {
-     "t": 1.79,
-     "text": "this is the elevator, there's our ballast,",
-     "sp": null
-    },
-    {
-     "t": 3.12,
-     "text": "and there's the giant tornado that's going to kill us all.",
-     "sp": null
-    }
-   ]
-  },
-  {
-   "slug": "makes-it-worthwhile",
-   "track": "kids",
-   "duration": 6.55,
-   "lines": [
-    {
-     "t": 0.25,
-     "text": "This may not have been our best trip,",
-     "sp": null
-    },
-    {
-     "t": 1.79,
-     "text": "but any Airbender relic we find makes it all worthwhile.",
-     "sp": null
-    }
-   ]
-  },
-  {
    "slug": "letters-not-sounds",
    "track": "kids",
    "duration": 3.8,
@@ -319,18 +209,6 @@
     {
      "t": 6.59,
      "text": "Uh, it's from Avatar Aang. He needs your help.",
-     "sp": null
-    }
-   ]
-  },
-  {
-   "slug": "hook-you-up",
-   "track": "kids",
-   "duration": 3.72,
-   "lines": [
-    {
-     "t": 0.25,
-     "text": "I could hook you up with one of these babies.",
      "sp": null
     }
    ]
@@ -971,33 +849,6 @@
     {
      "t": 7.65,
      "text": "Sonam would say,",
-     "sp": null
-    }
-   ]
-  },
-  {
-   "slug": "can-i-ask-you-something",
-   "track": "kids",
-   "duration": 12.52,
-   "lines": [
-    {
-     "t": 0.25,
-     "text": "Aang, can I ask you something?",
-     "sp": null
-    },
-    {
-     "t": 3.78,
-     "text": "Of course.",
-     "sp": null
-    },
-    {
-     "t": 4.48,
-     "text": "If the Fire Nation destroyed the Air Nomads...",
-     "sp": null
-    },
-    {
-     "t": 8.22,
-     "text": "how can you suffer the presence of the Fire Lord?",
      "sp": null
     }
    ]
@@ -2380,38 +2231,6 @@
    ]
   },
   {
-   "slug": "say-it-with-me",
-   "track": "adult",
-   "duration": 11,
-   "lines": [
-    {
-     "t": 2,
-     "text": "Absolutely.",
-     "sp": null
-    },
-    {
-     "t": 3.17,
-     "text": "Great.",
-     "sp": null
-    },
-    {
-     "t": 3.97,
-     "text": "Then say it with me.",
-     "sp": null
-    },
-    {
-     "t": 4.83,
-     "text": "Oh, I would love to.",
-     "sp": null
-    },
-    {
-     "t": 7.01,
-     "text": "You just have to tell me what it is we were going to say.",
-     "sp": null
-    }
-   ]
-  },
-  {
    "slug": "hes-in-the-other-room",
    "track": "adult",
    "duration": 10.14,
@@ -2445,6 +2264,33 @@
      "t": 6.96,
      "text": "Yeah, yeah, yeah.",
      "sp": null
+    }
+   ]
+  },
+  {
+   "slug": "get-a-fingerprint",
+   "track": "adult",
+   "duration": 10.72,
+   "lines": [
+    {
+     "t": 2,
+     "text": "He was like, dude, get a fingerprint."
+    },
+    {
+     "t": 3.53,
+     "text": "And I hear, get a fingertip."
+    },
+    {
+     "t": 4.82,
+     "text": "And I chop his finger off really quick."
+    },
+    {
+     "t": 6.33,
+     "text": "And then I'm like, is this what you want?"
+    },
+    {
+     "t": 7.7,
+     "text": "He started screaming."
     }
    ]
   }

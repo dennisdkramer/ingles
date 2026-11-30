@@ -57,9 +57,9 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Concepts: `sound/letter-vs-sound`, `sound/cognate-suffix`
    - Deepens: none
    - Uses: none
-   - Vocabulary: rip-off, scam, dude, bro, weird, grab, cheap, deal, fake, legit, brand, privilege, possibly, revolution
+   - Vocabulary: rip-off, scam, dude, bro, weird, grab, cheap, deal, fake, legit, brand, privilege, revolution
    - Examples: "This place is a rip-off, bro." / "It's legit, not a scam." / "Grab that deal before it's gone."
-   - Clip: adult/use-our-privilege · subs · "We need to use our privilege as much as we possibly can to protect people." · privilege, possibly and revolution — the endings the Portuguese cognate spells and English pronounces elsewhere · play it, then write privilege, possibly and revolution on the board and let the class mark where the stress lands before the clip plays again
+   - Clip: adult/get-a-fingerprint · subs · "He was like, dude, get a fingerprint. And I hear, get a fingertip." · the two words part in sound, not in meaning — print is not tip, and the ear has to carry the difference · play it, then write fingerprint and fingertip on the board and have the class mark the syllable where they part before the clip plays again
    - Also carries: the -tion, -sion, -able and -al endings, and stress moving back from the Portuguese cognate
    - Real-world relevance: Reading a caption, a menu and a price tag without the Portuguese guess in your ear.
 
@@ -92,7 +92,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Uses: [3]
    - Vocabulary: name, I, you, he, she, it, we, they, me, him, her, us, them, my, your, our, their
    - Examples: "That's my seat, and the coat is theirs." / "Give it to them, not to me." / "I'm not from here, but she is."
-   - Clip: adult/say-it-with-me · subs · "Then say it with me." · me is the receiver — after the verb or the preposition, never in front of it · play it, then put me, him, her, us and them on the board and have the class move each one behind the verb in the line the clip just said
+   - Clip: adult/use-our-privilege · subs · "We need to use our privilege as much as we possibly can to protect people." · we is the doer and our stands in front of the thing owned — one person in two shapes, and neither is the Portuguese form · play it, then ask who is doing the work and whose privilege it is; the class swaps we for us and our for ours and hears where the sentence breaks
    - Also carries: isn't and aren't for a state, and the subject a Brazilian sentence tends to hide
    - Real-world relevance: Saying who did what to whom, which is the first thing an English sentence makes you decide.
 
