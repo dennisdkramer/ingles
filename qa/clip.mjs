@@ -5,6 +5,8 @@
  * where the choice is made. The Capability Map shows the markup; the roadmap's `Clip:` line names the clip.
  *
  *   - ONE CLIP PER LESSON, named in the roadmap's `Clip:` line. A clip two tracks share is allowed only when
+ *     it is an exceptional example of the concept, and then it is ONE file: cut it once with `--shared` into
+ *     assets/clips/shared/ and point both roadmaps at it — never two copies of the same footage.
  *     the exchange is an exceptional example of the concept, and then it is cut into assets/clips/shared/.
  *   - THE TAUGHT LINE IS FOUND, NEVER TYPED. `--finds` refuses a phrase the captions do not contain, which is
  *     also how a misheard caption is caught before it becomes a lesson's teaching line.
@@ -36,6 +38,15 @@
  *   node qa/clip.mjs --source=<id> --finds="I'm the one who knocks"   locate the line, print context
  *   node qa/clip.mjs --source=<id> --line=412 --count=4 --track=adult --out=knocks --finds="..."
  *   node qa/clip.mjs … --mode=dialog|subs|none                   how the page shows the words
+ *   node qa/clip.mjs … --lesson=<n>                             measure pace and new words against the
+ *                                                               roadmap: 2.7→3.7 words a second as the
+ *                                                               course advances, and at most 30% of the
+ *                                                               window's words unfamiliar. Over either and
+ *                                                               nothing is cut; `--force` ships anyway.
+ *   node qa/clip.mjs … --sp="Jess,Mike"  --shared               names the speakers (required: dialog mode
+ *                                                               refuses a window whose turns have no name);
+ *                                                               `--shared` cuts one copy into
+ *                                                               assets/clips/shared/ for two tracks
  *   node qa/clip.mjs … --link-only                              print the figure, cut nothing
  *
  * COHERENCE BEATS THE SECOND. `--min=15` is a target, not a rule: the window is always a whole line
@@ -213,6 +224,80 @@ function mp4Duration(file) {
   const timescale = buf.readUInt32BE(idx + 16);
   const duration = buf.readUInt32BE(idx + 20);
   return timescale ? duration / timescale : 0;
+}
+
+/* ---- THE TWO RULES THAT DECIDE WHETHER A WINDOW MAY SHIP, both measured here rather than eyeballed.
+   PACE rises with the lesson: 2.7 words a second at lesson 1, 3.7 at the last teaching lesson of the track,
+   linear in between — the same ramp in all three tracks. NEW WORDS are at most 30% of the window's words,
+   counted against everything the track has taught up to and including this lesson (each entry's
+   `Vocabulary:` line). A word the roadmap lists in a phrase counts as its own word too. Both are printed on
+   every cut, pass or fail; `--force` ships a window that fails, and says so in its output. */
+function roadmapFacts(track, lesson) {
+  const file = path.join(ROOT, track, 'roadmap.md');
+  const text = fs.readFileSync(file, 'utf8').replace(/\r/g, '');
+  const entries = text.split(/^## /m).slice(1).map(chunk => {
+    const head = chunk.split('\n')[0].trim();
+    const n = +(head.match(/^\[(\d+)\]/) || [])[1];
+    const raw = (chunk.match(/^- Vocabulary:(.*)$/m) || [, ''])[1];
+    const words = raw.split(',').map(w => w.trim().replace(/^"|"$/g, '').toLowerCase()).filter(Boolean);
+    return { n, head, words };
+  }).filter(e => e.n);
+  const teaching = entries.filter(e => !/EXAM/i.test(e.head));
+  const last = teaching.length ? teaching[teaching.length - 1].n : 1;
+  const known = new Set();
+  entries.filter(e => e.n <= lesson).forEach(e => {
+    e.words.forEach(w => { known.add(w); w.split(/\s+/).forEach(one => known.add(one)); });
+  });
+  return { last, known };
+}
+
+/* CLOSED-CLASS WORDS ARE NOT "NEW WORDS". The roadmap's `Vocabulary:` line lists what a lesson teaches as
+   vocabulary — its content words. A window is not 100% unfamiliar because it says "this" and "have": those
+   are the grammar the course teaches as structure, in a set of about forty words a beginner meets in the
+   first lessons. They are counted separately and never against the 30%. */
+const CLOSED = new Set(('a an the this that these those some any no not so and or but if because while when ' +
+  'i you he she it we they me him her us them my your his its our their mine yours hers ours theirs ' +
+  'am is are was were be been being do does did done have has had having ' +
+  'will would can could may might must shall should ' +
+  'in on at to for of with from by about into over under up down out off ' +
+  'there here what who whom which whose how why where ' +
+  'very too just also only then than as well all both each every more most much many few little ' +
+  'oh yeah ok okay oh hey hi yes right now s t re ll ve d m').split(/\s+/));
+
+function measure(spoken, seconds, track, lesson) {
+  const words = spoken.map(l => l.text).join(' ').toLowerCase()
+    .replace(/[^a-z' ]+/g, ' ').split(/\s+/).filter(Boolean);
+  const out = { words: words.length, seconds, pace: seconds > 0 ? words.length / seconds : 0 };
+  if (!lesson) return out;
+  const { last, known } = roadmapFacts(track, lesson);
+  const loose = w => w.replace(/'s$/, '').replace(/(ing|ed|es|s)$/, '');
+  const knownLoose = new Set([...known].map(loose));
+  const allowed = new Set(allowList());
+  const unknown = words.filter(w => !CLOSED.has(w) && !allowed.has(w) && !known.has(w) && !knownLoose.has(loose(w)) && w.length > 1);
+  const cap = 2.7 + (3.7 - 2.7) * Math.max(0, Math.min(1, (lesson - 1) / Math.max(1, last - 1)));
+  out.lesson = lesson;
+  out.last = last;
+  out.cap = cap;
+  out.unknown = unknown;
+  out.ratio = words.length ? unknown.length / words.length : 0;
+  out.paceOk = out.pace <= cap;
+  out.loadOk = out.ratio <= 0.30;
+  return out;
+}
+
+function reportMeasure(m, force) {
+  const line = 'pace ' + m.pace.toFixed(2) + ' w/s' + (m.cap != null
+    ? ' (cap ' + m.cap.toFixed(2) + ' at lesson ' + m.lesson + '/' + m.last + ')' : '');
+  if (m.cap == null) { console.log(line); return true; }
+  console.log(line + ' · new words ' + m.unknown.length + ' of ' + m.words + ' (' +
+    Math.round(m.ratio * 100) + '%, cap 30%)');
+  if (!m.paceOk) console.log('  over the pace cap: ' + (m.pace - m.cap).toFixed(2) + ' w/s of speech too fast, ' +
+    'or a longer window');
+  if (!m.loadOk) console.log('  over the vocabulary cap: ' + m.unknown.slice(0, 8).join(', ') +
+    (m.unknown.length > 8 ? ' …' : ''));
+  if (m.paceOk && m.loadOk) return true;
+  if (force) { console.log('  --force: shipped anyway'); return true; }
+  return false;
 }
 
 /* ---- the source and its captions ------------------------------------------------------------ */
@@ -788,6 +873,29 @@ const USAGE = [
   const dir = flag('shared') ? 'shared' : track;
   const rel = 'assets/clips/' + dir + '/' + slug + '.mp4';
   const abs = path.join(ROOT, rel);
+
+  /* THE DIALOG FORM NEEDS NAMES. A caption that names nobody leaves `A` and `B`, and a lesson does not read
+     a roman-letter script: so the mode is refused before anything is cut, with the two ways to fix it. */
+  if (mode === 'dialog') {
+    const nameless = lines.filter(l => !l.sp || /^[A-Z]$/.test(l.sp));
+    if (nameless.length) {
+      die('--mode=dialog needs a name on every turn, and this window has ' + nameless.length + ' without one.\n' +
+        '  name them with --sp="Jess,Mike" (the speakers in the order they first talk), or let the captions name\n' +
+        '  them, or ship it as --mode=subs. A clip with no names never becomes a dialog.');
+    }
+  }
+
+  /* MEASURE FIRST, CUT SECOND. The window's length is known from the rows before a single frame is
+     downloaded, so a window that breaks the pace or the vocabulary rule stops here instead of after the
+     work. `--lesson=<n>` is what makes the caps computable; without it the numbers are printed for the
+     record and nothing is refused. */
+  const estStart = Math.max(0, loaded.rows[a - 1].start - lead);
+  const estEnd = loaded.rows[b - 1].end + tail;
+  const m = measure(lines.map(l => ({ text: l.text })), estEnd - estStart, track, +arg('lesson', 0));
+  if (!reportMeasure(m, flag('force'))) {
+    die('this window breaks a rule that decides whether a clip may ship (above). Pick another window, or\n' +
+      '  pass --force to ship it anyway.');
+  }
 
   let meta;
   if (flag('link-only')) {
