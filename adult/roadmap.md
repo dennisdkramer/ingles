@@ -191,6 +191,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Uses: [6]
    - Vocabulary: bucks, change, tip, tax, receipt, "half price", "for free", "on sale", "a fortune", overpriced, "worth it"
    - Examples: "It's twenty bucks, tip included." / "Keep the change." / "Fifteen fifty for that? Overpriced, not worth it."
+   - Clip: adult/some-cash-out-of-these-men · subs · "I could've gotten some cash out of these men. I could have gotten a free pair of shoes." · cash stays singular and uncountable, a free pair of shoes is counted, and these men is the plural that changes its vowel · play it, then ask what he could have gotten; the class says these mans and hears what the plural is doing
    - Also carries: hundred against hundreds, and the plural that changes the vowel (man/men, foot/feet)
    - Real-world relevance: A bill split four ways, and the receipt nobody wants to check twice.
 
@@ -322,6 +323,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Uses: —
    - Vocabulary: —
    - Examples: —
+   - Clip: — · the exam is answered by the class, so a fixed transcript would answer in their place
    - Also carries: tags, short answers and reductions across the block
    - Real-world relevance: A night that runs from the hello to the split bill.
 
@@ -332,6 +334,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Uses: [5], [10]
    - Vocabulary: "depend on", "wait for", "talk to", "listen to", "look at", "go to", "belong to", "afraid of", "good at", "interested in", "on the corner", "next to", "across from", "in the middle of"
    - Examples: "I've been waiting for you for an hour." / "It depends on the day." / "That belongs to him, not me."
+   - Clip: adult/the-middle-of-nowhere · subs · "She's out in the middle of nowhere with some dude she barely knows." · in the middle of keeps in because it is a container, and out and with each carry their own meaning, none of them the Portuguese para · play it, then ask where she is and which preposition each phrase keeps; the class swaps in for at and hears the sentence go foreign
    - Also carries: Portuguese para splitting into to and for, and the verb whose preposition changes its meaning
    - Real-world relevance: The difference between a sentence that sounds foreign and one that does not.
 
@@ -342,6 +345,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Uses: [8], [26]
    - Vocabulary: "get back", "get out", "get on", "get over", "get along", "get used to", "get rid of", "get together", "get lost", "get it", "get away", "sort out", "figure out", "make it", fix, "bring up", "go through", "fill in", "turn up", "turn down", "turn into", "put off", "put up with", "give up", "give back", "come over", "come up", "go ahead", "hold on", "show up", "run out of", "break down", "call off", "call back", "check out", "drop off", "let down", "look after", "move on", "pay back", "pick up", "point out", "stand up", "take off", "take out", "throw away", "write down"
    - Examples: "I want to get out of here." / "I can't get used to this city." / "We get along, so let's get together."
+   - Clip: adult/get-out-of-here · subs · "Look, the two of you get out of here. I need the office. Get out." · get plus a particle is a new verb, and the particle alone carries the command in the short form · play it, then ask which words carry leaving; the class runs the same verb through get over it, get along and get used to and says what each particle did
    - Also carries: get used to against used to, and the pronoun inside the verb (get it out)
    - Real-world relevance: One word that covers leaving, coping, meeting and understanding.
 
@@ -352,6 +356,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Uses: [16], [27]
    - Vocabulary: "want to", "need to", like, enjoy, hate, stop, try, remember, forget, finish, avoid
    - Examples: "I want to get out, but I need to finish this." / "He stopped drinking and stopped to talk." / "I remember locking it."
+   - Clip: adult/trying-to-talk-to-you · subs · "Nothing, Frank. I'm trying to talk to you about business." · try takes to before the second verb, and the -ing form after it would mean testing something instead · play it, then ask what he is trying to do; the class swaps try for stop and for remember and hears the meaning turn without the sentence changing shape
    - Also carries: -ing after a preposition, and the two meanings that turn on one letter
    - Real-world relevance: What you want, what you stopped, and what you cannot remember doing.
 
@@ -362,6 +367,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Uses: [14], [15]
    - Vocabulary: first, then, "after that", later, suddenly, "in the end", so, because, "all of a sudden", "long story short", anyway, "long time no see", "catch up"
    - Examples: "First we were at the bar, then all of a sudden it kicked off." / "I left because it was dead." / "Long story short, we ended up at mine."
+   - Clip: adult/long-story-short · subs · "A long time ago, I met Bruce, and we had this little affair, or whatever you want to call it. Long story short, he got me pregnant and I had to make a decision." · long story short opens the short version, the facts sit in past simple, and the clip closes on end of story · play it, then ask which phrase is the frame and which sentences are the facts; the class retells the same story with first, then and in the end
    - Also carries: the closing move of a story, and the linker that has to be first in its clause
    - Real-world relevance: The same night told well and told badly, and the difference is four words.
 
@@ -372,6 +378,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Uses: [22], [26]
    - Vocabulary: "the one who", "the thing that", "the place where", "somebody who", "something that", "the reason why", "the kind of", whatever, whoever, "such as"
    - Examples: "That's the guy who never pays." / "It's the place where we met." / "The thing I hate is the waiting."
+   - Clip: adult/the-guy-who-tipped-me-off · subs · "Barney, he's the guy who tipped me off to Pepe Sylvia." · who names a person inside the clause, and the clause is what identifies which guy · play it, then ask which man is meant; the class drops who and hears the sentence stop naming him, then swaps who for that and finds it still stands
    - Also carries: the contact clause (the thing I hate), and the clause that adds rather than identifies
    - Real-world relevance: Someone whose name you do not have, described so the other person knows exactly who.
 
@@ -382,6 +389,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Uses: [17]
    - Vocabulary: "in case", unless, "as long as", "either way", "no matter", "comes down to", "play it safe", "on the safe side", "screw it"
    - Examples: "If it rains, we're staying in." / "Unless he calls, we go without him." / "Take an umbrella in case."
+   - Clip: adult/what-if-he-dies · subs · "If he's not admitted to the hospital, it would prove that I'm innocent. — OK. What if he dies? — Win, win either way." · the if-half takes the present and never will, the result carries the plan, and either way closes both outcomes at once · play it, then ask what each outcome gives him and which half holds the deciding verb; the class rewrites it with unless
    - Also carries: the zero conditional for a rule that is always true, and the difference between if and when
    - Real-world relevance: A plan that depends on someone else, said so the fallback is already agreed.
 
@@ -392,6 +400,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Uses: [31]
    - Vocabulary: "would've", "could've", "if only", "I wish", "would rather", "what if", "in hindsight", otherwise, regret, "had I known", "be made"
    - Examples: "If I had the money, I'd be out of here tomorrow." / "If I'd known, I would've said something." / "I wish I hadn't."
+   - Clip: adult/could-have-gone-to-penn · subs · "And now, I have no excuse. I could have gone to Penn. I have a Ferrari brain that's stuck in first gear." · could have names the past that did not happen, and the past form carries no past time inside the modal · play it, then ask whether he went to Penn and what could have says about it; the class moves it to should have and to would've and names what each one regrets
    - Also carries: I were for every subject, and the mixed conditional that keeps the past in the if-half
    - Real-world relevance: The decision you did not take, described precisely enough to hurt.
 
@@ -402,6 +411,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Uses: [9], [10]
    - Vocabulary: say, tell, ask, wonder, mention, claim, admit, deny, "touch on", "spill the beans", "come clean"
    - Examples: "He said he was coming — he told me that." / "She asked whether I was going." / "He admitted he'd forgotten."
+   - Clip: adult/you-never-told-me · subs · "You mean to tell me we've been living here all this time and you never told me we had a bathroom?" · tell takes the listener straight after it while say never names one, and the verb inside the report steps back a tense · play it, then ask who the listener is and where me sits; the class repeats it with said and finds the sentence now needs to before the listener
    - Also carries: asked and told + to for a reported request, and the pronoun that has to move with the speaker
    - Real-world relevance: Carrying a message between two people who are not speaking.
 
@@ -412,6 +422,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Uses: [16], [27]
    - Vocabulary: "get done", "get paid", "be done", "get fired", "get dumped", "get caught", "be told", "be born", "get arrested"
    - Examples: "The shi- got handled." / "Nothing gets done here." / "He got fired, then he got dumped."
+   - Clip: adult/got-stabbed · subs · "He got stabbed a bunch around the abdomen and kind of bled out and sort of died." · get plus participle says what happened to him with the doer left out, which is how a death nobody witnessed is told · play it, then ask who did it and why the line never says; the class rewrites it with was stabbed and says which of the two sounds like a report and which like a story
    - Also carries: be + participle against get + participle, and the by-phrase used only when the doer matters
    - Real-world relevance: What happened to someone, said without saying who did it.
 
@@ -422,6 +433,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Uses: [29]
    - Vocabulary: "at the same time", meanwhile, "by the time", "before that", "at first", "right after", eventually, "plot twist", "in the meantime"
    - Examples: "We were already inside by the time he showed up." / "Meanwhile, his ex had arrived." / "Plot twist: he paid."
+   - Clip: — · no clip · the pool holds no window with a by-the-time switch or a had + participle flashback, and a story told in one tense would teach nothing this lesson owns
    - Also carries: the flashback that has to be marked or the order is lost, and the punchline that rewards the listener
    - Real-world relevance: A story that starts in the middle and still makes sense, which is how people actually tell them.
 
@@ -432,6 +444,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Uses: [9], [10]
    - Vocabulary: "for real", "no shi-", "you know", seriously, "come on", "tell me", "fair enough", "right?", "I guess", "no idea", bet, word, facts
    - Examples: "For real? No shi- — tell me everything." / "You were there, right?" / "Fair enough, I guess."
+   - Clip: adult/shes-a-nightmare · subs · "She's a nightmare, dude, just, like-- Awful. You're not going to try to put a laugh in, or a-- I don't know. There's nowhere to put it." · awful is the listener's half, holding the floor open without taking it · play it, then ask who is telling and who is only reacting; the class keeps the same exchange alive with for real, tell me more and no shi-
    - Also carries: tags built from whatever auxiliary the sentence already has, and the back-channel that means keep going
    - Real-world relevance: The listener's half of a story, which is the half that keeps it coming.
 
@@ -442,6 +455,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Uses: [20]
    - Vocabulary: lemme, betcha, coulda, shoulda, woulda, "c'mon", whatcha, dunno, gimme, "ain't", kinda, sorta
    - Examples: "Whaddaya want? Gimme a sec, lemme see." / "Coulda told me earlier." / "I dunno, kinda."
+   - Clip: adult/whats-poppin · subs · "What's good, baby? What's poppin'? What's with the dreadlocks and the voice you're doing?" · what's has swallowed the is and poppin' has dropped its g, and the three questions run together at the speed nobody slows down for a learner · play it, then write what is good and what is popping in full and have the class say the line at both speeds until the fast one is the one they hear
    - Also carries: the reduced form of the hedges from [18], and the one question that stops the guessing (say that again?)
    - Real-world relevance: A film, a rap verse and a group voice note, all said at the speed you cannot slow down.
 
@@ -452,6 +466,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Uses: [36], [37]
    - Vocabulary: lol, brb, tbh, idk, ngl, omw, smh, wtf, wyd, lmao, lit, sketchy, flex, "low-key", "high-key", "screwed", "cooked", "done for", mid, sus, bussin, fire, "rent free", "hit different", bout
    - Examples: "ngl that's rough, lol, smh." / "omw, wyd?" / "idk tbh, brb."
+   - Clip: — · no clip · the pool has no message, chat or texting scene, and writing speech without a voice cannot be shown by a spoken exchange
    - Also carries: the masked swear (f---, shi-) as written censorship, and the period that turns a short answer cold
    - Real-world relevance: A chat where nobody can hear your face, and the message still has to land the way you meant it.
 
@@ -462,6 +477,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Uses: [16], [17]
    - Vocabulary: "y'all", finna, tryna, steady, "trippin'", salty, "big time", "on point", deadass, period, "say less", "on me"
    - Examples: "He be working late; she be trippin'." / "We been knew, deadass." / "That's on me, big time."
+   - Clip: adult/which-makes-you-rootable · subs · "I ain't wearing no lipstick." · ain't with a second negative is negative concord, which is a rule of the grammar and not a mistake · play it, then ask how many negatives the line has and what standard English would do with them; the class says the same refusal in both systems and names who each one belongs to
    - Also carries: who speaks it and who is borrowing it, and the difference between quoting a line and putting on a voice
    - Real-world relevance: A lyric, a clip or a colleague, understood as grammar instead of as an accent.
 
@@ -472,6 +488,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Uses: [38]
    - Vocabulary: "crap", "damn", "f---", "shi-", "bullshi-", "the n-word", "the f-slur", "c---", "watch your mouth", "out of line", "off limits", "cross the line", "no-go", taboo, offensive, insult, respect
    - Examples: "That party was lit — no bullshi-." / "Don't ever call her that — it's the n-word." / "Watch your mouth, that's out of line."
+   - Clip: adult/youre-all-fired · subs · "I stripped the company, sold it to the [MUTED], and they shut it down. In a sense, you're all fired." · the caption masks the word exactly where the broadcast would, and the sentence lands without it · play it, then ask what the masked word was and who it is said in front of; the class names the room where the same word would end the meeting
    - Also carries: the masked forms used in text, and the rule that a word normal inside your group can end you outside it
    - Real-world relevance: The one vocabulary a dictionary will not rank for you, and the mistake that is not corrected twice.
 
@@ -482,6 +499,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Uses: [23], [36]
    - Vocabulary: "yeah right", sure, "as if", literally, obviously, "not even", "oh great", "I'm dead", "shut up", "wait what", "make me", "just kidding", "just messing", storytime, "no but seriously", "on a serious note", "tell it like it is", "mean it", "straight up", "no filter", "heart to heart", "real talk", "to be honest", "you had to be there", basic, extra, sick, dope, bogus, hype
    - Examples: "Oh great, another meeting — sure, yeah right." / "I'm dead, that was too much." / "Shut up — wait what?"
+   - Clip: adult/i-love-this-company · subs · "I love this company. I love it more than life. I built this company with these hands, built it from the ground up." · more than life is the exaggeration, and the repetition is what marks the speech as performance rather than feeling · play it, then ask whether he means it and what tells the room he does not; the class says the same line flat and then exaggerated and finds which one is the joke
    - Also carries: the flat tone that signals sarcasm, and the self-deprecating joke that keeps a roast safe
    - Real-world relevance: A compliment that is an insult, and the half-second that tells you which.
 
@@ -492,6 +510,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Uses: [27], [28]
    - Vocabulary: "ask out", "hit on", "make a move", "one-night stand", "friends with benefits", "break it off", "kiss and tell", consent, boundary
    - Examples: "He hit on her and asked her out." / "They hooked up — a one-night stand, nothing more." / "Ask first — consent is not a mood."
+   - Clip: adult/the-universal-head-move · subs · "I think she's got to say it, right? No. She said it. She indicated. She went, mm-hmm. That's the universal head move for yes." · a yes that was never said out loud is the whole question, and the group arguing about it is the lesson · play it, then ask whether she consented and who decided; the class rewrites the same scene as a question that gets asked and answered in words
    - Also carries: the register gap between the plain word and the slang word, and the phrase that ends something without a scene
    - Real-world relevance: The vocabulary a course usually skips, taught with the part that matters attached to it.
 
@@ -502,6 +521,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Uses: [12], [19]
    - Vocabulary: "pipe down", "calm the f--- down", "chill the f--- out", "walk away", "de-escalate", "drop the attitude", "watch it", "cut the crap", "full of it", "the f---"
    - Examples: "You're full of it — cut the crap." / "Calm the f--- down, I'm talking." / "I'm walking away, we're done here."
+   - Clip: adult/youre-implying · subs · "But I thought you were saying I did have the power. Are you twisting my words?" · the escalation is in the accusation about the words themselves rather than in the volume · play it, then ask what each one thinks was said and who is repeating whom; the class cools the same exchange by naming the issue instead of the other person
    - Also carries: the swear used as punctuation against the swear used as an attack, and the line that ends the exchange
    - Real-world relevance: A fight in a kitchen, and the four sentences that get it out of the room.
 
@@ -512,6 +532,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Uses: [38], [41]
    - Vocabulary: "circle back", "touch base", "take it offline", "reach out", "follow up", "loop in", "heads-up", "recap", "bandwidth", "per my last email"
    - Examples: "Per my last email, just following up." / "Let's take it offline." / "I'll loop you in — heads-up first."
+   - Clip: adult/what-it-is-man · subs · "You know, just having, like, a white guy talking, like, you know, what it is, man? Well, don't you do it. I'm just doing Cricket. We're not supposed to do it." · the same phrase belongs to one group and is borrowed by another, and the borrowing is the register error, not the grammar · play it, then ask who may say what it is, man and who may not; the class sorts the phrase into friend, stranger and boss
    - Also carries: the soft disagreement that survives being forwarded, and the message that reads as annoyed when you did not mean it
    - Real-world relevance: The same request to a friend, a stranger and a boss, and the version that keeps the job.
 
@@ -522,6 +543,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Uses: —
    - Vocabulary: 
    - Examples: —
+   - Clip: — · the exam is answered by the class, so a fixed transcript would answer in their place
    - Also carries: reductions, chat abbreviations, masking and register choices across the block
    - Real-world relevance: A whole day in English, including the two hours nobody puts in a textbook.
 

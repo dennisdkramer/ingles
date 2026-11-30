@@ -2855,6 +2855,693 @@
      "sp": null
     }
    ]
+  },
+  {
+   "slug": "some-cash-out-of-these-men",
+   "track": "adult",
+   "duration": 8.9,
+   "lines": [
+    {
+     "t": 2,
+     "text": "OK, you know what, I could've gotten",
+     "sp": null
+    },
+    {
+     "t": 3.2,
+     "text": "some cash out of these men.",
+     "sp": null
+    },
+    {
+     "t": 4.15,
+     "text": "I could have gotten a free pair of shoes.",
+     "sp": null
+    },
+    {
+     "t": 5.52,
+     "text": "But no, you said hang in there.",
+     "sp": null
+    }
+   ]
+  },
+  {
+   "slug": "the-middle-of-nowhere",
+   "track": "adult",
+   "duration": 10.4,
+   "lines": [
+    {
+     "t": 2,
+     "text": "Well dude, dude. Think about it.",
+     "sp": null
+    },
+    {
+     "t": 3.2,
+     "text": "She's out in the middle of nowhere",
+     "sp": null
+    },
+    {
+     "t": 4.33,
+     "text": "with some dude she barely knows.",
+     "sp": null
+    },
+    {
+     "t": 5.7,
+     "text": "You know, she looks around and what does she see?",
+     "sp": null
+    },
+    {
+     "t": 7.36,
+     "text": "Nothing but open ocean.",
+     "sp": null
+    }
+   ]
+  },
+  {
+   "slug": "get-out-of-here",
+   "track": "adult",
+   "duration": 11.7,
+   "lines": [
+    {
+     "t": 2,
+     "text": "Wait, you're gonna listen to their idea over mine, dude?",
+     "sp": null
+    },
+    {
+     "t": 4.64,
+     "text": "Look, the two of you get out of here.",
+     "sp": null
+    },
+    {
+     "t": 6.52,
+     "text": "I need the office.",
+     "sp": null
+    },
+    {
+     "t": 7.37,
+     "text": "Get out. - OK.",
+     "sp": null
+    },
+    {
+     "t": 8.56,
+     "text": "Now, it's an office.",
+     "sp": null
+    }
+   ]
+  },
+  {
+   "slug": "the-guy-who-tipped-me-off",
+   "track": "adult",
+   "duration": 12.4,
+   "lines": [
+    {
+     "t": 2,
+     "text": "Barney, he's the guy who tipped me off to Pepe Sylvia.",
+     "sp": null
+    },
+    {
+     "t": 4.05,
+     "text": "Barney!",
+     "sp": null
+    },
+    {
+     "t": 4.85,
+     "text": "Who the hell is Barney?",
+     "sp": null
+    },
+    {
+     "t": 6.23,
+     "text": "You don't see Ba-- oh shit!",
+     "sp": null
+    },
+    {
+     "t": 7.64,
+     "text": "Where the hell did he?",
+     "sp": null
+    }
+   ]
+  },
+  {
+   "slug": "which-makes-you-rootable",
+   "track": "adult",
+   "duration": 13.6,
+   "lines": [
+    {
+     "t": 2,
+     "text": "Lipstick.",
+     "sp": null
+    },
+    {
+     "t": 3.27,
+     "text": "Heartbreaker, just like you.",
+     "sp": null
+    },
+    {
+     "t": 5.65,
+     "text": "I ain't wearing no lipstick.",
+     "sp": null
+    },
+    {
+     "t": 7.28,
+     "text": "Come on, mom.",
+     "sp": null
+    },
+    {
+     "t": 8.37,
+     "text": "Be agreeable, which makes you rootable,",
+     "sp": null
+    },
+    {
+     "t": 10.15,
+     "text": "which makes you likable.",
+     "sp": null
+    }
+   ]
+  },
+  {
+   "slug": "got-stabbed",
+   "track": "adult",
+   "duration": 10.8,
+   "lines": [
+    {
+     "t": 2,
+     "text": "He's like, bullshit.",
+     "sp": null
+    },
+    {
+     "t": 2.88,
+     "text": "He got stabbed a bunch around the abdomen and kind of bled out",
+     "sp": null
+    },
+    {
+     "t": 6.5,
+     "text": "and sort of died.",
+     "sp": null
+    }
+   ]
+  },
+  {
+   "slug": "shes-a-nightmare",
+   "track": "adult",
+   "duration": 12.2,
+   "lines": [
+    {
+     "t": 2,
+     "text": "She's a nightmare, dude, just, like--",
+     "sp": null
+    },
+    {
+     "t": 3.3,
+     "text": "Awful.",
+     "sp": null
+    },
+    {
+     "t": 4.1,
+     "text": "You're not going to try to put a laugh in, or a--",
+     "sp": null
+    },
+    {
+     "t": 6,
+     "text": "I don't know. There's nowhere to put it.",
+     "sp": null
+    },
+    {
+     "t": 6.98,
+     "text": "Yeah, you can't tell where the jokes are supposed to be.",
+     "sp": null
+    },
+    {
+     "t": 8.97,
+     "text": "- Exactly. - Whoops.",
+     "sp": null
+    }
+   ]
+  },
+  {
+   "slug": "you-never-told-me",
+   "track": "adult",
+   "duration": 18.81,
+   "lines": [
+    {
+     "t": 2,
+     "text": "Yeah.",
+     "sp": null
+    },
+    {
+     "t": 2.8,
+     "text": "You mean to tell me we've been living here all this time",
+     "sp": null
+    },
+    {
+     "t": 5.44,
+     "text": "and you never told me we had a bathroom?",
+     "sp": null
+    },
+    {
+     "t": 8.17,
+     "text": "It's really like noisy.",
+     "sp": null
+    },
+    {
+     "t": 9.79,
+     "text": "It runs all the time.",
+     "sp": null
+    },
+    {
+     "t": 11.03,
+     "text": "It's not a good one.",
+     "sp": null
+    },
+    {
+     "t": 11.92,
+     "text": "We piss in cans, Charlie.",
+     "sp": null
+    },
+    {
+     "t": 13.9,
+     "text": "You always go number two down the hall.",
+     "sp": null
+    },
+    {
+     "t": 15.64,
+     "text": "And like, it's a good system.",
+     "sp": null
+    }
+   ]
+  },
+  {
+   "slug": "trying-to-talk-to-you",
+   "track": "adult",
+   "duration": 8.6,
+   "lines": [
+    {
+     "t": 2,
+     "text": "What else are you hiding from me?",
+     "sp": null
+    },
+    {
+     "t": 3.49,
+     "text": "Nothing, Frank.",
+     "sp": null
+    },
+    {
+     "t": 5.05,
+     "text": "I'm trying to talk to you about business.",
+     "sp": null
+    }
+   ]
+  },
+  {
+   "slug": "could-have-gone-to-penn",
+   "track": "adult",
+   "duration": 10.76,
+   "lines": [
+    {
+     "t": 2,
+     "text": "I thought you did for sure."
+    },
+    {
+     "t": 3.2,
+     "text": "And now, I have no excuse."
+    },
+    {
+     "t": 4.88,
+     "text": "I could have gone to Penn."
+    },
+    {
+     "t": 6.58,
+     "text": "I have a Ferrari brain that's stuck in first gear."
+    }
+   ]
+  },
+  {
+   "slug": "i-love-this-company",
+   "track": "adult",
+   "duration": 12.51,
+   "lines": [
+    {
+     "t": 2,
+     "text": "I love this company.",
+     "sp": null
+    },
+    {
+     "t": 4.63,
+     "text": "I love it more than life.",
+     "sp": null
+    },
+    {
+     "t": 6.26,
+     "text": "I built this company with these hands,",
+     "sp": null
+    },
+    {
+     "t": 8.45,
+     "text": "built it from the ground up.",
+     "sp": null
+    }
+   ]
+  },
+  {
+   "slug": "youre-implying",
+   "track": "adult",
+   "duration": 12.55,
+   "lines": [
+    {
+     "t": 2,
+     "text": "Well, yes, but even by saying \"allow,\" you're implying",
+     "sp": null
+    },
+    {
+     "t": 5.2,
+     "text": "that you have all the power.",
+     "sp": null
+    },
+    {
+     "t": 7.12,
+     "text": "But I thought you were saying I did have the power.",
+     "sp": null
+    },
+    {
+     "t": 9.32,
+     "text": "Are you twisting my words?",
+     "sp": null
+    }
+   ]
+  },
+  {
+   "slug": "youre-all-fired",
+   "track": "adult",
+   "duration": 14.1,
+   "lines": [
+    {
+     "t": 2,
+     "text": "I stripped the company, sold it to the [MUTED],",
+     "sp": null
+    },
+    {
+     "t": 4.35,
+     "text": "and they shut it down.",
+     "sp": null
+    },
+    {
+     "t": 6.57,
+     "text": "In a sense, you're all fired.",
+     "sp": null
+    },
+    {
+     "t": 8.12,
+     "text": "Out.",
+     "sp": null
+    },
+    {
+     "t": 8.92,
+     "text": "You can all go.",
+     "sp": null
+    },
+    {
+     "t": 9.88,
+     "text": "Thank you and goodbye.",
+     "sp": null
+    },
+    {
+     "t": 10.88,
+     "text": "Get out. Get out.",
+     "sp": null
+    }
+   ]
+  },
+  {
+   "slug": "whats-poppin",
+   "track": "adult",
+   "duration": 14.4,
+   "lines": [
+    {
+     "t": 2,
+     "text": "What's good, baby?",
+     "sp": null
+    },
+    {
+     "t": 2.98,
+     "text": "What's poppin'?",
+     "sp": null
+    },
+    {
+     "t": 3.78,
+     "text": "What's with the dreadlocks and the voice you're doing?",
+     "sp": null
+    },
+    {
+     "t": 6.36,
+     "text": "Oh, yeah.",
+     "sp": null
+    },
+    {
+     "t": 7.16,
+     "text": "No, that ain't no voice, baby.",
+     "sp": null
+    },
+    {
+     "t": 8.38,
+     "text": "I'm just evolving.",
+     "sp": null
+    },
+    {
+     "t": 9.58,
+     "text": "I down here under the bridge, you",
+     "sp": null
+    },
+    {
+     "t": 10.68,
+     "text": "know what I mean, just trying to spread my business",
+     "sp": null
+    }
+   ]
+  },
+  {
+   "slug": "what-it-is-man",
+   "track": "adult",
+   "duration": 12.85,
+   "lines": [
+    {
+     "t": 2,
+     "text": "You know, just having, like, a white guy talking, like,",
+     "sp": null
+    },
+    {
+     "t": 4.51,
+     "text": "you know, \"what it is, man?\"",
+     "sp": null
+    },
+    {
+     "t": 5.44,
+     "text": "Well, don't you do it.",
+     "sp": null
+    },
+    {
+     "t": 6.24,
+     "text": "I'm just doing Cricket.",
+     "sp": null
+    },
+    {
+     "t": 7.32,
+     "text": "- We're not supposed to do it.",
+     "sp": null
+    },
+    {
+     "t": 9.08,
+     "text": "We're past it as a society.",
+     "sp": null
+    }
+   ]
+  },
+  {
+   "slug": "the-universal-head-move",
+   "track": "adult",
+   "duration": 11.7,
+   "lines": [
+    {
+     "t": 2,
+     "text": "She doesn't have to say it, no.",
+     "sp": null
+    },
+    {
+     "t": 3.11,
+     "text": "I think she's got to say it, right?",
+     "sp": null
+    },
+    {
+     "t": 4.34,
+     "text": "No.",
+     "sp": null
+    },
+    {
+     "t": 5.14,
+     "text": "She said it.",
+     "sp": null
+    },
+    {
+     "t": 5.94,
+     "text": "She indicated.",
+     "sp": null
+    },
+    {
+     "t": 6.74,
+     "text": "She went, mm-hmm.",
+     "sp": null
+    },
+    {
+     "t": 7.58,
+     "text": "That's the universal head move for \"yes.\"",
+     "sp": null
+    }
+   ]
+  },
+  {
+   "slug": "what-if-he-dies",
+   "track": "adult",
+   "duration": 22.8,
+   "lines": [
+    {
+     "t": 2,
+     "text": "You know what you should do?",
+     "sp": null
+    },
+    {
+     "t": 3.02,
+     "text": "You should cook up an extra spicy",
+     "sp": null
+    },
+    {
+     "t": 4.99,
+     "text": "meal, really, really spicy.",
+     "sp": null
+    },
+    {
+     "t": 7.07,
+     "text": "And I'll give it to the lawyer.",
+     "sp": null
+    },
+    {
+     "t": 8.48,
+     "text": "I'll trick him into eating it, and then,",
+     "sp": null
+    },
+    {
+     "t": 10.21,
+     "text": "if he's not admitted to the hospital,",
+     "sp": null
+    },
+    {
+     "t": 12.26,
+     "text": "it would prove that I'm innocent.",
+     "sp": null
+    },
+    {
+     "t": 13.58,
+     "text": "OK. What if he dies?",
+     "sp": null
+    },
+    {
+     "t": 14.69,
+     "text": "Win, win either way.",
+     "sp": null
+    },
+    {
+     "t": 15.61,
+     "text": "Right?",
+     "sp": null
+    },
+    {
+     "t": 16.41,
+     "text": "All right.",
+     "sp": null
+    },
+    {
+     "t": 17.39,
+     "text": "Oh!",
+     "sp": null
+    },
+    {
+     "t": 18.22,
+     "text": "- Try that, baby. - Good smash.",
+     "sp": null
+    },
+    {
+     "t": 19.68,
+     "text": "- I smashed it good.",
+     "sp": null
+    }
+   ]
+  },
+  {
+   "slug": "long-story-short",
+   "track": "adult",
+   "duration": 31.3,
+   "lines": [
+    {
+     "t": 2,
+     "text": "Do we really have to get into all of this?",
+     "sp": null
+    },
+    {
+     "t": 3.98,
+     "text": "Yes, we really have to get into all this.",
+     "sp": null
+    },
+    {
+     "t": 6.15,
+     "text": "- Oh my God, yes. - Fine, fine, fine.",
+     "sp": null
+    },
+    {
+     "t": 7.19,
+     "text": "Everybody settle down.",
+     "sp": null
+    },
+    {
+     "t": 8.03,
+     "text": "It's not the end of the world.",
+     "sp": null
+    },
+    {
+     "t": 11.51,
+     "text": "A long time ago, I met Bruce, and we",
+     "sp": null
+    },
+    {
+     "t": 13.88,
+     "text": "had this little affair, or whatever you want to call it.",
+     "sp": null
+    },
+    {
+     "t": 17.46,
+     "text": "Long story short, he got me pregnant",
+     "sp": null
+    },
+    {
+     "t": 19.43,
+     "text": "and I had to make a decision.",
+     "sp": null
+    },
+    {
+     "t": 20.93,
+     "text": "Seeing as he had no money, I decided that the best thing",
+     "sp": null
+    },
+    {
+     "t": 23.51,
+     "text": "for everyone was if I didn't tell Bruce and let your father",
+     "sp": null
+    },
+    {
+     "t": 26.66,
+     "text": "think that the twins were his.",
+     "sp": null
+    },
+    {
+     "t": 28.43,
+     "text": "End of story.",
+     "sp": null
+    }
+   ]
   }
  ]
 }
