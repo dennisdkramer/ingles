@@ -182,21 +182,30 @@ const PAGE_FORMAT = (function () {
     return n;
   }
 
-  /* the display of every class the page uses — a class that answers differently in two places is
-     treated as inline, because a wrong break adds a space where a wrong join does not */
+  /* the display of every CLASS-SET the page uses, and — only as a fallback for a combination the page
+     never shows — the display of a class used on its own. A modifier changes the box: `rows` is flex,
+     `rows markup-row` is grid. Asked by single class alone those two answers disagree, the class is
+     written off as inline, and the formatter stops indenting under every row on the page. So the exact
+     set is what is recorded (under its sorted class list), and a class on its own is recorded under
+     TOKEN + name. A set or class that still answers two ways is inline — a wrong break adds a space
+     where a wrong join does not. */
+  const TOKEN = "\u0001";
   function displayMap(root) {
     const map = new Map();
     if (!root || !root.querySelectorAll) return map;
+    const exact = new Map(), single = new Map();
+    const put = (m, k, d) => { if (!m.has(k)) m.set(k, d); else if (m.get(k) !== d) m.set(k, "inline"); };
     for (const el of root.querySelectorAll("*")) {
       const c = el.getAttribute("class"); if (!c) continue;
       const d = getComputedStyle(el).display;
       if (d === "none" || d === "contents") continue;
-      for (const k of c.split(/\s+/)) {
-        if (!k) continue;
-        if (!map.has(k)) map.set(k, d);
-        else if (map.get(k) !== d) map.set(k, "inline");
-      }
+      const keys = c.trim().split(/\s+/).filter(Boolean).sort();
+      if (!keys.length) continue;
+      put(exact, keys.join(" "), d);
+      if (keys.length === 1) put(single, keys[0], d);
     }
+    for (const [k, d] of exact) map.set(k, d);
+    for (const [k, d] of single) map.set(TOKEN + k, d);
     return map;
   }
 
@@ -211,7 +220,9 @@ const PAGE_FORMAT = (function () {
       const m = sd && /display\s*:\s*([a-z-]+)/i.exec(sd);
       if (m) return m[1].toLowerCase();
       const cl = attr(node, "class");
-      for (const k of cl.split(/\s+/)) if (k && MAP.has(k)) return MAP.get(k);
+      const set = cl.trim().split(/\s+/).filter(Boolean).sort().join(" ");
+      if (set && MAP.has(set)) return MAP.get(set);
+      for (const k of cl.split(/\s+/)) if (k && MAP.has(TOKEN + k)) return MAP.get(TOKEN + k);
       return BLOCK.has(node.name) ? "block" : "inline";
     };
     /* `ruby` and `ruby-text` are inline-level boxes: a break inside <ruby> would put a space between a
