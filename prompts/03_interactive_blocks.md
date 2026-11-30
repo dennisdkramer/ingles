@@ -2,6 +2,8 @@
 
 Do NOT write raw game DOM, audio players, or SVG code. Output clean semantic HTML comment blocks containing the raw pedagogical content so the downstream build pipeline can fetch assets and skin the widgets automatically.
 
+**A `*_HERE` marker is a position, not a payload.** It tells pass 2 where the element goes relative to the prose around it, and nothing more. What the element teaches is written into the lesson itself — introduced, used, worked on, returned to — never packed into the marker as a couple of examples. An element the lesson does not build on is decoration, whatever the marker says.
+
 ## Pacing Rules
 - **Explanations:** Write complete, thorough prose (`<p>`, `<h2>`, `<h3>`, `<ul>`) first. Do not truncate an explanation if a concept needs half a page to make the underlying pattern click.
 - **Training:** as appropriate, and as much as the content needs for the student to have learned it and be able to use it. **Where it goes is the decision**: gathered after the teaching it belongs to — under the section's last paragraph, or at the lesson's end — and never planted inside the explanation of an idea. There is no activity per section, and no section owes one.
@@ -41,6 +43,7 @@ The same item format, gathered in one block at the lesson's end when the lesson 
 
 ### 3. Dialog (a conversation used as a presentation)
 - **What it is for:** to present something in the context of a realistic conversation, for the student and the teacher to read out loud together. It is **one presentation style among many** — a paragraph, a chart, a set of examples and a clip present the same content — and it is used when the exchange shows what a single sentence cannot: turn-taking, register, what an answer implies, how the form shifts inside a conversation.
+- **It is integrated, not dropped in.** The lesson reaches the conversation on purpose: a paragraph sets up what to read for, the student and the teacher read it out loud, the prose then works on its lines, and the activity — if the lesson wants one — sends the student back into it. A conversation the lesson does not use is a decoration with two speakers.
 - **Nothing is owed and nothing is counted.** No lesson owes a dialog, there is no number of dialogs a lesson holds, and a lesson without one is missing nothing. Never write a dialog to satisfy a format.
 - Two different things, and they are not the same artifact:
   - **the conversation as the presentation** — `DIALOG_HERE`, no gaps: `Speaker: words`, one line per turn, in the order spoken, the speaker named on every line. Pass 2 builds it as the turn list, each line on its speaker's side.
@@ -106,11 +109,8 @@ FORM: subs | dialog | none
     | **middle** | the bank | the library | the post office |
     | **bottom** | the bus stop | the market | the hotel |
 
-- `PLACES:` names the places the examples below use, taken from that grid; `TARGET_EXAMPLES:` carries the sentences. Pass 2 inserts the drawing verbatim and writes nothing inside it, so a lesson that needs a place the grid does not hold asks about one that it does.
-- Tie the spatial examples directly into your lesson prose, then place the directive where the map should render:
+- **The map is where the student looks while the lesson talks.** When the lesson teaches position, direction, or where something is, the map *is* the lesson: the prose walks it (the café is on High Street, opposite the bank), the example sentences are set in its streets and places, and the activity — if the lesson wants one — sends the student back to it. A lesson that names a place and moves on has decorated the page with a map, not used one.
+- **The marker is only a position.** `<!-- MAP_HERE -->` says where pass 2 puts the drawing, relative to the prose that sets it up and the prose that uses it. Pass 2 inserts the drawing verbatim and writes nothing inside it, so the lesson works with the places the grid holds and does not invent one.
 ```html
-<!-- MAP_HERE:
-PLACES: the café · the bank · the library
-TARGET_EXAMPLES: 2-3 example sentences grounded in those places
--->
+<!-- MAP_HERE -->
 ```
