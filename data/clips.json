@@ -1,29 +1,6 @@
 {
  "clips": [
   {
-   "slug": "danger-test",
-   "track": "business",
-   "duration": 21.69,
-   "lines": [
-    {
-     "t": 0.25,
-     "text": "not in danger Skyler I am the danger a"
-    },
-    {
-     "t": 4.09,
-     "text": "guy opens his door and gets shot and you"
-    },
-    {
-     "t": 5.77,
-     "text": "think that of me no I am the one who"
-    },
-    {
-     "t": 9.49,
-     "text": "knocks"
-    }
-   ]
-  },
-  {
    "slug": "how-did-you-get-it",
    "track": "kids",
    "duration": 20.03,
@@ -1060,6 +1037,1237 @@
     {
      "t": 8.22,
      "text": "how can you suffer the presence of the Fire Lord?",
+     "sp": null
+    }
+   ]
+  },
+  {
+   "slug": "who-is-this",
+   "track": "business",
+   "duration": 16.4,
+   "lines": [
+    {
+     "t": 2,
+     "text": "Yeah, what up?"
+    },
+    {
+     "t": 5.38,
+     "text": "Who is this? I was dialing Jesse Pinkman."
+    },
+    {
+     "t": 8.71,
+     "text": "Hey, man, he's out."
+    },
+    {
+     "t": 12.22,
+     "text": "Well, where is he, then?"
+    }
+   ]
+  },
+  {
+   "slug": "make-some-cash",
+   "track": "business",
+   "duration": 19.44,
+   "lines": [
+    {
+     "t": 2,
+     "text": "God.",
+     "sp": null
+    },
+    {
+     "t": 3.79,
+     "text": "I get it now.",
+     "sp": null
+    },
+    {
+     "t": 5.63,
+     "text": "That's why you're doing all this.",
+     "sp": null
+    },
+    {
+     "t": 8.26,
+     "text": "You want to make some cash for your people before you check out.",
+     "sp": null
+    },
+    {
+     "t": 11.68,
+     "text": "You got a problem with that? You tell me.",
+     "sp": null
+    },
+    {
+     "t": 13.85,
+     "text": "You're the one that looks like he just crawled out of a microwave.",
+     "sp": null
+    }
+   ]
+  },
+  {
+   "slug": "out-on-some-indian-land",
+   "track": "business",
+   "duration": 23.31,
+   "lines": [
+    {
+     "t": 2,
+     "text": "Well, that was used to cook meth.",
+     "sp": null
+    },
+    {
+     "t": 4.92,
+     "text": "Found it out on some Indian land about 40 miles from here.",
+     "sp": null
+    },
+    {
+     "t": 9.09,
+     "text": "Old label on the inside used to say:",
+     "sp": null
+    },
+    {
+     "t": 13.43,
+     "text": "\"J.P. Winn Chemistry Lab.\" Really?",
+     "sp": null
+    },
+    {
+     "t": 16.68,
+     "text": "I don't understand how that came from here.",
+     "sp": null
+    },
+    {
+     "t": 19.35,
+     "text": "Well, I was hoping you could help me with that.",
+     "sp": null
+    }
+   ]
+  },
+  {
+   "slug": "not-until-monday",
+   "track": "business",
+   "duration": 19.94,
+   "lines": [
+    {
+     "t": 2,
+     "text": "Could you not deposit this until Monday?",
+     "sp": null
+    },
+    {
+     "t": 9.88,
+     "text": "Thank you.",
+     "sp": null
+    },
+    {
+     "t": 11.76,
+     "text": "Call if the discomfort's too much, otherwise we'll see you next week.",
+     "sp": null
+    },
+    {
+     "t": 16.39,
+     "text": "Yeah.",
+     "sp": null
+    }
+   ]
+  },
+  {
+   "slug": "how-did-you-know",
+   "track": "business",
+   "duration": 21.23,
+   "lines": [
+    {
+     "t": 2,
+     "text": "How did you know?",
+     "sp": null
+    },
+    {
+     "t": 3.63,
+     "text": "My aunt had one of those dots on her",
+     "sp": null
+    },
+    {
+     "t": 8.05,
+     "text": "to target the radiation. What, is it in your lung?",
+     "sp": null
+    },
+    {
+     "t": 13.22,
+     "text": "I'm your partner, man, you should've told me.",
+     "sp": null
+    },
+    {
+     "t": 16.22,
+     "text": "God, that's not cool, okay? Not at all.",
+     "sp": null
+    }
+   ]
+  },
+  {
+   "slug": "were-talking-about-tuco",
+   "track": "business",
+   "duration": 21.3,
+   "lines": [
+    {
+     "t": 2,
+     "text": "Bad time to talk? Absolutely.",
+     "sp": null
+    },
+    {
+     "t": 4.5,
+     "text": "All right, so just listen.",
+     "sp": null
+    },
+    {
+     "t": 6.21,
+     "text": "So you know that guy we were talking about, Tuco?",
+     "sp": null
+    },
+    {
+     "t": 9.42,
+     "text": "Turns out my boy, Skinny Pete, was in the same cell block with him",
+     "sp": null
+    },
+    {
+     "t": 12.93,
+     "text": "over at Los Lunas.",
+     "sp": null
+    },
+    {
+     "t": 14.39,
+     "text": "So we got our in. We're hauling a pound to the dude right now.",
+     "sp": null
+    }
+   ]
+  },
+  {
+   "slug": "another-pound-next-week",
+   "track": "business",
+   "duration": 17.1,
+   "lines": [
+    {
+     "t": 2,
+     "text": "Let's say you bring me another pound next week.",
+     "sp": null
+    },
+    {
+     "t": 9.3,
+     "text": "Money up front.",
+     "sp": null
+    },
+    {
+     "t": 11.3,
+     "text": "All right.",
+     "sp": null
+    },
+    {
+     "t": 13.72,
+     "text": "Money up front.",
+     "sp": null
+    }
+   ]
+  },
+  {
+   "slug": "explosions-and-reactions",
+   "track": "business",
+   "duration": 22.3,
+   "lines": [
+    {
+     "t": 2,
+     "text": "Yes, good. Explosions.",
+     "sp": null
+    },
+    {
+     "t": 5.38,
+     "text": "Explosions are the result of chemical reactions",
+     "sp": null
+    },
+    {
+     "t": 10.05,
+     "text": "happening almost instantaneously.",
+     "sp": null
+    },
+    {
+     "t": 12.76,
+     "text": "And the faster reactants, i.e. Explosives...",
+     "sp": null
+    },
+    {
+     "t": 16.51,
+     "text": "And fulminative mercury is a prime example of that.",
+     "sp": null
+    }
+   ]
+  },
+  {
+   "slug": "some-questions",
+   "track": "business",
+   "duration": 20.9,
+   "lines": [
+    {
+     "t": 2,
+     "text": "So, what...? What are you doing here?",
+     "sp": null
+    },
+    {
+     "t": 5.5,
+     "text": "Well, I had some questions I wanted to run by you, work-related.",
+     "sp": null
+    },
+    {
+     "t": 9.88,
+     "text": "You feeling okay? I can come back later.",
+     "sp": null
+    },
+    {
+     "t": 11.97,
+     "text": "No, no, no, I'm fine. Yeah, yeah, I'm fine.",
+     "sp": null
+    },
+    {
+     "t": 15.81,
+     "text": "What do you mean, \"work-related,\" though?",
+     "sp": null
+    }
+   ]
+  },
+  {
+   "slug": "a-couple-of-times-a-week",
+   "track": "business",
+   "duration": 32.9,
+   "lines": [
+    {
+     "t": 2,
+     "text": "I like to go on walks",
+     "sp": null
+    },
+    {
+     "t": 5.96,
+     "text": "a couple of times a week, maybe more, after work.",
+     "sp": null
+    },
+    {
+     "t": 10.51,
+     "text": "And I really enjoy the nature.",
+     "sp": null
+    },
+    {
+     "t": 17.1,
+     "text": "You know, the cacti,",
+     "sp": null
+    },
+    {
+     "t": 21.02,
+     "text": "vegetation, that kind of thing.",
+     "sp": null
+    },
+    {
+     "t": 24.98,
+     "text": "And it's really very therapeutic.",
+     "sp": null
+    }
+   ]
+  },
+  {
+   "slug": "starting-to-lose-weight",
+   "track": "business",
+   "duration": 17.8,
+   "lines": [
+    {
+     "t": 2,
+     "text": "He's starting to lose weight,"
+    },
+    {
+     "t": 4.71,
+     "text": "which is tough, to see that."
+    },
+    {
+     "t": 9.97,
+     "text": "I can already feel the difference when I put my arms around him."
+    }
+   ]
+  },
+  {
+   "slug": "twenty-six-big-ones",
+   "track": "business",
+   "duration": 21.7,
+   "lines": [
+    {
+     "t": 2,
+     "text": "How much is this? Twenty-six big ones.",
+     "sp": null
+    },
+    {
+     "t": 5.5,
+     "text": "Is that all? Twenty-six thousand dollars?",
+     "sp": null
+    },
+    {
+     "t": 8.84,
+     "text": "No, that's 2600, and your share is 13,",
+     "sp": null
+    },
+    {
+     "t": 13.55,
+     "text": "minus 25 bucks for that phone.",
+     "sp": null
+    },
+    {
+     "t": 16.51,
+     "text": "How much meth did you sell? Nearly an ounce.",
+     "sp": null
+    }
+   ]
+  },
+  {
+   "slug": "i-havent-seen-a-check",
+   "track": "business",
+   "duration": 31.7,
+   "lines": [
+    {
+     "t": 2,
+     "text": "Oh, uh, and have you been in touch with Elliott?",
+     "sp": null
+    },
+    {
+     "t": 5.46,
+     "text": "Because I haven't seen a check from him.",
+     "sp": null
+    },
+    {
+     "t": 9.17,
+     "text": "Yes, l... I got it.",
+     "sp": null
+    },
+    {
+     "t": 11.3,
+     "text": "Really? It came, yeah. And l...",
+     "sp": null
+    },
+    {
+     "t": 14.64,
+     "text": "Yeah, it did. It came last week,",
+     "sp": null
+    },
+    {
+     "t": 16.47,
+     "text": "and I put it right into my credit union account.",
+     "sp": null
+    },
+    {
+     "t": 19.81,
+     "text": "So I'm taking care of it.",
+     "sp": null
+    },
+    {
+     "t": 24.56,
+     "text": "Good. Yeah.",
+     "sp": null
+    },
+    {
+     "t": 26.98,
+     "text": "So we're good. We're good.",
+     "sp": null
+    }
+   ]
+  },
+  {
+   "slug": "would-you-be-interested",
+   "track": "business",
+   "duration": 19.6,
+   "lines": [
+    {
+     "t": 2,
+     "text": "Right. Like, \"Hello, sir. Hey, I know you don't know me,",
+     "sp": null
+    },
+    {
+     "t": 5.09,
+     "text": "but would you be interested in a felony quantity of methamphetamine?\"",
+     "sp": null
+    },
+    {
+     "t": 8.55,
+     "text": "Well, yes, but maybe with a little more salesmanship, perhaps?",
+     "sp": null
+    },
+    {
+     "t": 11.72,
+     "text": "You just don't get it, man. Okay? This guy's OG.",
+     "sp": null
+    },
+    {
+     "t": 13.89,
+     "text": "What... What does that mean? Jesus, look, he's off our level, man.",
+     "sp": null
+    }
+   ]
+  },
+  {
+   "slug": "you-gotta-keep-watch",
+   "track": "business",
+   "duration": 20.73,
+   "lines": [
+    {
+     "t": 2,
+     "text": "My doctor is very solicitous.",
+     "sp": null
+    },
+    {
+     "t": 4.25,
+     "text": "Hey, look, buddy. The last thing I wanna do is get you in hot water.",
+     "sp": null
+    },
+    {
+     "t": 8.01,
+     "text": "But some meth-monkey had a feeding frenzy in here, okay?",
+     "sp": null
+    },
+    {
+     "t": 11.34,
+     "text": "You gotta keep better watch over your turf.",
+     "sp": null
+    },
+    {
+     "t": 14.14,
+     "text": "I will.",
+     "sp": null
+    },
+    {
+     "t": 15.64,
+     "text": "We don't want people to start wondering about you, right?",
+     "sp": null
+    }
+   ]
+  },
+  {
+   "slug": "know-jack-about",
+   "track": "business",
+   "duration": 21.5,
+   "lines": [
+    {
+     "t": 2,
+     "text": "This is unacceptable. I am breaking the law here.",
+     "sp": null
+    },
+    {
+     "t": 6.63,
+     "text": "This return is too little for the risk.",
+     "sp": null
+    },
+    {
+     "t": 9.05,
+     "text": "I thought you'd be ready for another pound today.",
+     "sp": null
+    },
+    {
+     "t": 11.26,
+     "text": "You may know a lot about chemistry, man,",
+     "sp": null
+    },
+    {
+     "t": 13.18,
+     "text": "but you don't know jack about slinging dope.",
+     "sp": null
+    },
+    {
+     "t": 16.26,
+     "text": "Well, I'll tell you, I know a lack of motivation when I see it.",
+     "sp": null
+    }
+   ]
+  },
+  {
+   "slug": "in-bulk-wholesale",
+   "track": "business",
+   "duration": 19.6,
+   "lines": [
+    {
+     "t": 2,
+     "text": "We have to move our product in bulk, wholesale.",
+     "sp": null
+    },
+    {
+     "t": 5.5,
+     "text": "Now, how do we do that?",
+     "sp": null
+    },
+    {
+     "t": 10.59,
+     "text": "What do you mean, to, like, a distributor?",
+     "sp": null
+    },
+    {
+     "t": 12.3,
+     "text": "Yes. Yes, that's what we need.",
+     "sp": null
+    },
+    {
+     "t": 14.05,
+     "text": "We need a distributor. Now, do you know anyone like that?",
+     "sp": null
+    }
+   ]
+  },
+  {
+   "slug": "maybe-its-skyler",
+   "track": "business",
+   "duration": 21.3,
+   "lines": [
+    {
+     "t": 2,
+     "text": "You gonna answer that? Oh, no, it's just... No, I don't...",
+     "sp": null
+    },
+    {
+     "t": 6.05,
+     "text": "Maybe it's Skyler and she's in trouble or something.",
+     "sp": null
+    },
+    {
+     "t": 8.05,
+     "text": "I mean, shit, don't ignore it on my account. Answer it. Come on, I got stuff to do.",
+     "sp": null
+    },
+    {
+     "t": 12.68,
+     "text": "Jeez. Okay.",
+     "sp": null
+    },
+    {
+     "t": 15.97,
+     "text": "Hello? JESSE: Yo, what's up, Mr. W?",
+     "sp": null
+    }
+   ]
+  },
+  {
+   "slug": "your-colors-better",
+   "track": "business",
+   "duration": 20.1,
+   "lines": [
+    {
+     "t": 2,
+     "text": "All right, let's see what the turn brings us."
+    },
+    {
+     "t": 5.92,
+     "text": "You're looking good, Walt. Your color's better."
+    },
+    {
+     "t": 9.38,
+     "text": "Yeah? Thanks."
+    },
+    {
+     "t": 11.38,
+     "text": "He's actually on the pretty strong stuff now."
+    },
+    {
+     "t": 14.39,
+     "text": "Dr. Delcavoli's trying to talk him into taking some time off from work, but..."
+    }
+   ]
+  },
+  {
+   "slug": "do-you-mind-if-i-look",
+   "track": "business",
+   "duration": 21.02,
+   "lines": [
+    {
+     "t": 2,
+     "text": "No. No.",
+     "sp": null
+    },
+    {
+     "t": 4.84,
+     "text": "No, I mean, not that I know of.",
+     "sp": null
+    },
+    {
+     "t": 7.63,
+     "text": "I'll need to look at that inventory. Sure.",
+     "sp": null
+    },
+    {
+     "t": 9.97,
+     "text": "I've got a list hanging on the wall.",
+     "sp": null
+    },
+    {
+     "t": 12.63,
+     "text": "Do you mind if I take a look at your storeroom?",
+     "sp": null
+    },
+    {
+     "t": 15.05,
+     "text": "Not at all. No.",
+     "sp": null
+    },
+    {
+     "t": 17.14,
+     "text": "Be my guest.",
+     "sp": null
+    }
+   ]
+  },
+  {
+   "slug": "how-that-came-from-here",
+   "track": "business",
+   "duration": 20.2,
+   "lines": [
+    {
+     "t": 2,
+     "text": "Old label on the inside used to say:",
+     "sp": null
+    },
+    {
+     "t": 6.34,
+     "text": "\"J.P. Winn Chemistry Lab.\" Really?",
+     "sp": null
+    },
+    {
+     "t": 9.59,
+     "text": "I don't understand how that came from here.",
+     "sp": null
+    },
+    {
+     "t": 12.26,
+     "text": "Well, I was hoping you could help me with that.",
+     "sp": null
+    },
+    {
+     "t": 14.35,
+     "text": "We found it near an abandoned car that belonged to one of our snitches.",
+     "sp": null
+    }
+   ]
+  },
+  {
+   "slug": "not-his-first-rap",
+   "track": "business",
+   "duration": 22.2,
+   "lines": [
+    {
+     "t": 2,
+     "text": "When old holes-in-her-purse bails, you know you're in deep.",
+     "sp": null
+    },
+    {
+     "t": 6.3,
+     "text": "Looks like it's you and me, buddy.",
+     "sp": null
+    },
+    {
+     "t": 9.51,
+     "text": "What's gonna happen to him. Hugo?",
+     "sp": null
+    },
+    {
+     "t": 12.97,
+     "text": "Well, I mean, he's gonna lose his job, like he should.",
+     "sp": null
+    },
+    {
+     "t": 16.26,
+     "text": "Probably spend a couple months in county, because it's not his first rap.",
+     "sp": null
+    }
+   ]
+  },
+  {
+   "slug": "in-charge-of-the-cooking",
+   "track": "business",
+   "duration": 14.3,
+   "lines": [
+    {
+     "t": 2,
+     "text": "Let's get something straight.",
+     "sp": null
+    },
+    {
+     "t": 3.92,
+     "text": "This, the chemistry, is my realm.",
+     "sp": null
+    },
+    {
+     "t": 7.38,
+     "text": "I am in charge of the cooking.",
+     "sp": null
+    },
+    {
+     "t": 9.38,
+     "text": "Out there on the street, you deal with that.",
+     "sp": null
+    }
+   ]
+  },
+  {
+   "slug": "its-not-that",
+   "track": "business",
+   "duration": 19.7,
+   "lines": [
+    {
+     "t": 2,
+     "text": "This is a consignment operation.",
+     "sp": null
+    },
+    {
+     "t": 5.34,
+     "text": "You want me to float thirty-five G's?",
+     "sp": null
+    },
+    {
+     "t": 10.55,
+     "text": "You don't trust me?",
+     "sp": null
+    },
+    {
+     "t": 12.26,
+     "text": "Hey, no, no, hey. It's not that, man.",
+     "sp": null
+    },
+    {
+     "t": 14.47,
+     "text": "It's just, you know, I don't do business that way.",
+     "sp": null
+    }
+   ]
+  },
+  {
+   "slug": "got-messed-up",
+   "track": "business",
+   "duration": 20.23,
+   "lines": [
+    {
+     "t": 2,
+     "text": "How is he?",
+     "sp": null
+    },
+    {
+     "t": 4.5,
+     "text": "Got some busted ribs, and like that.",
+     "sp": null
+    },
+    {
+     "t": 8.34,
+     "text": "Got messed up pretty good.",
+     "sp": null
+    },
+    {
+     "t": 10.72,
+     "text": "I was all, like, \"Damn, Tuco, chill, ese.\"",
+     "sp": null
+    },
+    {
+     "t": 15.51,
+     "text": "I don't know what got into him. Seriously.",
+     "sp": null
+    }
+   ]
+  },
+  {
+   "slug": "the-guy-that-was-stealing",
+   "track": "business",
+   "duration": 21.5,
+   "lines": [
+    {
+     "t": 2,
+     "text": "Well, turns out he has a record. Yeah, a couple of possession beefs.",
+     "sp": null
+    },
+    {
+     "t": 8.01,
+     "text": "We figured he was the guy that was stealing your school's chemistry gear.",
+     "sp": null
+    },
+    {
+     "t": 11.72,
+     "text": "I mean, you know, he had a key, fit the profile.",
+     "sp": null
+    },
+    {
+     "t": 16.18,
+     "text": "And when we searched his truck, we found a big old fat blunt.",
+     "sp": null
+    }
+   ]
+  },
+  {
+   "slug": "start-reading",
+   "track": "business",
+   "duration": 13.7,
+   "lines": [
+    {
+     "t": 2,
+     "text": "Explosions.",
+     "sp": null
+    },
+    {
+     "t": 3.92,
+     "text": "Okay, listen, why don't you start reading on your own",
+     "sp": null
+    },
+    {
+     "t": 7.21,
+     "text": "from the top of chapter seven, all right?",
+     "sp": null
+    }
+   ]
+  },
+  {
+   "slug": "if-you-have-any-questions",
+   "track": "business",
+   "duration": 24,
+   "lines": [
+    {
+     "t": 2,
+     "text": "You can do it.",
+     "sp": null
+    },
+    {
+     "t": 9.13,
+     "text": "If you have any questions, I'll be right out here.",
+     "sp": null
+    },
+    {
+     "t": 17.6,
+     "text": "The next time, put an ice pack on your head during chemo.",
+     "sp": null
+    }
+   ]
+  },
+  {
+   "slug": "went-missing",
+   "track": "business",
+   "duration": 24.3,
+   "lines": [
+    {
+     "t": 2,
+     "text": "We found it near an abandoned car that belonged to one of our snitches.",
+     "sp": null
+    },
+    {
+     "t": 8.51,
+     "text": "A snitch?",
+     "sp": null
+    },
+    {
+     "t": 10.01,
+     "text": "Yeah, one of our confidential informants.",
+     "sp": null
+    },
+    {
+     "t": 12.51,
+     "text": "Went missing a while back.",
+     "sp": null
+    },
+    {
+     "t": 13.93,
+     "text": "No body yet, but we're pretty sure, you know:",
+     "sp": null
+    },
+    {
+     "t": 17.52,
+     "text": "Probably chopped up into little pieces and fed to the buzzards.",
+     "sp": null
+    }
+   ]
+  },
+  {
+   "slug": "dont-sweat-it",
+   "track": "business",
+   "duration": 20.8,
+   "lines": [
+    {
+     "t": 2,
+     "text": "Well, I mean, you're a little light, ese.",
+     "sp": null
+    },
+    {
+     "t": 8.46,
+     "text": "It's all right, don't sweat it. It's all good.",
+     "sp": null
+    },
+    {
+     "t": 10.88,
+     "text": "It's good. Go on, get out of here.",
+     "sp": null
+    },
+    {
+     "t": 14.26,
+     "text": "What about the money? You'll get it.",
+     "sp": null
+    },
+    {
+     "t": 17.02,
+     "text": "This is a consignment operation.",
+     "sp": null
+    }
+   ]
+  },
+  {
+   "slug": "whats-up-mister-w",
+   "track": "business",
+   "duration": 20.6,
+   "lines": [
+    {
+     "t": 2,
+     "text": "Hello? JESSE: Yo, what's up, Mr. W?",
+     "sp": null
+    },
+    {
+     "t": 6.38,
+     "text": "Speaking.",
+     "sp": null
+    },
+    {
+     "t": 7.8,
+     "text": "Bad time to talk? Absolutely.",
+     "sp": null
+    },
+    {
+     "t": 10.3,
+     "text": "All right, so just listen.",
+     "sp": null
+    },
+    {
+     "t": 12.01,
+     "text": "So you know that guy we were talking about, Tuco?",
+     "sp": null
+    },
+    {
+     "t": 15.22,
+     "text": "Turns out my boy, Skinny Pete, was in the same cell block with him",
+     "sp": null
+    }
+   ]
+  },
+  {
+   "slug": "knock-knock",
+   "track": "business",
+   "duration": 22.1,
+   "lines": [
+    {
+     "t": 2,
+     "text": "Knock, knock. Oh, hey.",
+     "sp": null
+    },
+    {
+     "t": 4.38,
+     "text": "How you feeling, Walt? Good. Yeah.",
+     "sp": null
+    },
+    {
+     "t": 8.76,
+     "text": "Are you up for having a visitor?",
+     "sp": null
+    },
+    {
+     "t": 11.34,
+     "text": "Hey, buddy. Hank.",
+     "sp": null
+    },
+    {
+     "t": 14.89,
+     "text": "Well, let me know if you need anything, huh?",
+     "sp": null
+    },
+    {
+     "t": 17.01,
+     "text": "I will. Thank you, Carmen. No problem.",
+     "sp": null
+    }
+   ]
+  },
+  {
+   "slug": "if-he-was-close-enough",
+   "track": "business",
+   "duration": 21.1,
+   "lines": [
+    {
+     "t": 2,
+     "text": "I mean, that's pretty scary. How could something like that",
+     "sp": null
+    },
+    {
+     "t": 4.79,
+     "text": "just slip through the cracks? WALT: I don't know.",
+     "sp": null
+    },
+    {
+     "t": 7.34,
+     "text": "I mean, for what it's worth, Hugo just doesn't strike me as a thief.",
+     "sp": null
+    },
+    {
+     "t": 12.68,
+     "text": "Yeah, well, nothing personal, Walt, but you wouldn't know a criminal",
+     "sp": null
+    },
+    {
+     "t": 16.22,
+     "text": "if he was close enough to check you for a hernia.",
+     "sp": null
+    }
+   ]
+  },
+  {
+   "slug": "told-you-he-would",
+   "track": "business",
+   "duration": 10.7,
+   "lines": [
+    {
+     "t": 2,
+     "text": "We got a deal.",
+     "sp": null
+    },
+    {
+     "t": 3.58,
+     "text": "See, I told you Tuco would hook you up.",
+     "sp": null
+    },
+    {
+     "t": 5.67,
+     "text": "Cool. I haven't said how much.",
+     "sp": null
+    }
+   ]
+  },
+  {
+   "slug": "its-your-meeting",
+   "track": "business",
+   "duration": 20.7,
+   "lines": [
+    {
+     "t": 2,
+     "text": "It's your meeting.",
+     "sp": null
+    },
+    {
+     "t": 3.75,
+     "text": "Why don't you start talking and tell me what you want?",
+     "sp": null
+    },
+    {
+     "t": 8.05,
+     "text": "Fifty thousand dollars.",
+     "sp": null
+    },
+    {
+     "t": 11.89,
+     "text": "Oh, man. Fifty G's? How you figure that?",
+     "sp": null
+    },
+    {
+     "t": 16.06,
+     "text": "Thirty-five for the pound of meth you stole,",
+     "sp": null
+    }
+   ]
+  },
+  {
+   "slug": "you-got-one-part-wrong",
+   "track": "business",
+   "duration": 18.5,
+   "lines": [
+    {
+     "t": 2,
+     "text": "That's a brilliant plan, ese.",
+     "sp": null
+    },
+    {
+     "t": 4.04,
+     "text": "Brilliant.",
+     "sp": null
+    },
+    {
+     "t": 6.88,
+     "text": "You got one part of that wrong.",
+     "sp": null
+    },
+    {
+     "t": 13.68,
+     "text": "This is not meth.",
+     "sp": null
+    }
+   ]
+  },
+  {
+   "slug": "ill-give-you-your-money",
+   "track": "business",
+   "duration": 11.3,
+   "lines": [
+    {
+     "t": 2,
+     "text": "You got balls, I'll give you that.",
+     "sp": null
+    },
+    {
+     "t": 5.59,
+     "text": "All right, all right. I'll give you your money.",
+     "sp": null
+    }
+   ]
+  },
+  {
+   "slug": "how-you-figure-that",
+   "track": "business",
+   "duration": 21.9,
+   "lines": [
+    {
+     "t": 2,
+     "text": "Why don't you start talking and tell me what you want?",
+     "sp": null
+    },
+    {
+     "t": 6.3,
+     "text": "Fifty thousand dollars.",
+     "sp": null
+    },
+    {
+     "t": 10.13,
+     "text": "Oh, man. Fifty G's? How you figure that?",
+     "sp": null
+    },
+    {
+     "t": 14.3,
+     "text": "Thirty-five for the pound of meth you stole,",
+     "sp": null
+    },
+    {
+     "t": 17.01,
+     "text": "and another fifteen for my partner's pain and suffering.",
+     "sp": null
+    }
+   ]
+  },
+  {
+   "slug": "break-out-the-ice",
+   "track": "business",
+   "duration": 28.4,
+   "lines": [
+    {
+     "t": 2,
+     "text": "Tuco, what's happening, my brother?",
+     "sp": null
+    },
+    {
+     "t": 11.17,
+     "text": "Sick crib, yo. You've been keeping it real since you been sprung.",
+     "sp": null
+    },
+    {
+     "t": 15.47,
+     "text": "What's it been, like, a year? This your boy?",
+     "sp": null
+    },
+    {
+     "t": 18.56,
+     "text": "Yeah, Jesse. Dude with the glass I was telling you about.",
+     "sp": null
+    },
+    {
+     "t": 21.6,
+     "text": "Hey, man, yeah. I've heard a lot about you.",
+     "sp": null
+    },
+    {
+     "t": 25.11,
+     "text": "Break out the ice.",
      "sp": null
     }
    ]
