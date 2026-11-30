@@ -70,7 +70,253 @@ let eqRun=null;
    take, and the chip, the panel and the drag line as body children — so the sweep runs inside the
    copy (`LayoutEditor.clean(cl)`) and the chrome is removed from it. A saved file is a page a reader
    opens: what the tool wrote on the page, the file does not write down. */
-function fullPageHTML(){const cl=document.documentElement.cloneNode(true);const cb=cl.querySelector("#controlbar");if(cb)cb.innerHTML="";const to=cl.querySelector("#toast");if(to){to.textContent="";to.removeAttribute("style");}const fd=cl.querySelector("#feed");if(fd)fd.innerHTML="";cl.querySelectorAll("#hlLayer,#noteLayer,#printRoot,#errb,.pop,#completebtn,#completerow,.layout-chip,.layout-panel,.layout-line,.layout-grip,.fm-bar").forEach(n=>n.remove());cl.querySelectorAll("mark.nb").forEach(m=>{m.replaceWith(document.createTextNode(m.textContent))});cl.querySelectorAll("[contenteditable]").forEach(n=>n.removeAttribute("contenteditable"));const b=cl.querySelector("body");if(b){b.removeAttribute("class");b.removeAttribute("style");}cl.querySelectorAll("[data-glasp-print],.glasp-extension,.glasp-extension-toaster").forEach(n=>n.remove());cl.querySelectorAll("span[style],b[style],i[style],u[style]").forEach(s=>{const st=s.getAttribute("style")||"";if(/rgb\(|font-family|letter-spacing|font-style|background|text-shadow/.test(st)&&!/right:|left:|margin|width|gap/.test(st))s.removeAttribute("style")});cl.querySelectorAll(".content-area .block[data-state]").forEach(n=>n.removeAttribute("data-state"));try{if(window.LayoutEditor)window.LayoutEditor.clean(cl);}catch(e){}try{if(window.EqualizeRows)window.EqualizeRows.clean(cl);}catch(e){}return "<!doctype html>"+cl.outerHTML;}
+/* ---- THE SAVED FILE IS BROKEN WHERE THE PAGE ITSELF BREAKS ---------------------------------------
+   A builder reads the file, not the screen, so the file is written the way the screen is laid out:
+   one line per block, one indented line per child, one line per attribute run on a tag too long to
+   read. `fullPageHTML()` runs everything it saves through this, so a page downloaded from the browser
+   and the page in the repo have one shape.
+
+   IT BREAKS ONLY WHERE WHITESPACE IS ALREADY INSIGNIFICANT — between children of a block, flex, grid
+   or table container, and between the attributes of a tag. Whitespace that IS the page is written
+   back: the space between two inline elements, the space inside `<b>Pass 1 </b>`, and every byte
+   inside `<pre>`, `<textarea>`, `<script>` and `<style>`. A run of text has its newlines collapsed to
+   one space (which is all a browser makes of them), so the output is stable — format it twice and the
+   second pass returns the same bytes.
+
+   WHICH ELEMENTS STACK IS THE PAGE'S OWN ANSWER: `displayMap()` reads the computed display of every
+   class in the live document. A class that is inline here and block there is treated as inline, and
+   an element that overrides its class with a `style="display:…"` is read from that style. Nothing is
+   assumed from a tag name alone except the block set below. */
+const PAGE_FORMAT = (function () {
+  const BLOCK = new Set(("html head body main header footer nav section article aside div p h1 h2 h3 h4 h5 h6 " +
+    "ul ol li dl dt dd table thead tbody tfoot tr td th caption colgroup figure figcaption details summary " +
+    "blockquote form fieldset legend address hgroup dialog template noscript canvas video audio iframe hr " +
+    "option optgroup").split(" "));
+  const VOID = new Set("area base br col embed hr img input link meta param source track wbr".split(" "));
+  const HOLD = new Set("pre textarea script style".split(" "));      /* written back byte for byte */
+  const RAWTEXT = new Set("script style textarea title".split(" "));  /* ends only at its own close tag */
+  const SVGTEXT = new Set("text tspan textpath title desc".split(" "));
+
+  /* A RAW-TEXT ELEMENT ENDS ONLY AT ITS OWN CLOSE TAG. A `<script>` body may hold `'<script src=…>'` as
+     a string; a generic scan for `>` would take that for a start tag and never find the end. */
+  function tokens(html) {
+    const out = [], n = html.length;
+    let i = 0;
+    while (i < n) {
+      if (html[i] !== "<") {
+        const k = html.indexOf("<", i), end = k < 0 ? n : k;
+        out.push({ t: "text", raw: html.slice(i, end) });
+        i = end; continue;
+      }
+      if (html.startsWith("<!--", i)) {
+        const k = html.indexOf("-->", i + 4), end = k < 0 ? n : k + 3;
+        out.push({ t: "comment", raw: html.slice(i, end) }); i = end; continue;
+      }
+      if (html.startsWith("<!", i) || html.startsWith("<?", i)) {
+        const k = html.indexOf(">", i), end = k < 0 ? n : k + 1;
+        out.push({ t: "doctype", raw: html.slice(i, end) }); i = end; continue;
+      }
+      let j = i + 1, q = null;
+      while (j < n) {
+        const ch = html[j];
+        if (q) { if (ch === q) q = null; }
+        else if (ch === '"' || ch === "'") q = ch;
+        else if (ch === ">") { j++; break; }
+        j++;
+      }
+      const tag = html.slice(i, j);
+      const m = /^<\s*(\/?)\s*([a-zA-Z][\w:-]*)/.exec(tag);
+      const name = (m ? m[2] : "").toLowerCase(), closing = !!(m && m[1]);
+      if (!closing && RAWTEXT.has(name)) {
+        const k = html.toLowerCase().indexOf("</" + name, j);
+        const end = k < 0 ? n : (html.indexOf(">", k) + 1 || n);
+        out.push({ t: "rawtext", raw: html.slice(i, end) }); i = end; continue;
+      }
+      out.push({ t: "tag", raw: tag, name: name, closing: closing,
+        self: closing || VOID.has(name) || /\/\s*>$/.test(tag) });
+      i = j;
+    }
+    return out;
+  }
+
+  function tree(list) {
+    const root = { children: [] }, stack = [root];
+    for (const t of list) {
+      const top = stack[stack.length - 1];
+      if (t.t === "tag" && t.closing) {
+        let k = stack.length - 1;
+        while (k > 0 && stack[k].name !== t.name) k--;
+        if (k > 0 && stack[k].name === t.name) { stack[k].closeRaw = t.raw; stack.length = k; }
+        else top.children.push(t);
+        continue;
+      }
+      if (t.t === "tag" && !t.self) {
+        const node = { t: "tag", raw: t.raw, name: t.name, children: [], closeRaw: "" };
+        top.children.push(node); stack.push(node); continue;
+      }
+      top.children.push(t);
+    }
+    return root.children;
+  }
+
+  const rawOf = n => (n.t !== "tag" ? n.raw : n.raw + n.children.map(rawOf).join("") + (n.closeRaw || ""));
+  const attr = (n, a) => {
+    const m = new RegExp(a + '\\s*=\\s*"([^"]*)"', "i").exec(n.raw) || new RegExp(a + "\\s*=\\s*'([^']*)'", "i").exec(n.raw);
+    return m ? m[1] : "";
+  };
+
+  /* WHICH BOX AN ELEMENT MAKES IS READ FROM THE PAGE, NOT GUESSED FROM ITS TAG. Every element of the
+     live document is measured and its computed display written onto the matching node of the detached
+     copy as `data-pf`; the two trees have the same shape because one is a clone of the other, so the
+     walk is exact. The attribute never reaches the file — the formatter drops it as it writes. */
+  function markDisplays(live, copy) {
+    if (!live || !copy || !live.querySelectorAll) return 0;
+    const a = live.querySelectorAll("*"), b = copy.querySelectorAll("*");
+    if (a.length !== b.length) return 0;
+    let n = 0;
+    for (let i = 0; i < a.length; i++) {
+      const d = getComputedStyle(a[i]).display;
+      if (!d || d === "none") continue;
+      b[i].setAttribute("data-pf", d); n++;
+    }
+    return n;
+  }
+
+  /* the display of every class the page uses — a class that answers differently in two places is
+     treated as inline, because a wrong break adds a space where a wrong join does not */
+  function displayMap(root) {
+    const map = new Map();
+    if (!root || !root.querySelectorAll) return map;
+    for (const el of root.querySelectorAll("*")) {
+      const c = el.getAttribute("class"); if (!c) continue;
+      const d = getComputedStyle(el).display;
+      if (d === "none" || d === "contents") continue;
+      for (const k of c.split(/\s+/)) {
+        if (!k) continue;
+        if (!map.has(k)) map.set(k, d);
+        else if (map.get(k) !== d) map.set(k, "inline");
+      }
+    }
+    return map;
+  }
+
+  /* ---- the walk ------------------------------------------------------------------------------- */
+  function format(html, map) {
+    const MAP = map || new Map();
+    const disp = node => {
+      if (!node) return "block";
+      const pf = attr(node, "data-pf");
+      if (pf) return pf;
+      const sd = attr(node, "style");
+      const m = sd && /display\s*:\s*([a-z-]+)/i.exec(sd);
+      if (m) return m[1].toLowerCase();
+      const cl = attr(node, "class");
+      for (const k of cl.split(/\s+/)) if (k && MAP.has(k)) return MAP.get(k);
+      return BLOCK.has(node.name) ? "block" : "inline";
+    };
+    /* `ruby` and `ruby-text` are inline-level boxes: a break inside <ruby> would put a space between a
+       character and its reading */
+    const stacks = node => !/^(inline|ruby)/.test(disp(node));
+    const holdsFlexible = node => !!node && (node.name === "svg" || /(^|-)flex$/.test(disp(node)) || /(^|-)grid$/.test(disp(node)));
+    const clean = tag => tag.replace(/\s+data-pf="[^"]*"/gi, "");
+    /* a comment rides with the block it annotates; a closing tag that matched nothing has no line of
+       its own — breaking before it would indent a fragment that is not a node */
+    const breaks = (nd, parent) => {
+      if (nd.t === "doctype") return true;
+      if (nd.t === "comment") return holdsFlexible(parent);
+      return holdsFlexible(parent) || stacks(nd);
+    };
+    const wrapTag = (tag, indent) => {
+      if (tag.length <= 100) return tag;
+      const m = /^<\s*([\w:-]+)([\s\S]*?)(\/?)\s*>$/.exec(tag);
+      if (!m) return tag;
+      const name = m[1], rest = m[2], tail = m[3] ? "/" : "";
+      const parts = [];
+      let i = 0;
+      while (i < rest.length) {
+        while (i < rest.length && /\s/.test(rest[i])) i++;
+        if (i >= rest.length) break;
+        let j = i, q = null;
+        while (j < rest.length) {
+          const ch = rest[j];
+          if (q) { if (ch === q) q = null; }
+          else if (ch === '"' || ch === "'") q = ch;
+          else if (/\s/.test(ch)) break;
+          j++;
+        }
+        parts.push(rest.slice(i, j).replace(/\s+/g, " ")); i = j;
+      }
+      if (parts.length < 2) return tag;
+      const pad = " ".repeat(indent + 2);
+      return "<" + name + "\n" + parts.map(a => pad + a).join("\n") + "\n" + " ".repeat(indent) + tail + ">";
+    };
+
+    const out = [];
+    const walk = (nodes, indent, parent) => {
+      const pad = " ".repeat(indent);
+      const atLineStart = () => out.length > 0 && out[out.length - 1].endsWith("\n" + pad);
+      /* A BREAK SUPPLIES THE SPACE ITSELF in an inline run and is invisible in a block one, so the
+         spaces a break replaces are dropped — and only then. Everything else is written as found. */
+      const newline = () => {
+        while (out.length && /[ \t]+$/.test(out[out.length - 1])) out[out.length - 1] = out[out.length - 1].replace(/[ \t]+$/, "");
+        out.push("\n" + pad);
+      };
+      let prev = null;
+      for (let i = 0; i < nodes.length; i++) {
+        const nd = nodes[i];
+        if (nd.t === "text") {
+          if (!/[^\s]/.test(nd.raw)) {
+            /* WHITESPACE BETWEEN TWO INLINE THINGS IS A SPACE AND IS KEPT. It is dropped only where a
+               newline replaces it — at the start of a line, or before a sibling that breaks. */
+            if (atLineStart()) continue;
+            let j = i + 1;
+            while (j < nodes.length && nodes[j].t === "text" && !/[^\s]/.test(nodes[j].raw)) j++;
+            if (j >= nodes.length) { if (parent && !stacks(parent) && !holdsFlexible(parent)) out.push(" "); continue; }
+            if (!breaks(nodes[j], parent)) out.push(" ");
+            continue;
+          }
+          /* a newline inside a run of text is only ever a space — HTML collapses it — so it is
+             written as one, which is also what makes a second pass return the same bytes */
+          let s = nd.raw.replace(/[ \t]*[\r\n]+[ \t]*/g, " ");
+          let j = i + 1;
+          while (j < nodes.length && nodes[j].t === "text" && !/[^\s]/.test(nodes[j].raw)) j++;
+          const nxt = nodes[j];
+          /* the last run in a block ends at the edge of a box, where a space cannot show */
+          if ((!nxt || (nxt.t === "tag" && nxt.closing)) && parent && (stacks(parent) || holdsFlexible(parent))) s = s.replace(/\s+$/, "");
+          if (atLineStart()) s = s.replace(/^\s+/, "");
+          out.push(s); prev = nd;
+          continue;
+        }
+        if (nd.t === "tag" && nd.closing) { out.push(nd.raw); prev = nd; continue; }
+        let brk = breaks(nd, parent);
+        if (prev && prev.t === "text") brk = false;
+        if (brk && !atLineStart()) newline();
+        if (nd.t === "rawtext") { out.push(clean(nd.raw)); prev = nd; continue; }
+        out.push(nd.t === "tag" ? wrapTag(clean(nd.raw), indent) : nd.raw);
+        if (nd.t === "tag" && nd.children) {
+          if (HOLD.has(nd.name) || SVGTEXT.has(nd.name)) out.push(nd.children.map(rawOf).join(""));
+          else if (nd.children.length) {
+            if (holdsFlexible(nd) || stacks(nd)) {
+              out.push("\n" + " ".repeat(indent + 2));
+              walk(nd.children, indent + 2, nd);
+              out.push("\n" + pad);
+            } else walk(nd.children, indent, nd);
+          }
+          out.push(nd.closeRaw || ("</" + nd.name + ">"));
+        }
+        prev = nd;
+      }
+    };
+    walk(tree(tokens(html)), 0, null);
+    return out.join("");
+  }
+
+  return { tokens: tokens, tree: tree, rawOf: rawOf, attr: attr, displayMap: displayMap, format: format,
+    markDisplays: markDisplays, BLOCK: BLOCK, VOID: VOID, HOLD: HOLD, SVGTEXT: SVGTEXT };
+})();
+/* THE SAVE WRITES THE FILE THE FORMATTER PRODUCES: the clone is serialised, then broken at the
+   boundaries the page has, then handed back as the document a builder reads. */
+function fullPageHTML(){const cl=document.documentElement.cloneNode(true);PAGE_FORMAT.markDisplays(document.documentElement,cl);const cb=cl.querySelector("#controlbar");if(cb)cb.innerHTML="";const to=cl.querySelector("#toast");if(to){to.textContent="";to.removeAttribute("style");}const fd=cl.querySelector("#feed");if(fd)fd.innerHTML="";cl.querySelectorAll("#hlLayer,#noteLayer,#printRoot,#errb,.pop,#completebtn,#completerow,.layout-chip,.layout-panel,.layout-line,.layout-grip,.fm-bar").forEach(n=>n.remove());cl.querySelectorAll("mark.nb").forEach(m=>{m.replaceWith(document.createTextNode(m.textContent))});cl.querySelectorAll("[contenteditable]").forEach(n=>n.removeAttribute("contenteditable"));const b=cl.querySelector("body");if(b){b.removeAttribute("class");b.removeAttribute("style");}cl.querySelectorAll("[data-glasp-print],.glasp-extension,.glasp-extension-toaster").forEach(n=>n.remove());cl.querySelectorAll("span[style],b[style],i[style],u[style]").forEach(s=>{const st=s.getAttribute("style")||"";if(/rgb\(|font-family|letter-spacing|font-style|background|text-shadow/.test(st)&&!/right:|left:|margin|width|gap/.test(st))s.removeAttribute("style")});cl.querySelectorAll(".content-area .block[data-state]").forEach(n=>n.removeAttribute("data-state"));try{if(window.LayoutEditor)window.LayoutEditor.clean(cl);}catch(e){}try{if(window.EqualizeRows)window.EqualizeRows.clean(cl);}catch(e){}return "<!doctype html>"+PAGE_FORMAT.format(cl.outerHTML,PAGE_FORMAT.displayMap(document));}
 function contentAreaHTML(saved){const d=new DOMParser().parseFromString(saved,"text/html");const ca=d.querySelector(".content-area");return ca?ca.innerHTML:saved;}
 function saveContent(){if(!document.querySelector(".content-area"))return;const o={action:"set",id:contentId(),type:"content",anchor:"",data:fullPageHTML(),email:gate.email,lesson:L,author:"prof",track:TRACK};notePending(o);outboxPush(o);scheduleFlush();}
 /* ---- the layout layer, and the two buttons that finish an edit ---------------------------
