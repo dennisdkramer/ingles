@@ -3052,9 +3052,10 @@ function say(text, lang) {
       item.opts.forEach(function (o) { if (o.value === item.key) t = o.text; });
       return norm(t).replace(/[^a-z]/g, '');
     }
-    /* the wall's SHAPE is only built when it changes: rows × the word's length. Every item of a block holds
-       the same length (VEHICLES.md §`[32]`), so after the first word the tiles are the same nodes for the
-       whole run and a new word writes into them rather than replacing them */
+    /* the wall's SHAPE is only built when it changes: rows × the word's length. Every item of a block must
+       hold a word of the SAME length, because the board is built from the answers — so after the first word
+       the tiles are the same nodes for the whole run and a new word writes into them rather than replacing
+       them. A block mixing lengths rebuilds the wall mid-run and the rows jump. */
     function shape() {
       if (grid.children.length === rows && grid.firstChild && grid.firstChild.children.length === word.length) return;
       grid.innerHTML = '';
