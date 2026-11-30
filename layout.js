@@ -20,6 +20,8 @@
 window.LayoutEditor = (function () {
   'use strict';
 
+var ON = false, CA = null, drag = null, hist = [], moved = 0, line = null, chipEl = null, newEl = null;
+
   var ON = false, CA = null, drag = null, hist = [], moved = 0, line = null, chipEl = null;
   /* whether the teacher has TYPED since the last move: Ctrl+Z belongs to the caret while it is true, and
      to the layout while it is false */
@@ -898,7 +900,7 @@ window.LayoutEditor = (function () {
 
   /* the chip is the tool's whole control surface: what it is, how many moves, and undo */
   function paintChip() {
-    if (!ON) { if (chipEl) chipEl.style.display = 'none'; return; }
+    if (!ON) { if (chipEl) chipEl.style.display = 'none'; if (newEl) newEl.style.display = 'none'; return; }
     if (!chipEl) {
       chipEl = document.createElement('button');
       chipEl.type = 'button'; chipEl.className = 'layout-chip';
@@ -908,6 +910,7 @@ window.LayoutEditor = (function () {
     chipEl.style.display = 'block';
     chipEl.textContent = 'Shift+drag a block · Alt+click centres · ' + moved + ' change' + (moved === 1 ? '' : 's') +
       (hist.length ? ' · Ctrl+Z undo' : '') + ' · Esc to stop';
+    newBar();
   }
 
   /* THE CHIP WHILE A DRAG IS LIVE: the level the drop would land on, and the reason when it is refused.
@@ -1603,6 +1606,79 @@ window.LayoutEditor = (function () {
     if (d.on) { applyDrop(d); e.preventDefault(); }
     else if (d.target && d.target !== ca()) { select(d.target); }   /* the grain the press picked, not its cell */
   }
+  /* ---- A NEW THING OFF THE BAR ----------------------------------------------------------------
+     Three buttons sit over the chip. A press-and-drag carries a fresh node with the ordinary drop,
+     so where it lands is decided by the same lines every other drag uses; a press that never
+     travels leaves the node where it was put, selected and ready to type into. `B` also cycles the
+     looks of a block already selected, so one button both makes blocks and restyles them.
+     Deliberately dirty: the node is inserted first and moved after, and the insert records no undo
+     step — the drop that follows does. */
+  var NEW_LOOKS = ['', 'outline', 'tint', 'dark', 'tape', 'stripes'];
+  function makeNew(what) {
+    var n;
+    if (what === 's') { n = document.createElement('h2'); n.textContent = 'New section'; return n; }
+    if (what !== 'b') { n = document.createElement('p'); n.textContent = 'Write here.'; return n; }
+    n = document.createElement('div'); n.className = 'block';
+    var h = document.createElement('h3'); h.textContent = 'New block';
+    var p = document.createElement('p'); p.textContent = 'Write here.';
+    n.appendChild(h); n.appendChild(p);
+    return n;
+  }
+  function newBar() {
+    if (!ON) { if (newEl) newEl.style.display = 'none'; return; }
+    if (!newEl) {
+      newEl = document.createElement('div');
+      newEl.className = 'layout-new';
+      newEl.innerHTML = '<button type="button" data-new="s" title="drag on the page: new section header">S</button>' +
+        '<button type="button" data-new="b" title="drag: new block · click with a block selected: next look">B</button>' +
+        '<button type="button" data-new="p" title="drag on the page: new text box">P</button>';
+      newEl.addEventListener('pointerdown', newPress, true);
+      newEl.addEventListener('click', newClick);
+      document.body.appendChild(newEl);
+    }
+    newEl.style.display = 'flex';
+  }
+  /* the block the selection is in, if there is one — a selected paragraph counts as its block */
+  function nearBlock() {
+    if (!sel || !sel.closest || !inside(sel)) return null;
+    return sel.classList && sel.classList.contains('block') ? sel : sel.closest('.block');
+  }
+  function cycleLook() {
+    var b = nearBlock();
+    if (!b) return false;
+    var i = NEW_LOOKS.indexOf(b.getAttribute('data-look') || '');
+    if (i < 0) i = 0;
+    var next = NEW_LOOKS[(i + 1) % NEW_LOOKS.length];
+    if (next) b.setAttribute('data-look', next); else b.removeAttribute('data-look');
+    moved++;
+    return true;
+  }
+  function newPress(e) {
+    if (!ON || e.button !== 0) return;
+    var b = e.target && e.target.closest ? e.target.closest('[data-new]') : null;
+    if (!b) return;
+    e.preventDefault(); e.stopPropagation();
+    var what = b.getAttribute('data-new');
+    /* B over a selected block is the look button, not a maker: the click that follows cycles it */
+    if (what === 'b' && nearBlock()) { newEl.__look = true; return; }
+    newEl.__look = false;
+    var c = ca();
+    if (!c) return;
+    var n = makeNew(what);
+    var wrap = document.createElement('div'); wrap.className = 'rows';
+    var cell = document.createElement('div'); cell.appendChild(n); wrap.appendChild(cell);
+    c.appendChild(wrap);
+    select(n); markGrips(); paintChip();
+    beginDrag(n, e);
+  }
+  function newClick(e) {
+    if (!newEl || !newEl.__look) return;
+    newEl.__look = false;
+    e.preventDefault(); e.stopPropagation();
+    if (cycleLook()) { markPins(); paintChip(); }
+  }
+
+
 
   /* ---- A HEADING PASTED IN ----------------------------------------------------------------
      A heading copied from another page (or from this one) arrives as a heading, not as its text
@@ -1724,6 +1800,8 @@ window.LayoutEditor = (function () {
     chipEl = null;
     if (panelEl && panelEl.parentNode) panelEl.parentNode.removeChild(panelEl);
     panelEl = null;
+    if (newEl && newEl.parentNode) newEl.parentNode.removeChild(newEl);
+    newEl = null;
     /* THE SAVE PATH CLEANS A CLONE, NOT THE PAGE. engine2.js hands fullPageHTML() a detached copy of
        the document, so the sweep has to run inside whatever root it is given — otherwise the copy
        keeps every data-layout-* attribute and the file writes them down. No root means the live page,
