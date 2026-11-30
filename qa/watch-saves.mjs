@@ -300,6 +300,15 @@ function splice(destHtml, inner) {
   return destHtml.slice(0, ca.before) + inner + destHtml.slice(ca.after);
 }
 
+/* A `>` INSIDE A QUOTED ATTRIBUTE VALUE IS TEXT, NOT THE END OF A TAG. Every pass below finds tags with
+   `<…>` and `[^>]*`, so a selector written `data-mk-for=".chart:has(> tbody > tr > th.vlab)"` was cut at
+   its first `>` — the attribute lost its tail, the tag lost the rest of its attributes, and the file was
+   committed that way. Each quoted run is stowed before the passes and put back after, so a pass sees no
+   `>` except the one that ends a tag. */
+const GT = '\u0001';
+const stow = s => String(s).replace(/"[^"]*"|'[^']*'/g, q => (q.indexOf('>') < 0 ? q : q.split('>').join(GT)));
+const unstow = s => s.split(GT).join('>');
+
 function git(args) {
   return cp.execFileSync('git', args, { cwd: ROOT, encoding: 'utf8' });
 }
@@ -309,13 +318,13 @@ function land(file, by) {
   const rel = pageOf(by, name);
   if (!rel) return 'no page has that name';
   const dest = path.join(ROOT, rel);
-  const current = fs.readFileSync(dest, 'utf8');
+  const current = stow(fs.readFileSync(dest, 'utf8'));
   const now = contentInner(current);
   if (!now) return rel + ' has no .content-area';
   /* LINE ENDINGS FOLLOW THE FILE. The working tree is CRLF under core.autocrlf; the browser writes
      LF. Splicing one into the other leaves a file with two conventions inside it, and every line of
      the content then counts as changed in a diff read from the working tree. */
-  let saved = contentInner(fs.readFileSync(file, 'utf8'));
+  let saved = contentInner(stow(fs.readFileSync(file, 'utf8')));
   if (!saved) return 'the download holds no .content-area';
   const crlf = /\r\n/.test(current);
   saved = { inner: crlf ? saved.inner.replace(/\r?\n/g, '\r\n') : saved.inner.replace(/\r\n/g, '\n') };
@@ -325,7 +334,7 @@ function land(file, by) {
   const same = inner.replace(/\s+/g, ' ').trim() === now.inner.replace(/\s+/g, ' ').trim();
   if (same) return 'unchanged — ' + rel + ' already holds this content';
   if (DIFF) {
-    const bag = s => { const m = new Map(); for (const l of s.split('\n')) { const k = l.trim(); m.set(k, (m.get(k) || 0) + 1); } return m; };
+    const bag = s => { const m = new Map(); for (const l of unstow(s).split('\n')) { const k = l.trim(); m.set(k, (m.get(k) || 0) + 1); } return m; };
     const A = bag(now.inner), B = bag(inner);
     const gone = [], came = [];
     for (const [k, n] of A) { const d = n - (B.get(k) || 0); for (let i = 0; i < d; i++) gone.push(k); }
@@ -336,7 +345,7 @@ function land(file, by) {
     if (came.length + gone.length > 24) console.log('    … ' + (came.length + gone.length - 24) + ' more');
   }
   if (DRY) return 'would land in ' + rel + ' — dry run, nothing written';
-  const next = splice(current, inner);
+  const next = unstow(splice(current, inner));
   if (!next) return 'could not splice ' + rel;
   fs.writeFileSync(dest, next);
   git(['add', '--', rel]);

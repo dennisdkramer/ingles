@@ -83,12 +83,12 @@ lesson that needs them.
    - Uses: [3]
    - Vocabulary: name, I, you, he, she, it, we, they, my, your, his, her, our, their, its, me, him, us, them
    - Examples: "My name is Bia and this is my seat." / "Give it to him, not me." / "They're late, but we're ready."
-   - Clip: kids/who-are-you · subs · "Who are you? Why are you doing this?" · the doer and the receiver · play it, then have pairs ask it back with *he* and *her* in place of the second person, keeping the order the clip used
+   - Clip: kids/who-are-you · subs · "Who are you? Why are you doing this?" · the doer (the subject) and the receiver (the object) · play it, then have pairs ask it back with *he* and *her* in place of the second person, keeping the order the clip used
    - Also carries: the subject English never drops, and contractions built on a pronoun (I'm, you're, they're)
    - Real-world relevance: Handing a thing to a person, saying whose it is, and talking about a group without saying the names again.
 
 ## [5] - a, the, and Saying That Something Exists - Places around the neighbourhood and things in a room
-   - Focus: a introduces a thing the listener does not know yet, the points back at one they do, no article names a thing in general, there is says a thing exists at all, and this/that/these/those point at it.
+   - Focus: *a* introduces a thing the listener does not know yet, *the* refers back to a thing the listener already knows, no article names a thing in general, *there is* says that a thing exists at all, and *this, that, these, those* — the demonstratives — identify a thing by distance and number.
    - Concepts: `article/a`, `article/the`, `article/zero`, `existential/there-is`, `demonstrative/this-that`
    - Deepens: [3]
    - Uses: [3]
@@ -133,14 +133,14 @@ lesson that needs them.
    - Real-world relevance: Joining a lobby, swapping handles and finding out the score.
 
 ## [9] - Whose Is It: mine, yours, and the Owner Alone - Arguing over a charger, a seat or a controller
-   - Focus: the owner standing alone is mine, yours, ours and theirs, the owner in front of a thing is the one from [4], and 's or of attaches a person to what they own; the reflexive points back at the subject.
+   - Focus: the owner standing alone — the possessive pronoun — is mine, yours, ours and theirs, the owner in front of a thing — the possessive adjective — is the one from [4], and 's or of attaches a person to what they own; the reflexive pronoun (myself, yourself) refers back to the subject.
    - Concepts: `possessive/pronoun`, `pronoun/reflexive`, `possessive/of-s`
    - Deepens: [4]
    - Uses: [4], [5], [7]
    - Vocabulary: cousin, neighbor, uncle, aunt, twin, brother, sister, "my bad", "your loss", mine, yours, hers, ours, theirs, mom, dad, group, rumor
    - Examples: "That's my cousin, she's a twin." / "The charger is mine, not yours." / "Give it to him — my bad."
    - Clip: kids/it-belongs-to-us · subs · "It belongs to us." · the owner standing alone at the end · play it, then hold up four things and let the class pass each one with *mine, yours, hers, ours* — the owner never repeats the noun
-   - Also carries: the 's owner against the of phrase, and the reflexive pointing back at the subject
+   - Also carries: the 's owner against the of phrase, and the reflexive pronoun referring back to the subject
    - Real-world relevance: Arguing over a charger, a seat or a controller.
 
 ## [10] - Frequency, Routine and the Slot the Adverb Takes - A school day, from the alarm to bedtime
