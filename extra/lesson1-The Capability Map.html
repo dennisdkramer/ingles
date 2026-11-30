@@ -139,7 +139,7 @@
                       <div>
                         <p>
                           Everything on the page is organized by 3 layers of flexbox rows. The first layer wraps everything in a horizontal row inside the .content-area. The cells within it - like this block - are wrapped as in a layer 2 row.&nbsp; The rows and cells allow content - images, activities, tables, and paragraphs - to be placed adjascent and fit and flow naturally. This is the default block look with no data-look defined.
-                        </p> <p class="dim"> <b><br>Containers come from the writer, never from your hands.</b> Every row and cell on this page was placed by <code>node qa/checks.mjs wrap --write &lt;page&gt;</code> — run it and read what it reports. Adding a <code>&lt;div&gt;</code> by hand to quiet a complaint is not a repair: the next run reads it as content. If <code>wrap --write</code> reports <code>+0</code> rows while <code>check2</code> still reports items outside a cell, the writer and the checker disagree — the tool is what needs fixing, and the page is not. </p> <p class="dim"><b>A row of one is not a layout.</b> The sheet starts every cell at <code>flex:1</code>, and the solver leaves a cell that widths itself — a chart, an activity block, a map, a player — at its own width, so a lone one stands at half a page with blank paper beside it. Such an element is authored together with its neighbour in the same <code>.rows</code>: the paragraph that decodes it, the words it drills, the chart it explains, the counterpart activity — or it moves inside the block that owns the teaching, where the block carries the width. An activity standing alone in a row is not a layout to fall back on: it is the fault the flow exists to prevent. </p>
+                        </p> <p class="dim"> <b><br>Containers come from the writer, never from your hands.</b> Every row and cell on this page was placed by <code>node qa/checks.mjs wrap --write &lt;page&gt;</code> — run it and read what it reports. Adding a <code>&lt;div&gt;</code> by hand to quiet a complaint is not a repair: the next run reads it as content. If <code>wrap --write</code> reports <code>+0</code> rows while <code>check2</code> still reports items outside a cell, the writer and the checker disagree — the tool is what needs fixing, and the page is not. </p> <p class="dim"><b>A cell that widths itself stands at its own width — so think about what is beside it.</b> The sheet starts every cell at <code>flex:1</code>, and the solver leaves a cell that widths itself — a chart, an activity block, a map, a player — at its own width, which on its own leaves blank paper beside it. Give it a neighbour in the same <code>.rows</code> when something belongs there (the paragraph that decodes it, the words it drills, the chart it explains, the counterpart activity), or put it inside the block that owns the teaching, where the block carries the width. A half-width activity with nothing next to it is the shape to look at twice, not a shape to reach for. </p>
                       </div>
                     </div>
                   </div>
@@ -259,49 +259,42 @@
             <div>
               <div class="block" data-look="outline">
                 <h3>
-                  A row is a decision about what belongs together
+                  Rows and the shapes they take
                 </h3>
                 <div class="rows">
                   <div>
                     <div class="rows">
                       <div>
                         <p>
-                          <b>Two equal cells in every row is not a layout — it is the absence of one</b>, and a page built that way reads as machine-made however good its prose is. The cells a row holds are decided by what the content is, and the solver gives the wide content its share and a short side its own width: <b>you decide which things share a row, never their widths</b> (a <code>flex</code> or a width on a cell is stale the moment the screen changes).
+                          <b>You decide the grouping and the order; the solver decides the widths.</b> Cells are sized from what they hold when the page loads, so the decision in your hands is which items share a row and which side of it they sit on. Author no <code>flex</code> and no width on a cell — an authored width is stale on the next screen.
                         </p>
                       </div>
                     </div>
                     <div class="rows">
                       <div>
                         <p>
-                          <b>Equal side by side</b> only when the two things are equal in kind and weight — the same form in two tenses, two examples set against each other, two activities of the same type and difficulty, a chart and the chart it is compared with.
+                          <b>The row takes the shape the content wants.</b> A block of three paragraphs where one is bigger and carries the point: two cells, the important one whole in one cell and the other two together in the other. That cell goes on the left when the big paragraph has to be read first, on the right when the small ones set it up, and either way when the order carries nothing — that last one is your call, not a rule.
                         </p>
                       </div>
                     </div>
                     <div class="rows">
                       <div>
                         <p>
-                          <b>Unequal side by side</b> when one side carries the point and the other only has to be reachable — a chip run or a short list beside the paragraph that explains it, a chart beside the sentence that reads it, a map beside the walk it describes, a player beside the words it decodes. One row still, and the asymmetry is the information: the wide side is where the eye lands.
+                          <b>Any shape is good when the content asks for it.</b> Two equal cells when the two sides weigh the same — the same form in two tenses, two examples set against each other. Two unequal cells when one side is a label, a chip run, a chart, a map or a player and the other side is the prose that talks about it. Three cells when three things are peers. One cell when the thing is one wide thing. The only shape worth avoiding is two equal halves by habit, row after row, because that is a habit rather than a decision.
                         </p>
                       </div>
                     </div>
                     <div class="rows">
                       <div>
                         <p>
-                          <b>One thing, one row</b> when the content is one wide thing: an activity the student works in, a long explanation, a conversation. It spans what its cell gives it, inside the block that owns it, or standing free beside the prose it belongs to. A wide thing does not get a partner invented for it.
+                          <b>A set of equal items often reads better as a chart, a grid or a chip run</b> than as a row of small cells — let what the items <i>are</i> decide that, not the geometry.
                         </p>
                       </div>
                     </div>
                     <div class="rows">
                       <div>
                         <p>
-                          <b>A set of three or more equal items is not a row</b>: it is a chart, a chip run, a card grid, or one block that holds the whole set in a single cell. Filling a row with three little cells of the same shape is the same fault as two.
-                        </p>
-                      </div>
-                    </div>
-                    <div class="rows">
-                      <div>
-                        <p>
-                          <b>Nothing stands alone to be alone.</b> An element with a width of its own — a chart, an activity block, a map, a player — that has no neighbour either joins the block that owns the teaching, or is authored in a row with the prose that reads it. The blocks above are the layouts this page composes with: <b>Dark</b>, <b>Tint</b>, <b>Outline</b>, <b>Activity</b>, <b>Tape</b>, plus the default, <code>float</code> and <code>stripes</code> — chosen for what the content is, never to fill a row.
+                          <b>Look at this page and copy what you see.</b> The blocks and placements drawn in this section — <b>Dark</b>, <b>Tint</b>, <b>Outline</b>, <b>Activity</b>, <b>Tape</b>, the default block, <code>float</code>, <code>stripes</code> — and the rows they sit in and beside, are the layouts and positionings to take and recombine: a chart placed where this page places one, a tape note pinned where this page pins one. Change the arrangement wherever your content has a different shape.
                         </p>
                       </div>
                     </div>
