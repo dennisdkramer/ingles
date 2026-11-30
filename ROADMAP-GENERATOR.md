@@ -1,8 +1,13 @@
-## ROADMAP-GENERATOR
+# ROADMAP-GENERATOR
 
-# What this produces
+## What this produces
 
 A `<TRACK>/roadmap.md` for one track: what is taught at which lesson, and which lesson owns each thing, so that nothing is taught twice and nothing is used before it is taught. Pass A writes one lesson from one entry.
+
+## [CURRICULUM] Structure
+1. Order is derived from this book's own difficulty model — not from any external grammar syllabus. 
+2. Concepts and vocabulary items are assessed by how far they sit from Portuguese (transparent / partial / opaque) times how important they are for understanding and producing spoken english  (core / common / marginal). 
+3. Balance between concept(s) presentation/explanation and training time is flexible based on model reasoning.
 
 # Process
 
@@ -11,7 +16,7 @@ A `<TRACK>/roadmap.md` for one track: what is taught at which lesson, and which 
 - Helper/verification files exist in `ROADMAP GENERATION` folder
 - `ROADMAP GENERATION/Test-Roadmap.ps1` is the mechanical half of this file's own check list: run it after the labels exist, then every ~5 lessons, then at the end with `-Report`. It exits 1 on any failure, so it is a test, not a suggestion.
 - Working state (spine, labels, item ledger) lives in `ROADMAP GENERATION/work/` — see WORKING FILES below. Do not hold it in memory and do not park it in the roadmap file.
-- One entry per lesson, 1–50. 25 and 45 are EXAMS and their entries here should be summary explanations of how best to test the student's skills with the most important learned concepts up to that point — that explanation is the exam's `Focus:` line, since an exam has no other fields to carry it. An exam's `uses:` names the 10 primary labels it diagnoses, never the whole block.
+- One entry per lesson, 2 EXAMS per course - their entries here should be summary explanations of how best to test the student's skills with the most important learned concepts up to that point — that explanation is the exam's `Focus:` line, since an exam has no other fields to carry it. An exam's `uses:` names the 10 primary labels it diagnoses, never the whole block.
 
 ## Register — the tone of the whole course, and a source of content
 This track's entry in `prompts/02_track_voices.md` — its `[KIDS]`, `[BUSINESS]` or `[ADULT]` section — is an input with the same weight as `PEDAGOGY.md`. Both are binding.
@@ -25,6 +30,13 @@ This track's entry in `prompts/02_track_voices.md` — its `[KIDS]`, `[BUSINESS]
 - **The register's stakes are the course's stakes.** Whatever the file says the student cares about — absurdity, taboo territory, blunt anger, a negotiation with money on it — is what the carriers put at risk, and a joke or an exaggeration carries grammar exactly as well as a serious example. A whole course of earnest, low-stakes sentences is a register failure even when every label is correct.
 - **The register's required language is taught, not deferred.** It enters as `vocabulary:` items and, where a rule is involved, as labels under an area that names what the language is (`slang/...`, `text/...`, `email/...`, `swearing/...` — name the thing, never `register/*`) — spread across the course and finished **before the last exam**. Parking it in the tail because it dates, because it is rude, or because an exam will never ask for it is a critical failure, not a safe choice.
 - **No register appears in the output.** Never a `register` label, never a `register/*` area, never a per-lesson register field or assignment, never "this lesson is register b". Where a lesson really must separate levels, it does it with language — a casual form set against its formal twin, both drawn from the file's own settings — never with a tag. The tone is carried by contexts and words, which is the only place a reader can check it.
+- **Carrier content escalates with the course.** The example phrases and contexts that carry each lesson's grammar are matched to the student's level at that point: they draw on everything already taught and grow in length and complexity (conforming to the register) as the course advances. For any item that is recycled (must have a defensible purpose) it reappears inside a richer frame.
+- **Phrasal verbs first, formal to map meaning/in its proper context only** Where a native speaker would say the phrasal verb (put off, call off, set up, get back to, go over, wrap up), that is what the student learns and produces 
+- **"verb + preposition" units.** (look AT, go TO, give TO, talk TO, depend ON, wait FOR) Verbs should be introduced with accompanying prepositions. Where appropriate, contrast with related verb+preposition pairs. Understanding of prepositions is emphasized where appropriate throughout the course
+- **The [mode] carries the grammar — the verb returns to base.** The sentence skeleton is [subject][mode][verb][object][place][time] - When [mode] is filled (do/did/will/would/could/should/might/can/must, etc..) it is the mode that carries the verb tense, and thus the verb has no conjugation. Teach this as ONE rule reused at every tense — not as separate "do-support", "negation", "past", "future" and "modal" rules.
+- **High-frequency prepositions are taught by MEANING, early.** TO = direction/movement/change + the infinitive marker; FOR = purpose or duration; ON = connection/surface contact; IN = inside a larger thing; AT = a point in space or time / a target. The PT single word "para" splits into TO and FOR — flagged and drilled because it is a persistent PT→EN error. These meanings are integrated into the early routine/place/time lessons and recycled, not parked in one grammar lesson.
+- **Group related items into families.** When vocabulary, phrases or structures can be taught at a similar grammatical level, teach them together as a set rather than scattered — e.g. a family of phrasal verbs built on ONE root verb (get back / get on / get up; look at / look for / look up / look over). Grouping by root or theme reveals the system and improves retention; a random assortment hides the pattern.
+- **Factuality.** Every factual or statistical claim in the materials must be true and defensible. Never assert anything you havent verified, never include a 'term' that is not in common use in real english. (eg. 'intensifiers' are not called 'boosters')
 
 ## PHASE 1 — THE SHAPE
 The whole course in broad strokes, before any label exists. Nothing here is a per-lesson task; it is the frame the lessons get cut from. The spine is written into `ROADMAP GENERATION/work/<track>-spine.md`;  Never write the spine twice and never retype it from memory.
