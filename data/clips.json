@@ -223,6 +223,559 @@
      "sp": null
     }
    ]
+  },
+  {
+   "slug": "letters-not-sounds",
+   "track": "kids",
+   "duration": 3.8,
+   "lines": [
+    {
+     "t": 0.25,
+     "text": "Is... Is that even possible?",
+     "sp": null
+    }
+   ]
+  },
+  {
+   "slug": "who-are-you",
+   "track": "kids",
+   "duration": 3.63,
+   "lines": [
+    {
+     "t": 0.25,
+     "text": "Who are you? Why are you doing this?",
+     "sp": null
+    }
+   ]
+  },
+  {
+   "slug": "what-we-make-it",
+   "track": "kids",
+   "duration": 2.96,
+   "lines": [
+    {
+     "t": 0.25,
+     "text": "The world is what we make it.",
+     "sp": null
+    }
+   ]
+  },
+  {
+   "slug": "your-name",
+   "track": "kids",
+   "duration": 6.21,
+   "lines": [
+    {
+     "t": 0.25,
+     "text": "What's your name?",
+     "sp": null
+    },
+    {
+     "t": 2.42,
+     "text": "Tagah.",
+     "sp": null
+    },
+    {
+     "t": 3.55,
+     "text": "My name is Tagah.",
+     "sp": null
+    }
+   ]
+  },
+  {
+   "slug": "isnt-it",
+   "track": "kids",
+   "duration": 3.04,
+   "lines": [
+    {
+     "t": 0.25,
+     "text": "It's amazing, isn't it?",
+     "sp": null
+    }
+   ]
+  },
+  {
+   "slug": "theres-an-island",
+   "track": "kids",
+   "duration": 6.51,
+   "lines": [
+    {
+     "t": 0.25,
+     "text": "On the other side of the world? But there's nothing out there.",
+     "sp": null
+    },
+    {
+     "t": 4.39,
+     "text": "There's an island.",
+     "sp": null
+    }
+   ]
+  },
+  {
+   "slug": "we-walk-the-world",
+   "track": "kids",
+   "duration": 8.13,
+   "lines": [
+    {
+     "t": 0.25,
+     "text": "We walk the world for a moment in time,",
+     "sp": null
+    },
+    {
+     "t": 3.35,
+     "text": "then we return to the eternal wind.",
+     "sp": null
+    }
+   ]
+  },
+  {
+   "slug": "bird-on-your-head",
+   "track": "kids",
+   "duration": 3.54,
+   "lines": [
+    {
+     "t": 0.25,
+     "text": "Master Toph, there's a bird on your head.",
+     "sp": null
+    }
+   ]
+  },
+  {
+   "slug": "hook-you-up",
+   "track": "kids",
+   "duration": 3.75,
+   "lines": [
+    {
+     "t": 0.25,
+     "text": "I could hook you up with one of these babies.",
+     "sp": null
+    }
+   ]
+  },
+  {
+   "slug": "power-i-can-pass-on",
+   "track": "kids",
+   "duration": 4.42,
+   "lines": [
+    {
+     "t": 0.25,
+     "text": "And that's a power I can pass on to others.",
+     "sp": null
+    }
+   ]
+  },
+  {
+   "slug": "so-much-to-learn",
+   "track": "kids",
+   "duration": 4.92,
+   "lines": [
+    {
+     "t": 0.25,
+     "text": "There's so much I can learn from him.",
+     "sp": null
+    }
+   ]
+  },
+  {
+   "slug": "it-belongs-to-us",
+   "track": "kids",
+   "duration": 1.92,
+   "lines": [
+    {
+     "t": 0.25,
+     "text": "It belongs to us.",
+     "sp": null
+    }
+   ]
+  },
+  {
+   "slug": "always-been-my-fault",
+   "track": "kids",
+   "duration": 3.17,
+   "lines": [
+    {
+     "t": 0.25,
+     "text": "It's always been my fault.",
+     "sp": null
+    }
+   ]
+  },
+  {
+   "slug": "we-are-falling-behind",
+   "track": "kids",
+   "duration": 7.01,
+   "lines": [
+    {
+     "t": 0.25,
+     "text": "Oh, no! We're falling behind!",
+     "sp": null
+    },
+    {
+     "t": 3.15,
+     "text": "I'm losing sight of them! We have to go back!",
+     "sp": null
+    }
+   ]
+  },
+  {
+   "slug": "hundred-years",
+   "track": "kids",
+   "duration": 4.55,
+   "lines": [
+    {
+     "t": 0.25,
+     "text": "There haven't been Airbenders for over a hundred years!",
+     "sp": null
+    }
+   ]
+  },
+  {
+   "slug": "more-popular-than",
+   "track": "kids",
+   "duration": 7.17,
+   "lines": [
+    {
+     "t": 0.25,
+     "text": "And on top of all that,",
+     "sp": null
+    },
+    {
+     "t": 1.58,
+     "text": "I was more popular than him.",
+     "sp": null
+    },
+    {
+     "t": 4.68,
+     "text": "You're such a liar, Sokka.",
+     "sp": null
+    }
+   ]
+  },
+  {
+   "slug": "lets-get-him",
+   "track": "kids",
+   "duration": 3.84,
+   "lines": [
+    {
+     "t": 0.25,
+     "text": "Let's get him!",
+     "sp": null
+    },
+    {
+     "t": 1.43,
+     "text": "Come on, hurry up!",
+     "sp": null
+    }
+   ]
+  },
+  {
+   "slug": "while-i-was-gone",
+   "track": "kids",
+   "duration": 16.52,
+   "lines": [
+    {
+     "t": 0.25,
+     "text": "So I ran away.",
+     "sp": null
+    },
+    {
+     "t": 2.18,
+     "text": "And while I was gone, the Fire Nation attacked.",
+     "sp": null
+    },
+    {
+     "t": 8.52,
+     "text": "They were looking for me.",
+     "sp": null
+    },
+    {
+     "t": 12.23,
+     "text": "If...",
+     "sp": null
+    },
+    {
+     "t": 13.96,
+     "text": "If I'd just been there.",
+     "sp": null
+    }
+   ]
+  },
+  {
+   "slug": "i-stopped-him",
+   "track": "kids",
+   "duration": 5.76,
+   "lines": [
+    {
+     "t": 0.25,
+     "text": "No, I... I stopped him.",
+     "sp": null
+    },
+    {
+     "t": 3.29,
+     "text": "I hid the staff.",
+     "sp": null
+    }
+   ]
+  },
+  {
+   "slug": "we-finally-won",
+   "track": "kids",
+   "duration": 5.84,
+   "lines": [
+    {
+     "t": 0.25,
+     "text": "We finally won!",
+     "sp": null
+    },
+    {
+     "t": 1.48,
+     "text": "We won! We won!",
+     "sp": null
+    },
+    {
+     "t": 2.59,
+     "text": "Yay, we did it!",
+     "sp": null
+    }
+   ]
+  },
+  {
+   "slug": "ill-fix-it",
+   "track": "kids",
+   "duration": 8.88,
+   "lines": [
+    {
+     "t": 0.25,
+     "text": "I know I got us into this,",
+     "sp": null
+    },
+    {
+     "t": 1.58,
+     "text": "but I promise you I'll fix it.",
+     "sp": null
+    },
+    {
+     "t": 4.45,
+     "text": "We'll fix it...",
+     "sp": null
+    },
+    {
+     "t": 6.65,
+     "text": "together.",
+     "sp": null
+    }
+   ]
+  },
+  {
+   "slug": "gotta-be-tagah",
+   "track": "kids",
+   "duration": 2.88,
+   "lines": [
+    {
+     "t": 0.25,
+     "text": "That's gotta be Tagah.",
+     "sp": null
+    }
+   ]
+  },
+  {
+   "slug": "if-the-denied-are-close",
+   "track": "kids",
+   "duration": 7.55,
+   "lines": [
+    {
+     "t": 0.25,
+     "text": "If the Denied are close behind, we need to be ready.",
+     "sp": null
+    },
+    {
+     "t": 3.38,
+     "text": "Yeah, and we're gonna need more than Toph's metal bending",
+     "sp": null
+    }
+   ]
+  },
+  {
+   "slug": "hes-been-in-there",
+   "track": "kids",
+   "duration": 2.96,
+   "lines": [
+    {
+     "t": 0.25,
+     "text": "He's been in there a long time.",
+     "sp": null
+    }
+   ]
+  },
+  {
+   "slug": "you-have-to-tell-me",
+   "track": "kids",
+   "duration": 7.84,
+   "lines": [
+    {
+     "t": 0.25,
+     "text": "It must lead to the staff.",
+     "sp": null
+    },
+    {
+     "t": 2.48,
+     "text": "Avatar Xian, please,",
+     "sp": null
+    },
+    {
+     "t": 4.32,
+     "text": "you have to tell me where it is.",
+     "sp": null
+    }
+   ]
+  },
+  {
+   "slug": "want-to-live-in-a-world",
+   "track": "kids",
+   "duration": 12.1,
+   "lines": [
+    {
+     "t": 0.25,
+     "text": "And besides, Katara, Sokka, Zuko, Toph...",
+     "sp": null
+    },
+    {
+     "t": 5.08,
+     "text": "they're my family now.",
+     "sp": null
+    },
+    {
+     "t": 7.15,
+     "text": "I want to live in a world where we can all be together.",
+     "sp": null
+    }
+   ]
+  },
+  {
+   "slug": "like-it-used-to",
+   "track": "kids",
+   "duration": 3.09,
+   "lines": [
+    {
+     "t": 0.25,
+     "text": "My body doesn't move like it used to.",
+     "sp": null
+    }
+   ]
+  },
+  {
+   "slug": "had-just-found-out",
+   "track": "kids",
+   "duration": 10.97,
+   "lines": [
+    {
+     "t": 0.25,
+     "text": "How?",
+     "sp": null
+    },
+    {
+     "t": 2.38,
+     "text": "I had just found out I was the Avatar.",
+     "sp": null
+    },
+    {
+     "t": 5.55,
+     "text": "But the responsibility, it was too much.",
+     "sp": null
+    }
+   ]
+  },
+  {
+   "slug": "you-told-us",
+   "track": "kids",
+   "duration": 7.05,
+   "lines": [
+    {
+     "t": 0.25,
+     "text": "You could have told us we were flying into the Immortal Storm.",
+     "sp": null
+    },
+    {
+     "t": 3.15,
+     "text": "I know it was dangerous, but we had to risk it.",
+     "sp": null
+    }
+   ]
+  },
+  {
+   "slug": "have-been-given",
+   "track": "kids",
+   "duration": 3.71,
+   "lines": [
+    {
+     "t": 0.25,
+     "text": "We have been given a great gift.",
+     "sp": null
+    }
+   ]
+  },
+  {
+   "slug": "this-is-where",
+   "track": "kids",
+   "duration": 4.88,
+   "lines": [
+    {
+     "t": 0.25,
+     "text": "This is where Sonam came to learn their ways.",
+     "sp": null
+    }
+   ]
+  },
+  {
+   "slug": "kind-of-in-the-middle",
+   "track": "kids",
+   "duration": 3.5,
+   "lines": [
+    {
+     "t": 0.25,
+     "text": "I'm kind of in the middle of something.",
+     "sp": null
+    }
+   ]
+  },
+  {
+   "slug": "get-away-from-her",
+   "track": "kids",
+   "duration": 6.76,
+   "lines": [
+    {
+     "t": 0.25,
+     "text": "The world hasn't been good to me.",
+     "sp": null
+    },
+    {
+     "t": 1.92,
+     "text": "The world is what we make it.",
+     "sp": null
+    },
+    {
+     "t": 4.02,
+     "text": "Get away from her!",
+     "sp": null
+    }
+   ]
+  },
+  {
+   "slug": "if-id-been-there",
+   "track": "kids",
+   "duration": 4.59,
+   "lines": [
+    {
+     "t": 0.25,
+     "text": "If...",
+     "sp": null
+    },
+    {
+     "t": 1.98,
+     "text": "If I'd just been there.",
+     "sp": null
+    }
+   ]
   }
  ]
 }
