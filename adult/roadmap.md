@@ -57,8 +57,9 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Concepts: `sound/letter-vs-sound`, `sound/cognate-suffix`
    - Deepens: none
    - Uses: none
-   - Vocabulary: rip-off, scam, dude, bro, weird, grab, cheap, deal, fake, legit, brand
+   - Vocabulary: rip-off, scam, dude, bro, weird, grab, cheap, deal, fake, legit, brand, privilege, possibly, revolution
    - Examples: "This place is a rip-off, bro." / "It's legit, not a scam." / "Grab that deal before it's gone."
+   - Clip: adult/use-our-privilege · subs · "We need to use our privilege as much as we possibly can to protect people." · privilege, possibly and revolution — the endings the Portuguese cognate spells and English pronounces elsewhere · play it, then write privilege, possibly and revolution on the board and let the class mark where the stress lands before the clip plays again
    - Also carries: the -tion, -sion, -able and -al endings, and stress moving back from the Portuguese cognate
    - Real-world relevance: Reading a caption, a menu and a price tag without the Portuguese guess in your ear.
 
@@ -69,6 +70,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Uses: [1]
    - Vocabulary: push, pull, college, library, actually, parents, pretend, meet, mean, ship, sheep, pool, beach, restaurant, problem, important, different, music, possible, conference
    - Examples: "Don't push — it's a pull door." / "My parents actually went to college." / "I said sheep, not ship."
+   - Clip: adult/i-actually-find-your-mom · subs · "No, no, I actually find your mom very off-putting." · actually means "in fact", not "atualmente" — the cognate that lies · play it, then ask what actually is doing in the sentence and what the Portuguese speaker would have said with atualmente; the class swaps it for "in fact" and hears the word stay in place
    - Also carries: the false friends library, college, actually and pretend, and the ship/sheep pair as the test case
    - Real-world relevance: The words you are sure you know, said once so the other person does not have to guess.
 
@@ -79,6 +81,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Uses: [1]
    - Vocabulary: broke, drunk, tired, hungry, wasted, stoked, hungover, chill, done, annoyed, pumped
    - Examples: "I'm broke, but I'm chill." / "He's wasted and she's hungover." / "It's cold — there's no heat in here."
+   - Clip: adult/theres-this-guy-bruce · subs · "There's this guy Bruce who contacted Dee on Myspace." · there's puts a thing on the scene before anyone has named it, and the subject still stands in front of the verb · play it, then ask what exists and who he is; the class rebuilds the line from "Tem um cara" and finds the subject English puts back in front
    - Also carries: the subject Portuguese drops, and contractions as the spoken form (I'm, he's, there's)
    - Real-world relevance: How you are and how the night went, in one sentence at the door.
 
@@ -89,6 +92,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Uses: [3]
    - Vocabulary: name, I, you, he, she, it, we, they, me, him, her, us, them, my, your, our, their
    - Examples: "That's my seat, and the coat is theirs." / "Give it to them, not to me." / "I'm not from here, but she is."
+   - Clip: adult/say-it-with-me · subs · "Then say it with me." · me is the receiver — after the verb or the preposition, never in front of it · play it, then put me, him, her, us and them on the board and have the class move each one behind the verb in the line the clip just said
    - Also carries: isn't and aren't for a state, and the subject a Brazilian sentence tends to hide
    - Real-world relevance: Saying who did what to whom, which is the first thing an English sentence makes you decide.
 
@@ -99,6 +103,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Uses: [3]
    - Vocabulary: bar, corner, block, neighborhood, store, apartment, upstairs, downstairs, spot, "hole-in-the-wall"
    - Examples: "There's a bar on the corner, a block from my apartment." / "The store downstairs closes at ten." / "This spot is a hole-in-the-wall."
+   - Clip: adult/hes-in-the-other-room · subs · "He's in the other room." · the other room is one already known and another room is a new one · play it, then ask why the question says "other room" and the answer says "the other room"; the class flips the article the other way round and hears what changes
    - Also carries: there is against there are, and the article that changes when the thing becomes known
    - Real-world relevance: Describing where something is so someone can actually find it.
 

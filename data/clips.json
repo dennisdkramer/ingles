@@ -53,45 +53,6 @@
    ]
   },
   {
-   "slug": "why-dont-you-stand-there",
-   "track": "adult",
-   "duration": 14.93,
-   "lines": [
-    {
-     "t": 0.25,
-     "text": "Uh, uh."
-    },
-    {
-     "t": 1.21,
-     "text": "He's doing like-- it's like a Frankenstein."
-    },
-    {
-     "t": 3.63,
-     "text": "He's Frank, you know, Frankenstein."
-    },
-    {
-     "t": 7.88,
-     "text": "Why don't you stand right-- right"
-    },
-    {
-     "t": 8.98,
-     "text": "about there, yeah, that's good."
-    },
-    {
-     "t": 10.13,
-     "text": "I'm gonna puke."
-    },
-    {
-     "t": 11.49,
-     "text": "Choke it down."
-    },
-    {
-     "t": 12.91,
-     "text": "Choke it the fuck down."
-    }
-   ]
-  },
-  {
    "slug": "im-getting-old",
    "track": "kids",
    "duration": 7.8,
@@ -2268,6 +2229,221 @@
     {
      "t": 25.11,
      "text": "Break out the ice.",
+     "sp": null
+    }
+   ]
+  },
+  {
+   "slug": "use-our-privilege",
+   "track": "adult",
+   "duration": 26,
+   "lines": [
+    {
+     "t": 2,
+     "text": "We need to use our privilege as much as we",
+     "sp": null
+    },
+    {
+     "t": 4.03,
+     "text": "possibly can to protect people.",
+     "sp": null
+    },
+    {
+     "t": 6.05,
+     "text": "How can you not see that?",
+     "sp": null
+    },
+    {
+     "t": 7.7,
+     "text": "We need to use our privilege to protect",
+     "sp": null
+    },
+    {
+     "t": 10.7,
+     "text": "people as much as we can.",
+     "sp": null
+    },
+    {
+     "t": 13.23,
+     "text": "How can I not see that?",
+     "sp": null
+    },
+    {
+     "t": 15.62,
+     "text": "Because if we don't, who will?",
+     "sp": null
+    },
+    {
+     "t": 19.2,
+     "text": "Exactly.",
+     "sp": null
+    },
+    {
+     "t": 20,
+     "text": "What we need is a revolution.",
+     "sp": null
+    },
+    {
+     "t": 21.09,
+     "text": "Exactly.",
+     "sp": null
+    },
+    {
+     "t": 21.89,
+     "text": "What we need is a revolution.",
+     "sp": null
+    }
+   ]
+  },
+  {
+   "slug": "i-actually-find-your-mom",
+   "track": "adult",
+   "duration": 10.2,
+   "lines": [
+    {
+     "t": 2,
+     "text": "Uh, no.",
+     "sp": null
+    },
+    {
+     "t": 3.25,
+     "text": "Yeah, no, no.",
+     "sp": null
+    },
+    {
+     "t": 4.27,
+     "text": "No, no, I actually find your mom very off-putting.",
+     "sp": null
+    },
+    {
+     "t": 7.24,
+     "text": "Yeah.",
+     "sp": null
+    }
+   ]
+  },
+  {
+   "slug": "theres-this-guy-bruce",
+   "track": "adult",
+   "duration": 20.3,
+   "lines": [
+    {
+     "t": 0.8,
+     "text": "There's this guy Bruce who contacted Dee on Myspace.",
+     "sp": null
+    },
+    {
+     "t": 3.35,
+     "text": "And he's claiming to be our biological father.",
+     "sp": null
+    },
+    {
+     "t": 5.75,
+     "text": "We just wanted to ask the question",
+     "sp": null
+    },
+    {
+     "t": 7.1,
+     "text": "and just get it out of the way.",
+     "sp": null
+    },
+    {
+     "t": 8.63,
+     "text": "Is there a chance that that could be possible?",
+     "sp": null
+    },
+    {
+     "t": 10.41,
+     "text": "No.",
+     "sp": null
+    },
+    {
+     "t": 11.21,
+     "text": "Yes.",
+     "sp": null
+    },
+    {
+     "t": 12.56,
+     "text": "What?",
+     "sp": null
+    },
+    {
+     "t": 13.61,
+     "text": "Well, Bruce who?",
+     "sp": null
+    },
+    {
+     "t": 15.77,
+     "text": "Bruce Mathis?",
+     "sp": null
+    }
+   ]
+  },
+  {
+   "slug": "say-it-with-me",
+   "track": "adult",
+   "duration": 11,
+   "lines": [
+    {
+     "t": 2,
+     "text": "Absolutely.",
+     "sp": null
+    },
+    {
+     "t": 3.17,
+     "text": "Great.",
+     "sp": null
+    },
+    {
+     "t": 3.97,
+     "text": "Then say it with me.",
+     "sp": null
+    },
+    {
+     "t": 4.83,
+     "text": "Oh, I would love to.",
+     "sp": null
+    },
+    {
+     "t": 7.01,
+     "text": "You just have to tell me what it is we were going to say.",
+     "sp": null
+    }
+   ]
+  },
+  {
+   "slug": "hes-in-the-other-room",
+   "track": "adult",
+   "duration": 10.14,
+   "lines": [
+    {
+     "t": 2,
+     "text": "He's in the other room.",
+     "sp": null
+    },
+    {
+     "t": 2.86,
+     "text": "What other room?",
+     "sp": null
+    },
+    {
+     "t": 3.66,
+     "text": "The other room over there, man.",
+     "sp": null
+    },
+    {
+     "t": 4.8,
+     "text": "That's where he is.",
+     "sp": null
+    },
+    {
+     "t": 5.7,
+     "text": "You have another room here?",
+     "sp": null
+    },
+    {
+     "t": 6.96,
+     "text": "Yeah, yeah, yeah.",
      "sp": null
     }
    ]
