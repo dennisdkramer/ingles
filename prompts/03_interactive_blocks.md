@@ -39,12 +39,13 @@ Q2: ... | answer
 ```
 The same item format, gathered in one block at the lesson's end when the lesson wants one, drawing only on what the lesson taught.
 
-### 3. Dialog (a conversation the section uses)
-- A section may put its grammar in a conversation where a single sentence cannot hold it: turn-taking, register and rhythm appear in context. **No section owes a dialog and none is expected.**
-- Two different things, one per page, never both:
-  - **the conversation as reading** — `DIALOG_HERE`, no gaps: `Speaker: words`, one line per turn, in the order spoken, the speaker named on every line. Pass 2 builds it as the turn list, each line on its speaker's side.
-  - **the conversation as the training** — `TRAIN_HERE: type=dialoggap`, the same `Speaker: words` turns, each place the student must produce marked with `___` in the turn and its answer after `|`, like every other item.
-- Printing the reading and then a gapped copy of it leaves every answer on the screen the student is answering on. Reusing one conversation as both is a rare choice for the owner to make, never one the author takes on its own.
+### 3. Dialog (a conversation used as a presentation)
+- **What it is for:** to present something in the context of a realistic conversation, for the student and the teacher to read out loud together. It is **one presentation style among many** — a paragraph, a chart, a set of examples and a clip present the same content — and it is used when the exchange shows what a single sentence cannot: turn-taking, register, what an answer implies, how the form shifts inside a conversation.
+- **Nothing is owed and nothing is counted.** No lesson owes a dialog, there is no number of dialogs a lesson holds, and a lesson without one is missing nothing. Never write a dialog to satisfy a format.
+- Two different things, and they are not the same artifact:
+  - **the conversation as the presentation** — `DIALOG_HERE`, no gaps: `Speaker: words`, one line per turn, in the order spoken, the speaker named on every line. Pass 2 builds it as the turn list, each line on its speaker's side.
+  - **the conversation as the training** — `TRAIN_HERE: type=dialoggap`: the same `Speaker: words` turns, with each place the student must produce marked `___` in the turn and its answer after `|`, like every other item.
+- Printing the presentation and then a gapped copy of it leaves every answer on the screen the student is answering on. Reusing one conversation as both the presentation and the later test is a rare choice for the owner to make, never one the author takes on its own.
 ```html
 <!-- DIALOG_HERE: — the conversation as reading
 Jess: Did you post the letter?
@@ -58,10 +59,11 @@ Mike: ___ times. I already posted it. | Three
 -->
 ```
 
-### 4. Music Clip Hook (When teaching rhythm, reductions, contractions, or slang in the wild)
+### 4. Music Clip Hook (when a song carries the sound of the rule)
+- **Recommended, never required.** A song is one more way to present a sound at speed, used only where it is genuinely useful and well integrated: the line says the rule better than the lesson's own prose could, and the lesson works on that line. A lesson with no song is missing nothing, and a song bolted on to satisfy a format teaches the student to skip it.
 - **Song Selection:** Pick a **real, recognizable song** that genuinely contains the exact grammar rule, contraction, or connected-speech reduction being taught, matching the track's register (`kids` = clean pop/viral/gaming hits; `business` = mainstream rock/metal/pop; `adult` = rap, hip-hop, R&B, rock, or unfiltered street tracks).
 - **Pedagogical Integration:** Tie the song directly into the lesson's teaching prose—introduce why the line is a great example of the rule, show how the singer actually pronounces/reduces the words at speed (run that lyric through `PRONPARSE.md` and paste its answer), and place the `MUSIC_HERE` directive right where the clip should play.
-- **No usable recording:** ship the block as the figure with the player swapped for a link that carries the line's start time, the lyrics written out with no `data-t`, and the credit line saying where the song came from. Never drop the block, and never invent a recording.
+- **Once the lesson uses a song, its block always ships.** With no usable recording, the block still ships: the figure with the player swapped for a link that carries the line's start time, the lyrics written out with no `data-t`, and the credit line saying where the song came from. Never invent a recording.
 
 ```html
 <!-- MUSIC_HERE:
@@ -74,7 +76,8 @@ EXPLANATION: One tight paragraph explaining the words, reductions, and rhythm in
 ```
 
 ### 6. Video Clip Hook (the track's own show, and the exchange that proves the point)
-- **The roadmap already names the clip, and the clip is already cut.** Its `Clip:` line gives the file, the form, the exchange and the point that exchange proves. Do not search for another one, do not cut anything, and do not offer a different scene: `qa/clip.mjs` decided the window and measured it.
+- **Recommended, never required.** The roadmap's `Clip:` line is a suggestion: it gives the file, the form, the exchange and the point that exchange proves, and `qa/clip.mjs` has already cut and measured that window. Use it where it proves what the lesson is teaching and the lesson then works on those lines — and let the lesson present the point without it where that reads better. A lesson with no clip is missing nothing: a clip the teaching does not use is a decoration, and one padded around to hold it teaches the student to skip it.
+- **When the lesson uses the clip, it is that one.** Do not search for another one, do not cut anything, and do not offer a different scene.
 - **The words are the clip's, never yours.** `data/clips.json` holds the timed lines of that clip. Quote the proved line exactly as the clip's own transcript has it, and take its neighbours from the same list — a line the clip does not say is a line the student will not hear.
 - **The clip is an element of the lesson, not a container for vocabulary and not a passing mention.** The lesson says something *about* those lines: what the exchange shows happening, which form carried the meaning and what the other form would have claimed, what the other person's answer implies, what the speaker would have said if the point had not held. A clip the page introduces and then never returns to is a decoration with a video in it.
 - **The vocabulary it brings is taught like any other vocabulary.** The words the clip uses are on the lesson's `Vocabulary:` line; they are introduced, used and practised where the lesson puts them, in the chart or the paragraph that makes the set worth learning.
