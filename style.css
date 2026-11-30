@@ -1767,7 +1767,18 @@ p:has(>input.gap:only-child){text-align:center}
   .chips > span{font-style:italic}
   button:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
   .vz-play{position:relative;display:block;width:fit-content;max-width:100%;margin:0}
+  /* AUDIO AND ITS WORDS ARE ONE COLUMN. A figure holding a recording takes the same `--clip-w` its words box
+     takes, and the recording fills it, so the transcript can never ask for more width than the thing it
+     belongs to. (A figure holding a picture sizes itself from the picture instead.) */
+  .vz-play:has(> .vz-audio){width:var(--clip-w,553px);max-width:100%}
+  /* THE RECORDING FILLS ITS FIGURE. Before the player enhances it the element shows the browser's own
+     controls, so it needs the figure's full width; after enhancement the UA sheet hides a control-less
+     `audio` and the pill below is the transport, which is why no height is forced here. */
   .vz-audio{display:block;width:100%}
+  /* THE PILL, ON EITHER ELEMENT. A clip's controls ride on the picture; a recording has no picture, so its
+     controls sit under it — same dark pill, same white button, same shadow, in the flow. */
+  .vz-play>.vz-controls{margin:8px 0 10px;padding:3px 8px;border-radius:999px;
+    background:rgba(0,0,0,.55);width:100%;max-width:100%}
   /* A CLIP IS HALF THE IN-BLOCK ROW, less the 20px that keeps the next item off it. 1146px is that row at
      the 1200px content width the sheet is built for, so the frame is 553px wide and 311px tall at 16/9 —
      two of them stand in one row, the same width class as the map beside them. `--clip-w` replaces the
