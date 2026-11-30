@@ -4,7 +4,7 @@ Do NOT write raw game DOM, audio players, or SVG code. Output clean semantic HTM
 
 ## Pacing Rules
 - **Explanations:** Write complete, thorough prose (`<p>`, `<h2>`, `<h3>`, `<ul>`) first. Do not truncate an explanation if a concept needs half a page to make the underlying pattern click.
-- **Training:** as appropriate, and as much as the content needs for the student to have learned it and be able to use it. **Where it goes is the decision**: straight after the point, while it is still in front of the student, or gathered at the lesson's end. Two ideas taught against each other are one movement — drilling the first inside it breaks what the pair teaches — but an idea the student cannot follow without training first makes going on the worse choice. Read it off this lesson's content; there is no rule that settles it.
+- **Training:** as appropriate, and as much as the content needs for the student to have learned it and be able to use it. **Where it goes is the decision**: gathered after the teaching it belongs to — under the section's last paragraph, or at the lesson's end — and never planted inside the explanation of an idea. There is no activity per section, and no section owes one.
 - **No game directive.** A game is a skin over an activity, never a type of its own: choose the activity, and the renderer reskins it where a game is materially better.
 
 ## Placeholder Formats
@@ -24,7 +24,7 @@ Q2: She ___ tired. | is
   - `correction` — finding the one word that is wrong and writing the sentence again.
   - `translation` — the Portuguese into the English the lesson taught, or the English back into Portuguese.
   - `dictation` — hearing a sentence once and writing it down.
-  - `dialoggap` — answering gaps inside the conversation the lesson itself wrote.
+  - `dialoggap` — the conversation used as the activity: the student fills the turns the section taught.
   - `flip` — rote recall of single words and short phrases: one prompt, one answer, a set of cards.
 - Every directive carries its stems with their answers, whatever the type. What an answer looks like is the type's business — a letter for `matching`, an order for `chunks`, a sentence for `correction`, a spoken line for `dictation`, the meaning beside the word for `flip` — and `|` separates two accepted forms.
 - An item never uses vocabulary the lesson has not taught.
@@ -39,15 +39,22 @@ Q2: ... | answer
 ```
 The same item format, gathered in one block at the lesson's end when the lesson wants one, drawing only on what the lesson taught.
 
-### 3. Dialog (the lesson's conversation)
-- Write the conversation the section's grammar lives in: `Speaker: words`, one line per turn, in the order spoken, the speaker named on every line. Pass 2 builds it as the turn list, each line on its speaker's side.
-- A dialog is not required. A lesson with one gives the student and the teacher something to read together, where turn-taking, register and rhythm appear in context — which no single-sentence item tests.
-- This directive is reading only. To train on the same conversation, write the gapped lines as `TRAIN_HERE: type=dialoggap`.
+### 3. Dialog (a conversation the section uses)
+- A section may put its grammar in a conversation where a single sentence cannot hold it: turn-taking, register and rhythm appear in context. **No section owes a dialog and none is expected.**
+- Two different things, one per page, never both:
+  - **the conversation as reading** — `DIALOG_HERE`, no gaps: `Speaker: words`, one line per turn, in the order spoken, the speaker named on every line. Pass 2 builds it as the turn list, each line on its speaker's side.
+  - **the conversation as the training** — `TRAIN_HERE: type=dialoggap`, the same `Speaker: words` turns, each place the student must produce marked with `___` in the turn and its answer after `|`, like every other item.
+- Printing the reading and then a gapped copy of it leaves every answer on the screen the student is answering on. Reusing one conversation as both is a rare choice for the owner to make, never one the author takes on its own.
 ```html
-<!-- DIALOG_HERE:
+<!-- DIALOG_HERE: — the conversation as reading
 Jess: Did you post the letter?
 Mike: Three times. I already posted it.
-Jess: Then why is it still on the table?
+-->
+```
+```html
+<!-- TRAIN_HERE: type=dialoggap — the conversation as the training
+Jess: Did you post the letter?
+Mike: ___ times. I already posted it. | Three
 -->
 ```
 

@@ -1,4 +1,5 @@
-"""Deterministic page audit: directives, English headings, English prose ratio.
+"""Deterministic page audit: directives, English headings, English prose ratio, and an item
+that prints its own answer.
 
 The page marks its own languages: a run of Portuguese text sits in
 `<span lang="pt">`, and every word outside such a run is English. The audit
@@ -13,7 +14,7 @@ inside it is notation, not prose, and it is dropped from both counts.
 import json
 import re
 import sys
-from bs4 import BeautifulSoup, Comment
+from bs4 import BeautifulSoup, Comment, NavigableString
 
 EN_MARKERS = {
     "the", "is", "are", "was", "were", "this", "that", "for", "with",
@@ -24,6 +25,11 @@ EN_MARKERS = {
 
 PROSE_TAGS = ["p", "li", "h2", "h3"]
 WORD = re.compile(r"\b\w+\b")
+
+# A turn names its speaker (`Nina: …`) and an item may be numbered (`Q3: …`). Neither is part
+# of the sentence, so both come off before the sentence is compared with the page.
+SPEAKER = re.compile(r"^\s*[A-Z][\w'\u2019 .-]{0,24}:\s*")
+TRAIN_BLOCK = re.compile(r"<!--\s*TRAIN_HERE:(.*?)-->", re.DOTALL)
 
 
 def get_min_en_ratio(lesson_num: int) -> float:
@@ -90,6 +96,29 @@ def english_only(el) -> str:
         if run:
             text = text.replace(run, " ", 1)
     return text
+
+
+def as_sentence(text: str) -> str:
+    """Lowercased, punctuation-free, space-padded: nothing but the words, for a substring test."""
+
+    text = text.replace("\u2019", "'")
+    return " " + " ".join(re.findall(r"[a-z0-9']+", text.lower())) + " "
+
+
+def completed_sentence(stem: str, answer: str):
+    """The sentence the student ends up with, or None when the item is not a sentence.
+
+    An item is a sentence when its stem carries the gap (`___`) or its answer is a whole
+    sentence - a translation item answers with one. Options (`a) This`) answer nothing.
+    """
+
+    first = answer.split("|")[0].strip()
+    if not first or ")" in first:
+        return None
+    body = SPEAKER.sub("", stem.split("|", 1)[0]).strip()
+    filled = body.replace("___", first) if "___" in body else first
+    line = as_sentence(filled)
+    return line if len(line.split()) >= 4 else None
 
 
 def audit_html_lesson(html_path: str, ledger_path: str, override_lesson_num: int = None):
@@ -171,6 +200,42 @@ def audit_html_lesson(html_path: str, ledger_path: str, override_lesson_num: int
         else:
             missing.append(f"line {raw_html.count(chr(10), 0, m.start()) + 1}: {line.strip()[:90]}")
 
+    # AN ITEM NEVER PRINTS ITS OWN ANSWER. The sentence an item completes is searched in the page's
+    # own text: if the student can read it while he answers, the item tests copying, not the form.
+    # Both shapes are read, because pass 2 turns one into the other: the authored directive on a
+    # draft, and the rendered `data-answer` gap on a built page.
+    page_text = as_sentence(soup.get_text(" ", strip=True))
+    printed = []          # items whose sentence already stands on the page, by line
+
+    for block in TRAIN_BLOCK.finditer(raw_html):
+        first_line = raw_html.count("\n", 0, block.start(1)) + 1
+        for offset, line in enumerate(block.group(1).split("\n")):
+            if "|" not in line:
+                continue
+            stem, answer = line.split("|", 1)
+            sentence = completed_sentence(stem, answer)
+            if sentence and sentence in page_text:
+                printed.append(f"line {first_line + offset}: {line.strip()[:90]}")
+
+    seen_parents = set()
+    for el in soup.find_all("input"):
+        parent = el.parent
+        if parent is None or id(parent) in seen_parents:
+            continue
+        gaps = parent.find_all("input")
+        answers = [(g.get("data-answer") or "").split("|")[0].strip() for g in gaps]
+        if not gaps or not all(answers):
+            continue
+        seen_parents.add(id(parent))
+        gap_line = gaps[0].sourceline
+        for gap, text in zip(gaps, answers):
+            gap.replace_with(NavigableString(" " + text + " "))
+        for marker in parent.select(".qnum"):
+            marker.decompose()   # the item's number is a marker, not part of its sentence
+        sentence = as_sentence(parent.get_text(" ", strip=True))
+        if len(sentence.split()) >= 4 and sentence in page_text:
+            printed.append(f"line {gap_line}: {sentence.strip()[:90]}")
+
     print(f"=== AUDIT REPORT: Lesson {lesson_num} ({ledger['track']}) ===")
     print(f"Questions with an answer: {answered} / {asked}")
     print(f"MUSIC_HERE blocks: {music_count}")
@@ -178,6 +243,7 @@ def audit_html_lesson(html_path: str, ledger_path: str, override_lesson_num: int
     print(f"English words: {en_word_count} / {total_prose_words} ({en_ratio:.1%})")
     print(f"Portuguese words: {pt_word_count}")
     print(f"Minimum English ratio required for Lesson {lesson_num}: {min_ratio:.0%}")
+    print(f"Items printing their own answer: {len(printed)}")
 
     failed = False
 
@@ -228,6 +294,17 @@ def audit_html_lesson(html_path: str, ledger_path: str, override_lesson_num: int
             print(f"  {m}")
         if len(missing) > 10:
             print(f"  … and {len(missing) - 10} more")
+        failed = True
+
+    if printed:
+        print(
+            f"FAIL: {len(printed)} item(s) print their own answer on the page — the student reads it "
+            "while answering. An item may reuse a word or a form, never a sentence the lesson printed."
+        )
+        for item in printed[:10]:
+            print(f"  {item}")
+        if len(printed) > 10:
+            print(f"  … and {len(printed) - 10} more")
         failed = True
 
     if failed:
