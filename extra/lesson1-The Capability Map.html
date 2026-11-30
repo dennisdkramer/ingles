@@ -46,7 +46,7 @@
                   <div class="rows">
                     <div>
                       <p class="dim">
-                        <b>Every element in this section is drawn with the markup that builds it.</b> Its item count is the example's own, never a count to copy. The text on this page is illustrative and pertains to mechanics and structure: nothing here is an example or reference for prose.
+                        <b>Read this section as instruction, and read every element as the markup that builds it.</b> Copy the drawing, and never copy its item count — the count belongs to the example. Take no sentence on this page as a model for prose: every one of them states a mechanic or a structure.
                       </p>
                     </div>
                   </div>
@@ -59,7 +59,7 @@
                   <div class="rows">
                     <div>
                       <p class="dim" style="text-align: center; margin-left: auto; margin-right: auto;">
-                        <b>Pass 1 </b>of lesson generation is built by an independent process -<b> then Pass 2&nbsp;</b>builds its text into a page according to this section. When each page is done it is<b>&nbsp;Verified</b>&nbsp;according to&nbsp;<b>section 2</b>. When <b>all lessons in a task are complete</b>, Step&nbsp;3 runs as a final pass and&nbsp; <b>Aligns</b>&nbsp;their content.
+                        <b>Pass 1 hands you text; you build the page.</b> Pass 1 writes headings, paragraphs, a chart's content and the payload each note names — never a <code>.rows</code>, a cell or a block. Build all of that here, by this section: every container, every grouping and every placement is yours. Then <b>Verify</b>&nbsp;the page by <b>section 2</b>, and when <b>all lessons in a task are verified</b>, <b>Align</b>&nbsp;them by <b>section 3</b>.
                       </p>
                     </div>
                   </div>
@@ -72,7 +72,7 @@
                   <div class="rows">
                     <div>
                       <p class="dim" style="text-align: center; margin-left: auto; margin-right: auto;">
-                        <b>Pass 2 (this process) may</b>: fix errors, split a massive text block, group or rearrange items to improve flow, add training items. Add instances, never a proposition — another useful example of a rule the page already states, the exception that rule carries, a contrast— written in the drafted level, register and voice.
+                        <b>Do this in the text Pass 1 hands you</b>: fix errors, split a massive text block, group or rearrange items to improve flow, add training items. Add instances, never a proposition — another useful example of a rule the page already states, the exception that rule carries, a contrast — written in the level, register and voice Pass 1 drafted.
                       </p>
                     </div>
                   </div>
@@ -87,7 +87,7 @@
                   <div class="rows">
                     <div>
                       <p class="dim">
-                        <b>Pass 2 may also turn any activity into a game, and reshape that activity to fit it</b> — its items, its options, its answers, the order it asks them in — because a game is a skin over an activity and some activities teach better as one. What the reshaping may not do is change what the section teaches: the point stays, the level stays, and no item asks for vocabulary the lesson has not taught. The game, its form and the reason it beats the plain activity are written in the commit message, so the choice can be read back.
+                        <b>You may also turn any activity into a game, and reshape that activity to fit it</b> — its items, its options, its answers, the order it asks them in — because a game is a skin over an activity and some activities teach better as one. Do not change what the section teaches while you reshape it: the point stays, the level stays, and no item asks for vocabulary the lesson has not taught. Write the game, its form and the reason it beats the plain activity in the commit message, so the choice can be read back.
                       </p>
                     </div>
                   </div>
@@ -106,35 +106,26 @@
                     <div class="rows">
                       <div>
                         <p>
-                          <b>Everything on the page is organized by 3 layers of flexbox rows.</b> The first layer - Level 1 - wraps everything in a horizontal row inside the <code>.content-area</code>. The cells within it are wrapped in a level 2 row, and finally the items in level 2 cells are wrapped in a level 3 row which allows the positioning of this paragraph adjacent to its sister paragraph.
+                          <b>Build the page in 3 layers of flexbox rows.</b> Level 1 is a horizontal row inside the <code>.content-area</code>. Level 2 is the row inside each of its cells. Level 3 is the row inside a level-2 cell, and that is where an item sits — it is what lets you place this paragraph beside its sister paragraph. Place every element at one of those three depths, and nowhere else.
                         </p>
                       </div>
                       <div>
                         <p>
-                          <b>A set of equal items often reads better as a chart, a grid or a chip run</b> than as a row of small cells — let what the items <i>are</i> decide that, not the geometry.
-                        </p>
-                      </div>
-                    </div>
-                    <div class="rows">
-                      <div>
-                        <p>
-                          <b>You decide the grouping and the order; the solver decides the widths.</b> Cells are sized from what they hold when the page loads, so the decisions in your hands are <b>which items share a row, which items share a cell, and which side each cell sits on</b>. Author no <code>flex</code> and no width on a cell — an authored width is stale on the next screen. The solver leaves a cell that widths itself — a chart, an activity block, a map, a player — at its own width, which on its own leaves blank paper beside it: give it a neighbour in the same <code>.rows</code> when something belongs there, or put it inside the block that owns the teaching. A half-width activity with nothing next to it is the shape to look at twice, not a shape to reach for.
+                          <b>Choose a set's shape from what the items <i>are</i>, never from the geometry.</b> Equal items often read better as a chart, a grid or a chip run than as a row of small cells.
                         </p>
                       </div>
                     </div>
                     <div class="rows">
                       <div>
                         <p>
-                          <b>Any shape is good when the content asks for it.</b> Three cells when three things are peers — a paragraph, a chart and a list beside each other. Two cells when one thing is bigger than the rest, or when a chunk of small items belongs together in one cell. One cell when the thing is one wide thing. <b>Two cells in every row is only halfway:</b> it splits the row, then stops — a row of three, or a cell holding two stacked items beside one that holds a paragraph, is the same decision carried further. Split a row wherever the content splits, and stop where it stops. Contrast does the same work by position or colour — opposites or two tenses side by side, an element set apart so it is seen as distinct.
+                          <b>Decide which items share a row, which items share a cell, and which side each cell sits on — and leave the widths alone.</b> The solver sizes every cell from what it holds when the page loads, so author no <code>flex</code> and no width on a cell: an authored width is stale on the next screen. The solver leaves a cell that widths itself — a chart, an activity block, a map, a player — at its own width, which leaves blank paper beside it when it stands alone, so give it a neighbour in the same <code>.rows</code> when something belongs there, or put it inside the block that owns the teaching. Do not leave a half-width activity with nothing next to it.
                         </p>
                       </div>
                     </div>
-                  </div>
-                  <div>
                     <div class="rows">
                       <div>
                         <p>
-                          <b>The row takes the shape the content wants.</b> A block of three paragraphs where one is bigger and carries the point: two cells, the important one whole in one cell and <b>the other two stacked on top of each other in the other</b>. That cell goes on the left when the big paragraph has to be read first, on the right when the small ones set it up, and either way when the order carries nothing — that last one is your call, not a rule. The point of a cell is that something can be dragged beside it, not that it holds one thing.
+                          <b>Give the row any shape the content asks for.</b> Build three cells when three things are peers — a paragraph, a chart and a list beside each other; two cells when one thing is bigger than the rest, or when a chunk of small items belongs together in one cell; one cell when the thing is one wide thing. <b>Do not stop at two cells in every row: that splits the row and goes no further.</b> A row of three, or a cell holding two stacked items beside one that holds a paragraph, is the same decision carried on. Split a row wherever the content splits, and stop where it stops. Work contrast the same way, by position or colour — opposites or two tenses side by side, an element set apart so it is seen as distinct.
                         </p>
                       </div>
                     </div>
@@ -143,7 +134,16 @@
                     <div class="rows">
                       <div>
                         <p>
-                          <b>This page shows the ways elements group together.</b> The blocks and placements above and below — <b>Dark</b>, <b>Tint</b>, <b>Outline</b>, <b>Activity</b>, <b>Tape</b>, the default block, <code>float</code>, <code>stripes</code> — are the shapes available, and the way they sit in and beside each other shows how elements group into cells and cells into rows, and how each lays itself out. Read that as the range of possibilities, not a template: build the grouping your content needs, out of these parts.
+                          <b>Build the shape the content wants.</b> Take a block of three paragraphs where one is bigger and carries the point: build two cells, the important one whole in one cell and <b>the other two stacked on top of each other in the other</b>. Put that cell on the left when the big paragraph has to be read first, on the right when the small ones set it up, and either way when the order carries nothing — that last one is your call, not a rule. A cell is there for what you can drag beside it, not for the one thing it holds.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                  <div>
+                    <div class="rows">
+                      <div>
+                        <p>
+                          <b>Look at the page to see the ways different elements can be grouped together, in and out of blocks, and how each lays itself out.</b> The blocks and placements above and below — <b>Dark</b>, <b>Tint</b>, <b>Outline</b>, <b>Activity</b>, <b>Tape</b>, the default block, <code>float</code>, <code>stripes</code> — show the shapes available and the way they sit in and beside each other. Do not copy an arrangement: build the grouping your content needs out of these parts.
                         </p>
                       </div>
                     </div>
@@ -156,20 +156,20 @@
             <div>
               <div class="block">
                 <h3>
-                  How the rows are made
+                  Build the containers
                 </h3>
                 <div class="rows">
                   <div>
                     <div class="rows">
                       <div>
                         <p>
-                          <b>Containers come from the writer, never from your hands.</b> Every row and cell on this page was placed by <code>node qa/checks.mjs wrap --write &lt;page&gt;</code> — run it and read what it reports. Adding a <code>&lt;div&gt;</code> by hand to quiet a complaint is not a repair: the next run reads it as content. If <code>wrap --write</code> reports <code>+0</code> rows while <code>check2</code> still reports items outside a cell, the writer and the checker disagree — the tool is what needs fixing, and the page is not.
+                          <b>Build every container in the page yourself.</b> Pass 1 hands you text and no layout — no <code>.rows</code>, no cell, no block — so decide the rows, the cells inside them, and which items share a cell. Then run <code>node qa/checks.mjs wrap --write &lt;page&gt;</code>: it gives every item you left standing on its own the row and cell it must have, and it groups nothing, so a page of loose paragraphs comes back as one row per paragraph. Do not hand-write a <code>&lt;div&gt;</code> to quiet a complaint — the next run reads it as content. Read what the run reports: <code>+0</code> means the tool found nothing left for it to box, and whatever <code>check2</code> still reports at that point is yours to fix.
                         </p>
                         <p class="dim">
-                          <b>Build what the notes name, and then delete them.</b> A note says what its element carries — a chart's rows, who speaks each line, the words a key sits above, the sentence to mark, the song's line — and the element is built from that, never re-decided.
+                          <b>Build what the notes name, and then delete them.</b> A note says what its element carries — a chart's rows, who speaks each line, the words a key sits above, the sentence to mark, the song's line — so build the element from that and re-decide nothing.
                         </p>
                         <p class="dim">
-                          <b><code>.row</code> is only the utility for a line of chips or buttons</b> — <code>.rows</code> and their cells are reserved as page layout elements.
+                          <b>Use <code>.row</code> only for a line of chips or buttons.</b> Build page layout with <code>.rows</code> and their cells, which are reserved for it.
                         </p>
                       </div>
                     </div>
@@ -196,7 +196,7 @@
               </div>
             </div>
           </div>
-          <!-- THE PAGE'S CONTRACT — a drawn example is the markup you copy, whole, as it stands.     The box named by the same token carries what the drawing cannot: its alternates, its options,     and the rules the drawing does not show. Open that box when you choose the element, and not     before — the drawing is what builds the page, and the box is what you check the build against.     A drawing's comment is its label, never part of it: the token, and what the element is for.     A FRAME BELONGS TO THE ELEMENT. Where a drawing needs an edge — the map, the player, the words under a clip, a conversation — the border is the element's own rule in the sheet, so every copy of the markup is framed alike and the ring never grows past what it wraps. The markup never carries a frame: no style attribute with a border on one copy, and no wrapper figure.     IN A BLOCK OR OUT OF ONE. An element stands free when it is what the passage is about — the     player, a map, a chart with its own prose beside it. It goes in a block when it needs a     headline, a look, or a neighbour, or when several things share one frame. A block is as wide     as the cell it stands in: nothing carries a width of its own, and a narrower block stands     beside something rather than being narrowed.     A DRAWING IS ONE CELL. What stands beside it — the sentence a chart is read against, the rule a     pair breaks, the paragraph that decodes a player — is authored into the same .rows, because the wrap     step wraps the nodes it is given and pairs nothing.     HOW MANY ITEMS. A block is not opened until the teaching fills it. A couple of loose questions join a     block that already holds content; a set with weight of its own earns its own block. One type or a mix,     whichever the teaching needs — the count is the teaching's to decide, because a number written here     becomes the number used, and a quota is a count instead of a decision. -->
+          <!-- THE PAGE'S CONTRACT — a drawn example is the markup you copy, whole, as it stands.     The box named by the same token carries what the drawing cannot: its alternates, its options,     and the rules the drawing does not show. Open that box when you choose the element, and not     before — the drawing is what builds the page, and the box is what you check the build against.     A drawing's comment is its label, never part of it: the token, and what the element is for.     A FRAME BELONGS TO THE ELEMENT. Where a drawing needs an edge — the map, the player, the words under a clip, a conversation — the border is the element's own rule in the sheet, so every copy of the markup is framed alike and the ring never grows past what it wraps. The markup never carries a frame: no style attribute with a border on one copy, and no wrapper figure.     IN A BLOCK OR OUT OF ONE. An element stands free when it is what the passage is about — the     player, a map, a chart with its own prose beside it. It goes in a block when it needs a     headline, a look, or a neighbour, or when several things share one frame. A block is as wide     as the cell it stands in: nothing carries a width of its own, and a narrower block stands     beside something rather than being narrowed.     A DRAWING IS ONE CELL. What stands beside it — the sentence a chart is read against, the rule a     contrast breaks, the paragraph that decodes a player — build it into the same .rows yourself, because     wrap --write boxes the nodes it is given and groups nothing.     HOW MANY ITEMS. A block is not opened until the teaching fills it. A couple of loose questions join a     block that already holds content; a set with weight of its own earns its own block. One type or a mix,     whichever the teaching needs — the count is the teaching's to decide, because a number written here     becomes the number used, and a quota is a count instead of a decision. -->
           <div class="rows">
             <div>
               <div class="block" data-look="tint">
@@ -1836,7 +1836,7 @@
                 </div>
               </div>
             </details>
-            <details class="reveal" id="markup-chart" data-mk-for=".chart:has(>
+            <details class="reveal" id="markup-chart" data-mk-for=".chart:has(> tbody > tr > th.vlab)">
               <summary>
                 Markup — #chart · many items that share columns, read as a set · the table, the split chart, and the labels beside it
               </summary>
@@ -2092,10 +2092,10 @@
                           Too narrow: break the row, or give the wide cell the line. Short of content: give it content.
                         </li>
                         <li>
-                          Put the repair in the shorter cell, and only after the pairing is checked. If the two cells were paired for size, balance or a filled line, the pairing was never a claim about content — break the row instead.
+                          Put the repair in the shorter cell, and only after you check that the two cells belong together. If they were grouped for size, balance or a filled line, that grouping was never a claim about content — break the row instead.
                         </li>
                         <li>
-                          Where the pairing is real, an activity takes one more item of the kind it runs — the case it has not asked for, the exception the section named. A teaching cell takes the example, the contrast or the note the section stopped short of, or an open-licence picture cropped to what the cell asks for and kept in <code>assets/</code> with its credit line.
+                          Where the two cells really do belong together, an activity takes one more item of the kind it runs — the case it has not asked for, the exception the section named. A teaching cell takes the example, the contrast or the note the section stopped short of, or an open-licence picture cropped to what the cell asks for and kept in <code>assets/</code> with its credit line.
                         </li>
                         <li>
                           A question standing far taller than its neighbours in a <code>.qgrid</code> is the same imbalance: move it out of the grid onto its own line, and never shorten a question to fit a share of the page.
