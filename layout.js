@@ -371,12 +371,12 @@ window.LayoutEditor = (function () {
        arrives somewhere it was not aimed at. A narrower arrival than a line — a block beside a block —
        is the CELL's gesture: drag the block itself, not the row it stands on. */
     if (drag.kind === 'row' && levelOf(drag.node) === 1) return amongL1(row, x, y);
-    /* THE TOP EDGE OF A PAGE ROW IS THE BOUNDARY ABOVE IT. Held within EDGE1 of a level-1 row's top,
-       any arrival — a block, a row — is placed ABOVE that row instead of inside its first cell, so the
-       top of a section is reachable without aiming at the few pixels between the heading and the row. */
-    if (levelOf(row) === 1) {
+    /* THE TOP EDGE OF A LEVEL-1 ROW IS THAT ROW'S OWN DOOR. Held within EDGE1 of it, a cell or an
+       item becomes a new cell of the row (intoRow): the page line is what it enters. A row still
+       goes above the line, because a row is placed among rows and never inside one. */
+    if (levelOf(row) === 1 && drag.kind !== 'row') {
       var rr1 = row.getBoundingClientRect();
-      if (y < rr1.top + EDGE1) return inPage(x, y);
+      if (y < rr1.top + EDGE1) return intoRow(row, x, y);
     }
 
     /* A FRESH BLOCK IS A CONTAINER, NOT AN ITEM. A block that holds no `.rows` is read by the cell
@@ -401,6 +401,11 @@ window.LayoutEditor = (function () {
     if (up0 && up0.closest && up0.closest('.block') && (!cs.length || y < top - 2 || y > bottom + 2)) {
       return { box: row, inside: true, ref: null, host: row, before: false, ax: 'y',
                insert: drag.kind === 'row' ? 'row' : 'cell', wrapCell: drag.kind !== 'row' };
+    }
+    /* THE BOTTOM EDGE OF A LEVEL-1 ROW IS THE SAME DOOR AS THE TOP: the arrival becomes a new cell
+       of the row. Only the gutter between two page rows makes a new page row. */
+    if (levelOf(row) === 1 && drag.kind !== 'row' && (!cs.length || y < top - 2 || y > bottom + 2)) {
+      return intoRow(row, x, y);
     }
     if (cs.length && (y < top - 2 || y > bottom + 2)) {
       var up = row.parentElement;
@@ -451,6 +456,27 @@ window.LayoutEditor = (function () {
     var t = { box: ca(), ref: before ? r1 : (r1.nextElementSibling || null),
               host: r1, before: before, ax: 'y', insert: 'row' };
     return samePlace(t, drag.node) ? null : t;
+  }
+
+  /* THE EDGE OF A LEVEL-1 ROW IS THE ROW'S OWN DOOR. A cell or an item held at the top or bottom
+     edge of a level-1 row does not leave the line and does not enter the cell standing beside it:
+     it becomes a NEW CELL OF THAT ROW, and that cell gives it the level-2 row it needs. The line is
+     drawn exactly where it always was — along the row's own top or bottom edge, in the level-1
+     green — because the level the arrival lands on is the row's: what is entered is the row, never
+     the cell beside the pointer. The pointer's x decides where along the line the new cell stands;
+     a new level-1 row is made only between rows, in the gutter. */
+  function intoRow(row, x, y) {
+    if (drag.node && drag.node.parentElement === row) return null;   /* it is already a cell here */
+    var ref = null;
+    for (var i = 0; i < row.children.length; i++) {
+      var k = row.children[i];
+      if (k.nodeType !== 1) continue;
+      var r = k.getBoundingClientRect();
+      if (x < r.left + r.width / 2) { ref = k; break; }
+    }
+    var rr = row.getBoundingClientRect();
+    return { box: row, ref: ref, host: row, before: y < rr.top + rr.height / 2,
+             ax: 'y', insert: 'cell', intoL1: true };
   }
 
   /* a row's own area: a cell goes in beside the cells already there; a row cannot be a cell */
@@ -1190,6 +1216,15 @@ window.LayoutEditor = (function () {
         dest.insertBefore(row || kids[i], at);
       }
       back = { cell: n, moves: moves };
+    } else if (t.intoL1 && d.kind === 'cell') {
+      /* A CELL LANDING IN A LEVEL-1 ROW IS NOT THE CELL OF THAT ROW. The new cell of the row holds a
+         level-2 row, and the arriving cell becomes one of ITS cells — so what was dragged in keeps
+         the line it held, one level deeper, instead of being promoted to the page's own line. */
+      var nc = document.createElement('div'), nr = document.createElement('div');
+      nr.className = 'rows';
+      nc.appendChild(nr); nr.appendChild(n);
+      t.box.insertBefore(nc, t.ref || null);
+      back = { made: { host: null, parent: null, next: null, row: nr, cell: nc } };
     } else {
       if (t.inside) {
         if (t.box === from.parent && t.box.lastElementChild === n) return;   /* already there */
