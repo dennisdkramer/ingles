@@ -278,6 +278,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Uses: [14], [15]
    - Vocabulary: "back in the day", "way back", "grow up", "move out", "settle down", "drop out", "keep up", "fall behind", "stay out", "get by"
    - Examples: "Back in the day I used to stay out every weekend." / "We would get by on nothing." / "I grew up there, then I moved out."
+   - Clip: adult/i-used-to-hang-with-an-art-crowd · subs · "I used to hang with an art crowd in the 70's." · used to for the habit that is gone, with the time it is gone from named in the same sentence · play it, then ask whether he still does it and how the line would sound if the habit were still true; the class puts the same sentence in the present and hears used to drop out
    - Also carries: be used to + -ing as the false twin, and the simple past for the single finished event
    - Real-world relevance: Two people comparing how they grew up, and one of them still doing it.
 
@@ -288,6 +289,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Uses: [4], [14]
    - Vocabulary: "my bad", "your call", "my ex", "my people", "a friend of mine", mine, yours, hers, ours, "their place", "his fault", his, theirs, its
    - Examples: "That's my charger, not yours." / "It's their place, not ours." / "My bad — that's your call."
+   - Clip: adult/i-grabbed-mine-already · subs · "And I'm not seeing yours." / "I grabbed mine already. It's in my pocket." / "We got myself right there." · mine and yours stand alone for the owner, and myself points back at the speaker · play it, then put mine, yours, hers, ours and theirs on the board and have the class say who owns the name tag before the clip plays again
    - Also carries: the 's owner against the of phrase, and the reflexive that points back at the subject
    - Real-world relevance: Whose thing it is, whose decision it was, and whose fault it is not.
 
@@ -298,6 +300,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Uses: [3], [22]
    - Vocabulary: dead, mad, hella, super, totally, such, really, absolutely, insane, ridiculous, "a lot more"
    - Examples: "That was a hella good night." / "I'm dead serious, it was insane." / "She's absolutely ridiculous — super funny though."
+   - Clip: adult/super-one-note · subs · "Tough on the eyes." / "Like, super one-note." · the adjective landing as a judgement, and super setting how hard it lands · play it, then ask which of the two judgements says more with fewer words, and what super is doing that the adjective cannot do alone
    - Also carries: the adjective after a linking verb, and the intensifier that cannot go with a strong adjective
    - Real-world relevance: A night, a person and a decision, judged in three words or fewer.
 
@@ -308,6 +311,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Uses: [23]
    - Vocabulary: "way better", "way worse", "way too", "just as", "not as", "the best", "the worst", suck, "blow away", "next level"
    - Examples: "This bar is way better — that one sucks." / "It's not as loud as the other one." / "That set was next level, it blew me away."
+   - Clip: adult/that-went-better-than-i-thought · subs · "That went better than I thought." · the comparison with than, carried by the irregular better · play it, then ask what the two things being compared are, and what the sentence says when it becomes as good as he expected
    - Also carries: less and fewer, and the difference between a comparison and a ranking
    - Real-world relevance: Two options, one sentence, and no room left to argue.
 

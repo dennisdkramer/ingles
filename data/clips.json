@@ -2737,6 +2737,124 @@
      "sp": null
     }
    ]
+  },
+  {
+   "slug": "i-grabbed-mine-already",
+   "track": "adult",
+   "duration": 16.02,
+   "lines": [
+    {
+     "t": 2,
+     "text": "OK, we got Charlie, we got D, we got myself right there.",
+     "sp": null
+    },
+    {
+     "t": 6.62,
+     "text": "And I'm not seeing yours.",
+     "sp": null
+    },
+    {
+     "t": 9.24,
+     "text": "I grabbed mine already. It's in my pocket.",
+     "sp": null
+    },
+    {
+     "t": 10.67,
+     "text": "- Oh, did you grab it? - Yeah.",
+     "sp": null
+    },
+    {
+     "t": 12.02,
+     "text": "OK, well, pop it on.",
+     "sp": null
+    }
+   ]
+  },
+  {
+   "slug": "i-used-to-hang-with-an-art-crowd",
+   "track": "adult",
+   "duration": 11.2,
+   "lines": [
+    {
+     "t": 2,
+     "text": "I used to hang with an art crowd in the 70's.",
+     "sp": null
+    },
+    {
+     "t": 4.02,
+     "text": "I know these people.",
+     "sp": null
+    },
+    {
+     "t": 7.1,
+     "text": "O-okay, alright... but play it subtle. Alright?",
+     "sp": null
+    }
+   ]
+  },
+  {
+   "slug": "that-went-better-than-i-thought",
+   "track": "adult",
+   "duration": 14.4,
+   "lines": [
+    {
+     "t": 2,
+     "text": "Oh, OK.",
+     "sp": null
+    },
+    {
+     "t": 2.84,
+     "text": "Yeah, Mac, you want to go ahead and marry these two?",
+     "sp": null
+    },
+    {
+     "t": 4.64,
+     "text": "That went better than I thought.",
+     "sp": null
+    },
+    {
+     "t": 5.98,
+     "text": "Did it?",
+     "sp": null
+    },
+    {
+     "t": 6.78,
+     "text": "Frank do you take this woman to be your bride?",
+     "sp": null
+    }
+   ]
+  },
+  {
+   "slug": "super-one-note",
+   "track": "adult",
+   "duration": 10.6,
+   "lines": [
+    {
+     "t": 2,
+     "text": "Tough on the eyes.",
+     "sp": null
+    },
+    {
+     "t": 2.8,
+     "text": "And you know what else?",
+     "sp": null
+    },
+    {
+     "t": 3.67,
+     "text": "Like, super one-note.",
+     "sp": null
+    },
+    {
+     "t": 4.69,
+     "text": "Yeah.",
+     "sp": null
+    },
+    {
+     "t": 5.49,
+     "text": "No, no, no, no, no, my mom's got lots of notes.",
+     "sp": null
+    }
+   ]
   }
  ]
 }
