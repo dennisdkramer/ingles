@@ -59,6 +59,11 @@
     --r1:10px; --r2:18px; --r3:26px; --sp:12px;
     --shadow-1:0 1px 2px rgb(26 33 48/.05), 0 4px 14px -6px rgb(26 33 48/.12);
     --shadow-2:0 2px 6px rgb(26 33 48/.07), 0 22px 44px -18px rgb(26 33 48/.28);
+    /* THE SHEET'S CAST SHADOW — down and to the left, as if the paper stood 3px proud of the page. One
+       token, because everything that sits on the sheet as a separate object throws the same one: a chart,
+       a player, the words printed under it, a dialog box, a map. It was tuned on the chart, so a chart is
+       what it is checked against. */
+    --shadow-3:-3px 3px 8px -2px color-mix(in oklab,var(--ink-2) 55%,transparent);
     --serif:Georgia,'Iowan Old Style','Palatino Linotype','Book Antiqua',serif;
     /* Portuguese runs in the most portable serif there is: Georgia ships on Windows and macOS and with the
        core-font sets on Linux, and Times is the last resort everywhere. One token, so every Portuguese
@@ -1640,7 +1645,7 @@ p:has(>input.gap:only-child){text-align:center}
   .chart{border-collapse:collapse;width:100%;max-width:100%;margin:14px 0;background:var(--paper);
     border:0;border-radius:3px;overflow:hidden;translate:0 3px;
     box-shadow:0 0 0 2px color-mix(in oklab,color-mix(in oklab,var(--ink-2) 72%,var(--paper)) 80%,transparent),
-      -3px 3px 8px -2px color-mix(in oklab,var(--ink-2) 55%,transparent)}
+      var(--shadow-3)}
   /* a collapsed table ignores border-radius at the corners, so the four corner cells carry it */
   .chart tr:first-child>:first-child{border-top-left-radius:3px}
   .chart tr:first-child>:last-child{border-top-right-radius:3px}
@@ -1759,18 +1764,26 @@ p:has(>input.gap:only-child){text-align:center}
      <tbody> per section, the row that heads the section first. A single-section chart keeps the row zebra */
   .chart>tbody:nth-of-type(even)>tr>td{background:#fff8ea}
   .chart:not(:has(>tbody:nth-of-type(2)))>tbody>tr:nth-child(even)>td{background:#fff8ea}
+  /* a conversation is a box on the sheet, not a colour on the page: it casts the sheet's shadow too */
   .dialog{--edge:var(--rose);width:fit-content;max-width:100%;margin:14px 0;padding:12px 16px;
-    background:#fff8ea;border:2px solid var(--edge);border-radius:12px}
+    background:#fff8ea;border:2px solid var(--edge);border-radius:12px;box-shadow:var(--shadow-3)}
   .dialog p{margin:6px 0}
   .chips > b{display:inline-block;background:var(--paper);border:2px solid var(--ink);
     border-radius:999px;padding:2px 12px;margin:2px 6px 2px 0;font-weight:600}
   .chips > span{font-style:italic}
   button:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
-  .vz-play{position:relative;display:block;width:fit-content;max-width:100%;margin:0}
+  /* THE PLAYER IS AN OBJECT ON THE SHEET, like a chart: it casts the sheet's shadow (--shadow-3), so a
+     picture, a recording and the words printed beside them all stand the same small distance off the page. */
+  .vz-play{position:relative;display:block;width:fit-content;max-width:100%;margin:0;
+    box-shadow:var(--shadow-3)}
   /* THE RECORDING COLLAPSES TO ITS CONTENT, never below 250px. The figure is sized by what is in it — the
      credit line and the pill — and the pill fills whatever that comes to, so a short recording does not
-     stretch to a column's width. `min-width` is the floor a transport needs to be usable. */
-  .vz-play:has(> .vz-audio){width:fit-content;min-width:250px;max-width:100%}
+     stretch to a column's width. `min-width` is the floor a transport needs to be usable.
+     THE FRAME IS THE SHEET'S SMALLEST ONE — the tan 2px rule at 3px radius, the same frame a clip's
+     picture wears — so a song is a box with a title, a credit and a transport in it, and a clip is a box
+     with a picture in it. The 10px/12px padding is what keeps the words off the rule. */
+  .vz-play:has(> .vz-audio){width:fit-content;min-width:250px;max-width:100%;
+    border:2px solid var(--tan);border-radius:3px;padding:10px 12px}
   /* THE RECORDING FILLS ITS FIGURE. Before the player enhances it the element shows the browser's own
      controls, so it needs the figure's full width; after enhancement the UA sheet hides a control-less
      `audio` and the pill below is the transport, which is why no height is forced here. */
@@ -1792,8 +1805,11 @@ p:has(>input.gap:only-child){text-align:center}
      two of them stand in one row, the same width class as the map beside them. `--clip-w` replaces the
      width where a lesson needs a wider or narrower picture. The height is the source's own: a 4:3 upload
      is taller, never letterboxed inside a shape it does not have. */
+  /* THE PICTURE'S FRAME IS THE RECORDING'S FRAME. A clip and a song are the same object drawn twice, so
+     both wear the tan 2px rule at the sheet's smallest radius — the recording's figure carries it around
+     its title, the picture carries it around its own box. */
   .vz-video{display:block;width:var(--clip-w,553px);height:auto;max-width:100%;background:#000;
-    border:2px solid var(--ink);border-radius:3px;cursor:pointer}
+    border:2px solid var(--tan);border-radius:3px;cursor:pointer}
   /* THE PICTURE'S OWN BOX. It is the positioning context for the controls, so they sit on the picture and
      never over the words — the transcript is a separate element on the page, not a child of the player. */
   .vz-frame{position:relative;line-height:0;width:fit-content;max-width:100%}
@@ -1823,7 +1839,7 @@ p:has(>input.gap:only-child){text-align:center}
      margins of a cell's children, so the margin is restated at that weight. */
   .seq[data-play],.vz-lyrics[data-play]{width:var(--clip-w,553px);max-width:100%;
     margin-block:14px!important;padding:12px 16px!important;background:#fff8ea;list-style:none;
-    border:2px solid var(--rose);border-radius:12px}
+    border:2px solid var(--rose);border-radius:12px;box-shadow:var(--shadow-3)}
   .vz-lyrics[data-play] li{padding-left:0;padding-right:0}
   .seq[data-play] li[data-t]{cursor:pointer}
   .seq[data-play] li.is-now{background:#fff8ea;box-shadow:inset 0 0 0 1px #b9854c}
@@ -1839,7 +1855,9 @@ p:has(>input.gap:only-child){text-align:center}
      drawing takes the screen's width instead of being clipped. The wrapper hugs the drawing (the svg is the
      only thing that gives the wrapper its height) so the tick labels laid over it in % stay on their places
      at every width. */
-  .vz-map{position:relative;width:var(--map-w,533px);margin-inline:auto}
+  /* THE DRAWING IS AN OBJECT ON THE SHEET, like a chart: the map casts the sheet's shadow, so it reads as
+     a panel laid on the page rather than ink printed into it */
+  .vz-map{position:relative;width:var(--map-w,533px);margin-inline:auto;box-shadow:var(--shadow-3)}
   @media (max-width:1024px){.vz-map{max-width:100%}}
   .vz-map>svg{display:block;width:100%;height:auto}
   /* THE CONTROLS RIDE ON THE PICTURE, 4px off its bottom edge. They are the only way to scrub a clip whose
