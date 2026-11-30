@@ -559,10 +559,6 @@
                             </span>
                           </div>
                         </figure>
-                      </div>
-                    </div>
-                    <div class="rows">
-                      <div>
                         <ol class="vz-lyrics" data-play="music-country-roads" style="width: 240px; max-width: 100%; text-align: center; margin-left: auto; margin-right: auto;">
                           <li data-t="2.018" role="button" tabindex="0">
                             Country roads, take me home
@@ -915,19 +911,7 @@
                   <div class="rows">
                     <div>
                       <p style="text-align: center;">
-                        <b><br>Place every element where its teaching is<br></b><br>A player, a map, a chart, a keyed activity belongs to the passage that uses it — that passage is built around it, and the element is not handed off to a block of its own:<br><b>a)</b>&nbsp;inside the teaching block whose content it serves: the prose that sets it up, the element, and the prose that works on what it shows, one passage;<br><b>b) </b>in a block adjacent to the teaching or training block it serves, there to be looked at while the student answers;<br><b>Do not give an element a block of its own and a sentence pointing at it, and never leave one alone in a row:</b> an element that widths itself sits beside the prose that uses it, or inside the block that holds it. A page that says “listen to this”, plays it, and moves on has left the student to work out why it was there — the prose that follows the element is where it earns its place: what it showed, what to hear in it, what it proves.<br><br><b>Where the training goes is a decision about the lesson, not about the element.</b> Teaching in long runs with the training gathered after, a block of questions behind each point, one quiz closing the page — any of those is right when the lesson wants it; what an element needs is the prose that uses it, never an activity bolted underneath it.<br><br><br>
-                      </p>
-                    </div>
-                  </div>
-                  <div class="rows">
-                    <div>
-                      <p class="pos" style="text-align: center; margin-left: auto; margin-right: auto;">
-                        <span class="pos-n pos-subj">I</span> <span class="pos-m pos-v">gave</span> <span class="pos-n pos-i" id="recipient" data-side="right">her<i class="pos-i-arr" aria-hidden="true">
-                          <svg viewBox="0 0 20 18" fill="none">
-                            <path class="shaft" d="M18.5 1.8C12 2.2 7.2 6 6.4 13"></path>
-                            <path class="head" d="M2.2 10.2 6.4 13.8 10.2 10.4"></path>
-                          </svg>
-                        </i></span> <span class="pos-adj">the</span> <span class="pos-n pos-o">book</span>.
+                        <b>Where the training goes is a decision about the lesson, not about the element. They may go:<br>a)</b>&nbsp;(Default) - In a training/quiz section at the end of the lesson and/or<br><b>b)</b>&nbsp;Inside the teaching block whose content it serves with the prose that sets it up and/or<br><b>c) </b>In a block adjacent to the teaching or training block it serves, there to be looked at while the student answers<br><br><b>Do not give an element a block of its own and only a sentence pointing at it, and never leave one alone in a row. </b>All used elements should be well-integrated with the lesson as a whole<b>.&nbsp;</b>An element may sit beside the prose that uses it, or inside the block that holds it. The prose that follows the element is where it earns its place: what it showed, what to hear in it, what it proves.<br>
                       </p>
                     </div>
                   </div>
@@ -1069,6 +1053,17 @@
                   </div>
                 </div>
               </div>
+              <div class="rows">
+                <div>
+                  <div class="rows">
+                    <div>
+                      <p>
+                        . Teaching in long runs with the training gathered after, a block of questions behind each point, one quiz closing the page — any of those is right when the lesson wants it; what an element needs is the prose that uses it, never an activity bolted underneath it.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
             <div class="block" data-look="stripes" id="dialog">
               <!-- #dialoggap · answering inside a conversation the lesson wrote -->
@@ -1115,6 +1110,22 @@
                           </span>
                         </li>
                       </ol>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="rows">
+                <div>
+                  <div class="rows">
+                    <div>
+                      <p class="pos" style="text-align: center; margin-left: auto; margin-right: auto;">
+                        <span class="pos-n pos-subj">I</span> <span class="pos-m pos-v">gave</span> <span class="pos-n pos-i" id="recipient" data-side="right">her<i class="pos-i-arr" aria-hidden="true">
+                          <svg viewBox="0 0 20 18" fill="none">
+                            <path class="shaft" d="M18.5 1.8C12 2.2 7.2 6 6.4 13"></path>
+                            <path class="head" d="M2.2 10.2 6.4 13.8 10.2 10.4"></path>
+                          </svg>
+                        </i></span> <span class="pos-adj">the</span> <span class="pos-n pos-o">book</span>.
+                      </p>
                     </div>
                   </div>
                 </div>
@@ -1840,295 +1851,110 @@
                 </div>
               </div>
             </details>
-            <details class="reveal" id="markup-chart" data-mk-for=".chart:has(>
-              <summary>
-                Markup — #chart · many items that share columns, read as a set · the table, the split chart, and the labels beside it
-              </summary>
-              <div class="body">
-                <div>
-                  <pre>&lt;table class="chart"&gt;…&lt;/table&gt;</pre>
-                  <pre>&lt;table class="chart"&gt;  &lt;tbody&gt;    &lt;tr class="bare"&gt;&lt;th colspan="3"&gt;&lt;/th&gt;&lt;/tr&gt;    &lt;tr&gt;&lt;th class="vlab" rowspan="3"&gt;&lt;span&gt;Regular&lt;/span&gt;&lt;/th&gt;        &lt;td&gt;walk&lt;/td&gt;&lt;td&gt;walked&lt;/td&gt;&lt;/tr&gt;    …  &lt;/tbody&gt;&lt;/table&gt;</pre>
-                  <p class="dim">
-                    A chart carries no title of its own: the sentence beside it names it, and the chart wears no frame but its own. <code>tr.bare</code> collapses a nameless header row to a <b>3px</b> rule, never deleted — headings are authored only where the student needs them to read the table. <code>th.vlab</code> puts a family label outside the frame: only where the table holds <b>two or more families</b>, <code>rowspan</code> counting that family's own items, so it changes with the list; never for a single family, where the label only repeats the sentence beside it, and the cell the chart stands in gives the label its 48px. <b>A chart that carries a <code>th.vlab</code> is as wide as its own items</b> — never stretched to its cell. <code>tr.note</code> is one remark row across the chart. <code>data-structure="pair"</code> &gt; <code>.sides</code> &gt; two <code>.side</code>, the same number of children in each.
-                  </p>
-                  <p class="dim">
-                    A chart holds any set the student reads as a set — a word beside its translation, the options an activity draws from, a table the lesson explains a paragraph later, the reference a student comes back to. Any number of columns; one column is a chart. What it owes the page is a reason to be there: beside it, above it, or in the lesson's own promise to explain it.
-                  </p>
-                  <p class="dim">
-                    <b>A chart of words is <code>data-fit="content"</code>.</b> Its columns hold what each column is for — a word, a form, a short example — so the chart is as wide as those columns and its cell is no wider: it stands beside the prose that reads it, never alone in a row with blank paper to its right. A chart carrying sentences declares nothing and fills its cell. <b>A column is never widened by parking an explanation in a cell</b> — the sentence that explains the chart stands outside it, in the prose above or beside.
-                  </p>
-                  <pre>&lt;div class="rows"&gt;  &lt;div&gt;…the sentence, and the chart it reads…&lt;/div&gt;  &lt;div&gt;    &lt;table class="chart"&gt;…&lt;/table&gt;  &lt;/div&gt;&lt;/div&gt;</pre>
-                </div>
-              </div>
-            </details>
-            <details class="reveal" id="markup-map" data-mk-for=".vz-map">
-              <summary>
-                Markup — #map · a town drawn once, so places and routes have somewhere to point · the drawing, and the same drawing as a question
-              </summary>
-              <div class="body">
-                <div>
-                  <pre>&lt;!-- as a display: copy this drawing whole — this viewBox, these two roads and two lanes, all nine     places and the map-geometry table — and write nothing inside the svg. --&gt;&lt;div class="vz-map"&gt;  &lt;svg viewBox="0 0 360 240" role="img"       aria-label="everything the drawing shows, named"&gt;…the same drawing, all nine places…&lt;/svg&gt;&lt;/div&gt;</pre>
-                  <p class="dim">
-                    The wrapper is the drawing's own box — 533 × 355, the 3:2 of its viewBox — never wider. <code>--map-w</code> sets a narrower map where the page needs one. <code>aria-label</code> names everything in the drawing: it is all a screen reader gets. <b>The drawing carries its own geometry table — canvas, road positions, the tick percentages and the nine places by column and row — and a lesson copies all of it verbatim.</b> A page that needs a place the drawing does not show asks about one that it does: a new place means redrawing this one drawing for every page, never a second map.
-                  </p>
-                  <pre>&lt;!-- as an activity: the same drawing, a tick at each place, and one key --&gt;&lt;div class="block" data-look="stripes"&gt;  &lt;div class="qitem" data-a="bank"&gt;    &lt;p class="qstem"&gt;any text that points at one place&lt;/p&gt;    &lt;div class="vz-map"&gt;      &lt;svg viewBox="0 0 360 240" …&gt;…the same drawing, all nine places…&lt;/svg&gt;      &lt;div class="qopts"&gt;        &lt;label class="opt" style="position:absolute;left:16%;top:27.75%; transform:translate(-50%,-50%)" aria-label="the station"&gt;          &lt;input type="checkbox" value="station"&gt;&lt;/label&gt;        …one label per place, at that place's point in % of the drawing…        &lt;label class="opt" style="position:absolute;left:86%;top:95%; transform:translate(-50%,-50%)" aria-label="the hotel"&gt;          &lt;input type="checkbox" value="hotel"&gt;&lt;/label&gt;      &lt;/div&gt;    &lt;/div&gt;  &lt;/div&gt;&lt;/div&gt;</pre>
-                  <p class="dim">
-                    Each place gets its own checkbox at that place's <b>bottom centre</b>, where it never covers the name: its <code>value</code> the place, its <code>aria-label</code> the name the drawing shows — and the answer is the one place named by <code>data-a</code> on the <code>.qitem</code>, the same key a radio group uses. The <code>.qstem</code> is free text. The tick's position is a percentage of the drawing, so it stays on its place at any width.
-                  </p>
-                </div>
-              </div>
-            </details>
-            <details class="reveal" id="markup-audio" data-mk-for="figure.vz-play:has(.vz-audio)">
-              <summary>
-                Markup — #music-country-roads · a song's own words, heard and read at once · the player, the timed lyrics, and the credit line
-              </summary>
-              <div class="body">
-                <div>
-                  <pre>&lt;figure class="vz-play"&gt;  &lt;h4&gt;the song's own name&lt;/h4&gt;  &lt;p class="dim"&gt;the performer&lt;/p&gt;  &lt;audio class="vz-audio" src="../../assets/&lt;name&gt;.mp3" data-duration="35.87"         controls preload="metadata"&gt;&lt;/audio&gt;  &lt;div class="vz-controls"&gt;    &lt;button class="vz-btn" type="button" aria-label="play"            aria-pressed="false"&gt;▶&lt;/button&gt;    &lt;span class="vz-time" data-now&gt;0:00&lt;/span&gt;    &lt;div class="vz-bar" role="slider" tabindex="0" aria-valuemin="0"         aria-valuemax="100" aria-valuenow="0"&gt;      &lt;span class="vz-fill"&gt;&lt;/span&gt;&lt;span class="vz-knob"&gt;&lt;/span&gt;    &lt;/div&gt;    &lt;span class="vz-time" data-dur&gt;0:00&lt;/span&gt;  &lt;/div&gt;  &lt;ol class="vz-lyrics"&gt;    &lt;li data-t="0.02"&gt;one line of the song&lt;/li&gt;    …  &lt;/ol&gt;  &lt;p&gt;one paragraph explaining the words, never the block&lt;/p&gt;&lt;/figure&gt;&lt;!-- no usable recording: the same figure, the player swapped for a link and the lyrics written out --&gt;&lt;figure class="vz-play"&gt;  &lt;h4&gt;the song's own name&lt;/h4&gt;  &lt;p class="dim"&gt;the performer&lt;/p&gt;  &lt;p&gt;&lt;a href="https://…"&gt;hear it online — the quoted line starts at 0:42&lt;/a&gt;&lt;/p&gt;  &lt;ol class="vz-lyrics"&gt;    &lt;li&gt;one line of the song, written out&lt;/li&gt;    …  &lt;/ol&gt;  &lt;p&gt;one paragraph explaining the words, never the block&lt;/p&gt;&lt;/figure&gt;</pre>
-                  <p class="dim">
-                    <code>data-t</code> and <code>data-duration</code> come from <code>qa/audio.mjs</code>, never typed by eye. The song's own name is the <code>h4</code>, the performer the credit line under it. <b>Ship the same figure without the player when the song has no usable recording</b>: the link carries the time the quoted line starts, the lyrics are written out with no <code>data-t</code> because nothing plays, and the credit line under the link says where the song came from.
-                  </p>
-                </div>
-              </div>
-            </details>
-            <details class="reveal" id="markup-dialog" data-mk-for=".seq[data-mode='turns']">
-              <summary>
-                Markup — #dialog · a conversation the lesson writes, each line on its speaker's side · the turn list
-              </summary>
-              <div class="body">
-                <div>
-                  <pre>&lt;ol class="seq" data-mode="turns"&gt;  &lt;li data-side="left"&gt;&lt;span class="who"&gt;Jess&lt;/span&gt;&lt;span class="say"&gt;Did you post it?&lt;/span&gt;&lt;/li&gt;  &lt;li data-side="right"&gt;&lt;span class="who"&gt;Mike&lt;/span&gt;&lt;span class="say"&gt;Three times.&lt;/span&gt;&lt;/li&gt;&lt;!-- the drawn conversation is this same list with a gap in it (#dialoggap): drop the .qnum and the     input and this is the plain form a DIALOG_HERE asks for --&gt;&lt;!-- a line's side is its SPEAKER's side, never its place in the list: every line carries data-side; the     speaker who opens the dialog takes the left, the second speaker takes the right, and any further speaker     joins the first on the left. A line that follows another by the SAME speaker keeps its .who and     style.css hides it --&gt;</pre>
-                </div>
-              </div>
-            </details>
-            <details class="reveal" id="markup-controls" data-mk-for=".vz-controls">
-              <summary>
-                Markup — #controls · every activity · the rules every control obeys: its name is its key, one number per control, progress on the block · read before any activity's own box
-              </summary>
-              <div class="body">
-                <div>
-                  <pre>&lt;!-- READ THIS BEFORE AN ACTIVITY'S OWN BOX: these rules hold for every control in every activity --&gt;&lt;!-- A CONTROL'S NAME IS ITS KEY, AND THE KEY IS A NUMBER — a&lt;section&gt;c&lt;block letter&gt;&lt;item&gt;.     a7c2 is section 7's third block, second item. One name for a whole radio group, one for a whole     checkbox group; a set of items gets its own name per item (mc1, mc2), so two items never share     one group --&gt;&lt;!-- TWO CONTROLS IN ONE CELL TAKE TWO NUMBERS: both share the cell's words and its first offset, and     Complete draws one key pill per control — two fields with one number draw one answer over the     other --&gt;&lt;!-- A CONTROL LEFT UNNAMED FALLS BACK TO THE WORDS AROUND IT PLUS A POSITION, AND A POSITION MOVES.     Name every control --&gt;&lt;!-- A BLOCK REPORTS ITS OWN PROGRESS: data-state="done" on its .block is the sheet's green frame,     written when every question in the block has an answer and taken away when one is emptied. A     teaching block holds no control and never reports --&gt;&lt;!-- THE FOUR CONTROLS, chosen by what the student must do: a gap, a radio, a checkbox, a written field.     A gap holds anything that fits on the line; a written field (.write) is for an answer that cannot —     a paragraph, a list, several sentences — because a gap that has to scroll has stopped showing its     answer --&gt;&lt;!-- ONE ITEM, ONE ELEMENT: a .qitem holds the prompt and the answer line, never two paragraphs, so an     item is one thing to drag and one thing to delete --&gt;&lt;!-- EVERY ITEM IS NUMBERED: &lt;span class="qnum"&gt;1.&lt;/span&gt; beside the control it numbers, the count running     through the block and starting again at 1 in the next one, so a teacher can name an item --&gt;&lt;!-- A GAP IS KEYED BY data-answer, | between accepted forms; a radio or checkbox group by data-a on the     .qitem. --gap-w is 1.3x the width of the longest accepted answer, written in em with the field's own     padding included, and 9em where there is no key. Never 100%, never calc() --&gt;&lt;!-- AN ITEM MAY SIT INSIDE A CHART: any activity item — a gap, a radio pair, a checkbox pair — can be one     of a chart's rows where the shared columns are what the student has to read it against. The row     holds the item with its control, and the table stays the frame. A row of bare radios is not     markable: its cell needs a .qitem with data-a, or the engine has no key to read --&gt;</pre>
-                </div>
-              </div>
-            </details>
-            <details class="reveal" id="markup-flip" data-mk-for="#flip">
-              <summary>
-                Markup — #flip · rote training on single words and short phrases, one prompt at a time · the prompt, the grid, and the pick
-              </summary>
-              <div class="body">
-                <div>
-                  <pre>&lt;div class="block" data-look="stripes" id="flip"&gt;  &lt;h4 class="flip-ask" style="text-align:center" aria-live="polite"&gt;…&lt;/h4&gt;  &lt;div class="flip-grid" style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px"&gt;    &lt;label class="flip" style="--flip-h:112px"&gt;      &lt;input type="checkbox"&gt;      &lt;span class="card3d"&gt;        &lt;span class="face" style="text-align:center"&gt;&lt;b&gt;the item&lt;/b&gt;&lt;span class="dim"&gt;what it is&lt;/span&gt;&lt;/span&gt;        &lt;span class="face back" style="text-align:center"&gt;&lt;b&gt;what it means&lt;/b&gt;&lt;/span&gt;      &lt;/span&gt;    &lt;/label&gt;    …eight cards, four to a row, two rows…  &lt;/div&gt;&lt;/div&gt;&lt;!-- THE BEHAVIOUR SHIPS IN engine5.js, loaded by the page shell: copy this markup and no script --&gt;&lt;!-- the prompt is one card's back, in a centred h4, and it is the whole prompt · any number of cards may be turned in a round --&gt;&lt;!-- --flip-h is the height both faces share --&gt;&lt;!-- no data-answer and no data-a here: the block cannot be a quiz --&gt;</pre>
-                </div>
-              </div>
-            </details>
-            <details class="reveal" id="markup-dialoggap" data-mk-for=".seq[data-mode='turns']">
-              <summary>
-                Markup — #dialoggap · the turns with each place to produce marked and numbered — the conversation used as the activity
-              </summary>
-              <div class="body">
-                <div>
-                  <pre>&lt;ol class="seq" data-mode="turns"&gt;&lt;li data-side="right"&gt;&lt;span class="who"&gt;Mike&lt;/span&gt;    &lt;span class="say" style="position:relative"&gt;      &lt;span class="qnum" style="position:absolute;right:calc(100% + 8px);top:2px"&gt;1.&lt;/span&gt;      Three times. I &lt;input class="gap" data-answer="have|'ve" style="--gap-w:4em"&gt; already posted it.&lt;/span&gt;&lt;/li&gt;&lt;li data-side="left"&gt;&lt;span class="who"&gt;Jess&lt;/span&gt;    &lt;span class="say" style="position:relative"&gt;      &lt;span class="qnum" style="position:absolute;left:calc(100% + 8px);top:2px"&gt;2.&lt;/span&gt;      Not yet — I need &lt;input class="gap" data-answer="two days" style="--gap-w:5em"&gt; to read it.&lt;/span&gt;&lt;/li&gt;&lt;!-- the number sits outside the bubble, on the side that faces the middle of the dialog: the .say is     position:relative and the number is absolute at right:calc(100% + 8px) on a right-hand line and at     left:calc(100% + 8px) on a left-hand line --&gt;&lt;/ol&gt;</pre>
-                </div>
-              </div>
-            </details>
-            <details class="reveal" id="markup-mc" data-mk-for="#mc">
-              <summary>
-                Markup — #mc · choosing the one right answer among the wrong ones — a word, a form, a meaning or a fact · the stem, the options, the key
-              </summary>
-              <div class="body">
-                <div>
-                  <pre>&lt;div class="qitem" data-a="b"&gt;  &lt;p class="qstem"&gt;the line the student reads&lt;/p&gt;  &lt;div class="qopts"&gt;    &lt;label class="opt"&gt;&lt;input type="radio" name="mc1" value="a"&gt;&lt;span&gt;option&lt;/span&gt;&lt;/label&gt;    &lt;label class="opt"&gt;&lt;input type="radio" name="mc1" value="b"&gt;&lt;span&gt;option&lt;/span&gt;&lt;/label&gt;    …four, each with its own value…  &lt;/div&gt;&lt;/div&gt;&lt;!-- data-a on the .qitem is the key and matches the value of the right input · one .qitem per item --&gt;&lt;!-- a set of items gets its own name per item (mc1, mc2), so two items never share one radio group --&gt;&lt;!-- the set's layout follows the length of its options: data-layout="row" for one- and two-word     options, data-layout="grid" style="--cols:2" for three- and four-word options --&gt;</pre>
-                </div>
-              </div>
-            </details>
-            <details class="reveal" id="markup-matching" data-mk-for="#matching">
-              <summary>
-                Markup — #matching · pairing each item with its meaning from one shared pool · the lettered meanings, the numbered items and their blanks
-              </summary>
-              <div class="body">
-                <div>
-                  <pre>&lt;table class="chart" id="matching"&gt;  &lt;tr&gt;&lt;td&gt;&lt;b&gt;a&lt;/b&gt; the first meaning&lt;/td&gt;      &lt;td&gt;&lt;span class="qnum"&gt;1.&lt;/span&gt; &lt;b&gt;the phrase&lt;/b&gt; &lt;input class="gap" data-answer="c" style="--gap-w:3em"&gt;&lt;/td&gt;&lt;/tr&gt;  …one row per item…&lt;/table&gt;&lt;!-- THE POOL IS THE CHART'S FIRST COLUMN and the numbered items with their blanks are its second, so a     meaning and a blank stand side by side; the pool is never a list outside the table --&gt;&lt;!-- the pool's letters run in order and the items do not: no row's letter is the meaning at that row's     place in the pool, and one swapped pair is not a shuffle — the whole order is re-dealt --&gt;&lt;!-- each .gap keys the letter it expects; every row is one numbered item — the number first, the gap     after its phrase, and never a column of its own --&gt;</pre>
-                </div>
-              </div>
-            </details>
-            <details class="reveal" id="markup-correction" data-mk-for="#correction">
-              <summary>
-                Markup — #correction · finding the one word that is wrong and writing the sentence again · the marked line, the answer field
-              </summary>
-              <div class="body">
-                <div>
-                  <pre>&lt;p class="dim" style="text-align:center"&gt;One word is wrong. Write the sentence again.&lt;/p&gt;&lt;p style="text-align:center"&gt;&lt;span class="qnum"&gt;3.&lt;/span&gt; He &lt;b&gt;have&lt;/b&gt; clocked in early.&lt;/p&gt;&lt;input class="gap" data-answer="He has clocked in early.|He's clocked in early."       style="--gap-w:16.2em"&gt;&lt;!-- the wrong word is marked in the line; a single-line .gap takes the corrected sentence --&gt;&lt;!-- made a .write instead, it asks for more than a line · data-answer takes the forms, | between them --&gt;&lt;!-- used as a translation, the line above is Portuguese and the gap holds the English: the block is then     recorded as a translation activity and not as a correction --&gt;</pre>
-                </div>
-              </div>
-            </details>
-            <details class="reveal" id="markup-dictation" data-mk-for="#dictation">
-              <summary>
-                Markup — #dictation · hearing a sentence once and writing it down · the play button and the answer field
-              </summary>
-              <div class="body">
-                <div>
-                  <pre>&lt;p class="dim" style="display:flex;align-items:center;justify-content:center;gap:10px"&gt;  &lt;span class="qnum"&gt;4.&lt;/span&gt;  &lt;button class="listen" type="button"          data-say="I clocked in at six forty."&gt;▶&lt;/button&gt;  &lt;span&gt;Listen, then write what you hear.&lt;/span&gt;&lt;/p&gt;&lt;textarea class="write" rows="2" style="--lines:2" data-answer="I clocked in at six forty."          placeholder="what you hear"&gt;&lt;/textarea&gt;&lt;!-- .listen speaks its data-say text, so dictation needs no recording --&gt;&lt;!-- --lines is the box's height in text lines (2 here) --&gt;&lt;!-- with a .vz-play player in the block instead, the same field is the dictation --&gt;&lt;!-- a one-word answer needs no .write: a .gap after the .listen button takes data-answer the same way,     and the block is still a dictation --&gt;&lt;!-- as a translation it is the same field: data-say carries the Portuguese (or the English) and the answer     is the other language — it is a translation, not a dictation --&gt;</pre>
-                </div>
-              </div>
-            </details>
-            <details class="reveal" id="markup-chunks" data-mk-for="#chunks">
-              <summary>
-                Markup — #chunks · rebuilding a sentence from its pieces, word order under pressure · the shuffled chips and the answer line
-              </summary>
-              <div class="body">
-                <div>
-                  <pre>&lt;p class="dim" style="text-align:center"&gt;Unscramble - write the sentence in order:&lt;/p&gt;&lt;div class="qitem"&gt;  &lt;p class="chips" style="display:flex;flex-wrap:wrap;gap:20px;justify-content:center;align-items:center"&gt;&lt;span class="qnum"&gt;1.&lt;/span&gt;    &lt;span&gt;&lt;b&gt;1&lt;/b&gt; never&lt;/span&gt;    &lt;span&gt;&lt;b&gt;2&lt;/b&gt; that&lt;/span&gt;    …  &lt;/p&gt;  &lt;p&gt;&lt;input class="gap" style="--gap-w:9em"&gt;&lt;/p&gt;&lt;/div&gt;&lt;!-- no text-align is written on the answer line: a paragraph holding only a gap is centred by the     sheet, so no page has to remember it --&gt;&lt;!-- one set or as many as the activity needs: a further .chips over its own answer line --&gt;&lt;!-- this activity's instruction is the line above the chips --&gt;&lt;!-- the chips are in a full shuffle: no chip sits at its own place in the sentence, and one moved chip     is not a shuffle — the whole order is re-dealt. the number is the display order, never the answer --&gt;&lt;!-- the number sits at the head of the words, on their line — never alone on the answer line --&gt;</pre>
-                </div>
-              </div>
-            </details>
-            <details class="reveal" id="markup-fill" data-mk-for="#fill">
-              <summary>
-                Markup — #fill · typing the exact form into the sentence that needs it · the blank, typed or picked
-              </summary>
-              <div class="body">
-                <div>
-                  <pre>&lt;div class="block" data-look="stripes" id="fill"&gt;  &lt;h3&gt;Fill in the blank&lt;/h3&gt;  &lt;p&gt;what the line asks the student to complete&lt;/p&gt;  &lt;p&gt;&lt;span class="qnum"&gt;1.&lt;/span&gt; Mike &lt;input class="gap" data-answer="has" style="--gap-w:5em"&gt; already posted it.&lt;/p&gt;  &lt;!-- the same blank with options instead of a field: a .qitem, the blank written ___ in the stem, and       3 or 4 options of one or two words. A block of nothing but option blanks counts as mc; a       block that mixes typed and option blanks counts as fill --&gt;  &lt;!-- opts compact with data-layout="row" keeps three or four one-word options on one line: the radio       and the padding shrink, the option text does not --&gt;  &lt;div class="qitem" data-a="b"&gt;    &lt;p class="qstem"&gt;&lt;span class="qnum"&gt;2.&lt;/span&gt; By the time I arrived, the crew &lt;b&gt;___&lt;/b&gt; the truck.&lt;/p&gt;    &lt;div class="opts compact" data-layout="row"&gt;      &lt;label class="opt"&gt;&lt;input type="radio" name="fb1" value="a"&gt;&lt;span&gt;loaded&lt;/span&gt;&lt;/label&gt;      …had loaded (the key) · were loading · load — one value each, three or four options…    &lt;/div&gt;  &lt;/div&gt;&lt;/div&gt;&lt;!-- a gap inside the sentence the block already carries: the line is the stem --&gt;&lt;!-- one gap or several lines, whichever the content needs; each gap is keyed on its own --&gt;</pre>
-                </div>
-              </div>
-            </details>
-            <details class="reveal" id="markup-gap" data-mk-for="input.gap">
-              <summary>
-                Markup — #gap · a keyed blank inside a sentence — a component, not an activity · the gap and its key
-              </summary>
-              <div class="body">
-                <div>
-                  <pre>&lt;p&gt;&lt;span class="qnum"&gt;1.&lt;/span&gt; I'm &lt;input class="gap" data-answer="in"    style="--gap-w:3em"&gt; the café.&lt;/p&gt;&lt;!-- data-answer keys it, | separates accepted forms, and --gap-w is 1.3x the longest     accepted answer in em. A gap that needs to scroll has stopped showing its answer. --&gt;</pre>
-                </div>
-              </div>
+            <details class="reveal" id="markup-chart" data-mk-for=".chart:has(> <div> <pre>&lt;table class="chart"&gt;…&lt;/table&gt;</pre> <pre>&lt;table class="chart"&gt; &lt;tbody&gt; &lt;tr class="bare"&gt;&lt;th colspan="3"&gt;&lt;/th&gt;&lt;/tr&gt; &lt;tr&gt;&lt;th class="vlab" rowspan="3"&gt;&lt;span&gt;Regular&lt;/span&gt;&lt;/th&gt; &lt;td&gt;walk&lt;/td&gt;&lt;td&gt;walked&lt;/td&gt;&lt;/tr&gt; … &lt;/tbody&gt;&lt;/table&gt;</pre> <p class="dim"> A chart carries no title of its own: the sentence beside it names it, and the chart wears no frame but its own. <code>tr.bare</code> collapses a nameless header row to a <b>3px</b> rule, never deleted — headings are authored only where the student needs them to read the table. <code>th.vlab</code> puts a family label outside the frame: only where the table holds <b>two or more families</b>, <code>rowspan</code> counting that family's own items, so it changes with the list; never for a single family, where the label only repeats the sentence beside it, and the cell the chart stands in gives the label its 48px. <b>A chart that carries a <code>th.vlab</code> is as wide as its own items</b> — never stretched to its cell. <code>tr.note</code> is one remark row across the chart. <code>data-structure="pair"</code> &gt; <code>.sides</code> &gt; two <code>.side</code>, the same number of children in each. </p> <p class="dim"> A chart holds any set the student reads as a set — a word beside its translation, the options an activity draws from, a table the lesson explains a paragraph later, the reference a student comes back to. Any number of columns; one column is a chart. What it owes the page is a reason to be there: beside it, above it, or in the lesson's own promise to explain it. </p> <p class="dim"> <b>A chart of words is <code>data-fit="content"</code>.</b> Its columns hold what each column is for — a word, a form, a short example — so the chart is as wide as those columns and its cell is no wider: it stands beside the prose that reads it, never alone in a row with blank paper to its right. A chart carrying sentences declares nothing and fills its cell. <b>A column is never widened by parking an explanation in a cell</b> — the sentence that explains the chart stands outside it, in the prose above or beside. </p> <pre>&lt;div class="rows"&gt; &lt;div&gt;…the sentence, and the chart it reads…&lt;/div&gt; &lt;div&gt; &lt;table class="chart"&gt;…&lt;/table&gt; &lt;/div&gt;&lt;/div&gt;</pre> </div> </details></div> <details class="reveal" id="markup-map" data-mk-for=".vz-map"> <summary> Markup — #map · a town drawn once, so places and routes have somewhere to point · the drawing, and the same drawing as a question </summary> <div class="body"> <div> <pre>&lt;!-- as a display: copy this drawing whole — this viewBox, these two roads and two lanes, all nine places and the map-geometry table — and write nothing inside the svg. --&gt;&lt;div class="vz-map"&gt; &lt;svg viewBox="0
+              0
+              360
+              240" role="img" aria-label="everything
+              the
+              drawing
+              shows,
+              named"&gt;…the same drawing, all nine places…&lt;/svg&gt;&lt;/div&gt;</pre> <p class="dim"> The wrapper is the drawing's own box — 533 × 355, the 3:2 of its viewBox — never wider. <code>--map-w</code> sets a narrower map where the page needs one. <code>aria-label</code> names everything in the drawing: it is all a screen reader gets. <b>The drawing carries its own geometry table — canvas, road positions, the tick percentages and the nine places by column and row — and a lesson copies all of it verbatim.</b> A page that needs a place the drawing does not show asks about one that it does: a new place means redrawing this one drawing for every page, never a second map. </p> <pre>&lt;!-- as an activity: the same drawing, a tick at each place, and one key --&gt;&lt;div class="block" data-look="stripes"&gt; &lt;div class="qitem" data-a="bank"&gt; &lt;p class="qstem"&gt;any text that points at one place&lt;/p&gt; &lt;div class="vz-map"&gt; &lt;svg viewBox="0
+              0
+              360
+              240" …&gt;…the same drawing, all nine places…&lt;/svg&gt; &lt;div class="qopts"&gt; &lt;label class="opt" style="position:absolute;left:16%;top:27.75%;
+              transform:translate(-50%,-50%)" aria-label="the
+              station"&gt; &lt;input type="checkbox" value="station"&gt;&lt;/label&gt; …one label per place, at that place's point in % of the drawing… &lt;label class="opt" style="position:absolute;left:86%;top:95%;
+              transform:translate(-50%,-50%)" aria-label="the
+              hotel"&gt; &lt;input type="checkbox" value="hotel"&gt;&lt;/label&gt; &lt;/div&gt; &lt;/div&gt; &lt;/div&gt;&lt;/div&gt;</pre> <p class="dim"> Each place gets its own checkbox at that place's <b>bottom centre</b>, where it never covers the name: its <code>value</code> the place, its <code>aria-label</code> the name the drawing shows — and the answer is the one place named by <code>data-a</code> on the <code>.qitem</code>, the same key a radio group uses. The <code>.qstem</code> is free text. The tick's position is a percentage of the drawing, so it stays on its place at any width. </p> </div> </div> </details> <details class="reveal" id="markup-audio" data-mk-for="figure.vz-play:has(.vz-audio)"> <summary> Markup — #music-country-roads · a song's own words, heard and read at once · the player, the timed lyrics, and the credit line </summary> <div class="body"> <div> <pre>&lt;figure class="vz-play"&gt; &lt;h4&gt;the song's own name&lt;/h4&gt; &lt;p class="dim"&gt;the performer&lt;/p&gt; &lt;audio class="vz-audio" src="../../assets/&lt;name&gt;.mp3" data-duration="35.87" controls preload="metadata"&gt;&lt;/audio&gt; &lt;div class="vz-controls"&gt; &lt;button class="vz-btn" type="button" aria-label="play" aria-pressed="false"&gt;▶&lt;/button&gt; &lt;span class="vz-time" data-now&gt;0:00&lt;/span&gt; &lt;div class="vz-bar" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"&gt; &lt;span class="vz-fill"&gt;&lt;/span&gt;&lt;span class="vz-knob"&gt;&lt;/span&gt; &lt;/div&gt; &lt;span class="vz-time" data-dur&gt;0:00&lt;/span&gt; &lt;/div&gt; &lt;ol class="vz-lyrics"&gt; &lt;li data-t="0.02"&gt;one line of the song&lt;/li&gt; … &lt;/ol&gt; &lt;p&gt;one paragraph explaining the words, never the block&lt;/p&gt;&lt;/figure&gt;&lt;!-- no usable recording: the same figure, the player swapped for a link and the lyrics written out --&gt;&lt;figure class="vz-play"&gt; &lt;h4&gt;the song's own name&lt;/h4&gt; &lt;p class="dim"&gt;the performer&lt;/p&gt; &lt;p&gt;&lt;a href="https://…"&gt;hear it online — the quoted line starts at 0:42&lt;/a&gt;&lt;/p&gt; &lt;ol class="vz-lyrics"&gt; &lt;li&gt;one line of the song, written out&lt;/li&gt; … &lt;/ol&gt; &lt;p&gt;one paragraph explaining the words, never the block&lt;/p&gt;&lt;/figure&gt;</pre> <p class="dim"> <code>data-t</code> and <code>data-duration</code> come from <code>qa/audio.mjs</code>, never typed by eye. The song's own name is the <code>h4</code>, the performer the credit line under it. <b>Ship the same figure without the player when the song has no usable recording</b>: the link carries the time the quoted line starts, the lyrics are written out with no <code>data-t</code> because nothing plays, and the credit line under the link says where the song came from. </p> </div> </div> </details> <details class="reveal" id="markup-dialog" data-mk-for=".seq[data-mode='turns']"> <summary> Markup — #dialog · a conversation the lesson writes, each line on its speaker's side · the turn list </summary> <div class="body"> <div> <pre>&lt;ol class="seq" data-mode="turns"&gt; &lt;li data-side="left"&gt;&lt;span class="who"&gt;Jess&lt;/span&gt;&lt;span class="say"&gt;Did you post it?&lt;/span&gt;&lt;/li&gt; &lt;li data-side="right"&gt;&lt;span class="who"&gt;Mike&lt;/span&gt;&lt;span class="say"&gt;Three times.&lt;/span&gt;&lt;/li&gt;&lt;!-- the drawn conversation is this same list with a gap in it (#dialoggap): drop the .qnum and the input and this is the plain form a DIALOG_HERE asks for --&gt;&lt;!-- a line's side is its SPEAKER's side, never its place in the list: every line carries data-side; the speaker who opens the dialog takes the left, the second speaker takes the right, and any further speaker joins the first on the left. A line that follows another by the SAME speaker keeps its .who and style.css hides it --&gt;</pre> </div> </div> </details> <details class="reveal" id="markup-controls" data-mk-for=".vz-controls"> <summary> Markup — #controls · every activity · the rules every control obeys: its name is its key, one number per control, progress on the block · read before any activity's own box </summary> <div class="body"> <div> <pre>&lt;!-- READ THIS BEFORE AN ACTIVITY'S OWN BOX: these rules hold for every control in every activity --&gt;&lt;!-- A CONTROL'S NAME IS ITS KEY, AND THE KEY IS A NUMBER — a&lt;section&gt;c&lt;block letter&gt;&lt;item&gt;. a7c2 is section 7's third block, second item. One name for a whole radio group, one for a whole checkbox group; a set of items gets its own name per item (mc1, mc2), so two items never share one group --&gt;&lt;!-- TWO CONTROLS IN ONE CELL TAKE TWO NUMBERS: both share the cell's words and its first offset, and Complete draws one key pill per control — two fields with one number draw one answer over the other --&gt;&lt;!-- A CONTROL LEFT UNNAMED FALLS BACK TO THE WORDS AROUND IT PLUS A POSITION, AND A POSITION MOVES. Name every control --&gt;&lt;!-- A BLOCK REPORTS ITS OWN PROGRESS: data-state="done" on its .block is the sheet's green frame, written when every question in the block has an answer and taken away when one is emptied. A teaching block holds no control and never reports --&gt;&lt;!-- THE FOUR CONTROLS, chosen by what the student must do: a gap, a radio, a checkbox, a written field. A gap holds anything that fits on the line; a written field (.write) is for an answer that cannot — a paragraph, a list, several sentences — because a gap that has to scroll has stopped showing its answer --&gt;&lt;!-- ONE ITEM, ONE ELEMENT: a .qitem holds the prompt and the answer line, never two paragraphs, so an item is one thing to drag and one thing to delete --&gt;&lt;!-- EVERY ITEM IS NUMBERED: &lt;span class="qnum"&gt;1.&lt;/span&gt; beside the control it numbers, the count running through the block and starting again at 1 in the next one, so a teacher can name an item --&gt;&lt;!-- A GAP IS KEYED BY data-answer, | between accepted forms; a radio or checkbox group by data-a on the .qitem. --gap-w is 1.3x the width of the longest accepted answer, written in em with the field's own padding included, and 9em where there is no key. Never 100%, never calc() --&gt;&lt;!-- AN ITEM MAY SIT INSIDE A CHART: any activity item — a gap, a radio pair, a checkbox pair — can be one of a chart's rows where the shared columns are what the student has to read it against. The row holds the item with its control, and the table stays the frame. A row of bare radios is not markable: its cell needs a .qitem with data-a, or the engine has no key to read --&gt;</pre> </div> </div> </details> <details class="reveal" id="markup-flip" data-mk-for="#flip"> <summary> Markup — #flip · rote training on single words and short phrases, one prompt at a time · the prompt, the grid, and the pick </summary> <div class="body"> <div> <pre>&lt;div class="block" data-look="stripes" id="flip"&gt; &lt;h4 class="flip-ask" style="text-align:center" aria-live="polite"&gt;…&lt;/h4&gt; &lt;div class="flip-grid" style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px"&gt; &lt;label class="flip" style="--flip-h:112px"&gt; &lt;input type="checkbox"&gt; &lt;span class="card3d"&gt; &lt;span class="face" style="text-align:center"&gt;&lt;b&gt;the item&lt;/b&gt;&lt;span class="dim"&gt;what it is&lt;/span&gt;&lt;/span&gt; &lt;span class="face
+              back" style="text-align:center"&gt;&lt;b&gt;what it means&lt;/b&gt;&lt;/span&gt; &lt;/span&gt; &lt;/label&gt; …eight cards, four to a row, two rows… &lt;/div&gt;&lt;/div&gt;&lt;!-- THE BEHAVIOUR SHIPS IN engine5.js, loaded by the page shell: copy this markup and no script --&gt;&lt;!-- the prompt is one card's back, in a centred h4, and it is the whole prompt · any number of cards may be turned in a round --&gt;&lt;!-- --flip-h is the height both faces share --&gt;&lt;!-- no data-answer and no data-a here: the block cannot be a quiz --&gt;</pre> </div> </div> </details> <details class="reveal" id="markup-dialoggap" data-mk-for=".seq[data-mode='turns']"> <summary> Markup — #dialoggap · the turns with each place to produce marked and numbered — the conversation used as the activity </summary> <div class="body"> <div> <pre>&lt;ol class="seq" data-mode="turns"&gt;&lt;li data-side="right"&gt;&lt;span class="who"&gt;Mike&lt;/span&gt; &lt;span class="say" style="position:relative"&gt; &lt;span class="qnum" style="position:absolute;right:calc(100%
+              +
+              8px);top:2px"&gt;1.&lt;/span&gt; Three times. I &lt;input class="gap" data-answer="have|'ve" style="--gap-w:4em"&gt; already posted it.&lt;/span&gt;&lt;/li&gt;&lt;li data-side="left"&gt;&lt;span class="who"&gt;Jess&lt;/span&gt; &lt;span class="say" style="position:relative"&gt; &lt;span class="qnum" style="position:absolute;left:calc(100% + 8px);top:2px"&gt;2.&lt;/span&gt; Not yet — I need &lt;input class="gap" data-answer="two days" style="--gap-w:5em"&gt; to read it.&lt;/span&gt;&lt;/li&gt;&lt;!-- the number sits outside the bubble, on the side that faces the middle of the dialog: the .say is position:relative and the number is absolute at right:calc(100% + 8px) on a right-hand line and at left:calc(100% + 8px) on a left-hand line --&gt;&lt;/ol&gt;</pre> </div> </div> </details> <details class="reveal" id="markup-mc" data-mk-for="#mc"> <summary> Markup — #mc · choosing the one right answer among the wrong ones — a word, a form, a meaning or a fact · the stem, the options, the key </summary> <div class="body"> <div> <pre>&lt;div class="qitem" data-a="b"&gt; &lt;p class="qstem"&gt;the line the student reads&lt;/p&gt; &lt;div class="qopts"&gt; &lt;label class="opt"&gt;&lt;input type="radio" name="mc1" value="a"&gt;&lt;span&gt;option&lt;/span&gt;&lt;/label&gt; &lt;label class="opt"&gt;&lt;input type="radio" name="mc1" value="b"&gt;&lt;span&gt;option&lt;/span&gt;&lt;/label&gt; …four, each with its own value… &lt;/div&gt;&lt;/div&gt;&lt;!-- data-a on the .qitem is the key and matches the value of the right input · one .qitem per item --&gt;&lt;!-- a set of items gets its own name per item (mc1, mc2), so two items never share one radio group --&gt;&lt;!-- the set's
+              layout
+              follows
+              the
+              length
+              of
+              its
+              options:
+              data-layout="row"
+              for
+              one-
+              and
+              two-word
+              options,
+              data-layout="grid"
+              style="--cols:2"
+              for
+              three-
+              and
+              four-word
+              options
+              --&gt;</pre>
+              
             </details>
           </div>
-          <h2 id="s2">
-            Verify
-          </h2>
-          <div class="rows">
+        </div></details>
+        <details class="reveal" id="markup-matching" data-mk-for="#matching">
+          <summary>
+            Markup — #matching · pairing each item with its meaning from one shared pool · the lettered meanings, the numbered items and their blanks
+          </summary>
+          <div class="body">
             <div>
-              <div class="rows">
-                <div>
-                  <div class="rows">
-                    <div>
-                      <p>
-                        Before the page is called finished:
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div class="rows">
-                <div>
-                  <div class="rows">
-                    <div>
-                      <ul>
-                        <li>
-                          No option set leaves one option wrapped alone under the rest — four options read 4×1, 2×2 or 1×4.
-                        </li>
-                        <li>
-                          Check every block, class and attribute against this page. An element this page does not draw is not used, and a class remembered from another page is not used.
-                        </li>
-                        <li>
-                          Every translation reads as a Brazilian colleague would write it. A calque, a wrong tense or a missing subjunctive is a defect.
-                        </li>
-                        <li>
-                          A music section teaches something the sound carries.
-                        </li>
-                        <li>
-                          No asset comment is left in the page — <code>MUSIC_HERE</code>, <code>CLIP_HERE</code>, <code>MAP_HERE</code>. One still there means it was never built, or it was built and the comment was not deleted.
-                        </li>
-                        <li>
-                          Then run <code>npm run page</code> and <code>npm run build:lessons</code>, and repair any failure in its own lesson.
-                        </li>
-                      </ul>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div class="rows">
-                <div>
-                  <div class="rows">
-                    <div>
-                      <p>
-                        The lesson is finished when that is clean. Go on to the next lesson; the alignment pass runs once, at the end of the batch, in this same task.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              </div>
+              <pre>&lt;table class="chart" id="matching"&gt;  &lt;tr&gt;&lt;td&gt;&lt;b&gt;a&lt;/b&gt; the first meaning&lt;/td&gt;      &lt;td&gt;&lt;span class="qnum"&gt;1.&lt;/span&gt; &lt;b&gt;the phrase&lt;/b&gt; &lt;input class="gap" data-answer="c" style="--gap-w:3em"&gt;&lt;/td&gt;&lt;/tr&gt;  …one row per item…&lt;/table&gt;&lt;!-- THE POOL IS THE CHART'S FIRST COLUMN and the numbered items with their blanks are its second, so a     meaning and a blank stand side by side; the pool is never a list outside the table --&gt;&lt;!-- the pool's letters run in order and the items do not: no row's letter is the meaning at that row's     place in the pool, and one swapped pair is not a shuffle — the whole order is re-dealt --&gt;&lt;!-- each .gap keys the letter it expects; every row is one numbered item — the number first, the gap     after its phrase, and never a column of its own --&gt;</pre>
             </div>
           </div>
-          <h2 id="s3">
-            Align
-          </h2>
-          <div class="rows">
+        </details>
+        <details class="reveal" id="markup-correction" data-mk-for="#correction">
+          <summary>
+            Markup — #correction · finding the one word that is wrong and writing the sentence again · the marked line, the answer field
+          </summary>
+          <div class="body">
             <div>
-              <div class="rows">
-                <div>
-                  <div class="rows">
-                    <div>
-                      <p>
-                        Run this once every lesson in the batch is finished and green — before the batch is committed:
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div class="rows">
-                <div>
-                  <div class="rows">
-                    <div>
-                      <pre>npm run align -- --track=&lt;track&gt; --lessons=&lt;range&gt;</pre>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div class="rows">
-                <div>
-                  <div class="rows">
-                    <div>
-                      <ul>
-                        <li>
-                          A row is uneven when its two cells differ by more than 30px of content. A row of one cell is not measured.
-                        </li>
-                        <li>
-                          Too narrow: break the row, or give the wide cell the line. Short of content: give it content.
-                        </li>
-                        <li>
-                          Put the repair in the shorter cell, and only after you check that the two cells belong together. If they were grouped for size, balance or a filled line, that grouping was never a claim about content — break the row instead.
-                        </li>
-                        <li>
-                          Where the two cells really do belong together, an activity takes one more item of the kind it runs — the case it has not asked for, the exception the section named. A teaching cell takes the example, the contrast or the note the section stopped short of, or an open-licence picture cropped to what the cell asks for and kept in <code>assets/</code> with its credit line.
-                        </li>
-                        <li>
-                          A question standing far taller than its neighbours in a <code>.qgrid</code> is the same imbalance: move it out of the grid onto its own line, and never shorten a question to fit a share of the page.
-                        </li>
-                        <li>
-                          Rewrap last. A line is not cut to reach a height, and a headline that comes out cut is reworded shorter — never left cut.
-                        </li>
-                        <li>
-                          Repeat until the pass prints no row above 30px, then run <code>npm run page</code> and <code>npm run build:lessons</code> again, and state the alignment result in the commit message.
-                        </li>
-                      </ul>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div class="rows">
-                <div>
-                  <div class="rows">
-                    <div>
-                      <p>
-                        Run <code>build:lessons</code> before pushing: a page pushed without it is live but unlisted, and the hash it stamps is what fetches a changed stylesheet on the next load.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              </div>
+              <pre>&lt;p class="dim" style="text-align:center"&gt;One word is wrong. Write the sentence again.&lt;/p&gt;&lt;p style="text-align:center"&gt;&lt;span class="qnum"&gt;3.&lt;/span&gt; He &lt;b&gt;have&lt;/b&gt; clocked in early.&lt;/p&gt;&lt;input class="gap" data-answer="He has clocked in early.|He's clocked in early."       style="--gap-w:16.2em"&gt;&lt;!-- the wrong word is marked in the line; a single-line .gap takes the corrected sentence --&gt;&lt;!-- made a .write instead, it asks for more than a line · data-answer takes the forms, | between them --&gt;&lt;!-- used as a translation, the line above is Portuguese and the gap holds the English: the block is then     recorded as a translation activity and not as a correction --&gt;</pre>
             </div>
           </div>
-        </div>
+        </details>
+        <details class="reveal" id="markup-dictation" data-mk-for="#dictation">
+          <summary>
+            Markup — #dictation · hearing a sentence once and writing it down · the play button and the answer field
+          </summary>
+          <div class="body">
+            <div>
+              <pre>&lt;p class="dim" style="display:flex;align-items:center;justify-content:center;gap:10px"&gt;  &lt;span class="qnum"&gt;4.&lt;/span&gt;  &lt;button class="listen" type="button"          data-say="I clocked in at six forty."&gt;▶&lt;/button&gt;  &lt;span&gt;Listen, then write what you hear.&lt;/span&gt;&lt;/p&gt;&lt;textarea class="write" rows="2" style="--lines:2" data-answer="I clocked in at six forty."          placeholder="what you hear"&gt;&lt;/textarea&gt;&lt;!-- .listen speaks its data-say text, so dictation needs no recording --&gt;&lt;!-- --lines is the box's height in text lines (2 here) --&gt;&lt;!-- with a .vz-play player in the block instead, the same field is the dictation --&gt;&lt;!-- a one-word answer needs no .write: a .gap after the .listen button takes data-answer the same way,     and the block is still a dictation --&gt;&lt;!-- as a translation it is the same field: data-say carries the Portuguese (or the English) and the answer     is the other language — it is a translation, not a dictation --&gt;</pre>
+            </div>
+          </div>
+        </details>
+        <details class="reveal" id="markup-chunks" data-mk-for="#chunks">
+          <summary>
+            Markup — #chunks · rebuilding a sentence from its pieces, word order under pressure · the shuffled chips and the answer line
+          </summary>
+          <div class="body">
+            <div>
+              <pre>&lt;p class="dim" style="text-align:center"&gt;Unscramble - write the sentence in order:&lt;/p&gt;&lt;div class="qitem"&gt;  &lt;p class="chips" style="display:flex;flex-wrap:wrap;gap:20px;justify-content:center;align-items:center"&gt;&lt;span class="qnum"&gt;1.&lt;/span&gt;    &lt;span&gt;&lt;b&gt;1&lt;/b&gt; never&lt;/span&gt;    &lt;span&gt;&lt;b&gt;2&lt;/b&gt; that&lt;/span&gt;    …  &lt;/p&gt;  &lt;p&gt;&lt;input class="gap" style="--gap-w:9em"&gt;&lt;/p&gt;&lt;/div&gt;&lt;!-- no text-align is written on the answer line: a paragraph holding only a gap is centred by the     sheet, so no page has to remember it --&gt;&lt;!-- one set or as many as the activity needs: a further .chips over its own answer line --&gt;&lt;!-- this activity's instruction is the line above the chips --&gt;&lt;!-- the chips are in a full shuffle: no chip sits at its own place in the sentence, and one moved chip     is not a shuffle — the whole order is re-dealt. the number is the display order, never the answer --&gt;&lt;!-- the number sits at the head of the words, on their line — never alone on the answer line --&gt;</pre>
+            </div>
+          </div>
+        </details>
+        <details class="reveal" id="markup-fill" data-mk-for="#fill">
+          <summary>
+            Markup — #fill · typing the exact form into the sentence that needs it · the blank, typed or picked
+          </summary>
+          <div class="body">
+            <div>
+              <pre>&lt;div class="block" data-look="stripes" id="fill"&gt;  &lt;h3&gt;Fill in the blank&lt;/h3&gt;  &lt;p&gt;what the line asks the student to complete&lt;/p&gt;  &lt;p&gt;&lt;span class="qnum"&gt;1.&lt;/span&gt; Mike &lt;input class="gap" data-answer="has" style="--gap-w:5em"&gt; already posted it.&lt;/p&gt;  &lt;!-- the same blank with options instead of a field: a .qitem, the blank written ___ in the stem, and       3 or 4 options of one or two words. A block of nothing but option blanks counts as mc; a       block that mixes typed and option blanks counts as fill --&gt;  &lt;!-- opts compact with data-layout="row" keeps three or four one-word options on one line: the radio       and the padding shrink, the option text does not --&gt;  &lt;div class="qitem" data-a="b"&gt;    &lt;p class="qstem"&gt;&lt;span class="qnum"&gt;2.&lt;/span&gt; By the time I arrived, the crew &lt;b&gt;___&lt;/b&gt; the truck.&lt;/p&gt;    &lt;div class="opts compact" data-layout="row"&gt;      &lt;label class="opt"&gt;&lt;input type="radio" name="fb1" value="a"&gt;&lt;span&gt;loaded&lt;/span&gt;&lt;/label&gt;      …had loaded (the key) · were loading · load — one value each, three or four options…    &lt;/div&gt;  &lt;/div&gt;&lt;/div&gt;&lt;!-- a gap inside the sentence the block already carries: the line is the stem --&gt;&lt;!-- one gap or several lines, whichever the content needs; each gap is keyed on its own --&gt;</pre>
+            </div>
+          </div>
+        </details>
+        <details class="reveal" id="markup-gap" data-mk-for="input.gap">
+          <summary>
+            Markup — #gap · a keyed blank inside a sentence — a component, not an activity · the gap and its key
+          </summary>
+          <div class="body">
+            <div>
+              <pre>&lt;p&gt;&lt;span class="qnum"&gt;1.&lt;/span&gt; I'm &lt;input class="gap" data-answer="in"    style="--gap-w:3em"&gt; the café.&lt;/p&gt;&lt;!-- data-answer keys it, | separates accepted forms, and --gap-w is 1.3x the longest     accepted answer in em. A gap that needs to scroll has stopped showing its answer. --&gt;</pre>
+            </div>
+          </div>
+        </details>
+      </div>
         <footer>
           MATERIAIS SIMPLES E INOVADORES · INGLES CERTO EUA
         </footer>
