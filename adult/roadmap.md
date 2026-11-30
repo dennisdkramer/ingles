@@ -114,6 +114,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Uses: [5]
    - Vocabulary: beer, ice, cash, liquor, weed, stash, plenty, tons, bunch, "a couple", enough, "a few", "a lot", "plenty of", "a bit of", "tons of"
    - Examples: "There's plenty of beer but no ice." / "I've got a bunch of cash." / "We've got enough — tons."
+   - Clip: adult/some-turpentine · subs · "I got some turpentine, some wax, and some high gloss boat paint. This shit is really expensive." · some before a mass noun that takes no plural, and a thing you buy by the can, not by the count · play it, then ask how many things he bought and why none of them got an -s; the class marks the nouns that cannot be counted and puts much in front of each
    - Also carries: partitives (a couple of, a bunch of, a ton of), and a mass noun that keeps a singular verb
    - Real-world relevance: What is in the fridge and what is missing, said before anyone has to ask.
 
@@ -124,6 +125,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Uses: [6]
    - Vocabulary: commute, "sleep in", "pass out", "eat out", routine, shift, roommate, chores, laundry, bills
    - Examples: "She sleeps in on Sunday and commutes at six on Monday." / "My roommate does the laundry, I do the dishes." / "The shift starts at seven."
+   - Clip: adult/it-runs-all-the-time · subs · "It runs all the time. It's not a good one. We piss in cans, Charlie. You always go number two down the hall." · the -s on runs and the -s that only appears when he, she or it is the subject · play it, then ask who does each thing and why the same verb loses its -s when the subject becomes I or we
    - Also carries: the frequency slot (always, never, usually), and the Portuguese habit of using this form for right now
    - Real-world relevance: A week that repeats, described once so the other person can picture it.
 
@@ -134,6 +136,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Uses: [3], [7]
    - Vocabulary: "right now", "at the moment", currently, "hang on", "kick back", "pig out", "mess around", "work out", kidding, still
    - Examples: "I'm charging my phone — hang on." / "He's pigging out and kicking back." / "I'm staying at my brother's at the moment."
+   - Clip: adult/trying-to-understand · subs · "I'm just trying to understand what the hell you're talking about." · trying takes -ing because it is happening now, and understand never does, even though both happen at the same moment · play it, then put try and understand side by side and ask which one the sentence dares to put in -ing, and why
    - Also carries: the hard line against the simple present, and the stative verbs that never take -ing
    - Real-world relevance: What is going on right now, against what is generally true about you.
 
@@ -144,6 +147,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Uses: [3], [8]
    - Vocabulary: "who's that", "you good", "what's up", "how's it going", "what's wrong", "how come", "what for", "where you at", "what happened", "you okay"
    - Examples: "Who's that with you?" / "You good? What's wrong?" / "How come you're here?"
+   - Clip: adult/how-are-you · subs · "How are you? Isn't that something?" · be in front of the subject for the question, and the tag that flips the same be · play it, then ask which word moved to the front; the class rebuilds the two clipped questions the clip opens with — "How you doing?" and "You good?" — with their missing words back
    - Also carries: tags with be (it's cold, isn't it?), and the dropped words of a spoken question
    - Real-world relevance: The three questions that open any conversation, asked fast enough to sound normal.
 
@@ -154,6 +158,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Uses: [7], [9]
    - Vocabulary: care, bother, "give a damn", "at all", "how often", "how much", "what the hell", even, "no way", brag, "hang out", gym, "be kidding", "for sure", definitely, probably, maybe, fine
    - Examples: "Do you even care?" / "I don't give a damn, no way." / "How often do you work out?"
+   - Clip: adult/dont-you-agree · subs · "I mean, don't you agree? Yes." · do carrying the question while agree stays in base, and the one-word answer that repeats it · play it, then ask where the -s went once the verb turned interrogative, and have the class give the short answer for the other five pronouns
    - Also carries: tags with do (you work here, don't you?), and the short answer that ends the topic
    - Real-world relevance: A question that gets a real answer, and a no that does not need a second sentence.
 
@@ -164,6 +169,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Uses: [5], [9]
    - Vocabulary: errand, favour, appointment, chore, mess, groceries, "do the dishes", "make a decision", "have a look", "go out", "on the way", "your turn"
    - Examples: "I have an appointment, so I do the errands early." / "Make a decision and I'll go with you." / "I did the dishes — your turn."
+   - Clip: adult/do-the-dishes · subs · "Fine, I'll do the dishes! You're just going to make me do them anyway!" · do for the activity and make for the person, in two consecutive breaths · play it, then ask which verb names the work and which one names what he is being made to do; the class sorts the chores on the board under do and make
    - Also carries: do and make against Portuguese fazer, and go home with no to
    - Real-world relevance: What you have, what you do, what you make and where you go, in one short account of a day.
 
@@ -174,6 +180,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Uses: [10]
    - Vocabulary: "hold up", "knock it off", "cut it out", "give me a sec", "step back", "back off", "leave it", "drop it", "calm down", "let's", "would you mind", "could you", "turn on"
    - Examples: "Hold up — knock it off." / "Back off, give me a sec." / "Let's drop it."
+   - Clip: adult/just-drop-it · subs · "You know what? Just drop it. Let's drop it. Just buy your shit, and let's get outta here." · the bare verb that orders, let's that includes the speaker, and just that keeps it from becoming a fight · play it, then ask who is being told to stop and who is included in let's; the class turns each order into the let's version and hears the difference in who has to move
    - Also carries: the softener that keeps a command from becoming a fight (just, come on), and the imperative that is polite by tone alone
    - Real-world relevance: The four words that stop an argument before it starts.
 
@@ -194,6 +201,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Uses: [13]
    - Vocabulary: "last night", yesterday, "the other day", "back then", "run into", "meet up", "break up", "end up", "come across", "make out"
    - Examples: "Last night I ran into my ex." / "We broke up back then, then we met up again." / "Did you end up going?"
+   - Clip: adult/coolest-girl-in-school · subs · "Remember how she was the coolest girl in school?" · was for the one person the memory is about, and the same was answering for a whole class · play it, then ask why the memory sits in was and not in is; the class retells it as a group and hears were arrive
    - Also carries: the three sounds of -ed, and did taking the tense so the verb returns to base
    - Real-world relevance: Last night, told in the order it happened, to someone who was not there.
 
