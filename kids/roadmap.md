@@ -105,7 +105,7 @@ lesson that needs them.
    - Uses: [3], [5]
    - Vocabulary: chore, homework, dish, mess, room, project, money, job, idea, make, "have fun", drip, glow-up
    - Examples: "I do my homework and I make my bed." / "I have a job, so I do the dishes for money." / "That drip is a glow-up."
-   - Clip: kids/what-we-make-it · subs · "The world is what we make it." · make carrying its own object · play it, then build two columns on the board — make and do — and let the class place *a mess*, *the dishes*, *a decision*, *homework* before they hear the line again
+   - Clip: kids/what-we-make-it · subs · "I do for Aang." · do keeping its own object and the person it is for · play it, then build two columns on the board, make and do, and let the class place *a mess*, *the dishes*, *homework* before they hear the exchange again
    - Also carries: the do/make split against Portuguese fazer, and go + place without to
    - Real-world relevance: Chores, schoolwork and pocket money at home.
 
@@ -414,7 +414,7 @@ lesson that needs them.
    - Uses: [33]
    - Vocabulary: invented, discovered, released, updated, uploaded, blocked, translated, designed, hosted, downloaded, nerfed, leaked
    - Examples: "The update was released last night." / "He was blocked by everyone." / "It was designed in 1998 and it's still hosted."
-   - Clip: kids/have-been-given · subs · "We have been given a great gift." · the passive with have been · play it, then ask who gave it — the sentence does not say — and rebuild it with *they gave us*
+   - Clip: kids/have-been-given · subs · "The Air Nomads, they've been wiped out." · the passive with have been and no doer named · play it, then ask who wiped them out - the line does not say - and rebuild it as *they wiped out the Air Nomads*
    - Also carries: get + participle (got blocked, got nerfed) as the spoken passive
    - Real-world relevance: Release dates, blocked accounts and "made in" labels, where nobody cares who did it.
 

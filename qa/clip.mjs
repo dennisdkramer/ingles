@@ -16,6 +16,9 @@
  *     also how a misheard caption is caught before it becomes a lesson's teaching line.
  *   - THE WINDOW IS A WHOLE EXCHANGE. Fifteen seconds is a target, not a limit: a coherent twenty-five keeps
  *     its length, and a clean eight-second exchange stays eight.
+ *   - EVERY CUT LEAVES AIR AT BOTH ENDS: two seconds before the first caption and two after the last,
+ *     faded in and out over 1.5 seconds. The exchange then starts and ends on purpose instead of at the seek,
+ *     and the first word is not half-swallowed by a hard cut.
  *   - PACE RISES WITH THE LESSON: 2.7 words a second in lesson 1, 3.7 at the end of the track, interpolated by
  *     position. The same ramp for every track — a beginner is a beginner in all three.
  *   - NEW WORDS ARE CAPPED AT 30% OF THE WINDOW. Count them against the track's vocabulary up to that lesson
@@ -52,6 +55,11 @@
  *                                                               `--shared` cuts one copy into
  *                                                               assets/clips/shared/ for two tracks
  *   node qa/clip.mjs … --link-only                              print the figure, cut nothing
+ *   node qa/clip.mjs --recut=<slug|all> --track=<track> --file=<movie.mkv>
+ *                                                               cut a shipped clip's own window again
+ *                                                               with the current encoder and audit it:
+ *                                                               no chapter track, mono at 128 kb/s,
+ *                                                               a keyframe a second, the same length
  *
  * COHERENCE BEATS THE SECOND. `--min=15` is a target, not a rule: the window is always a whole line
  * range, and when the exchange runs past 15 seconds the clip keeps the exchange. A cut that ends
@@ -621,14 +629,47 @@ function windowFor(src, anchor, count, min) {
   return { a, b };
 }
 
-async function cut(src, a, b, outAbs, lead, tail, height, audio, slug) {
+/**
+ * THE SOUND CHAIN. A film source is a 5.1 mix with the dialogue in the centre channel, so the mono copy the
+ * page ships is a downmix of a downmix unless it is normalised: `loudnorm` puts every clip at the same
+ * loudness, so the teacher never moves the volume between two lessons, and the fades keep the cut from
+ * clicking in and out.
+ */
+function soundChain(dur, fadeSec) {
+  const fade = Math.min(fadeSec, dur / 3);
+  return 'loudnorm=I=-16:TP=-1.5:LRA=11,' +
+    'afade=t=in:st=0:d=' + fade.toFixed(2) +
+    ',afade=t=out:st=' + (dur - fade).toFixed(2) + ':d=' + fade.toFixed(2);
+}
+
+/* WHAT A SHIPPED CLIP IS ENCODED WITH, in one place for both routes. ONE MONO VOICE AT 128 kb/s: the same
+   budget spread over six channels is 11 kb/s a channel, which is what a lesson was listening to. A KEYFRAME
+   A SECOND, so a drag on the bar has somewhere to start decoding — x264's default 250-frame GOP leaves a
+   five-second clip with one and the picture lags the knob. `-crf 20` keeps a 240p cut clean without the
+   `veryfast` shortcuts that smear a face at this size. */
+const ENCODER = () => ['-c:v', 'libx264', '-crf', '20', '-preset', 'slow', '-pix_fmt', 'yuv420p',
+  '-g', '24', '-keyint_min', '24', '-sc_threshold', '0',
+  '-c:a', 'aac', '-ac', '1', '-b:a', '128k', '-ar', '48000',
+  '-movflags', '+faststart'];
+
+async function cut(src, a, b, outAbs, lead, tail, height, audio, slug, fadeSec = 0.35) {
   const start = Math.max(0, src.rows[a - 1].start - lead);
   const end = Math.min(src.duration || src.rows[b - 1].end + tail, src.rows[b - 1].end + tail);
+  return cutSpan(src, start, end, outAbs, height, audio, slug, fadeSec);
+}
+
+/* THE CUT ITSELF TAKES A SPAN, not a line range. `--recut` rebuilds a shipped clip from the window in its
+   own `comment`, which is a pair of seconds and not a pair of caption lines. */
+async function cutSpan(src, start, end, outAbs, height, audio, slug, fadeSec = 0.35) {
   const ff = await ffmpegBin();
   const dur = Math.max(0.5, end - start);
-  const fade = Math.min(0.35, dur / 4);
-  const afade = ['-af', 'afade=t=in:st=0:d=' + fade.toFixed(2) +
-    ',afade=t=out:st=' + (dur - fade).toFixed(2) + ':d=' + fade.toFixed(2)];
+  const fade = Math.min(fadeSec, dur / 3);
+  const afade = ['-af', soundChain(dur, fadeSec)];
+
+  /* THE VOICE IS FOUND BEFORE THE CUT. A dubbed film's first audio stream is the dub, and `--audio` used to
+     default to it; every clip then shipped in Spanish over English captions. The picker reads the file's
+     stream tags, so the default is the English track and an explicit `--audio` still wins. */
+  const aIdx = src.file ? await pickAudio(src.file, audio) : (audio || 0);
 
   if (src.file) {
     /* A LOCAL FILE IS CUT WHERE IT SITS. `-ss` before `-i` seeks by index, so twenty seconds of a 4.9 GB
@@ -636,7 +677,11 @@ async function cut(src, a, b, outAbs, lead, tail, height, audio, slug) {
        here in a second. A Bluray master is HDR, so the tonemap chain runs first — without it the clip
        ships washed out and grey, and a lesson's picture looks broken for a reason nobody can see. */
     const base = ['-y', '-ss', start.toFixed(2), '-t', dur.toFixed(2), '-i', src.file,
-      '-map', '0:v:0', '-map', '0:a:' + (audio || 0), '-sn', '-dn',
+      '-map', '0:v:0', '-map', '0:a:' + aIdx, '-sn', '-dn',
+      /* THE CLIP CARRIES NO CHAPTERS. The film's chapter list is rebased into the cut, and a chapter track
+         reaching 3:39 inside a five-second file leaves the element's seek range disagreeing with its own
+         end — the bar moves and the picture does not. `-map_chapters -1` is the whole fix. */
+      '-map_chapters', '-1',
       /* THE CLOCK STARTS AT ZERO. Seeking the input leaves its timestamps in the offset, and the muxer then
          writes `mvhd` from the source's position rather than the clip's length — a seven-second clip whose
          header claimed 1:37. `make_zero` rebases the timestamps, so the duration the page ships is the
@@ -646,13 +691,12 @@ async function cut(src, a, b, outAbs, lead, tail, height, audio, slug) {
       'tonemap=tonemap=hable:desat=0,zscale=t=bt709:m=bt709:r=tv,format=yuv420p,';
     const tailFx = 'scale=-2:' + height + ',setsar=1' +
       ',fade=t=in:st=0:d=' + fade.toFixed(2) + ',fade=t=out:st=' + (dur - fade).toFixed(2) + ':d=' + fade.toFixed(2);
-    const enc = ['-c:v', 'libx264', '-crf', '30', '-preset', 'veryfast', '-pix_fmt', 'yuv420p',
-      '-c:a', 'aac', '-b:a', '64k', '-movflags', '+faststart',
+    const enc = ENCODER().concat([
       /* THE FILE CARRIES ITS PROVENANCE: which source, which part of it, which line was taught. A clip
          copied out of the repository still says what it is, and `--recut` reads it back. */
       '-metadata', 'title=' + (slug || path.basename(outAbs, '.mp4')),
       '-metadata', 'comment=' + clipSource(src) + '; ' + start.toFixed(2) + '–' + end.toFixed(2) + ' s',
-      outAbs];
+      outAbs]);
     try {
       await run(ff, base.concat(['-vf', tonemap + tailFx], afade, enc), { maxBuffer: 1024 * 1024 * 32 });
     } catch (e) {
@@ -684,13 +728,13 @@ async function cut(src, a, b, outAbs, lead, tail, height, audio, slug) {
     '-y', '-i', raw,
     '-vf', 'scale=-2:' + height + ',fade=t=in:st=0:d=' + fade.toFixed(2) +
       ',fade=t=out:st=' + (dur - fade).toFixed(2) + ':d=' + fade.toFixed(2),
-    '-af', 'afade=t=in:st=0:d=' + fade.toFixed(2) + ',afade=t=out:st=' + (dur - fade).toFixed(2) + ':d=' + fade.toFixed(2),
-    '-c:v', 'libx264', '-crf', '30', '-preset', 'veryfast', '-pix_fmt', 'yuv420p',
-    '-c:a', 'aac', '-b:a', '64k', '-movflags', '+faststart',
+    afade[0], afade[1],
+    '-map_chapters', '-1',
+  ].concat(ENCODER(), [
     '-metadata', 'title=' + (slug || path.basename(outAbs, '.mp4')),
     '-metadata', 'comment=' + clipSource(src) + '; ' + start.toFixed(2) + '–' + end.toFixed(2) + ' s',
     outAbs,
-  ], { maxBuffer: 1024 * 1024 * 32 });
+  ]), { maxBuffer: 1024 * 1024 * 32 });
   fs.rmSync(raw, { force: true });
 
   const measured = await durationOf(outAbs);
@@ -781,6 +825,209 @@ function remember(entry) {
   fs.writeFileSync(MANIFEST, JSON.stringify({ clips: data.clips }, null, 1) + '\n');
 }
 
+/**
+ * WHICH VOICE. A film with five dubs lists them in the container, and the only one a lesson may hear is the
+ * one the captions were read in. `--audio=<n>` still wins when a source keeps its English somewhere else,
+ * but the default is now found, not assumed: the first stream tagged `eng` (or `en`) is taken, and the choice
+ * is printed so the cut says which voice it used.
+ */
+async function pickAudio(file, requested) {
+  if (requested !== '' && requested != null && Number.isFinite(+requested)) return +requested;
+  const ff = await ffmpegBin();
+  let text = '';
+  try { await run(ff, ['-hide_banner', '-i', file], { maxBuffer: 1024 * 1024 * 16 }); }
+  catch (e) { text = String((e && e.stderr) || ''); }
+  const tracks = [];
+  const re = /Stream #0:(\d+)(?:\[[^\]]*\])?(?:\(([a-zA-Z]{2,3})\))?[^:]*:\s*Audio:/g;
+  let m;
+  while ((m = re.exec(text))) tracks.push({ stream: +m[1], lang: (m[2] || '').toLowerCase() });
+  if (!tracks.length) die('no audio stream in ' + path.basename(file));
+  const hit = tracks.findIndex(t => t.lang === 'eng' || t.lang === 'en');
+  if (hit < 0) {
+    die('no English audio in ' + path.basename(file) + ' (has ' +
+      tracks.map(t => t.lang || '?').join(', ') + ') — pick one with --audio=<n>');
+  }
+  console.log('audio: stream #0:' + tracks[hit].stream + ' (' + tracks[hit].lang + ') of ' +
+    tracks.length + ' tracks');
+  return hit;
+}
+
+/* ---- the same window, cut again ---------------------------------------------------------------- */
+
+/**
+ * ASK THE FILE WHAT IT IS. Streams, chapters and the two tags the cut wrote: `title` is the slug, and
+ * `comment` is `<source>; <start>–<end> s`. A recut needs nothing else, so nothing else is stored.
+ */
+async function probe(file) {
+  const ff = await ffmpegBin();
+  let text = '';
+  try { await run(ff, ['-hide_banner', '-i', file], { maxBuffer: 1024 * 1024 * 16 }); }
+  catch (e) { text = String((e && e.stderr) || ''); }
+  const d = text.match(/Duration:\s*(\d+):(\d{2}):(\d{2}(?:\.\d+)?)/);
+  const a = text.match(/Audio:\s*([\w-]+)[^,]*,\s*(\d+) Hz,\s*([^,]+?),\s*\w+,\s*(\d+) kb\/s/);
+  /* THE VOICE ON THE FILE SAYS WHICH LANGUAGE IT IS. A film ships five, and the one a lesson hears has to
+     be the language the captions were read in — `(eng)` on the audio stream is the only proof inside the cut. */
+  const lang = (text.match(/Stream #0:\d+(?:\[[^\]]*\])?\(([a-zA-Z]{2,3})\)[^:]*:\s*Audio:/) || [])[1] || '';
+  return {
+    duration: d ? (+d[1]) * 3600 + (+d[2]) * 60 + parseFloat(d[3]) : 0,
+    title: (text.match(/\n\s+title\s+:\s*(.+)/) || [])[1] || '',
+    comment: (text.match(/\n\s+comment\s+:\s*(.+)/) || [])[1] || '',
+    audio: a ? { codec: a[1], rate: +a[2], layout: a[3].trim(), kbps: +a[4], lang } : null,
+    chapters: /Chapters:/.test(text),
+    /* a chapter track left in an mp4 reads as a data stream, and its cues are what breaks seeking */
+    dataTrack: /#0:\d+[^:]*:\s*Data:/.test(text),
+  };
+}
+
+/** the longest run between keyframes: a drag on the bar can only start where one sits */
+async function keyframeGap(file) {
+  const ff = await ffmpegBin();
+  const { stderr } = await run(ff, ['-hide_banner', '-i', file, '-vf',
+    'select=eq(pict_type\\,I),showinfo', '-vsync', '0', '-f', 'null', '-'],
+    { maxBuffer: 1024 * 1024 * 16 });
+  const t = [...String(stderr).matchAll(/pts_time:([\d.]+)/g)].map(m => +m[1]);
+  let gap = 0;
+  for (let i = 1; i < t.length; i++) gap = Math.max(gap, t[i] - t[i - 1]);
+  return gap;
+}
+
+/**
+ * TWO NAMES FOR ONE FILM. A clip cut before the film was renamed says `Avatar.Aang…(2026) 1080p Bluray mkv`
+ * where today's file says the release name; the release name opens with the same title, so the first
+ * thirty letters — letters and digits only, case aside — have to agree before a recut trusts the file.
+ */
+function sameFilm(named, film) {
+  const key = s => s.toLowerCase().replace(/^source\s*:?\s*/, '').replace(/[^a-z0-9]/g, '');
+  const a = key(named), b = key(path.basename(film, path.extname(film)));
+  const head = a.slice(0, 30);
+  return head.length >= 20 && (b.startsWith(head) || a.startsWith(b.slice(0, 30)));
+}
+
+/**
+ * REBUILD A CLIP FROM ITSELF. The window is already in the file, so there is nothing to seek: the sound is
+ * normalised and summed to mono, the picture is re-encoded at the same height with a keyframe a second, and
+ * the source's comment is carried over so the file still says where it came from.
+ */
+async function reencode(abs, height, audio, slug) {
+  const ff = await ffmpegBin();
+  const before = await probe(abs);
+  const tmp = abs + '.tmp.mp4';
+  await run(ff, ['-y', '-i', abs,
+    '-map', '0:v:0', '-map', '0:a:' + (audio || 0), '-sn', '-dn', '-map_chapters', '-1',
+    '-vf', 'scale=-2:' + height + ',setsar=1',
+    '-af', 'loudnorm=I=-16:TP=-1.5:LRA=11',
+  ].concat(ENCODER(), [
+    '-metadata', 'title=' + slug,
+    '-metadata', 'comment=' + (before.comment || 'rebuilt from itself'),
+    tmp]), { maxBuffer: 1024 * 1024 * 32 });
+  fs.rmSync(abs, { force: true });
+  fs.renameSync(tmp, abs);
+  return before.duration;
+}
+
+/**
+ * RECUT A SHIPPED CLIP FROM ITS OWN TAGS. The window is the one the lesson already prints and the manifest
+ * already times, so it is not decided again: the file's `comment` names the source and the span, and the
+ * span is cut again with the encoder the tool ships today. `--recut=<slug>` does one, `--recut=all` with
+ * `--track=` walks the folder. A local source is re-read from `--file=<that movie>`.
+ */
+async function recut(what) {
+  const track = arg('track');
+  if (!/^(kids|business|adult|shared)$/.test(track || '')) die('--recut needs --track=kids|business|adult|shared');
+  const dir = path.join(ROOT, 'assets', 'clips', track);
+  const files = what === 'all'
+    ? fs.readdirSync(dir).filter(f => f.endsWith('.mp4')).sort()
+    : [what + '.mp4'];
+  if (!files.length) die('no clips in assets/clips/' + track);
+  const height = +arg('height', 240);
+  const audio = arg('audio');
+  const film = arg('file') ? path.resolve(ROOT, arg('file')) : '';
+  const ok = [], bad = [];
+
+  for (const f of files) {
+    const abs = path.join(dir, f);
+    const slug = path.basename(f, '.mp4');
+    if (!fs.existsSync(abs)) { bad.push(slug + ': no such file'); continue; }
+    const before = await probe(abs);
+    const m = before.comment.match(/^(.*);\s*([\d.]+)–([\d.]+)\s*s/);
+    /* NO SPAN IN THE COMMENT (an older cut, or one made from an upload whose window was never written
+       down) is not a reason to leave the file alone: the clip is rebuilt from itself. The window is the
+       whole file, the encoder is today's, and the length does not move. */
+    if (!m) {
+      if (!before.comment) { bad.push(slug + ': no provenance in the file comment'); continue; }
+      await reencode(abs, height, audio, slug);
+      const afterSelf = await probe(abs);
+      const gapSelf = await keyframeGap(abs);
+      const failsSelf = [];
+      if (afterSelf.chapters || afterSelf.dataTrack) failsSelf.push('chapter track survived');
+      if (!afterSelf.audio) failsSelf.push('no audio stream');
+      else {
+        if (afterSelf.audio.kbps < 120) failsSelf.push('audio ' + afterSelf.audio.kbps + ' kb/s');
+        if (!/mono/i.test(afterSelf.audio.layout)) failsSelf.push('not mono (' + afterSelf.audio.layout + ')');
+      }
+      if (gapSelf > 1.5) failsSelf.push('keyframes ' + gapSelf.toFixed(2) + ' s apart');
+      if (Math.abs(afterSelf.duration - before.duration) > 0.15)
+        failsSelf.push('length moved ' + (afterSelf.duration - before.duration).toFixed(2) + ' s');
+      const saidSelf = (slug + ' ').padEnd(30) + afterSelf.duration.toFixed(2) + 's  ' +
+        (afterSelf.audio ? afterSelf.audio.layout + ', ' + afterSelf.audio.kbps + ' kb/s' : 'no audio') +
+        '  ' + (afterSelf.chapters || afterSelf.dataTrack ? 'CHAPTERS' : 'no chapters') +
+        '  keyframe<=' + gapSelf.toFixed(2) + 's  ' + Math.round(fs.statSync(abs).size / 1024) + ' KB';
+      if (failsSelf.length) { bad.push(slug + ': ' + failsSelf.join(', ')); console.log(saidSelf + '  ✗'); }
+      else { ok.push(slug); console.log(saidSelf + '  (rebuilt from itself)  ✓'); }
+      continue;
+    }
+
+    let src;
+    const yt = m[1].match(/youtube\.com\/watch\?v=([\w-]+)/);
+    if (yt) src = { id: yt[1] };
+    else if (!film) { bad.push(slug + ': cut from ' + m[1] + ' — pass --file=<that movie>'); continue; }
+    else if (!sameFilm(m[1], film)) {
+      bad.push(slug + ': comment says ' + m[1] + ', --file is ' + path.basename(film)); continue;
+    } else src = { file: film };
+
+    /* THE FILE HOLDS THE WINDOW, not the tag alone. An older cut's comment can be a few tenths short of the
+       file it produced; the file is what the lesson's page already prints a length for, so the span is
+       re-cut from its start for exactly the length that shipped. The length check below then proves it. */
+    const spanEnd = before.duration ? +m[2] + before.duration : +m[3];
+    await cutSpan(src, +m[2], spanEnd, abs, height, audio, slug);
+
+    /* THE CHECK NAMES THE FAULT IT CLOSES. Chapters and the keyframe spacing broke seeking; the channel
+       count and the bitrate are what a lesson was listening to; the length must not drift, or the page's
+       clock disagrees with the file. The bitrate floor is 120, not 128: the encoder's nominal 128 kb/s
+       lands a little under it, and the number is read back from the file, not from the request. */
+    const after = await probe(abs);
+    const gap = await keyframeGap(abs);
+    const fails = [];
+    if (after.chapters || after.dataTrack) fails.push('chapter track survived');
+    if (!after.audio) fails.push('no audio stream');
+    else {
+      if (after.audio.kbps < 120) fails.push('audio ' + after.audio.kbps + ' kb/s');
+      if (!/mono/i.test(after.audio.layout)) fails.push('not mono (' + after.audio.layout + ')');
+      /* THE VOICE MUST BE THE LANGUAGE THE CAPTIONS WERE READ IN. A clip carrying the Spanish dub under an
+         English transcript is the one fault a listener finds and no length, bitrate or keyframe check does. */
+      if (after.audio.lang && after.audio.lang !== 'eng' && after.audio.lang !== 'en' && src.file)
+        fails.push('voice is ' + after.audio.lang + ', not English');
+    }
+    if (gap > 1.5) fails.push('keyframes ' + gap.toFixed(2) + ' s apart');
+    if (before.duration && Math.abs(after.duration - before.duration) > 0.15)
+      fails.push('length moved ' + (after.duration - before.duration).toFixed(2) + ' s');
+
+    const said = (slug + ' ').padEnd(30) + after.duration.toFixed(2) + 's  ' +
+      (after.audio ? (after.audio.lang || '?') + ', ' + after.audio.layout + ', ' + after.audio.kbps + ' kb/s'
+        : 'no audio') + '  ' +
+      (after.chapters || after.dataTrack ? 'CHAPTERS' : 'no chapters') + '  keyframe<=' +
+      gap.toFixed(2) + 's  ' + Math.round(fs.statSync(abs).size / 1024) + ' KB';
+    if (fails.length) { bad.push(slug + ': ' + fails.join(', ')); console.log(said + '  ✗'); }
+    else { ok.push(slug); console.log(said + '  ✓'); }
+  }
+
+  console.log('\nrecut: ' + ok.length + '/' + files.length + ' pass');
+  if (bad.length) {
+    console.log(bad.map(b => '  ' + b).join('\n'));
+    process.exit(1);
+  }
+}
+
 /* ---- routes --------------------------------------------------------------------------------- */
 
 const USAGE = [
@@ -802,11 +1049,17 @@ const USAGE = [
   '      --link-only ships no file; --shared puts the file in assets/clips/shared/',
   '      --allow="Aang,Appa" names the words auto-captions mangle, so --finds still finds the phrase',
   '      --fill="word,word" puts back the words the captions blanked, in the order the blanks appear',
-  '      --height=240; --lead=0.25; --tail=0.5',
+  '      --height=240; --lead=2; --tail=2; --fade=1.5',
+  'node qa/clip.mjs --recut=<slug|all> --track=<track> --file=<movie.mkv>',
+  '      cut the same window again from the file\'s own tags, and check what came out: no chapter',
+  '      track, mono at 128 kb/s, a keyframe a second, the same length',
 ].join('\n');
 
 (async function main() {
   if (arg('find-source')) { await findSource(arg('find-source')); return; }
+
+  /* A SHIPPED CLIP IS REBUILT FROM ITSELF. The window stays; only the encoder changes. */
+  if (arg('recut')) { await recut(arg('recut')); return; }
 
   /* SELECTION IS A SEARCH. --pool names the show's indexed sources, --concept names the roadmap slug whose
      pattern lives in data/clip-patterns.json, and every candidate printed here comes out of captions. */
@@ -874,8 +1127,9 @@ const USAGE = [
   const min = +arg('min', 15);
   const height = +arg('height', 240);
   const mode = arg('mode', 'subs');
-  const lead = +arg('lead', 0.25);
-  const tail = +arg('tail', 0.5);
+  const lead = +arg('lead', 2);
+  const tail = +arg('tail', 2);
+  const fade = +arg('fade', 1.5);
 
   const { a: grewFrom, b } = windowFor(loaded, anchor, count, min);
   /* `--from` overrides where the exchange starts: the captions have no sentence marks, so the window is
@@ -940,7 +1194,7 @@ const USAGE = [
     meta = { start: Math.max(0, loaded.rows[a - 1].start - lead), end: loaded.rows[b - 1].end + tail, measured: 0 };
   } else {
     fs.mkdirSync(path.dirname(abs), { recursive: true });
-    meta = await cut(loaded, a, b, abs, lead, tail, height, +arg('audio', 0), slug);
+    meta = await cut(loaded, a, b, abs, lead, tail, height, arg('audio'), slug, fade);
   }
 
   const clipLines = lines.map(l => ({ t: +(l.start - meta.start).toFixed(2), text: l.text, sp: l.sp }));

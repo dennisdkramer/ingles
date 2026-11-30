@@ -239,11 +239,16 @@
   {
    "slug": "who-are-you",
    "track": "kids",
-   "duration": 3.63,
+   "duration": 10.49,
    "lines": [
     {
      "t": 0.25,
      "text": "Who are you? Why are you doing this?",
+     "sp": null
+    },
+    {
+     "t": 6.35,
+     "text": "Please stop. I don't want to hurt you.",
      "sp": null
     }
    ]
@@ -251,11 +256,26 @@
   {
    "slug": "what-we-make-it",
    "track": "kids",
-   "duration": 2.96,
+   "duration": 11.78,
    "lines": [
     {
      "t": 0.25,
-     "text": "The world is what we make it.",
+     "text": "I know my ways may seem unusual to you,",
+     "sp": null
+    },
+    {
+     "t": 3.22,
+     "text": "but I assure you, everything I do,",
+     "sp": null
+    },
+    {
+     "t": 6.7,
+     "text": "I do for Aang.",
+     "sp": null
+    },
+    {
+     "t": 7.76,
+     "text": "For Aang? Or for the staff?",
      "sp": null
     }
    ]
@@ -285,11 +305,21 @@
   {
    "slug": "isnt-it",
    "track": "kids",
-   "duration": 3.04,
+   "duration": 10.49,
    "lines": [
     {
      "t": 0.25,
      "text": "It's amazing, isn't it?",
+     "sp": null
+    },
+    {
+     "t": 2.38,
+     "text": "The first new air temple in centuries.",
+     "sp": null
+    },
+    {
+     "t": 6.45,
+     "text": "Republic City is finally complete.",
      "sp": null
     }
    ]
@@ -331,11 +361,26 @@
   {
    "slug": "bird-on-your-head",
    "track": "kids",
-   "duration": 3.54,
+   "duration": 10.32,
    "lines": [
     {
      "t": 0.25,
      "text": "Master Toph, there's a bird on your head.",
+     "sp": null
+    },
+    {
+     "t": 2.94,
+     "text": "And? It looks like it has a message.",
+     "sp": null
+    },
+    {
+     "t": 5.91,
+     "text": "Read.",
+     "sp": null
+    },
+    {
+     "t": 6.59,
+     "text": "Uh, it's from Avatar Aang. He needs your help.",
      "sp": null
     }
    ]
@@ -343,7 +388,7 @@
   {
    "slug": "hook-you-up",
    "track": "kids",
-   "duration": 3.75,
+   "duration": 3.72,
    "lines": [
     {
      "t": 0.25,
@@ -367,10 +412,30 @@
   {
    "slug": "so-much-to-learn",
    "track": "kids",
-   "duration": 4.92,
+   "duration": 16.62,
    "lines": [
     {
      "t": 0.25,
+     "text": "Maybe he is a little old-fashioned, but look at him.",
+     "sp": null
+    },
+    {
+     "t": 3.72,
+     "text": "He's so in tune with his element,",
+     "sp": null
+    },
+    {
+     "t": 5.29,
+     "text": "he can travel across the entire ocean",
+     "sp": null
+    },
+    {
+     "t": 8.42,
+     "text": "with no map, no instruments.",
+     "sp": null
+    },
+    {
+     "t": 12.02,
      "text": "There's so much I can learn from him.",
      "sp": null
     }
@@ -379,10 +444,25 @@
   {
    "slug": "it-belongs-to-us",
    "track": "kids",
-   "duration": 1.92,
+   "duration": 8.65,
    "lines": [
     {
      "t": 0.25,
+     "text": "We can build a new future, Tagah.",
+     "sp": null
+    },
+    {
+     "t": 2.48,
+     "text": "But it has to be for everyone.",
+     "sp": null
+    },
+    {
+     "t": 4.39,
+     "text": "The staff doesn't belong to everyone.",
+     "sp": null
+    },
+    {
+     "t": 7.05,
      "text": "It belongs to us.",
      "sp": null
     }
@@ -391,11 +471,31 @@
   {
    "slug": "always-been-my-fault",
    "track": "kids",
-   "duration": 3.17,
+   "duration": 11.45,
    "lines": [
     {
      "t": 0.25,
+     "text": "Katara.",
+     "sp": null
+    },
+    {
+     "t": 2.02,
+     "text": "They're gone.",
+     "sp": null
+    },
+    {
+     "t": 3.92,
+     "text": "It's all my fault.",
+     "sp": null
+    },
+    {
+     "t": 6.12,
      "text": "It's always been my fault.",
+     "sp": null
+    },
+    {
+     "t": 8.42,
+     "text": "Ever since I ran away.",
      "sp": null
     }
    ]
@@ -420,11 +520,31 @@
   {
    "slug": "hundred-years",
    "track": "kids",
-   "duration": 4.55,
+   "duration": 15.29,
    "lines": [
     {
      "t": 0.25,
+     "text": "If we found it...",
+     "sp": null
+    },
+    {
+     "t": 3.01,
+     "text": "I could bring airbending back to the world!",
+     "sp": null
+    },
+    {
+     "t": 6.01,
+     "text": "This is incredible!",
+     "sp": null
+    },
+    {
+     "t": 7.05,
      "text": "There haven't been Airbenders for over a hundred years!",
+     "sp": null
+    },
+    {
+     "t": 10.72,
+     "text": "This is everything you ever wanted, Aang.",
      "sp": null
     }
    ]
@@ -454,15 +574,25 @@
   {
    "slug": "lets-get-him",
    "track": "kids",
-   "duration": 3.84,
+   "duration": 10.42,
    "lines": [
     {
      "t": 0.25,
+     "text": "Whoever gets to the temple first wins!",
+     "sp": null
+    },
+    {
+     "t": 2.88,
+     "text": "What? Aang, no fair!",
+     "sp": null
+    },
+    {
+     "t": 6.88,
      "text": "Let's get him!",
      "sp": null
     },
     {
-     "t": 1.43,
+     "t": 8.06,
      "text": "Come on, hurry up!",
      "sp": null
     }
@@ -503,15 +633,35 @@
   {
    "slug": "i-stopped-him",
    "track": "kids",
-   "duration": 5.76,
+   "duration": 16.25,
    "lines": [
     {
      "t": 0.25,
+     "text": "Avatar Sonam?",
+     "sp": null
+    },
+    {
+     "t": 4.66,
+     "text": "Tagah murdered my friends.",
+     "sp": null
+    },
+    {
+     "t": 7.13,
+     "text": "And now he has the staff.",
+     "sp": null
+    },
+    {
+     "t": 9.16,
+     "text": "Tagah? No.",
+     "sp": null
+    },
+    {
+     "t": 10.83,
      "text": "No, I... I stopped him.",
      "sp": null
     },
     {
-     "t": 3.29,
+     "t": 13.87,
      "text": "I hid the staff.",
      "sp": null
     }
@@ -520,20 +670,30 @@
   {
    "slug": "we-finally-won",
    "track": "kids",
-   "duration": 5.84,
+   "duration": 9.82,
    "lines": [
     {
      "t": 0.25,
+     "text": "I'm gonna lose the race!",
+     "sp": null
+    },
+    {
+     "t": 1.89,
+     "text": "Race? What race?",
+     "sp": null
+    },
+    {
+     "t": 4.22,
      "text": "We finally won!",
      "sp": null
     },
     {
-     "t": 1.48,
+     "t": 5.45,
      "text": "We won! We won!",
      "sp": null
     },
     {
-     "t": 2.59,
+     "t": 6.56,
      "text": "Yay, we did it!",
      "sp": null
     }
@@ -569,10 +729,25 @@
   {
    "slug": "gotta-be-tagah",
    "track": "kids",
-   "duration": 2.88,
+   "duration": 12.52,
    "lines": [
     {
      "t": 0.25,
+     "text": "Ow, ow, ow! What's going on here?",
+     "sp": null
+    },
+    {
+     "t": 2.89,
+     "text": "The Spirit World is out of balance.",
+     "sp": null
+    },
+    {
+     "t": 6.42,
+     "text": "And so are we.",
+     "sp": null
+    },
+    {
+     "t": 9.93,
      "text": "That's gotta be Tagah.",
      "sp": null
     }
@@ -598,10 +773,35 @@
   {
    "slug": "hes-been-in-there",
    "track": "kids",
-   "duration": 2.96,
+   "duration": 15.79,
    "lines": [
     {
      "t": 0.25,
+     "text": "Hey, Avatar, you think this guy beat your record",
+     "sp": null
+    },
+    {
+     "t": 3.25,
+     "text": "for longest frozen Airbender?",
+     "sp": null
+    },
+    {
+     "t": 5.09,
+     "text": "Yeah. How long do you think he was in that ice?",
+     "sp": null
+    },
+    {
+     "t": 8.9,
+     "text": "I don't know.",
+     "sp": null
+    },
+    {
+     "t": 10.23,
+     "text": "His tattoos look... ancient.",
+     "sp": null
+    },
+    {
+     "t": 13.13,
      "text": "He's been in there a long time.",
      "sp": null
     }
@@ -654,10 +854,20 @@
   {
    "slug": "like-it-used-to",
    "track": "kids",
-   "duration": 3.09,
+   "duration": 6.82,
    "lines": [
     {
      "t": 0.25,
+     "text": "Gyatso, this isn't the best time.",
+     "sp": null
+    },
+    {
+     "t": 1.99,
+     "text": "I'm getting old, you know.",
+     "sp": null
+    },
+    {
+     "t": 4.02,
      "text": "My body doesn't move like it used to.",
      "sp": null
     }
@@ -705,11 +915,21 @@
   {
    "slug": "have-been-given",
    "track": "kids",
-   "duration": 3.71,
+   "duration": 14.45,
    "lines": [
     {
      "t": 0.25,
-     "text": "We have been given a great gift.",
+     "text": "What do you mean, last?",
+     "sp": null
+    },
+    {
+     "t": 6.36,
+     "text": "The Air Nomads, they've been wiped out.",
+     "sp": null
+    },
+    {
+     "t": 12.2,
+     "text": "There's only me.",
      "sp": null
     }
    ]
@@ -717,11 +937,26 @@
   {
    "slug": "this-is-where",
    "track": "kids",
-   "duration": 4.88,
+   "duration": 13.72,
    "lines": [
     {
      "t": 0.25,
      "text": "This is where Sonam came to learn their ways.",
+     "sp": null
+    },
+    {
+     "t": 4.29,
+     "text": "I am certain that she left her staff here.",
+     "sp": null
+    },
+    {
+     "t": 8.13,
+     "text": "Where should we start looking?",
+     "sp": null
+    },
+    {
+     "t": 9.69,
+     "text": "Aang, you must connect with her.",
      "sp": null
     }
    ]
@@ -729,11 +964,26 @@
   {
    "slug": "kind-of-in-the-middle",
    "track": "kids",
-   "duration": 3.5,
+   "duration": 10.12,
    "lines": [
     {
      "t": 0.25,
      "text": "I'm kind of in the middle of something.",
+     "sp": null
+    },
+    {
+     "t": 2.89,
+     "text": "You are so heavy!",
+     "sp": null
+    },
+    {
+     "t": 3.78,
+     "text": "Heavy? Me? I eat nothing but vegetables.",
+     "sp": null
+    },
+    {
+     "t": 7.52,
+     "text": "Pie is not a vegetable.",
      "sp": null
     }
    ]
@@ -763,16 +1013,53 @@
   {
    "slug": "if-id-been-there",
    "track": "kids",
-   "duration": 4.59,
+   "duration": 9.53,
    "lines": [
     {
      "t": 0.25,
+     "text": "They were looking for me.",
+     "sp": null
+    },
+    {
+     "t": 3.96,
      "text": "If...",
      "sp": null
     },
     {
-     "t": 1.98,
+     "t": 5.68,
      "text": "If I'd just been there.",
+     "sp": null
+    },
+    {
+     "t": 7.65,
+     "text": "Sonam would say,",
+     "sp": null
+    }
+   ]
+  },
+  {
+   "slug": "can-i-ask-you-something",
+   "track": "kids",
+   "duration": 12.52,
+   "lines": [
+    {
+     "t": 0.25,
+     "text": "Aang, can I ask you something?",
+     "sp": null
+    },
+    {
+     "t": 3.78,
+     "text": "Of course.",
+     "sp": null
+    },
+    {
+     "t": 4.48,
+     "text": "If the Fire Nation destroyed the Air Nomads...",
+     "sp": null
+    },
+    {
+     "t": 8.22,
+     "text": "how can you suffer the presence of the Fire Lord?",
      "sp": null
     }
    ]
