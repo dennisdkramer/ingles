@@ -1,9 +1,9 @@
 /**
- * clip.test.mjs — the player's video path, without a browser.
+ * clip.test.mjs — the player's video path and the three forms the words can take, without a browser.
  *
- * jsdom cannot decode a movie, so nothing here proves the picture plays. What it proves is the part that
- * was changed: the player finds a `<video>` where it used to require an `<audio>`, it removes the native
- * control from either, it lights a line by `data-t`, and it scrolls only a windowed list.
+ * jsdom cannot decode a movie, so nothing here proves the picture plays. What it proves is what a lesson
+ * depends on: the player finds a `<video>`, removes the native control, shows ONE subtitle line at a time
+ * as the clock moves, and leaves an inert dialog untouched — no highlight, no keys, no seeking.
  */
 import { JSDOM } from 'jsdom';
 import fs from 'fs';
@@ -15,7 +15,6 @@ const page = fs.readFileSync(path.join(ROOT, 'qa', 'clip-preview.html'), 'utf8')
 const dom = new JSDOM(page, { runScripts: 'dangerously', url: 'https://example.test/qa/clip-preview.html' });
 const { window } = dom;
 const doc = window.document;
-/* the page's <script src> is relative to a URL that does not exist; run the file directly, as the page would */
 window.eval(fs.readFileSync(path.join(ROOT, 'player.js'), 'utf8'));
 
 let bad = 0;
@@ -30,46 +29,39 @@ ok(videos.length === 3, 'each player drove a video element: ' + videos.length);
 ok(!videos[0].hasAttribute('controls'), 'the native control is removed from the video');
 ok(videos[0].getAttribute('playsinline') !== null, 'the video is set to play inline');
 
-const first = plays[0];
-const lines = first.querySelectorAll('.vz-lyrics li');
-ok(lines.length === 4, 'four timed lines in the window: ' + lines.length);
+/* ---- 1 · subtitles: one line at a time, inside the frame ---- */
+const subs = plays[0].querySelectorAll('.vz-sub li');
+ok(subs.length === 4, 'the subtitle track holds one li per line: ' + subs.length);
+ok(plays[0].querySelector('.vz-frame .vz-sub') !== null, 'the subtitles sit inside the frame, over the picture');
 
-/* the same clock the player reads when it paints */
-const media = first.querySelector('video');
+const media = plays[0].querySelector('video');
 media.pause = () => {};
 Object.defineProperty(media, 'duration', { get: () => 21.69, configurable: true });
 let at1 = 5.0;
 Object.defineProperty(media, 'currentTime', { get: () => at1, set: v => { at1 = v; }, configurable: true });
 media.dispatchEvent(new window.Event('timeupdate'));
 
-const lit = [...first.querySelectorAll('.vz-lyrics li.is-now')];
-ok(lit.length === 1, 'exactly one line is lit at 5.0 s: ' + lit.length);
+const lit = [...plays[0].querySelectorAll('.vz-sub li.is-now')];
+ok(lit.length === 1, 'exactly one subtitle line is lit at 5.0 s: ' + lit.length);
 ok(lit[0] && lit[0].textContent.trim().startsWith('guy opens his door'), 'the line lit is the one the clock is inside');
 
-const script = plays[1].querySelectorAll('.seq li');
-ok(script.length === 4, 'the dialog form lists the same words: ' + script.length);
-ok(plays[1].querySelectorAll('.seq li[data-side]').length === 4, 'every turn carries its speaker side');
-const whos = [...plays[1].querySelectorAll('.seq li .who')].map(n => n.textContent.trim());
-ok(whos[0] === 'Walter' && whos[1] === 'Skyler', 'the speaker is named on the turn: ' + whos.join(', '));
-const scriptMedia = plays[1].querySelector('video');
-scriptMedia.pause = () => {};
-Object.defineProperty(scriptMedia, 'duration', { get: () => 21.69, configurable: true });
+/* ---- 2 · the dialog is inert ---- */
+const seq = doc.querySelector('.seq[data-play="clip-dialog"]');
+ok(seq !== null, 'the dialog box is on the page, naming its player');
+ok(seq.querySelectorAll('li[data-t]').length === 0, 'no dialog line carries a timestamp to seek to');
+const dialogMedia = plays[1].querySelector('video');
+dialogMedia.pause = () => {};
+Object.defineProperty(dialogMedia, 'duration', { get: () => 21.69, configurable: true });
 let at2 = 10.2;
-Object.defineProperty(scriptMedia, 'currentTime', { get: () => at2, set: v => { at2 = v; }, configurable: true });
-scriptMedia.dispatchEvent(new window.Event('timeupdate'));
-const scriptLit = [...plays[1].querySelectorAll('.seq li.is-now')];
-ok(scriptLit.length === 1 && scriptLit[0].textContent.trim() === 'knocks', 'a dialog box lights its turn too');
+Object.defineProperty(dialogMedia, 'currentTime', { get: () => at2, set: v => { at2 = v; }, configurable: true });
+dialogMedia.dispatchEvent(new window.Event('timeupdate'));
+ok(seq.querySelectorAll('li.is-now').length === 0, 'the dialog never lights a line, even as the clock moves');
+ok(seq.querySelectorAll('li[role="button"]').length === 0, 'no dialog line became a button');
+ok([...seq.querySelectorAll('li')].every(li => !li.hasAttribute('tabindex')), 'no dialog line is focusable');
 
-/* the controls ride on the picture and fade a second into playback, then come back on a pause */
-const overlay = plays[0];
-ok(!overlay.classList.contains('is-idle'), 'the controls are on the picture before playing');
-media.dispatchEvent(new window.Event('play'));
-await new Promise(r => setTimeout(r, 1150));
-ok(overlay.classList.contains('is-idle'), 'they fade one second into playback');
-media.dispatchEvent(new window.Event('pause'));
-ok(!overlay.classList.contains('is-idle'), 'a pause brings them back');
+/* ---- 3 · no words ---- */
+ok(plays[2].querySelectorAll('li').length === 0, 'the third player prints no words at all');
 
-ok(plays[2].querySelectorAll('li').length === 0, 'the third player prints no transcript at all');
 const barText = plays[0].querySelector('[data-dur]').textContent;
 ok(barText === '0:21', 'the clock reads the declared length, not the browser estimate: ' + barText);
 

@@ -35,7 +35,7 @@
  *   node qa/clip.mjs --source=<id|url> --index                  fetch captions, cache them, print the count
  *   node qa/clip.mjs --source=<id> --finds="I'm the one who knocks"   locate the line, print context
  *   node qa/clip.mjs --source=<id> --line=412 --count=4 --track=adult --out=knocks --finds="..."
- *   node qa/clip.mjs … --mode=dialog|lines|none                 how the page prints the transcript
+ *   node qa/clip.mjs … --mode=dialog|subs|none                   how the page shows the words
  *   node qa/clip.mjs … --link-only                              print the figure, cut nothing
  *
  * COHERENCE BEATS THE SECOND. `--min=15` is a target, not a rule: the window is always a whole line
@@ -599,6 +599,13 @@ function figure(track, slug, mode, meta, lines, opts) {
     out.push('    <span class="vz-time" data-now>0:00</span>');
     out.push('    <div class="vz-bar" role="slider" tabindex="0" aria-label="seek" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="vz-fill"></span><span class="vz-knob"></span></div>');
     out.push('    <span class="vz-time" data-dur>0:00</span></div>');
+    /* SUBTITLES GO INSIDE THE FRAME, where they can be laid over the picture. One `li` per line, each with
+       the moment it is said; the player shows only the line the clock is inside. */
+    if (mode === 'subs' || mode === 'lines') {
+      out.push('  <ol class="vz-sub">');
+      for (const l of lines) out.push('    <li data-t="' + l.t + '">' + esc(l.text) + '</li>');
+      out.push('  </ol>');
+    }
     out.push('  </div>');
   }
   out.push('</figure>');
@@ -611,35 +618,27 @@ function figure(track, slug, mode, meta, lines, opts) {
      SPEAKER'S, never the line's place in the list — the speaker who opens takes the left, the second takes
      the right, and any third joins the first on the left. A line whose speaker is unknown keeps its words
      and carries no side, rather than being given a label nobody said. */
-  if (mode === 'lines' || mode === 'dialog') {
-    const voices = [];
-    for (const l of lines) if (l.sp && !voices.includes(l.sp)) voices.push(l.sp);
-    const sideOf = sp => (voices.indexOf(sp) === 1 ? 'right' : 'left');
+  if (mode === 'dialog' || mode === 'subs' || mode === 'lines') {
+    /* THE DIALOG FORM: the house `.seq` box, INERT. One `li` per turn, `data-side` for the speaker's side
+       and `.who` for the name; no `data-t`, no keys, no highlight — this is a transcript to read, and the
+       transport is the picture's. THE SIDE IS THE SPEAKER'S, never the line's place in the list: the speaker
+       who opens takes the left, the second the right, any third joins the first on the left. A line whose
+       speaker is unknown keeps its words and carries no side, rather than being given a label nobody said. */
     if (mode === 'dialog') {
+      const voices = [];
+      for (const l of lines) if (l.sp && !voices.includes(l.sp)) voices.push(l.sp);
+      const sideOf = sp => (voices.indexOf(sp) === 1 ? 'right' : 'left');
       out.push('<!-- one <li> per turn; `data-side` is the speaker\'s side and `.who` the speaker as the');
-      out.push('     captions named it or as --sp declared it -->');
+      out.push('     captions named it or as --sp declared it. The box is inert: no data-t, nothing to press -->');
       out.push('<ol class="seq" data-mode="turns" data-play="' + id + '">');
       for (const l of lines) {
-        const at = opts.linkOnly ? '' : ' data-t="' + l.t + '"';
         const side = l.sp ? ' data-side="' + sideOf(l.sp) + '"' : '';
         const who = l.sp ? '<span class="who">' + esc(l.sp) + '</span>' : '';
-        out.push('  <li' + at + side + '>' + who + '<span class="say">' + esc(l.text) + '</span></li>');
+        out.push('  <li' + side + '>' + who + '<span class="say">' + esc(l.text) + '</span></li>');
       }
       out.push('</ol>');
     } else {
-      if (opts.oneVoice) {
-        out.push('<!-- one voice throughout: the speaker is named once, on the list -->');
-      } else if (lines.some(l => l.sp)) {
-        out.push('<!-- data-sp is the turn each line belongs to, as the captions named it or as --sp declared');
-        out.push('     it; the tool never guesses a speaker from a bare change of turn -->');
-      }
-      out.push('<ol class="vz-lyrics is-window" data-play="' + id + '"' +
-        (opts.oneVoice ? ' data-sp="' + esc(opts.oneVoice) + '"' : '') + '>');
-      for (const l of lines) {
-        out.push('  <li' + (opts.linkOnly ? '' : ' data-t="' + l.t + '"') +
-          (l.sp ? ' data-sp="' + esc(l.sp) + '"' : '') + '>' + esc(l.text) + '</li>');
-      }
-      out.push('</ol>');
+      /* the subtitle list was printed inside the frame above; nothing to add here */
     }
   } else {
     out.push('<!-- transcript withheld: the lesson asks about these words in its own activity -->');
@@ -673,10 +672,10 @@ const USAGE = [
   '      a local source needs no download: the cut seeks the file, and --audio=<n> picks the track',
   'node qa/clip.mjs --source=<id> --list --from=1 --to=40        read the transcript by line',
   'node qa/clip.mjs --source=<id> --finds="<words>"              prove the line exists',
-  'node qa/clip.mjs --source=<id> --finds="<words>" --track=adult --out=<slug> --mode=lines',
+  'node qa/clip.mjs --source=<id> --finds="<words>" --track=adult --out=<slug> --mode=subs',
   '      --count=3  lines in the first window (grows to --min=15 s, never across a pause over 2.5 s)',
   '      --from=<line>  where the exchange starts, when the anchor sits inside a spoken run',
-  '      --mode=lines (4-line window) | dialog (the house dialog box, speakers named) | none',
+  '      --mode=subs (one line at a time, on the picture) | dialog (inert dialog box, speakers named) | none',
   '      --link-only ships no file; --shared puts the file in assets/clips/shared/',
   '      --allow="Aang,Appa" names the words auto-captions mangle, so --finds still finds the phrase',
   '      --fill="word,word" puts back the words the captions blanked, in the order the blanks appear',
@@ -717,7 +716,7 @@ const USAGE = [
       if (shown >= limit) break;
     }
     if (!shown) console.log('nothing in this pool matches — widen the pattern, or add sources to the pool');
-    else console.log('cut one with: --source=<id> --line=<n> --track=<track> --out=<slug> --mode=<lines|dialog|none>');
+    else console.log('cut one with: --source=<id> --line=<n> --track=<track> --out=<slug> --mode=<subs|dialog|none>');
     return;
   }
 
@@ -751,7 +750,7 @@ const USAGE = [
   const count = +arg('count', 3);
   const min = +arg('min', 15);
   const height = +arg('height', 240);
-  const mode = arg('mode', 'lines');
+  const mode = arg('mode', 'subs');
   const lead = +arg('lead', 0.25);
   const tail = +arg('tail', 0.5);
 

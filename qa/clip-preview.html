@@ -8,30 +8,30 @@
 <body>
 <main class="content-area">
   <h1>Clip preview</h1>
-  <p>The three transcript forms, and the same player driving a video. Not a lesson: the page exists so a
-  cut clip can be seen and the player's video path tested before a lesson ships one.</p>
+  <p>The three ways a clip's words can be shown, and the same player driving a video. Not a lesson: the page
+  exists so a cut clip can be seen and the player's video path tested before a lesson ships one.</p>
 
-  <h2>1 · The four-line window</h2>
-  <figure class="vz-play" id="clip-lines">
+  <h2>1 · Subtitles, one line at a time</h2>
+  <figure class="vz-play viz" id="clip-subs">
     <div class="vz-frame">
       <video class="vz-video" src="../assets/clips/business/danger-test.mp4" data-duration="21.69" playsinline preload="metadata"></video>
       <div class="vz-controls"><button class="vz-btn">▶</button>
         <span class="vz-time" data-now>0:00</span>
         <div class="vz-bar" role="slider" tabindex="0" aria-label="seek" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="vz-fill"></span><span class="vz-knob"></span></div>
         <span class="vz-time" data-dur>0:00</span></div>
+      <ol class="vz-sub">
+        <li data-t="0.25">not in danger Skyler I am the danger a</li>
+        <li data-t="4.09">guy opens his door and gets shot and you</li>
+        <li data-t="5.77">think that of me no I am the one who</li>
+        <li data-t="9.49">knocks</li>
+      </ol>
     </div>
   </figure>
-  <ol class="vz-lyrics is-window" data-play="clip-lines">
-    <li data-t="0.25">not in danger Skyler I am the danger a</li>
-    <li data-t="4.09">guy opens his door and gets shot and you</li>
-    <li data-t="5.77">think that of me no I am the one who</li>
-    <li data-t="9.49">knocks</li>
-  </ol>
 
-  <h2>2 · The dialog box</h2>
+  <h2>2 · A dialog to read, inert</h2>
   <figure class="vz-play" id="clip-dialog">
     <div class="vz-frame">
-      <video class="vz-video" style="--clip-w:400px" src="../assets/clips/business/danger-test.mp4" data-duration="21.69" playsinline preload="metadata"></video>
+      <video class="vz-video" style="--clip-w:280px" src="../assets/clips/business/danger-test.mp4" data-duration="21.69" playsinline preload="metadata"></video>
       <div class="vz-controls"><button class="vz-btn">▶</button>
         <span class="vz-time" data-now>0:00</span>
         <div class="vz-bar" role="slider" tabindex="0" aria-label="seek" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="vz-fill"></span><span class="vz-knob"></span></div>
@@ -39,16 +39,16 @@
     </div>
   </figure>
   <ol class="seq" data-mode="turns" data-play="clip-dialog">
-    <li data-t="0.25" data-side="left"><span class="who">Walter</span><span class="say">not in danger Skyler I am the danger a</span></li>
-    <li data-t="4.09" data-side="right"><span class="who">Skyler</span><span class="say">guy opens his door and gets shot and you</span></li>
-    <li data-t="5.77" data-side="left"><span class="who">Walter</span><span class="say">think that of me no I am the one who</span></li>
-    <li data-t="9.49" data-side="left"><span class="say">knocks</span></li>
+    <li data-side="left"><span class="who">Walt</span><span class="say">not in danger Skyler I am the danger</span></li>
+    <li data-side="left"><span class="say">a guy opens his door and gets shot and you</span></li>
+    <li data-side="right"><span class="who">Skyler</span><span class="say">think that of me no I am the one who</span></li>
+    <li data-side="left"><span class="who">Walt</span><span class="say">knocks</span></li>
   </ol>
 
-  <h2>3 · No transcript</h2>
+  <h2>3 · No words at all</h2>
   <figure class="vz-play" id="clip-none">
     <div class="vz-frame">
-      <video class="vz-video" src="../assets/clips/business/danger-test.mp4" data-duration="21.69" playsinline preload="metadata"></video>
+      <video class="vz-video" style="--clip-w:280px" src="../assets/clips/business/danger-test.mp4" data-duration="21.69" playsinline preload="metadata"></video>
       <div class="vz-controls"><button class="vz-btn">▶</button>
         <span class="vz-time" data-now>0:00</span>
         <div class="vz-bar" role="slider" tabindex="0" aria-label="seek" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="vz-fill"></span><span class="vz-knob"></span></div>

@@ -1779,6 +1779,8 @@ p:has(>input.gap:only-child){text-align:center}
      controls sit under it — same pill, same white button, same shadow, in the flow. */
   .vz-play>.vz-controls{margin:8px 0 10px;padding:3px 8px;border-radius:999px;
     background:rgba(0,0,0,.4);width:100%;max-width:100%}
+  /* THE RECORDING'S CREDIT LINE IS CENTRED under its title: an author and a year, not a paragraph. */
+  .vz-play h4+p{text-align:center}
   /* THE WORDS WRAP INSIDE THE PLAYER'S WIDTH instead of setting it. A transcript next to a recording does
      not ask for a column: it takes the width the figure collapsed to and wraps its lines there, so the two
      stay one column without the words dictating it. `contain:inline-size` is what stops the box from
@@ -1800,10 +1802,20 @@ p:has(>input.gap:only-child){text-align:center}
   /* THE FOUR-LINE WINDOW. The list keeps one height and the lit line is scrolled to the middle, so the eye
      stays in one place instead of travelling down a list that grows as the clip plays. */
   .vz-lyrics.is-window{max-height:calc(4 * 1.55em);overflow:hidden}
-  /* THE DIALOG FORM IS THE HOUSE DIALOG BOX. The same `.seq` box a lesson's own conversation is drawn with —
-     `li[data-side]` for the speaker's side, `.who` naming the speaker, `.say` the words — so a clip's
-     exchange and a lesson's exchange are one object, and neither shows a line number. It sits OUTSIDE the
-     player and names it with `data-play`, so the controls never cover it. */
+  /* SUBTITLES SIT ON THE PICTURE, ONE LINE AT A TIME. The list lives inside the figure's frame and is the
+     caption track: only the line the clock is inside is shown, centred above the transport, white on a soft
+     shadow so it reads against any frame. Before the player enhances the figure every line shows, stacked,
+     so the words are readable with no JavaScript at all. */
+  .vz-sub{position:absolute;left:10px;right:10px;bottom:60px;margin:0;padding:0;list-style:none;
+    text-align:center;pointer-events:none}
+  .vz-sub li{margin:0;padding:2px 6px;font:600 15px/1.35 var(--serif);color:#fff;
+    text-shadow:0 1px 2px #000,0 0 6px rgba(0,0,0,.85)}
+  .vz-play.is-enhanced .vz-sub li{display:none}
+  .vz-play.is-enhanced .vz-sub li.is-now{display:block}
+  /* THE DIALOG FORM IS THE HOUSE DIALOG BOX, AND IT IS INERT. The same `.seq` box a lesson's own
+     conversation is drawn with — `li[data-side]` for the speaker's side, `.who` naming the speaker, `.say` the
+     words — with no keys, no cursor and no highlight: a transcript to read, not a scrubber. It sits OUTSIDE
+     the player and names it with `data-play` only so a page can find which figure it belongs to. */
   /* THE WORDS SIT IN A BOX, and it is the same box the sheet already draws a conversation in: `.dialog`'s
      border colour (`--rose`), background, radius, padding and 14px block margin. Two things are its own: it
      is as wide as the picture it belongs to, and it has no list indent — the lines start where the box's

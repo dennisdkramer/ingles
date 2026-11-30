@@ -71,7 +71,8 @@
     var lines = [];
     var list = null;
     scope.forEach(function (s) {
-      Array.prototype.push.apply(lines, Array.prototype.slice.call(s.querySelectorAll('.vz-lyrics li, .seq li')));
+      /* the dialog is INERT (no highlight, no seek), so `.seq li` is not collected here; subtitles are */
+      Array.prototype.push.apply(lines, Array.prototype.slice.call(s.querySelectorAll('.vz-lyrics li, .vz-sub li')));
       var w = s.querySelector('.vz-lyrics.is-window') || (s.classList && s.classList.contains('is-window') ? s : null);
       if (w && !list) list = w;
     });
