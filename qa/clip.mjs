@@ -7,7 +7,11 @@
  *   - ONE CLIP PER LESSON, named in the roadmap's `Clip:` line. A clip two tracks share is allowed only when
  *     it is an exceptional example of the concept, and then it is ONE file: cut it once with `--shared` into
  *     assets/clips/shared/ and point both roadmaps at it — never two copies of the same footage.
- *     the exchange is an exceptional example of the concept, and then it is cut into assets/clips/shared/.
+ *   - WHEN A WINDOW FAILS A CAP, THE TWO CAPS ARE FIXED DIFFERENTLY. A vocabulary failure is a lesson-plan
+ *     question: the clip already puts those words in context with meaning, so the lesson that uses it lists
+ *     them in its `Vocabulary:` line and the window stands. A pace failure is not fixable from the page —
+ *     speech cannot be taught slower — so that window is replaced.
+ *   - THE LINE THE LESSON PRINTS IS THE LINE THE CLIP SAYS, character for character, as `--finds` found it.
  *   - THE TAUGHT LINE IS FOUND, NEVER TYPED. `--finds` refuses a phrase the captions do not contain, which is
  *     also how a misheard caption is caught before it becomes a lesson's teaching line.
  *   - THE WINDOW IS A WHOLE EXCHANGE. Fifteen seconds is a target, not a limit: a coherent twenty-five keeps
@@ -58,6 +62,16 @@
  * intelligible — a shout or a whisper is fine, an unintelligible one is not. Selection is a search over
  * `data/pools.json` with the concept's query from `data/clip-patterns.json`, never a memory of famous
  * scenes; a montage's auto-captions are garbled and are rejected on sight.
+ *
+ * THE ROUTINE, once per lesson, in this order:
+ *   1. read the lesson's entry and the concept it owns; choose a source from `data/pools.json` (or the local
+ *      film with `--file` plus its subtitle track with `--subs`);
+ *   2. `--finds="the words the concept needs"` to prove the line is really said;
+ *   3. `--lesson=<n>` to measure pace and new words — a vocabulary failure lists those words in the lesson's
+ *      `Vocabulary:` line, a pace failure picks another window, and both are re-run until it passes;
+ *   4. cut, then add the roadmap's `Clip:` line naming the file, the mode, the proved line and what the
+ *      lesson does around it;
+ *   5. `node qa/roadmap.mjs <track>/roadmap.md` — it refuses a slug no one cut and a line the clip does not say.
  *
  * WHAT IS NOT PRINTED. No credit line, no source URL, no licence note: the owner ships these for private
  * teaching. The upload's id lives in `.cache/clips/<id>.json` (untracked) so a clip can be found and
