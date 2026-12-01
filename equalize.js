@@ -403,6 +403,7 @@
       if (d < 2) solveFixedRow(r);
     });
     balanceSets();
+    ruleFlow();
   }
 
   /* AN OPTION SET NEVER LEAVES ONE OPTION ALONE ON ITS LAST LINE. A flex set packs greedily, so four
@@ -431,6 +432,7 @@
     var kids = Array.prototype.filter.call(set.children, function (el) {
       return el.classList && isKid(el);
     });
+    clearFlowRules(set);   /* a rule from the last pass is not a row of questions */
     /* the last pass is taken back before the set is measured: a wider page may put the options on
        one line again, and a share written then would still be narrowing them */
     kids.forEach(function (el) {
@@ -443,6 +445,10 @@
     if (set.getBoundingClientRect().width < 1) return;   /* a section below the fold measures nothing */
     var rows = setRows(set);
     if (rows.length < 2 || rows[rows.length - 1].items.length !== 1) return;
+    /* A SET THAT ALREADY STANDS ONE PER LINE IS LEFT ALONE: that is a thin column or a set of long
+       questions, and squaring it into ceil(n/2) shares would make three narrow columns where the
+       reader needs one (a thin block takes one item per line, as the sheet says). */
+    if (rows.length === kids.length) return;
     var cols = Math.ceil(kids.length / 2);
     if (kids.length % cols === 1) cols += 1;             /* three options read as three, not as two and one */
     var gap = parseFloat(getComputedStyle(set).columnGap) || 0;
@@ -466,12 +472,45 @@
     });
   }
 
+  /* A RULE BETWEEN TWO ROWS OF QUESTIONS. A flow packs greedily, so without a mark the last question of
+     one line and the first of the next read as one run of questions. Which items share a line is only
+     knowable after layout, so the separator is placed by measurement: a full-width marker after the last
+     item of every line but the last. The sheet draws the line, its air above and below and its hue;
+     `clean()` takes the marker back, so a saved page never carries it. */
+  function clearFlowRules(set) {
+    Array.prototype.forEach.call(Array.prototype.slice.call(set.children), function (el) {
+      if (el.hasAttribute && el.hasAttribute("data-flow-rule")) el.parentNode.removeChild(el);
+    });
+  }
+
+  function ruleFlow(root) {
+    var r = root || document;
+    Array.prototype.forEach.call(r.querySelectorAll(".qgrid.flow"), function (set) {
+      clearFlowRules(set);
+      if (getComputedStyle(set).display !== "flex") return;
+      if (set.getBoundingClientRect().width < 1) return;  /* a section below the fold measures nothing */
+      var rows = setRows(set);
+      for (var i = 0; i < rows.length - 1; i++) {
+        var last = rows[i].items[rows[i].items.length - 1];
+        if (!last) continue;
+        var mark = document.createElement("div");
+        mark.className = "flow-rule";
+        mark.setAttribute("data-flow-rule", "");
+        mark.setAttribute("aria-hidden", "true");
+        last.parentNode.insertBefore(mark, last.nextSibling);
+      }
+    });
+  }
+
   /* the save path clones the document and asks for the authored page back */
   function clean(root) {
     var r = root || document;
     /* a saved page must not inherit the runtime reveal state */
     if (r.nodeType === 9 && r.documentElement) r.documentElement.classList.remove("eq-ready");
     else if (r.classList) r.classList.remove("eq-ready");
+    Array.prototype.forEach.call(r.querySelectorAll("[data-flow-rule]"), function (el) {
+      if (el.parentNode) el.parentNode.removeChild(el);
+    });
     Array.prototype.forEach.call(r.querySelectorAll("[data-eq]"), function (el) {
       /* THE PAGE'S OWN MARK IS NOT A CELL'S MARK. `<html data-eq>` is what tells the sheet this page is
          a solver page and what starts the reveal; stripping it here left a page that had been edited
@@ -507,6 +546,7 @@
           if (d < 2) solveFixedRow(r);
         });
         balanceSets(en.target);
+        ruleFlow(en.target);
       });
     }, { rootMargin: "300px 0px" });
     Array.prototype.forEach.call(document.querySelectorAll(".content-area>section"), function (s) {
