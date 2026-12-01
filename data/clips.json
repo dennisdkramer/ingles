@@ -3579,6 +3579,43 @@
      "sp": null
     }
    ]
+  },
+  {
+   "slug": "yada-yada",
+   "track": "adult",
+   "duration": 22.6,
+   "lines": [
+    {
+     "t": 2,
+     "text": "I met this lawyer, we went out to",
+     "sp": null
+    },
+    {
+     "t": 3.48,
+     "text": "dinner, I had the lobster bisque, we",
+     "sp": null
+    },
+    {
+     "t": 5.24,
+     "text": "went back to my place, yada yada yada, I",
+     "sp": null
+    },
+    {
+     "t": 7.28,
+     "text": "never heard from him again.",
+     "sp": null
+    },
+    {
+     "t": 11.32,
+     "text": "But you yada yada'd over the best part.",
+     "sp": null
+    },
+    {
+     "t": 13.44,
+     "text": "No, I mentioned the bisque.",
+     "sp": null
+    }
+   ]
   }
  ]
 }
