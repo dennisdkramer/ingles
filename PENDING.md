@@ -35,4 +35,5 @@ A batch and its steps must be removed from this file when all of the batch steps
 - [S12] extra/lesson1-The Capability Map.html — wrap: … and 36 more rows inside rows (`check2` · `wrap` · fix)
 - [S13] extra/lesson1-The Capability Map.html — wrap: … and 66 more rows inside rows (`check2` · `wrap` · fix)
 - [S14] extra/lesson1-The Capability Map.html — wrap: … and 41 more rows inside rows (`check2` · `wrap` · fix)
+- [S15] extra/lesson1-The Capability Map.html — wrap: … and 34 more rows inside rows (`check2` · `wrap` · fix)
 
