@@ -1166,21 +1166,22 @@ p:has(>input.gap:only-child){text-align:left}
   .opts,.qopts{display:flex;flex-wrap:wrap;align-content:flex-start;gap:6px 18px}
   .opts{margin:2px 0 calc(18px + var(--para-gap))}
   .opts[data-layout="row"]{gap:10px}
-  /* AN OPTION SET IS JUSTIFIED BY ITS ITEM. A set is a grid of columns whose width is its content, and
-     a grid packs those columns at its start edge — so a centred stem stood over options that hugged the
-     left margin, and the item read as two questions. The set centres as a set, and an option centres its
-     own content, so stem, options and answer line share the one justification the item declares.
-     A `.qgrid` card is the exception the sheet already draws: there the panel is narrow and the start
-     edge is what compares a row of cards, so the qgrid rules below win on source order. */
-  .qitem .opts,.qitem .qopts{justify-content:center}
+  /* AN OPTION SET IS JUSTIFIED BY ITS ITEM, AND THE ITEM'S EDGE IS THE LEFT ONE. The stem is flush left
+     (`.qitem{text-align:left}`), so a set that packed at the centre put the options under the middle of
+     a line that starts at the margin, and the item read as two questions. The set packs at the start,
+     and each option packs its own radio and words at the start, so stem, options and answer share the
+     one edge the item declares. A `.qgrid` card is the exception the sheet already draws: there the
+     panel is narrow and the start edge is what compares a row of cards, so the qgrid rules below win
+     on source order. */
+  .qitem .opts,.qitem .qopts{justify-content:flex-start}
   /* THE SET FOLLOWS THE ITEM EVEN WHEN ITS LAYOUT IS NAMED. `data-layout` sets a set's own packing —
      a row packs its chips, a grid its columns — and that rule is written after this one, so a named
-     layout used to win and the options of a centred item sat flush at the left: a centred stem over
-     a flush-left row, which reads as two questions. The attribute is carried here too, so the item's
-     one justification holds for every layout. The cards in a `.qgrid` are the exception — their
+     layout used to win and the options of an item sat wherever the attribute put them, under a stem
+     that starts at the margin: which reads as two questions. The attribute is carried here too, so the
+     item's one justification holds for every layout. The cards in a `.qgrid` are the exception — their
      panel is narrow and the start edge is what compares them — and the #45 block restores it. */
-  .qitem :is(.opts,.qopts)[data-layout]{justify-content:center}
-  .qitem .opt{justify-content:center}
+  .qitem :is(.opts,.qopts)[data-layout]{justify-content:flex-start}
+  .qitem .opt{justify-content:flex-start}
   /* options that sit in a table cell use the cell's width: the choices spread across it instead of
      hugging its left edge, so a cell holding two options does not read as a cell holding one */
   .chart :is(td,th) .opts[data-layout="row"]{display:flex;flex-wrap:wrap;justify-content:space-around}

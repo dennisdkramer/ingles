@@ -402,6 +402,58 @@
         if (p.classList && p.classList.contains("rows")) d++;
       if (d < 2) solveFixedRow(r);
     });
+    balanceSets();
+  }
+
+  /* AN OPTION SET NEVER LEAVES ONE OPTION ALONE ON ITS LAST LINE. A flex set packs greedily, so four
+     sentence-length options come out three and one — and the odd option alone under a full line reads
+     as a fifth, unpaired answer rather than as the fourth choice. The set is measured after it has
+     wrapped: if its last line holds a single option, every option takes an equal share of
+     ceil(n/2) columns, which is the one arrangement that keeps a set square whatever its lengths. The
+     share is written as an inline `flex` plus a `data-eq` mark, and `clean()` takes both back, so the
+     authored page never carries the solver's widths. A set of two, or one long enough to read as a
+     list, is left alone. */
+  var BALANCE_MAX = 9;       /* a longer set is a list of choices, and a list reads top down */
+
+  function setRows(set) {
+    var out = [];
+    Array.prototype.forEach.call(set.children, function (el) {
+      if (getComputedStyle(el).display === "none") return;
+      var top = Math.round(el.getBoundingClientRect().top);
+      var row = out.length ? out[out.length - 1] : null;
+      if (row && Math.abs(row.top - top) < 4) row.items.push(el);
+      else out.push({ top: top, items: [el] });
+    });
+    return out;
+  }
+
+  function balanceSets(root) {
+    var sets = (root || document).querySelectorAll(".opts, .qopts");
+    Array.prototype.forEach.call(sets, function (set) {
+      var opts = Array.prototype.filter.call(set.children, function (el) {
+        return el.classList && el.classList.contains("opt");
+      });
+      /* the last pass is taken back before the set is measured: a wider page may put the options on
+         one line again, and a share written then would still be narrowing them */
+      opts.forEach(function (el) {
+        el.style.removeProperty("flex");
+        if (!el.getAttribute("style")) el.removeAttribute("style");
+      });
+      if (opts.length < 3 || opts.length > BALANCE_MAX) return;
+      if (getComputedStyle(set).display !== "flex") return;
+      if (set.closest("td, th")) return;                  /* a table cell spreads its own choices */
+      if (set.getBoundingClientRect().width < 1) return;   /* a section below the fold measures nothing */
+      var rows = setRows(set);
+      if (rows.length < 2 || rows[rows.length - 1].items.length !== 1) return;
+      var cols = Math.ceil(opts.length / 2);
+      if (opts.length % cols === 1) cols += 1;             /* three options read as three, not as two and one */
+      var gap = parseFloat(getComputedStyle(set).columnGap) || 0;
+      var basis = "calc((100% - " + (cols - 1) * gap + "px) / " + cols + ")";
+      opts.forEach(function (el) {
+        el.style.flex = "0 0 " + basis;
+        el.setAttribute("data-eq", "");
+      });
+    });
   }
 
   /* the save path clones the document and asks for the authored page back */
@@ -444,6 +496,7 @@
             if (p.classList && p.classList.contains("rows")) d++;
           if (d < 2) solveFixedRow(r);
         });
+        balanceSets(en.target);
       });
     }, { rootMargin: "300px 0px" });
     Array.prototype.forEach.call(document.querySelectorAll(".content-area>section"), function (s) {

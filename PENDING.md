@@ -6,10 +6,7 @@ A batch and its steps must be removed from this file when all of the batch steps
 
 # [CURRENT]
 
-## [B2] - An item's stem and its options were justified differently, and the map's rendered-activities block is one exercise of five kinds "the question under the clip still has its stem centered and its options left justified ... in bloco N, the question examples look like a mess" -> the sheet centres an option set with its item, and block N's five activities are separated so one block is one activity
-- [S1] `style.css` (#61): an option set inside a `.qitem` takes the item's justification — the set centres as a set, and each `.opt` centres its own content. `.qgrid` cards keep their left start, so a comparison grid still reads as a grid.
-- [S2] The map's clip question: its three sentence-length options are set `data-layout="row"`, which the spec reserves for one- and two-word options; they take the grid layout a sentence-length set needs, so the example matches the rule it states.
-- [S3] The `#mc` markup box says the same two things the fix teaches: an option set is justified by its item, and a sentence-length set is `data-layout="grid" --cols:2`, never `row`.
+## [B2] - An item's stem and its options were justified differently, and the map's rendered-activities block is one exercise of five kinds "the question under the clip still has its stem centered and its options left justified ... in bloco N, the question examples look like a mess" -> the sheet packs an option set at its item's edge, and block N's five activities are separated so one block is one activity
 - [S4] Block N ("Fill in the blank") holds chips, a correction, a fill, a dictation, a translation and a choice as one numbered run of items 1–6 — the shape no page has. The user decides its replacement before it is rewritten (see reply).
 ## [B1] - Two drawings in the kids track still stand alone: `align` names `#clip-isnt-it` (lesson 3), `#clip-who-are-you` (4) and `#clip-theres-an-island` (5) at 553px of a 1400px page, un-repaired by instruction "Im much more concerned with making it not happen again rather than repairing the existing lessons"
 - [S1] lessons 3, 4 and 5: give each clip the prose that reads it in its own cell beside it, so `npm run align -- --track=kids` prints clean and the gate can stay strict.
