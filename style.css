@@ -1139,7 +1139,7 @@ p:has(>input.gap:only-child){text-align:center}
    the `.qitem`, so the alignment is written there once and inherited by both halves — the stem, the
    gap, the written field. Set on one half alone, the page reads as two different questions (a
    flush-left stem over a centred answer), and no page should have to remember which half was styled. */
-  .qitem{text-align:center}
+  .qitem{text-align:left}
   /* an instruction line — the one sentence that says what the items ask — is centred wherever it is
      written: inside the item, or as the block's own line above them */
   .block>p.dim,.qitem>p.dim{text-align:center}
@@ -1696,6 +1696,9 @@ p:has(>input.gap:only-child){text-align:center}
   .chart tr:last-child>:last-child{border-bottom-right-radius:3px}
   .panel .chart,.card .chart,.game .chart,.dialog .chart{margin:0}
   .chart th,.chart td{border:1px solid var(--tan);padding:8px 12px;text-align:left}
+  /* the matching column: a number and its blank, set off from the words it matches by a dotted rule —
+     never right-aligned, so a cell reads from the same edge as the rest of the chart */
+  .chart td.gcol{border-right:1px dotted var(--tan);text-align:left}
   /* a column header is written the way a book title is: the words that carry meaning take a capital and
      of / the / and do not. The sheet sets no case of its own, so what is written is what prints.
      The header is centred and set 3pt larger than its cell's text, and the whole cell is painted at 80%:
@@ -3364,5 +3367,26 @@ html.kbd .g4-tcard:focus-visible{outline:3px solid var(--tan);outline-offset:2px
      which is the one thing the level is not allowed to do. */
   .rows .rows .rows{gap:var(--cell-gap)}
 }
+
+/* ---- the question-types catalogue: a grid of items, centred in its container ------------------
+   A set of items is a `.qgrid.stack` whose `--rows` says how many stand above each other; two
+   columns is the default and a level-3 row takes up to four. The grid is centred as a whole, so
+   the items read as one exercise in the middle of the block instead of hugging its left edge. */
+.qgrid.stack.centered{justify-content:center;margin-inline:auto}
+/* the difficulty a set is ordered by: a small label at the head of each item, never a word in prose */
+.qitem[data-lvl]::before{content:attr(data-lvl);display:inline-block;margin-right:6px;padding:0 5px;
+  border:1px solid var(--line,rgba(0,0,0,.18));border-radius:4px;font:600 .72rem/1.6 var(--sans);
+  letter-spacing:.04em;color:var(--ink-2);vertical-align:2px}
+/* a matching table reads as three columns: the meaning, the numbered blank, the word being matched.
+   The rule between the blank and the word is dotted, so a blank and an answer are never mistaken for
+   a question and its own answer. */
+#matching td+td+td{border-left:1px dotted var(--line,rgba(0,0,0,.3));padding-left:14px}
+#matching td+td{text-align:right}
+/* the chips carry their own order number, so the number is never a word inside the chip */
+.chips{counter-reset:chip;display:flex;flex-wrap:wrap;gap:10px 18px;justify-content:flex-start;
+  align-items:center;margin:0 0 6px}
+.chips>span{counter-increment:chip;display:inline-flex;align-items:baseline;gap:6px;
+  border:1px solid var(--line,rgba(0,0,0,.2));border-radius:6px;padding:2px 8px}
+.chips>span::before{content:counter(chip);font:600 .72rem/1 var(--sans);color:var(--ink-2);opacity:.75}
 
 

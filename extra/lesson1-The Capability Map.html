@@ -632,8 +632,8 @@
                 <div class="rows">
                   <div>
                     <div class="rows"><div><p><b>Ask what a printed line means, never what it spells.</b> One question, on a turn the transcript can repeat but cannot answer — here <i>"I got a cheating skill"</i>, asked what it means rather than how it is written. The answer is a choice, so the words being above does not give it away. <b>Make the answer rest on words the student can already read:</b> here <i>cheating</i> names the unfairness and <i>skill</i> names an ability, so the option that says he gained an unfair advantage is the one the line supports. A meaning question whose answer turns on guessing the scene is a coin toss, not a question.</p></div></div>
-                    <div class="rows"><div><div class="qitem" data-a="b"><p class="qstem"><span class="qnum">1.</span> No clipe, <b>“I got a cheating skill”</b> quer dizer:</p><div class="opts qopts" data-layout="grid" style="--cols:2"><label class="opt"><input type="radio" name="mcclip" value="a"><span><span lang="pt">Aprendi o truque sozinho.</span></span></label><label class="opt"><input type="radio" name="mcclip" value="b"><span><span lang="pt">Ganhei uma vantagem desonesta.</span></span></label><label class="opt"><input type="radio" name="mcclip" value="c"><span><span lang="pt">Peguei a habilidade de outro jogador.</span></span></label></div></div></div></div>
-                  <div class="rows"><div><p>*****Add a fourth option to the question above</p></div></div></div>
+                    <div class="rows"><div><div class="qitem" data-a="b"><p class="qstem"><span class="qnum">1.</span> No clipe, <b>“I got a cheating skill”</b> quer dizer:</p><div class="opts qopts" data-layout="grid" style="--cols:2"><label class="opt"><input type="radio" name="mcclip" value="a"><span><span lang="pt">Aprendi o truque sozinho.</span></span></label><label class="opt"><input type="radio" name="mcclip" value="b"><span><span lang="pt">Ganhei uma vantagem desonesta.</span></span></label><label class="opt"><input type="radio" name="mcclip" value="c"><span><span lang="pt">Peguei a habilidade de outro jogador.</span></span></label><label class="opt"><input type="radio" name="mcclip" value="d"><span><span lang="pt">Trapaceei para conseguir essa habilidade.</span></span></label></div></div></div></div>
+                  <div class="rows"><div><div class="qitem" data-a="a"><p class="qstem"><span class="qnum">2.</span> No clipe, ele pergunta: “How'd you <b>___</b> it, bro?”</p><div class="opts qopts" data-layout="grid" style="--cols:2"><label class="opt"><input type="radio" name="mcclip2" value="a"><span>do</span></label><label class="opt"><input type="radio" name="mcclip2" value="b"><span>did</span></label><label class="opt"><input type="radio" name="mcclip2" value="c"><span>done</span></label><label class="opt"><input type="radio" name="mcclip2" value="d"><span>make</span></label></div></div></div></div></div>
                 </div>
                 <!-- #clip · a real exchange, cut and proved: the three ways its words can arrive -->
               </div>
@@ -1016,54 +1016,72 @@
                 <h4>
                   Matching — one word against its meaning, from one pool
                 </h4>
-                <div class="rows"><div><div class="rows"><div><p>*****put the number with its gap in a new column in the middle and the answers in the third column to make it clear that theyre not fill in the blank questions. make the line dividing column 2 from 3 dotted</p></div></div><div class="rows"><div><table class="chart" id="matching">
+                <div class="rows"><div><div class="rows"><div><table class="chart" id="matching">
                   <tbody>
                     <tr>
                       <td>
                         <b>a</b> moved to a place, in the finished past
                       </td>
+                      <td class="gcol">
+                        <span class="qnum">1.</span> <input class="gap" data-answer="b" style="--gap-w:3em">
+                      </td>
                       <td>
-                        <span class="qnum">1.</span> <b>is</b> <input class="gap" data-answer="b" style="--gap-w:3em"> <span class="lvl">L1</span>
+                        <b>is</b> <span class="lvl">L1</span>
                       </td>
                     </tr>
                     <tr>
                       <td>
                         <b>b</b> the verb be, for he, she and it
                       </td>
+                      <td class="gcol">
+                        <span class="qnum">2.</span> <input class="gap" data-answer="e" style="--gap-w:3em">
+                      </td>
                       <td>
-                        <span class="qnum">2.</span> <b>works</b> <input class="gap" data-answer="e" style="--gap-w:3em"> <span class="lvl">L10</span>
+                        <b>works</b> <span class="lvl">L10</span>
                       </td>
                     </tr>
                     <tr>
                       <td>
                         <b>c</b> someone made it, and we do not say who
                       </td>
+                      <td class="gcol">
+                        <span class="qnum">3.</span> <input class="gap" data-answer="a" style="--gap-w:3em">
+                      </td>
                       <td>
-                        <span class="qnum">3.</span> <b>went</b> <input class="gap" data-answer="a" style="--gap-w:3em"> <span class="lvl">L20</span>
+                        <b>went</b> <span class="lvl">L20</span>
                       </td>
                     </tr>
                     <tr>
                       <td>
                         <b>d</b> without that one thing, the result would have been different
                       </td>
+                      <td class="gcol">
+                        <span class="qnum">4.</span> <input class="gap" data-answer="f" style="--gap-w:3em">
+                      </td>
                       <td>
-                        <span class="qnum">4.</span> <b>has finished</b> <input class="gap" data-answer="f" style="--gap-w:3em"> <span class="lvl">L30</span>
+                        <b>has finished</b> <span class="lvl">L30</span>
                       </td>
                     </tr>
                     <tr>
                       <td>
                         <b>e</b> does a job, for he, she and it
                       </td>
+                      <td class="gcol">
+                        <span class="qnum">5.</span> <input class="gap" data-answer="c" style="--gap-w:3em">
+                      </td>
                       <td>
-                        <span class="qnum">5.</span> <b>was built</b> <input class="gap" data-answer="c" style="--gap-w:3em"> <span class="lvl">L40</span>
+                        <b>was built</b> <span class="lvl">L40</span>
                       </td>
                     </tr>
                     <tr>
                       <td>
                         <b>f</b> done, and the result still matters now
                       </td>
+                      <td class="gcol">
+                        <span class="qnum">6.</span> <input class="gap" data-answer="d" style="--gap-w:3em">
+                      </td>
                       <td>
-                        <span class="qnum">6.</span> <b>had it not been for the delay</b> <input class="gap" data-answer="d" style="--gap-w:3em"> <span class="lvl">L50</span>
+                        <b>had it not been for the delay</b> <span class="lvl">L50</span>
                       </td>
                     </tr>
                   </tbody>
@@ -2003,7 +2021,7 @@
               </summary>
               <div class="body">
                 <div>
-                  <pre>&lt;table class="chart" id="matching"&gt;  &lt;tr&gt;&lt;td&gt;&lt;b&gt;a&lt;/b&gt; the first meaning&lt;/td&gt;      &lt;td&gt;&lt;span class="qnum"&gt;1.&lt;/span&gt; &lt;b&gt;the phrase&lt;/b&gt; &lt;input class="gap" data-answer="c" style="--gap-w:3em"&gt;&lt;/td&gt;&lt;/tr&gt;  …one row per item…&lt;/table&gt;&lt;!-- THE POOL IS THE CHART'S FIRST COLUMN and the numbered items with their blanks are its second, so a     meaning and a blank stand side by side; the pool is never a list outside the table --&gt;&lt;!-- the pool's letters run in order and the items do not: no row's letter is the meaning at that row's     place in the pool, and one swapped pair is not a shuffle — the whole order is re-dealt --&gt;&lt;!-- each .gap keys the letter it expects; every row is one numbered item — the number first, the gap     after its phrase, and never a column of its own --&gt;</pre>
+                  <pre>&lt;table class="chart" id="matching"&gt;  &lt;tr&gt;    &lt;td&gt;&lt;b&gt;a&lt;/b&gt; the first meaning&lt;/td&gt;    &lt;td class="gcol"&gt;&lt;span class="qnum"&gt;1.&lt;/span&gt; &lt;input class="gap" data-answer="c" style="--gap-w:3em"&gt;&lt;/td&gt;    &lt;td&gt;&lt;b&gt;the phrase&lt;/b&gt; &lt;span class="lvl"&gt;L10&lt;/span&gt;&lt;/td&gt;  &lt;/tr&gt;  …one row per item…&lt;/table&gt;&lt;!-- THE POOL IS COLUMN 1 and it is never touched: the lettered meanings in order --&gt;&lt;!-- COLUMN 2 IS THE NUMBER AND ITS BLANK, and it carries class="gcol", which draws the dotted rule     down its right edge and keeps the cell left-aligned. Nothing about it is written in a style     attribute: the sheet draws it --&gt;&lt;!-- COLUMN 3 IS THE WORD the blank is matched to, with its lesson-level chip, so a row reads     "1. ___ | is" and never looks like a fill in the blank: the word is on the far side of the rule,     where the answer column of a fill item would not be --&gt;&lt;!-- the pool's letters run in order and the items do not: no row's letter is the meaning at that row's     place in the pool, and one swapped pair is not a shuffle — the whole order is re-dealt --&gt;&lt;!-- each .gap keys the letter it expects --&gt;</pre>
                 </div>
               </div>
             </details>

@@ -21,4 +21,9 @@ A batch and its steps must be removed from this file when all of the batch steps
 - [S7] extra/lesson1-The Capability Map.html — wrap: a .rows holds a .rows directly — a row is a cell's child, never a row's (`check2` · `wrap` · fix)
 - [S8] extra/lesson1-The Capability Map.html — wrap: a .rows holds a .rows directly — a row is a cell's child, never a row's (`check2` · `wrap` · fix)
 - [S9] extra/lesson1-The Capability Map.html — wrap: … and 30 more rows inside rows (`check2` · `wrap` · fix)
+- [S10] extra/lesson1-The Capability Map.html — markup box markup-matching: `#matching` matches nothing on the page — a renamed class leaves the box pointing nowhere (`check2` · `markup-box-markup-matching` · fix)
+- [S11] extra/lesson1-The Capability Map.html — markup box markup-fill: `#fill` matches nothing on the page — a renamed class leaves the box pointing nowhere (`check2` · `markup-box-markup-fill` · fix)
+- [S12] extra/lesson1-The Capability Map.html — wrap: … and 36 more rows inside rows (`check2` · `wrap` · fix)
+- [S13] extra/lesson1-The Capability Map.html — wrap: … and 66 more rows inside rows (`check2` · `wrap` · fix)
+- [S14] extra/lesson1-The Capability Map.html — wrap: … and 41 more rows inside rows (`check2` · `wrap` · fix)
 
