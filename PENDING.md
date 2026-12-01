@@ -16,4 +16,9 @@ A batch and its steps must be removed from this file when all of the batch steps
 - [S2] The stem+field justification, the `data-fit` deletion, the two cell-filling arrangements, the four `markup-*` anchors and kids 5's three attributes are done; only S1 holds this batch open.
 - [S3] The map's inline presentational styles are gone: every look an item carries (flip grid and its faces, the flip question, chips, a turns dialog and its number badge, the timeline caption, the lyrics) is a rule in `style.css`, so a lesson built from the copied markup renders exactly as the map shows it. `check2` warns on one that is left (`qa/checks.mjs` static rule, `ITEM`/`OWNED`).
 - [S4] `node qa/checks.mjs check2 --track=kids --lessons=1-6` names the stale item styles still in kids 1, 2, 3, 5 and 6 (flip-grid, flip-ask, face, chips): the sheet carries the same values now, so the attributes are noise. Strip them when that lesson is next touched.
+- [S5] extra/lesson1-The Capability Map.html — tag: <div> is never closed (`check2` · `tag` · fix)
+- [S6] extra/lesson1-The Capability Map.html — wrap: a .rows holds a .rows directly — a row is a cell's child, never a row's (`check2` · `wrap` · fix)
+- [S7] extra/lesson1-The Capability Map.html — wrap: a .rows holds a .rows directly — a row is a cell's child, never a row's (`check2` · `wrap` · fix)
+- [S8] extra/lesson1-The Capability Map.html — wrap: a .rows holds a .rows directly — a row is a cell's child, never a row's (`check2` · `wrap` · fix)
+- [S9] extra/lesson1-The Capability Map.html — wrap: … and 30 more rows inside rows (`check2` · `wrap` · fix)
 

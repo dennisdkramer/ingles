@@ -295,13 +295,26 @@ const PROBE = `(function () {
   ok('undo puts the page back', snap() === s7, snap() === s7 ? '' : diff(s7, snap()));
 
 
-  /* 8 — A LEVEL-3 ROW HOLDS TWO CELLS, and a third is refused: the pointer is held on the side line
-     of an item in a row that already holds two, and nothing moves because there is no place for it. */
+  /* 8 — A LEVEL-3 ROW HOLDS FOUR CELLS. Three is allowed: the pointer is held on the side line of an
+     item in a row that already holds two, and the item lands as that row's third cell. Four is the
+     cap: the same gesture on a row that already holds four is refused, and nothing moves. */
   var s8 = snap(), b8 = view('banditem'), a8 = R('l3a'), st8 = E.moves();
   drag(b8, b8.getBoundingClientRect().left + 10, b8.getBoundingClientRect().top + 8, a8.right - 2, a8.top + a8.height / 2);
-  var still8 = document.getElementById('banditem');
-  ok('a third cell in a level-3 row is refused', E.moves() === st8 && !!still8 && rowsIn(still8) === 2,
-     'moves=' + st8 + '->' + E.moves() + ' path=' + (still8 && pathOf(still8)));
+  var moved8 = document.getElementById('banditem'), l3row8 = moved8 && moved8.closest('.rows');
+  ok('a third cell in a level-3 row is allowed',
+     E.moves() === st8 + 1 && !!l3row8 && l3row8.id === 'l3' && l3row8.children.length === 3,
+     'moves=' + st8 + '->' + E.moves() + ' row=' + (l3row8 && (l3row8.id || l3row8.className))
+     + ' cells=' + (l3row8 && l3row8.children.length) + ' path=' + (moved8 && pathOf(moved8)));
+  E.undo();
+  ok('undo puts the page back', snap() === s8, snap() === s8 ? '' : diff(s8, snap()));
+
+  var s8b = snap(), f8 = view('fifthitem'), q8 = R('q1'), st8b = E.moves();
+  drag(f8, f8.getBoundingClientRect().left + 10, f8.getBoundingClientRect().top + 8, q8.right - 2, q8.top + q8.height / 2);
+  var still8 = document.getElementById('fifthitem'), full8 = document.getElementById('l3full');
+  ok('a fifth cell in a level-3 row is refused', E.moves() === st8b && !!still8 && !!full8 && full8.children.length === 4,
+     'moves=' + st8b + '->' + E.moves() + ' cells=' + (full8 && full8.children.length)
+     + ' path=' + (still8 && pathOf(still8)));
+  ok('undo puts the page back', snap() === s8b, snap() === s8b ? '' : diff(s8b, snap()));
   /* 9 — A BLOCK'S OWN PROSE COVERS THE ROW IT STANDS ON. Over the block's body the pointer resolves to
      the block's level-2 cell, which is why the row the block stands in used to be unreachable there.
      Holding the out key ([) steps the same pointer out one level, and the drop lands beside the block. */
