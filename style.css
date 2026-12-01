@@ -122,12 +122,11 @@
     text-decoration-thickness:2px;text-underline-offset:6px}
   /* the heading's underline is a text decoration: it follows the words and wraps with them, and it is
      drawn 6px below the baseline so it clears the descenders. No rules, no box to pin it to. */
-  /* a step heading carries its own number (0.1, 0.2 …) and takes no letter from the block counter */
-  .block[data-step]>h3::before{content:none}
-  .block[data-step]>h3{counter-increment:none}
-  /* a numbered section heading (3a. Figures …) stands on its own and takes no letter either */
-  .content-area>h3::before{content:none}
-  .content-area>h3{counter-increment:none}
+  /* EVERY <h3> TAKES THE NEXT LETTER, and no element is exempt. An exemption made the painted letter a
+     function of where a heading happened to sit — a step, a numbered section — so two copies of the same
+     file could disagree about which block a letter names, and counting headings could not predict what
+     was painted. Now the letter is exactly the heading's position on the page: the Nth <h3> is letter N.
+     A heading that must carry no letter is written as something other than an <h3>. */
   /* a block's headline is ONE LINE and is never reflowed to fit: a headline that does not fit its block
      is a block too thin for its content, and pass 2 rewrites the headline rather than letting it wrap.
      It is clipped rather than wrapped, so it neither wraps nor scrolls the page — a cut headline is the
@@ -1161,6 +1160,21 @@ p:has(>input.gap:only-child){text-align:center}
 @layer control{
   .opts{display:grid;align-content:start;gap:7px;margin:2px 0 calc(18px + var(--para-gap))}
   .opts[data-layout="row"]{grid-auto-flow:column;grid-auto-columns:max-content;gap:10px}
+  /* AN OPTION SET IS JUSTIFIED BY ITS ITEM. A set is a grid of columns whose width is its content, and
+     a grid packs those columns at its start edge — so a centred stem stood over options that hugged the
+     left margin, and the item read as two questions. The set centres as a set, and an option centres its
+     own content, so stem, options and answer line share the one justification the item declares.
+     A `.qgrid` card is the exception the sheet already draws: there the panel is narrow and the start
+     edge is what compares a row of cards, so the qgrid rules below win on source order. */
+  .qitem .opts,.qitem .qopts{justify-content:center}
+  /* THE SET FOLLOWS THE ITEM EVEN WHEN ITS LAYOUT IS NAMED. `data-layout` sets a set's own packing —
+     a row packs its chips, a grid its columns — and that rule is written after this one, so a named
+     layout used to win and the options of a centred item sat flush at the left: a centred stem over
+     a flush-left row, which reads as two questions. The attribute is carried here too, so the item's
+     one justification holds for every layout. The cards in a `.qgrid` are the exception — their
+     panel is narrow and the start edge is what compares them — and the #45 block restores it. */
+  .qitem :is(.opts,.qopts)[data-layout]{justify-content:center}
+  .qitem .opt{justify-content:center}
   /* options that sit in a table cell use the cell's width: the choices spread across it instead of
      hugging its left edge, so a cell holding two options does not read as a cell holding one */
   .chart :is(td,th) .opts[data-layout="row"]{display:flex;flex-wrap:wrap;justify-content:space-around}
@@ -1985,6 +1999,9 @@ p:has(>input.gap:only-child){text-align:center}
   .qopts[data-layout="grid"],.qgrid .qopts[data-layout="grid"],
   .qgrid.stack .qopts[data-layout="grid"]{display:grid;
     grid-template-columns:repeat(var(--cols,2),minmax(0,1fr));gap:7px 18px}
+  /* the card exception to the item's justification: a .qgrid panel is narrow, so its options keep the
+     start edge (see the note on .qitem :is(.opts,.qopts)[data-layout]) */
+  .qgrid :is(.opts,.qopts)[data-layout]{justify-content:flex-start}
   .blanks.sent.wide{display:block}
   .blanks.sent>*{display:block;margin:8px 0}
   .blanks.sent>* input.gap{display:inline-block;margin:0 .2em}
