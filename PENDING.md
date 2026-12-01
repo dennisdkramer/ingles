@@ -6,6 +6,11 @@ A batch and its steps must be removed from this file when all of the batch steps
 
 # [CURRENT]
 
+## [B3] - An unscramble's number sat inside a chip and the chips gave the first word away "on unscramble stems, it should be number (no chip) then words in chips with no numbers (eg. 1. [teacher] [she] [is] [a]) and have it strip capital letters by default" -> a chip carries its word only, lowercased, and the item's number stands beside the chips
+- [S1] `style.css`: the chip counter and its `::before` number are gone; `.chips>.qnum` is a plain number at the head of the line; a chip's word is lowercased by default (`class="keep"` for a name that must keep its capital).
+- [S2] The map's six unscramble items: `<b>N</b>` deleted from every chip and the words written lowercase, so the copied markup is the shape the sheet expects.
+- [S3] The `#chunks` markup box and the line above the chips state the rule; the note `*****take the numbers off the chips …` is executed and deleted.
+
 ## [B2] - An item's stem and its options were justified differently, and the map's rendered-activities block is one exercise of five kinds "the question under the clip still has its stem centered and its options left justified ... in bloco N, the question examples look like a mess" -> the sheet packs an option set at its item's edge, and block N's five activities are separated so one block is one activity
 - [S4] Block N ("Fill in the blank") holds chips, a correction, a fill, a dictation, a translation and a choice as one numbered run of items 1–6 — the shape no page has. The user decides its replacement before it is rewritten (see reply).
 ## [B1] - Two drawings in the kids track still stand alone: `align` names `#clip-isnt-it` (lesson 3), `#clip-who-are-you` (4) and `#clip-theres-an-island` (5) at 553px of a 1400px page, un-repaired by instruction "Im much more concerned with making it not happen again rather than repairing the existing lessons"

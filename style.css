@@ -3404,11 +3404,17 @@ html.kbd .g4-tcard:focus-visible{outline:3px solid var(--tan);outline-offset:2px
    a question and its own answer. */
 #matching td+td+td{border-left:0;padding-left:14px}
 #matching td+td{text-align:left}
-/* the chips carry their own order number, so the number is never a word inside the chip */
-.chips{counter-reset:chip;display:flex;flex-wrap:wrap;gap:10px 18px;justify-content:flex-start;
-  align-items:center;margin:0 0 6px}
-.chips>span{counter-increment:chip;display:inline-flex;align-items:baseline;gap:6px;
-  border:1px solid var(--line,rgba(0,0,0,.2));border-radius:6px;padding:2px 8px}
-.chips>span::before{content:counter(chip);font:600 .72rem/1 var(--sans);color:var(--ink-2);opacity:.75}
+/* AN UNSCRAMBLE'S NUMBER STANDS BESIDE THE CHIPS, NEVER INSIDE ONE, AND A CHIP CARRIES ITS WORD AND
+   NOTHING ELSE — no order number, and no capital. A chip that carries a number is a word the sentence
+   does not have; a chip that keeps the sentence's capital tells the student which word comes first.
+   USE: <p class="chips"><span class="qnum">1.</span><span>word</span>…</p>. A word that must keep its
+   capital — a name — takes class="keep". */
+.chips{display:flex;flex-wrap:wrap;gap:10px 18px;justify-content:flex-start;align-items:center;
+  margin:0 0 6px}
+.chips>span{display:inline-flex;align-items:baseline;border:1px solid var(--line,rgba(0,0,0,.2));
+  border-radius:6px;padding:2px 8px;text-transform:lowercase}
+.chips>span.keep{text-transform:none}
+/* the item's own number is a number, not a piece of the sentence: no chip is drawn around it */
+.chips>.qnum{border:0;padding:0;margin-right:2px;text-transform:none}
 
 
