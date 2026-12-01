@@ -6,3 +6,6 @@ A batch and its steps must be removed from this file when all of the batch steps
 
 # [CURRENT]
 
+## [B1] - Two drawings in the kids track still stand alone: `align` now names `#clip-isnt-it` (lesson 3), `#clip-who-are-you` (4) and `#clip-theres-an-island` (5) at 553px of a 1400px page, un-repaired by instruction "Im much more concerned with making it not happen again rather than repairing the existing lessons"
+- [S1] lesson 3, 4 and 5: give each clip the prose that reads it in its own cell beside it, so `npm run align -- --track=kids` prints clean and the gate can stay strict.
+

@@ -50,11 +50,14 @@ const box = (id) => {
   if (start < 0 || end < 0) return null;
   const html = src.slice(start, end);
   const summary = html.match(/<summary>([\s\S]*?)<\/summary>/);
-  const pre = html.match(/<pre>([\s\S]*?)<\/pre>/);
-  if (!pre) return null;
+  /* EVERY pre in the box, not the first one: a box may print a second arrangement of the same
+     activity — the items abreast instead of one per line — and a variant spec never prints is a
+     variant no author copies. */
+  const pres = [...html.matchAll(/<pre>([\s\S]*?)<\/pre>/g)].map(m => decode(m[1]));
+  if (!pres.length) return null;
   return {
     name: summary ? summary[1].replace(/\s+/g, ' ').trim() : id,
-    markup: decode(pre[1]),
+    markup: pres.join('\n  '),
   };
 };
 

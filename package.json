@@ -18,6 +18,7 @@
     "page": "node qa/checks.mjs check2",
     "map": "node qa/checks.mjs check2 --page=\"extra/lesson1-The Capability Map.html\"",
     "wrap": "node qa/checks.mjs wrap",
+    "shot": "node qa/shot.mjs",
     "saves": "node qa/watch-saves.mjs",
     "align": "node qa/checks.mjs align"
   },

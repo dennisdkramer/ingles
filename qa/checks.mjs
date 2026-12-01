@@ -936,6 +936,15 @@ function staticRules(p, src, ctx) {
     if (look && !LOOKS.has(look)) fails.push('.block data-look="' + look + '" is not a look style.css draws');
   }
 
+  /* ---- a chart is never pinned to its own content ------------------------------------------
+     `data-fit` made the solver treat a chart's width as fixed, and the cell holding one then took its
+     whole row down to that width: the prose beside it was crushed to two or three words a line and the
+     section read as a ribbon down the middle of the page. It is gone from equalize.js and from the
+     build, so a page carrying it was authored from the old instruction — and it still renders the
+     ribbon. */
+  const pinned = [...area.querySelectorAll('[data-fit]')];
+  if (pinned.length) fails.push(pinned.length + ' element(s) carry data-fit — a chart pinned to its content takes its row down with it and the prose beside it reads as a ribbon; delete the attribute');
+
   /* every answer has a key, and every key names an option */
   for (const el of area.querySelectorAll('[data-answer]'))
     if (!el.getAttribute('data-answer').trim()) fails.push('empty data-answer on a <' + el.tagName.toLowerCase() + '>');
@@ -1329,6 +1338,56 @@ const MEASURE = () => `(() => {
                     d: 0, items: Math.round(want) + 'px wants > ' + Math.round(have) + 'px of cell' });
     }
   });
+  /* A PARAGRAPH CRUSHED TO A RIBBON is the visible half of a collapsed row: the drawing beside it took
+     the width, and the prose was left a few words a line. Read here, in the solved page, because the
+     authored page gives every cell its half and has no collapse to see. */
+  const prose = [];
+  const AREAW = (document.querySelector('.content-area') || document.body).getBoundingClientRect().width || 0;
+  document.querySelectorAll('.content-area p').forEach(p => {
+    if (p.closest('.block') || p.classList.contains('dim')) return;
+    const w = Math.round(p.getBoundingClientRect().width);
+    if (w >= 320) return;
+    const lh = parseFloat(getComputedStyle(p).lineHeight) || 0;
+    const h = p.getBoundingClientRect().height;
+    if (!lh || h / lh < 4) return;
+    /* a paragraph sitting beside a cell that fills the content area is a column, not a crush — that
+       arrangement is allowed, so it is not read as a fault */
+    const row = p.closest('.rows');
+    const beside = row && Array.prototype.slice.call(row.children).some(c => !c.contains(p) &&
+      c.getBoundingClientRect().width >= AREAW * 0.6);
+    if (beside) return;
+    prose.push({ what: (p.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 30) || '(a paragraph)',
+                 detail: w + 'px wide, ' + Math.round(h / lh) + ' lines tall' });
+  });
+  /* A DRAWING WITH NO NEIGHBOUR. The solver leaves a frame at its own width, so a player, a map or a
+     labelled chart laid into a wider cell is a drawing on blank paper — the reference's own words are
+     that it shares the cell, or the row, with the prose that uses it. Prose above or below it is not
+     beside it: the width to its right stays empty. Read geometrically, because the shape is a gap. */
+  const lone = [];
+  const FR = '.vz-play, .vz-map, .chartwrap, .chart:has(>tbody>tr>th.vlab)';
+  document.querySelectorAll('.content-area ' + FR).forEach(f => {
+    if (f.closest('.block') || f.closest('.markup-row')) return;
+    const fr = f.getBoundingClientRect();
+    if (fr.width >= AREAW * 0.6) return;          /* a drawing that is the page is the page */
+    /* the neighbour is looked for in the first container wide enough to hold one: the cell that hugs
+       the frame is not where the prose would be, and the row inside a collapsed section hugs it too */
+    let scopeEl = f.parentElement;
+    while (scopeEl && scopeEl !== document.body && scopeEl.getBoundingClientRect().width < AREAW * 0.6)
+      scopeEl = scopeEl.parentElement;
+    if (!scopeEl) return;
+    let mate = false;
+    scopeEl.querySelectorAll('p,li,ul,ol,h2,h3,h4,table,figure,.block,.qitem').forEach(el => {
+      if (mate || el === f || el.contains(f) || f.contains(el)) return;
+      const other = el.closest(FR);
+      if (other && other !== f) return;
+      const r = el.getBoundingClientRect();
+      if (r.width < 40 || r.height < 8) return;
+      const overlaps = r.top < fr.bottom - 4 && r.bottom > fr.top + 4;
+      if (overlaps && (r.left > fr.right + 4 || r.right < fr.left - 4)) mate = true;
+    });
+    if (!mate) lone.push({ what: f.id ? '#' + f.id : 'a .' + ((f.getAttribute('class') || f.tagName).trim().split(/\s+/)[0]),
+                           detail: Math.round(fr.width) + 'px of drawing of a ' + Math.round(AREAW) + 'px page, nothing beside it' });
+  });
   /* SECOND READ — the authored page. clean() restores widths, align-self, the centred cell and the margins
      the spacing lever wrote; run is then a no-op so a late font cannot put the solver back. */
   E.clean(document);
@@ -1358,7 +1417,7 @@ const MEASURE = () => `(() => {
     cs.forEach((c, j) => { if (prev[j]) c.style.alignSelf = prev[j]; else c.style.removeProperty('align-self'); });
     out.push({ row: i + 1, cells });
   });
-  return JSON.stringify({ rows: out, inside: inside });
+  return JSON.stringify({ rows: out, inside: inside, prose: prose, lone: lone });
 })()`;
 /** print one lesson's rows; return the uneven ones */
 function report(rows) {
@@ -1453,13 +1512,21 @@ function report(rows) {
             }
             bad.push({ row: 'inside', d: 0, short: [], squeeze: data.inside.map(s => s.what + ' — ' + s.items) });
           }
+          if (data.lone && data.lone.length) {
+            for (const s of data.lone) console.log('  ** lone  ' + s.what + '  ' + s.detail);
+            bad.push({ row: 'lone', d: 0, short: [], squeeze: data.lone.map(s => s.what + ' — ' + s.detail) });
+          }
+          if (data.prose && data.prose.length) {
+            for (const s of data.prose) console.log('  ** ribbon  ' + s.what + '  ' + s.detail);
+            bad.push({ row: 'prose', d: 0, short: [], squeeze: data.prose.map(s => s.what + ' — ' + s.detail) });
+          }
           if (bad.length) failing.push({ j, w, bad });
         }
         b.close();
       }
     } finally { await site.close(); }
 
-    if (!failing.length) { console.log('\nalign: every measured row is within ' + TOL + 'px at ' + WIDTHS.join(' and ') + 'px'); return 0; }
+    if (!failing.length) { console.log('\nalign: every measured row is within ' + TOL + 'px at ' + WIDTHS.join(' and ') + 'px, no drawing left without a neighbour beside it, and no paragraph crushed into a ribbon'); return 0; }
     /* exit codes are set, never called: on Windows a pipe is written asynchronously and process.exit()
        would throw the report away */
     console.log('\nalign: ' + failing.length + ' uneven row reading(s) across ' +
