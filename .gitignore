@@ -15,3 +15,8 @@ qa/_*.txt
 /*.err
 
 
+logs/
+scripts/__pycache__/
+scripts/_*.mjs
+scripts/_*.py
+scripts/dbg_*.py
