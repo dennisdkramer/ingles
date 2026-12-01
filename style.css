@@ -2021,6 +2021,13 @@ p:has(>input.gap:only-child){text-align:left}
      equalize.js). USE: <div class="qgrid flow"> its .qitem </div> — no --rows and no --cols. */
   .qgrid.flow{display:flex;flex-wrap:wrap;align-items:flex-start;gap:12px 28px}
   .qgrid.flow>.qitem{flex:0 1 auto;min-width:0;max-width:100%;margin:0}
+/* A QUESTION'S LINE IS ONE LINE. A field is drawn to the length of its answer, so in a narrow column
+   the field, its number and its level chip came to a few pixels more than the column and the chip
+   dropped onto a second line — the question stopped reading as one question. On a line that carries a
+   field, the field is the part that gives way: it shrinks by the few pixels needed and never grows
+   past the length of its answer. */
+.qgrid.flow>.qitem>p:has(>input.gap){display:flex;flex-wrap:nowrap;align-items:baseline;gap:.35em}
+.qgrid.flow>.qitem>p:has(>input.gap)>input.gap{flex:0 1 auto;min-width:4em;margin:0}
   /* A RULE BETWEEN TWO ROWS OF QUESTIONS. A flow packs greedily, so without a mark the last question of
      one line and the first of the next read as one run of questions. Which items share a line is only
      knowable after layout, so equalize.js places a full-width marker after the last item of every line
