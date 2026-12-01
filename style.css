@@ -1698,18 +1698,22 @@ p:has(>input.gap:only-child){text-align:center}
   .chart th,.chart td{border:1px solid var(--tan);padding:8px 12px;text-align:left}
   /* A DOTTED RULE IS DRAWN, NOT BORDERED. `1px dotted` is the browser's own rendering: a 1px dot on a
      1px gap, which at this size reads as a faint smudge rather than a rule. A repeating radial gradient
-     draws the bead instead — --dot-r is its radius, --dot-gap the space after it — so the line is
-     legible and its size is one number to change. THE PERIOD IS 2px: a dot every 2px, which is as
-     dense as a dotted rule gets before it stops reading as dots. Any element that wants a dotted edge
-     takes `.dotted-r`; never `1px dotted`, which is the same rule at a third of the size. */
-  .chart td.gcol,.dotted-r{position:relative;--dot-r:.7px;--dot-gap:.6px}
+     draws the bead instead — --dot-r is its radius, --dot-gap the space after it, --dot-a its opacity —
+     so the line is legible and its size is one number to change. THE PERIOD IS 5.4px: a 1.4px bead and
+     4px of space, which reads as a row of dots rather than a dashed edge — at 60% so it reads as a rule
+     and not as ink. Any element that wants a dotted edge takes `.dotted-r`; never `1px dotted`, which
+     is the same rule at a third of the size. */
+  .chart td.gcol,.dotted-r{position:relative;--dot-r:.7px;--dot-gap:4px;--dot-a:60%}
   /* the matching column: a number and its blank, set off from the words it matches by a dotted rule —
      never right-aligned, so a cell reads from the same edge as the rest of the chart */
   .chart td.gcol{border-right:0;text-align:left}
+  /* ONE DOT, ONE TILE. The bead is drawn into a SQUARE tile the size of its period — 4px by 4px — so the
+     circle is round and every repeat is identical. A tile narrower than the period clips the circle at
+     the sides and the line reads as two different marks alternating down the edge. */
   .chart td.gcol::after,.dotted-r::after{content:'';position:absolute;top:0;bottom:0;right:0;
-    width:calc(var(--dot-r)*2);pointer-events:none;background-repeat:repeat-y;
-    background-image:radial-gradient(circle,var(--tan) var(--dot-r),transparent calc(var(--dot-r) + .5px));
-    background-size:100% calc(var(--dot-r)*2 + var(--dot-gap))}
+    width:2px;pointer-events:none;background-repeat:repeat-y;background-position:center top;
+    background-image:radial-gradient(circle at 50% 50%,color-mix(in oklab,var(--tan) var(--dot-a),transparent) 0 var(--dot-r),transparent calc(var(--dot-r) + .4px));
+    background-size:2px calc(var(--dot-r)*2 + var(--dot-gap))}
   /* a column header is written the way a book title is: the words that carry meaning take a capital and
      of / the / and do not. The sheet sets no case of its own, so what is written is what prints.
      The header is centred and set 3pt larger than its cell's text, and the whole cell is painted at 80%:
@@ -3391,8 +3395,8 @@ html.kbd .g4-tcard:focus-visible{outline:3px solid var(--tan);outline-offset:2px
 /* a matching table reads as three columns: the meaning, the numbered blank, the word being matched.
    The rule between the blank and the word is dotted, so a blank and an answer are never mistaken for
    a question and its own answer. */
-#matching td+td+td{padding-left:14px}
-#matching td+td{text-align:right}
+#matching td+td+td{border-left:0;padding-left:14px}
+#matching td+td{text-align:left}
 /* the chips carry their own order number, so the number is never a word inside the chip */
 .chips{counter-reset:chip;display:flex;flex-wrap:wrap;gap:10px 18px;justify-content:flex-start;
   align-items:center;margin:0 0 6px}
