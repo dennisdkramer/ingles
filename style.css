@@ -1157,10 +1157,15 @@ p:has(>input.gap:only-child){text-align:left}
   .gap:user-invalid{border-bottom-color:var(--err);background:color-mix(in oklab,var(--err) 7%,transparent)}
 }
 
-/* #61 CHOICE — .opts > label.opt > input[type=radio] + span; one answer. Unset: options stack. Vary: data-layout="row" */
+/* #61 CHOICE — .opts > label.opt > input[type=radio] + span; one answer.
+   AN OPTION SET FLOWS BY DEFAULT: its options lie on one line and wrap only when they no longer fit, so
+   the builder writes the set and never picks a layout. `data-layout="row"` is the same thing said out
+   loud (it stays for the pages that already carry it); `data-layout="grid"` with --cols is kept only for
+   an author who wants fixed columns regardless of length. */
 @layer control{
-  .opts{display:grid;align-content:start;gap:7px;margin:2px 0 calc(18px + var(--para-gap))}
-  .opts[data-layout="row"]{grid-auto-flow:column;grid-auto-columns:max-content;gap:10px}
+  .opts,.qopts{display:flex;flex-wrap:wrap;align-content:flex-start;gap:6px 18px}
+  .opts{margin:2px 0 calc(18px + var(--para-gap))}
+  .opts[data-layout="row"]{gap:10px}
   /* AN OPTION SET IS JUSTIFIED BY ITS ITEM. A set is a grid of columns whose width is its content, and
      a grid packs those columns at its start edge — so a centred stem stood over options that hugged the
      left margin, and the item read as two questions. The set centres as a set, and an option centres its
@@ -1190,8 +1195,8 @@ p:has(>input.gap:only-child){text-align:left}
   .opt input:checked{border-color:var(--accent);background:var(--accent);
     box-shadow:inset 0 0 0 3px var(--surface-2)}
   /* a compact choice: the same control with less chrome, for three or four one-word options that have to
-     share one line inside a block — `class="opts compact" data-layout="row"` */
-  .opts.compact[data-layout="row"]{gap:5px;margin:2px 0 8px}
+     share one line inside a block — `class="opts compact"`, and nothing else */
+  .opts.compact{gap:5px;margin:2px 0 8px}
   .opts.compact .opt{padding:2px 8px;gap:6px;font-size:.92em}
   .opts.compact .opt input[type="radio"]{width:14px;height:14px;border-width:1.5px}
   .opts.compact .opt input:checked{box-shadow:inset 0 0 0 2px var(--surface-2)}
@@ -2008,10 +2013,10 @@ p:has(>input.gap:only-child){text-align:left}
   .qgrid.stack .qline{display:flex;align-items:baseline;gap:8px}
   .qgrid.stack .qline .qnum{flex:0 0 auto}
   .qgrid.stack .qopts{margin-top:4px}
-  /* #45 OPTION REFLOW — a .qopts set is laid out by the length of its options: unset it stacks one
-     per line, data-layout="row" holds the whole set on one line, and data-layout="grid" wraps it
-     into --cols columns (2 by default). USE: <div class="qopts" data-layout="grid" style="--cols:2">.
-     Written after the .qgrid rules so it wins on source order at equal specificity. */
+  /* #45 OPTION REFLOW — a .qopts set FLOWS: its options lie on one line and wrap only when they no
+     longer fit, which is what every set wants, so no page names a layout. data-layout="grid" wraps it
+     into --cols fixed columns (2 by default), kept for the case where columns must line up whatever
+     the option lengths. Written after the .qgrid rules so it wins on source order at equal specificity. */
   .qopts[data-layout="row"],.qgrid .qopts[data-layout="row"],
   .qgrid.stack .qopts[data-layout="row"]{display:flex;flex-wrap:wrap;justify-content:flex-start;
     gap:6px 24px}
