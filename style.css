@@ -1127,6 +1127,11 @@
    is inline-block, and `margin-inline:auto` on an inline-block centres nothing. The answer sits under
    its stem by default, whatever the page forgot. */
 p:has(>input.gap:only-child){text-align:center}
+  /* A STEM AND THE FIELD THAT ANSWERS IT ARE ONE ITEM, AND AN ITEM HAS ONE JUSTIFICATION. The item is
+   the `.qitem`, so the alignment is written there once and inherited by both halves — the stem, the
+   gap, the written field. Set on one half alone, the page reads as two different questions (a
+   flush-left stem over a centred answer), and no page should have to remember which half was styled. */
+  .qitem{text-align:center}
 .gap{display:inline-block;width:var(--gap-w,9em);max-width:100%;border:0;
     border-bottom:2px solid var(--accent-line);border-radius:0;
     background:transparent;padding:0 .2em;

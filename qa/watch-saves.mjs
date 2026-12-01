@@ -326,7 +326,7 @@ function contentInner(html) {
       if (!t.closing && /\bcontent-area\b/.test(t.raw)) { depth = 1; openAt = t.start; start = t.end; }
       continue;
     }
-    if (t.closing) { depth--; if (!depth) return { inner: html.slice(start, t.start), after: t.start, before: openAt }; }
+    if (t.closing) { depth--; if (!depth) return { inner: html.slice(start, t.start), after: t.start, before: openAt, innerAt: start }; }
     else if (!t.self) depth++;
   }
   return null;
@@ -335,7 +335,11 @@ function contentInner(html) {
 function splice(destHtml, inner) {
   const ca = contentInner(destHtml);
   if (!ca) return null;
-  return destHtml.slice(0, ca.before) + inner + destHtml.slice(ca.after);
+  /* THE HEAD ENDS WHERE THE INNER BEGINS, NOT WHERE THE TAG BEGINS. `before` is the start of
+     `<div class="content-area">`, and cutting there and keeping the matching `</div>` dropped the
+     opening tag: the saved page was one `<div>` short, and every save was refused as unbalanced for a
+     reason that had nothing to do with the edit. */
+  return destHtml.slice(0, ca.innerAt) + inner + destHtml.slice(ca.after);
 }
 
 /* A `>` INSIDE A QUOTED ATTRIBUTE VALUE IS TEXT, NOT THE END OF A TAG. Every pass below finds tags with
@@ -418,12 +422,18 @@ function git(args) {
    save before the write and before the commit. */
 const PAIRED = ['div', 'details', 'summary', 'section', 'ol', 'ul', 'table', 'figure', 'pre', 'p'];
 function unbalanced(html) {
-  const out = [];
-  for (const t of PAIRED) {
-    const o = (html.match(new RegExp('<' + t + '\\b', 'g')) || []).length;
-    const c = (html.match(new RegExp('</' + t + '>', 'g')) || []).length;
-    if (o !== c) out.push(t + ' ' + o + '/' + c);
+  /* COUNTED BY THE TOKENIZER, NOT BY A REGEX. `<div` as a substring also matches markup written
+     INSIDE an attribute value — the brand bar's `onerror` fallback carries a whole `<div>…</div>` as
+     text — and a regexp cannot tell that text from an element. `scanTags` can: a run inside quotes is
+     part of the tag it sits in, and a comment is skipped whole. Two counters read the same page two
+     ways, and the save was refused for markup that was never broken. */
+  const tally = new Map();
+  for (const t of scanTags(html)) {
+    if (!PAIRED.includes(t.name)) continue;
+    tally.set(t.name, (tally.get(t.name) || 0) + (t.closing ? -1 : t.self ? 0 : 1));
   }
+  const out = [];
+  for (const [name, d] of tally) if (d) out.push(name + ' ' + (d > 0 ? '+' : '') + d);
   /* a value that swallowed the markup after it, or that was cut at a `>` inside it — checked on the
      attributes that carry a selector or a value, never on an `on*=` handler, which may hold markup */
   const ate = html.match(/ (?:data-[a-z-]+|class|id|style|href|src)="[^"\n]*<[^"\n]*"/i);
