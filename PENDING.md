@@ -11,6 +11,13 @@ A batch and its steps must be removed from this file when all of the batch steps
 - [S2] The map's six unscramble items: `<b>N</b>` deleted from every chip and the words written lowercase, so the copied markup is the shape the sheet expects.
 - [S3] The `#chunks` markup box and the line above the chips state the rule; the note `*****take the numbers off the chips …` is executed and deleted.
 
+## [B4] - A set of questions was sized in cells by hand, so a builder could not let four short items share a line
+- [S1] `style.css`: `.qgrid.flow` — the questions' container flows like a set of options (`flex-wrap`, each `.qitem` at its own width, no `--rows`, no `--cols`).
+- [S2] `equalize.js`: the balance pass is one function (`balanceGroup`) used by both an option set and a `.qgrid.flow`, so a question alone on the last line is squared off by the same equal share.
+- [S3] The map's Fill in the blank items became one `.qgrid.flow#fill` (which also gives the `markup-fill` box an element to point at).
+- [S4] NOT YET: the other question types still sit in hand-made cells — applied to fill-in-the-blank only, pending the owner's read of it.
+
+
 ## [B2] - An item's stem and its options were justified differently, and the map's rendered-activities block is one exercise of five kinds "the question under the clip still has its stem centered and its options left justified ... in bloco N, the question examples look like a mess" -> the sheet packs an option set at its item's edge, and block N's five activities are separated so one block is one activity
 - [S4] Block N ("Fill in the blank") holds chips, a correction, a fill, a dictation, a translation and a choice as one numbered run of items 1–6 — the shape no page has. The user decides its replacement before it is rewritten (see reply).
 ## [B1] - Two drawings in the kids track still stand alone: `align` names `#clip-isnt-it` (lesson 3), `#clip-who-are-you` (4) and `#clip-theres-an-island` (5) at 553px of a 1400px page, un-repaired by instruction "Im much more concerned with making it not happen again rather than repairing the existing lessons"

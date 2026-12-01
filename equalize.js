@@ -427,32 +427,42 @@
     return out;
   }
 
+  function balanceGroup(set, isKid, max) {
+    var kids = Array.prototype.filter.call(set.children, function (el) {
+      return el.classList && isKid(el);
+    });
+    /* the last pass is taken back before the set is measured: a wider page may put the options on
+       one line again, and a share written then would still be narrowing them */
+    kids.forEach(function (el) {
+      el.style.removeProperty("flex");
+      if (!el.getAttribute("style")) el.removeAttribute("style");
+    });
+    if (kids.length < 3 || kids.length > max) return;
+    if (getComputedStyle(set).display !== "flex") return;
+    if (set.closest("td, th")) return;                  /* a table cell spreads its own choices */
+    if (set.getBoundingClientRect().width < 1) return;   /* a section below the fold measures nothing */
+    var rows = setRows(set);
+    if (rows.length < 2 || rows[rows.length - 1].items.length !== 1) return;
+    var cols = Math.ceil(kids.length / 2);
+    if (kids.length % cols === 1) cols += 1;             /* three options read as three, not as two and one */
+    var gap = parseFloat(getComputedStyle(set).columnGap) || 0;
+    var basis = "calc((100% - " + (cols - 1) * gap + "px) / " + cols + ")";
+    kids.forEach(function (el) {
+      el.style.flex = "0 0 " + basis;
+      el.setAttribute("data-eq", "");
+    });
+  }
+
   function balanceSets(root) {
-    var sets = (root || document).querySelectorAll(".opts, .qopts");
-    Array.prototype.forEach.call(sets, function (set) {
-      var opts = Array.prototype.filter.call(set.children, function (el) {
-        return el.classList && el.classList.contains("opt");
-      });
-      /* the last pass is taken back before the set is measured: a wider page may put the options on
-         one line again, and a share written then would still be narrowing them */
-      opts.forEach(function (el) {
-        el.style.removeProperty("flex");
-        if (!el.getAttribute("style")) el.removeAttribute("style");
-      });
-      if (opts.length < 3 || opts.length > BALANCE_MAX) return;
-      if (getComputedStyle(set).display !== "flex") return;
-      if (set.closest("td, th")) return;                  /* a table cell spreads its own choices */
-      if (set.getBoundingClientRect().width < 1) return;   /* a section below the fold measures nothing */
-      var rows = setRows(set);
-      if (rows.length < 2 || rows[rows.length - 1].items.length !== 1) return;
-      var cols = Math.ceil(opts.length / 2);
-      if (opts.length % cols === 1) cols += 1;             /* three options read as three, not as two and one */
-      var gap = parseFloat(getComputedStyle(set).columnGap) || 0;
-      var basis = "calc((100% - " + (cols - 1) * gap + "px) / " + cols + ")";
-      opts.forEach(function (el) {
-        el.style.flex = "0 0 " + basis;
-        el.setAttribute("data-eq", "");
-      });
+    var r = root || document;
+    Array.prototype.forEach.call(r.querySelectorAll(".opts, .qopts"), function (set) {
+      balanceGroup(set, function (el) { return el.classList.contains("opt"); }, BALANCE_MAX);
+    });
+    /* A SET OF QUESTIONS FLOWS THE SAME WAY. `.qgrid.flow` holds its `.qitem` side by side at their
+       own widths, so the same measurement applies: a question alone on the last line is squared off
+       by the same equal share. */
+    Array.prototype.forEach.call(r.querySelectorAll(".qgrid.flow"), function (set) {
+      balanceGroup(set, function (el) { return el.classList.contains("qitem"); }, BALANCE_MAX);
     });
   }
 

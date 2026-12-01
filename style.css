@@ -2014,6 +2014,13 @@ p:has(>input.gap:only-child){text-align:left}
   .qgrid.stack .qline{display:flex;align-items:baseline;gap:8px}
   .qgrid.stack .qline .qnum{flex:0 0 auto}
   .qgrid.stack .qopts{margin-top:4px}
+  /* A SET OF QUESTIONS FLOWS THE WAY A SET OF OPTIONS DOES. The items lie on one line while they fit
+     and wrap when they do not, so four short questions read 4×1, questions long enough to take half
+     the width read 2×2, and a thin block takes one per line. Nothing is sized by hand: each item keeps
+     its own width, and the sheet's balance pass squares off a last line that holds one question (see
+     equalize.js). USE: <div class="qgrid flow"> its .qitem </div> — no --rows and no --cols. */
+  .qgrid.flow{display:flex;flex-wrap:wrap;align-items:flex-start;gap:12px 28px}
+  .qgrid.flow>.qitem{flex:0 1 auto;min-width:0;max-width:100%;margin:0}
   /* #45 OPTION REFLOW — a .qopts set FLOWS: its options lie on one line and wrap only when they no
      longer fit, which is what every set wants, so no page names a layout. data-layout="grid" wraps it
      into --cols fixed columns (2 by default), kept for the case where columns must line up whatever
