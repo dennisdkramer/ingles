@@ -5,10 +5,17 @@ const LAYER_VER="v4-server-truth-20261006"; /* Bump to mark a fresh data era */
    the root (""). Read from this script's own address, so a page at any depth — and the repo served under
    /<repo>/ on GitHub Pages — resolves to the same place. */
 const SITE=new URL(".",(document.currentScript&&document.currentScript.src)||location.href).pathname;
-/* AN OPEN PAGE READS NOTHING FROM THE SERVER: a demo on the extra track has no student, so the layer, the
-   poll and the student list would be requests for rows that cannot exist. The page answers, marks and
-   edits locally, and "Save to repo" is how a demo page is kept. */
-const OPENPAGE=!!window.OPEN;
+/* A GUEST READS NOTHING FROM THE SERVER, AND A LOGGED-IN VISITOR READS EVERYTHING. A visitor to an open
+   page who never logged in has no student, so the layer, the poll and the student list would be requests
+   for rows that cannot exist; their answers stay on the screen and nowhere else, and the answer itself
+   says so (guestCry). A visitor who IS logged in — of whatever track — takes the ordinary path: the
+   server holds their answers and their layout, exactly as on a page of their own track.
+   Set per page by engine1: GUEST is window.OPEN plus the session that was (or was not) found. */
+const OPENPAGE=!!window.GUEST;
+/* A GUEST'S ANSWER IS NOT WRITTEN, AND THE PAGE SAYS SO WHERE THEY ANSWER. A radio that stays checked
+   and a gap that keeps its text look exactly like a saved answer, so the moment they choose or type the
+   page names the one thing that would make it stick. */
+function guestCry(){toast("Log In to save your answers")}
 let wipeGuard=0; /* a Clear-page wipe in flight: the poll must not resurrect the rows it is deleting */
 let lastPollChange=Date.now(); /* last time the poll saw a change — keeps the poll fast while the student watches */
 let lastFull=""; /* the layer content signature used to detect that change */
@@ -966,13 +973,16 @@ function ansMarkDirty(el){if(el&&el.nodeType===1)ansDirty.add(el)}
 const ansTimers=new WeakMap();
 document.addEventListener("input",e=>{const t=e.target;
  if(t&&t.matches&&(t.matches("input.gap")||(t.tagName==="TEXTAREA"&&t.id!=="feed"))){
+  if(OPENPAGE){guestCry();return;}                /* a guest's words stay on the screen and go no further */
   ansMarkDirty(t);
   clearTimeout(ansTimers.get(t));
   ansTimers.set(t,setTimeout(()=>ansSaveEl(t),800));}});
 /* a gap or a choice finishes its answer when the field is LEFT (blur / Tab / Enter) — a radio saves on
    its own change, and the notebook keeps its own debounce below */
 document.addEventListener("change",e=>{const t=e.target;
- if(t&&t.matches&&(t.matches("input.gap")||t.matches('input[type="radio"]')||(t.tagName==="TEXTAREA"&&t.id!=="feed"))){ansMarkDirty(t);ansSaveEl(t);}
+ if(t&&t.matches&&(t.matches("input.gap")||t.matches('input[type="radio"]')||(t.tagName==="TEXTAREA"&&t.id!=="feed"))){
+  if(OPENPAGE){guestCry();return;}                /* the choice shows on the page; it is not saved */
+  ansMarkDirty(t);ansSaveEl(t);}
  else if(t&&t.id==="feed")nbSave();});
 /* re-clicking an already-checked radio DE-SELECTS it (and clears its saved answer). The browser runs the
    PRE-CLICK activation first — it CHECKS the radio (unchecking its group) and only then dispatches the
@@ -996,6 +1006,7 @@ document.addEventListener("click",e=>{const t=ansRadioTarget(e.target);if(!t)ret
  const pre=ansRadioPre&&ansRadioPre.el===t?ansRadioPre.checked:false;ansRadioPre=null;
  if(!pre)return;                              /* a first click on this option: the browser's check stands */
  setTimeout(()=>{if(!t.checked)return;t.checked=false;
+  if(OPENPAGE)return;                          /* a guest's choice clears on screen: there is no row to delete */
   const o=ansOf(t);if(o&&o.anchor)ansSet(o.anchor,"",ansPosOf(o));},0);
 });
 /* the leftover global timer and its listener are gone: the per-field debounce above replaced them */

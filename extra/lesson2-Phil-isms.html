@@ -590,6 +590,11 @@
     <script>
       const BACKPACK = "https://script.google.com/macros/s/AKfycbxSR8UmOwosLIgn1-AGKhgXJvdqOVkzMqrTwdlWNF9kOkt-256TqTacOsQlo6JyHplR/exec";
       const SECRET = "abreportas2025", TRACK = "extra", L = 2;
+      /* OPEN: this page asks for no login and is not in the index — a link is enough to read it.
+         A visitor who is not logged in is a guest: the page answers and marks, and the answer field
+         tells them to log in to keep it. A visitor who IS logged in is saved exactly as on a page of
+         their own track. */
+      window.OPEN = true;
     </script>
     <script src="../pronkey.js"></script>
     <script src="../engine1.js"></script>
