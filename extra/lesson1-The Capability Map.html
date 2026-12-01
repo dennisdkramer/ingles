@@ -2,7 +2,7 @@
 <!doctype html>
 <html lang="en" data-eq="">
   <head>
-    <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Extra · Lesson 1 — The Capability Map</title><link rel="stylesheet" href="../style.css?v=ef2668b8d0">
+    <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Extra · Lesson 1 — The Capability Map</title><link rel="stylesheet" href="../style.css?v=06ec78ad85">
   </head>
   <body>
     <div id="toast"></div>
@@ -445,10 +445,10 @@
                   </div>
                   <div class="rows">
                     <div>
-                      <p style="text-align: center; margin-left: auto; margin-right: auto;" id="ruby-sound">
+                      <p class="center" id="ruby-sound">
                         <ruby>The<rp>(</rp><rt>Thə</rt><rp>)</rp></ruby> <ruby>library<rp>(</rp><rt>li·br<span class="pr-g">e</span>·ry</rt><rp>)</rp></ruby> <ruby>closes<rp>(</rp><rt>clo·s<span class="pr-g">e</span>s</rt><rp>)</rp></ruby> <ruby>at<rp>(</rp><rt>ət</rt><rp>)</rp></ruby> <ruby>six<rp>(</rp><rt>six</rt><rp>)</rp></ruby>. <br><br>
                       </p>
-                      <p style="text-align: center; margin-left: auto; margin-right: auto;" id="ruby-translation">
+                      <p class="center" id="ruby-translation">
                         &nbsp;I ca<span class="pr-g">n't</span> <ruby>r<span class="pr-g">ə</span>·cord<rp>(</rp><rt><span lang="pt">gravar</span></rt><rp>)</rp></ruby> i<span class="pr-g">t</span> t<span class="pr-g">o</span>·night.
                       </p>
                     </div>
@@ -456,9 +456,8 @@
                       <div class="rows">
                         <div>
                           <div
-                          class="pair-stack"
+                          class="pair-stack center"
                           id="pair"
-                          style="text-align: center; margin-left: auto; margin-right: auto;"
                         >
                             <div class="side" data-state="wrong">
                               <p>
@@ -1108,7 +1107,7 @@
                           One word is wrong. Write the sentence again:
                         </p>
                         <p>
-                          <span class="qnum">1.</span> He <b>have</b> clocked in early.
+                          <span class="qnum">2.</span> He <b>have</b> clocked in early.
                         </p>
                         <p>
                           <input class="gap" data-answer="He has clocked in early.|He's clocked in early." style="--gap-w:16.2em">
@@ -1116,9 +1115,9 @@
                       </div></div></div></div></div><div class="rows">
                 <div>
                   <div class="rows">
-                    <div>
+                    <div class="qitem">
                       <p>
-                        <span class="qnum">1.</span><span> The crew </span><input class="gap" data-answer="had|'d" style="--gap-w:3.5em"><span> loaded the truck before I arrived.</span>
+                        <span class="qnum">3.</span> The crew <input class="gap" data-answer="had|'d" style="--gap-w:3.5em"> loaded the truck before I arrived.
                       </p>
                     </div>
                   </div>
@@ -1126,7 +1125,7 @@
               <div><div class="rows"><div><div class="qitem">
                         <p class="dim">
                           <span class="qnum">
-                            1.
+                            4.
                           </span>
                           <button class="listen" type="button" data-say="I clocked in at six forty.">
                             ▶
@@ -1144,14 +1143,14 @@
                           Say it in English:
                         </p>
                         <p>
-                          <span class="qnum">1.</span> <span lang="pt">Vou no banco toda sexta.</span>
+                          <span class="qnum">5.</span> <span lang="pt">Vou no banco toda sexta.</span>
                         </p>
                         <p>
                           <input class="gap" data-answer="I go to the bank every Friday.|I'm going to the bank now." style="--gap-w:19em">
                         </p>
                       </div></div></div></div><div><div class="rows"><div><div class="qitem" data-a="b">
                           <p class="qstem">
-                            <span class="qnum">1.</span> By the time I arrived, the crew <b>___</b> the truck.
+                            <span class="qnum">6.</span> By the time I arrived, the crew <b>___</b> the truck.
                           </p>
                           <div class="opts compact" data-layout="row">
                             <label class="opt">
@@ -1553,7 +1552,7 @@
               </summary>
               <div class="body">
                 <div>
-                  <pre>&lt;div class="pair-stack"&gt;  &lt;div class="side" data-state="wrong"&gt;&lt;p&gt;&lt;i class="mark"&gt;&lt;/i&gt; the sentence that is wrong&lt;/p&gt;&lt;/div&gt;  &lt;div class="side" data-state="correct"&gt;&lt;p&gt;&lt;i class="mark"&gt;&lt;/i&gt; the sentence that is right&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;&lt;!-- data-state colours the side; the .mark element draws the glyph --&gt;&lt;!-- .sides (two columns) is the other arrangement, for a block whose whole content is the pair --&gt;</pre>
+                  <pre>&lt;div class="pair-stack"&gt;  &lt;div class="side" data-state="wrong"&gt;&lt;p&gt;&lt;i class="mark"&gt;&lt;/i&gt; the sentence that is wrong&lt;/p&gt;&lt;/div&gt;  &lt;div class="side" data-state="correct"&gt;&lt;p&gt;&lt;i class="mark"&gt;&lt;/i&gt; the sentence that is right&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;&lt;!-- data-state colours the side; the .mark element draws the glyph --&gt;&lt;!-- .sides (two columns) is the other arrangement, for a block whose whole content is the pair --&gt;&lt;!-- .pair-stack.center centres the two sides in a cell that holds nothing else — the class, never a     style attribute on the stack or on a side --&gt;</pre>
                 </div>
               </div>
             </details>
@@ -1589,7 +1588,7 @@
               </summary>
               <div class="body">
                 <div>
-                  <pre>&lt;p&gt;I can't  &lt;ruby&gt;record&lt;rp&gt;(&lt;/rp&gt;&lt;rt&gt;gravar&lt;/rt&gt;&lt;rp&gt;)&lt;/rp&gt;&lt;/ruby&gt;  it tonight.&lt;/p&gt;</pre>
+                  <pre>&lt;p class="center"&gt;I can't  &lt;ruby&gt;record&lt;rp&gt;(&lt;/rp&gt;&lt;rt&gt;gravar&lt;/rt&gt;&lt;rp&gt;)&lt;/rp&gt;&lt;/ruby&gt;  it tonight.&lt;/p&gt;&lt;!-- .center is the sheet's own utility for a line that stands on its own: an item is centred by its     class, never by a style attribute — a style written on a specimen is a style the builder drops --&gt;</pre>
                 </div>
               </div>
             </details>
@@ -1599,7 +1598,7 @@
               </summary>
               <div class="body">
                 <div>
-                  <pre>&lt;ruby&gt;library&lt;rp&gt;(&lt;/rp&gt;&lt;rt&gt;  &lt;b&gt;li&lt;/b&gt;·&lt;b&gt;br&lt;/b&gt;&lt;span class="pr-g"&gt;e&lt;/span&gt;&lt;b&gt;ry&lt;/b&gt;&lt;/rt&gt;&lt;rp&gt;)&lt;/rp&gt;&lt;/ruby&gt;&lt;!-- the rt holds PRONPARSE.md's answer for the word, pasted --&gt;</pre>
+                  <pre>&lt;p class="center"&gt;&lt;ruby&gt;library&lt;rp&gt;(&lt;/rp&gt;&lt;rt&gt;  &lt;b&gt;li&lt;/b&gt;·&lt;b&gt;br&lt;/b&gt;&lt;span class="pr-g"&gt;e&lt;/span&gt;&lt;b&gt;ry&lt;/b&gt;&lt;/rt&gt;&lt;rp&gt;)&lt;/rp&gt;&lt;/ruby&gt;&lt;/p&gt;&lt;!-- the rt holds PRONPARSE.md's answer for the word, pasted --&gt;</pre>
                   <p class="dim">
                     The key is the answer <code>PRONPARSE.md</code> gives for that word or phrase, pasted as it comes: <code>·</code> a syllable break, a greyed letter written and not said, <code>ə</code> the schwa. <code>rp</code> is never omitted. <b>It is copied, never typed</b>, and never re-spelled from your own reading.
                   </p>

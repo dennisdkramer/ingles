@@ -1120,6 +1120,9 @@
   /* the same two versions stacked, each only as wide as its own sentence — a contrast pair that sits
      in a row beside the text it belongs to instead of spanning the block */
   .pair-stack{display:grid;gap:6px;justify-items:start}
+  /* the pair centred in its cell, for a cell that holds nothing else: the sides shrink to their own
+     sentence, so centring them is a property of the stack, never a style on each side */
+  .pair-stack.center{justify-items:center;text-align:center}
   .pair-stack .side{display:grid;gap:8px;padding:11px 13px;border-radius:var(--r1);
     background:var(--surface-2);border:1px solid var(--line-2);align-content:start}
   .pair-stack .side>p{margin:0;font-size:1rem}
