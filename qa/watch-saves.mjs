@@ -342,9 +342,42 @@ function splice(destHtml, inner) {
    `<…>` and `[^>]*`, so a selector written `data-mk-for=".chart:has(> tbody > tr > th.vlab)"` was cut at
    its first `>` — the attribute lost its tail, the tag lost the rest of its attributes, and the file was
    committed that way. Each quoted run is stowed before the passes and put back after, so a pass sees no
-   `>` except the one that ends a tag. */
+   `>` except the one that ends a tag.
+
+   A QUOTE IS A DELIMITER ONLY INSIDE A TAG. An apostrophe in prose — `Rapunzel's`, `students'` — is not
+   a delimiter at all, and a text-wide `/"[^"]*"|'[^']*'/` read one as an opening quote and closed it at
+   the next apostrophe, possibly a thousand characters away in another element. Everything between was
+   stowed as one quoted run, its `>`s turned into placeholders, and the tokenizer then ran off the end
+   of the page looking for a tag that never closed: `contentInner` returned null and every save of that
+   page was refused with "has no .content-area". So the stow walks the document tag by tag, the way
+   `scanTags` does, and only a quote opened inside a tag can be in force there. */
 const GT = '\u0001';
-const stow = s => String(s).replace(/"[^"]*"|'[^']*'/g, q => (q.indexOf('>') < 0 ? q : q.split('>').join(GT)));
+const stow = s => {
+  const src = String(s);
+  let out = '', i = 0;
+  while (i < src.length) {
+    const lt = src.indexOf('<', i);
+    if (lt < 0) { out += src.slice(i); break; }
+    out += src.slice(i, lt);
+    /* a comment has no attributes to protect, and its own `>`s are not tag ends */
+    if (src.startsWith('<!--', lt)) {
+      const k = src.indexOf('-->', lt + 4);
+      const end = k < 0 ? src.length : k + 3;
+      out += src.slice(lt, end); i = end; continue;
+    }
+    let j = lt + 1, q = null, tag = '<';
+    while (j < src.length) {
+      const ch = src[j];
+      if (q) { tag += ch === '>' ? GT : ch; if (ch === q) q = null; }
+      else if (ch === '"' || ch === "'") { q = ch; tag += ch; }
+      else if (ch === '>') { tag += ch; j++; break; }
+      else tag += ch;
+      j++;
+    }
+    out += tag; i = j;
+  }
+  return out;
+};
 const unstow = s => s.split(GT).join('>');
 
 /* A SAVE MAY NOT REARRANGE THE STRUCTURE. A save is an edit to text inside `.content-area`: the blocks
