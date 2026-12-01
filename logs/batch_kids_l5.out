@@ -1,0 +1,229 @@
+
+=== [1/1] KIDS lesson 5 ===
+  log -> logs/kids_lesson_05_pass1.log
+  [18s] [0m[2mInput[0m[2ms[0m[2m available[0m[2m:[0m[2m the[0m[2m clip[0m[2m ([0m[2mkids[0m[2m/the[0m[2mres
+  [75s] [2m[thinking] [0m[2mPower[0m[2mShell[0m[2m single[0m[2m quotes[0m[2m got[0m[2m mang[0m[2mled[0m[2m by[
+  [127s] [36m[run_commands][0m python scripts/audit_draft.py kids/lessons/lesson_05.html kids/track_ledger.json 5
+  [128s] [90m⎿ [0m[2m[Command exited with code 1] === AUDIT REPORT: Lesson 5 (kids) ===
+  [152s] [36m[run_commands][0m python scripts/audit_draft.py kids/lessons/lesson_05.html kids/track_ledger.json 5
+  [152s] [90m⎿ [0m[2m=== AUDIT REPORT: Lesson 5 (kids) ===
+  [196s] [36m[run_commands][0m python scripts/audit_draft.py kids/lessons/lesson_05.html kids/track_ledger.json 5
+  [197s] [90m⎿ [0m[2m=== AUDIT REPORT: Lesson 5 (kids) ===
+  [200s] [0m[2mThen[0m[2m re[0m[2m-run[0m[2m audit[0m[2m with[0m[2m [0m[2m5[0m[2m to[0m[2m confirm[0m[2m stil
+  [201s] [0m[2mNote[0m[2m ledger[0m[2m was[0m[2m already[0m[2m "[0m[2mM[0m[2m"[0m[2m in[0m[2m git[0m[2m befor
+  [201s] [36m[run_commands][0m git --no-pager diff -- kids/track_ledger.json
+  [201s] [90m⎿ [0m[2mdiff --git a/kids/track_ledger.json b/kids/track_ledger.json index 2be4d74a.....[0m
+  [204s] [2m[thinking] [0m[2mThe[0m[2m working[0m[2m tree[0m[2m ledger[0m[2m was[0m[2m re[0m[2mverted[0m[2m by[
+  [206s] [0m[2mThen[0m[2m re[0m[2m-run[0m[2m audit[0m[2m ([0m[2mshould[0m[2m still[0m[2m PASS[0m[2m),[0m[2m a
+  [208s] [36m[editor][0m {"new_text":"import io, json\np = 'kids/track_ledger.json...
+  [210s] [36m[run_commands][0m python _tmp_l5b.py; python scripts/audit_draft.py kids/lessons/lesson_05.html kids/track_ledger.
+  [211s] === AUDIT REPORT: Lesson 5 (kids) ===
+  [212s] [2m[thinking] [0m[2mLed[0m[2mger[0m[2m recorded[0m[2m,[0m[2m current[0m[2m_[0m[2mlesson[0m[2m [0m[2m6
+  [221s] [36m[run_commands][0m python scripts/audit_draft.py kids/lessons/lesson_05.html kids/track_ledger.json 5; git add kids
+  [221s] [90m⎿ [0m[2m=== AUDIT REPORT: Lesson 5 (kids) ===
+  [223s] [36m[run_commands][0m git commit -m "kids: lesson 5 pass 1 draft (a/the/zero, there is/are, demonstratives) + ledger" 
+  [229s] [0m[2mFinal[0m[2m verification[0m[2m:[0m[2m files[0m[2m exist[0m[2m,[0m[2m audit[0m[2m PASS[0m[2m,[0m
+  [231s] - `python scripts/audit_draft.py kids/lessons/lesson_05.html kids/track_ledger.json 5` → **PASS** (39/39 answers, 0 item
+  [231s] - `kids/track_ledger.json` — `"5": [mall, cinema, gym, field, court, bus stop, park, snack, at home, baddie, side, nothi
+  log -> logs/kids_lesson_05_pass2.log
+  [44s] [0m[2mThe[0m[2m draft[0m[2m has[0m[2m one[0m[2m CL[0m[2mIP[0m[2m_H[0m[2mERE[0m[2m:[0m[2m slug[0m[2
+  [181s] [0m[2mYet[0m[2m if[0m[2m audit[0m[2m fails[0m[2m badly[0m[2m the[0m[2m lesson[0m[2m is[0m[2m broken[0
+  [257s] > node qa/checks.mjs check2
+  [257s] check2 — nothing to audit...[0m
+  [260s] [36m[run_commands][0m cd 'C:\Users\denni\Documents\GitHub\ingles'; cmd /c "node qa/checks.mjs check2 --page=kids/lesso
+  [262s] [90m⎿ [0m[2m[Command exited with code 1] check2 — 1 page(s) · static + runtime · reads: k...[0m
+  [312s] [36m[run_commands][0m cd 'C:\Users\denni\Documents\GitHub\ingles'; node qa/checks.mjs check2 --page=kids/lessons/lesso
+  [314s] [90m⎿ [0m[2mcheck2 — 1 page(s) · static + runtime · reads: kids/lessons/lesson_05.html
+  [328s] [90m⎿ [0m[2mcheck2 — 1 page(s) · static + runtime · reads: kids/lessons/lesson_05.html
+  [364s] [36m[run_commands][0m cd 'C:\Users\denni\Documents\GitHub\ingles'; cmd /c "node qa/checks.mjs check2 --track=kids 5 2>
+  [371s] [90m⎿ [0m[2m[Command exited with code 1] check2 — 1 page(s) · static + runtime · reads: k...[0m
+  [473s] [36m[run_commands][0m cd 'C:\Users\denni\Documents\GitHub\ingles'; cmd /c "node qa/checks.mjs check2 --track=kids 5 2>
+  [480s] [90m⎿ [0m[2mcheck2 — 1 page(s) · static + runtime · reads: kids/lessons/lesson_05.html
+  [485s] **Verify (§2)** — each bullet was repaired: the two stray `</div>` and the eight `.rows`-in-`.rows` defects that `check2
+  [486s] Evidence from tool output: `node qa/checks.mjs wrap kids/lessons/lesson_05.html` → `+0 rows`; `node qa/checks.mjs check2
+DONE lesson 5.
+
+=== align + commit: kids lessons 5-5 ===
+  log -> logs/kids_align_05-05.log
+  [6s] [36m[run_commands][0m Get-ChildItem -Force | Select-Object Name; Get-Content LESSON_GENERATOR.md -ErrorAction Silently
+  [8s] [2m[thinking] [0m[2mLet[0m[2m me[0m[2m read[0m[2m P[0m[2mENDING[0m[2m.md[0m[2m and[0m[2m the[0m[2m se
+  [11s] [0m[2mAlso[0m[2m note[0m[2m that[0m[2m P[0m[2mENDING[0m[2m says[0m[2m align[0m[2m is[0m[2m a[0m[2m p
+  [16s] [0m[2mAlso[0m[2m section[0m[2m [0m[2m3[0m[2m only[0m[2m is[0m[2m allowed[0m[2m as[0m[2m input[0m[2m.
+  [17s] [2m[thinking] [0m[2mNow[0m[2m run[0m[2m the[0m[2m align[0m[2m command[0m[2m.[0m[2m But[0m[2m first[0m
+  [19s] [0m[2mLet[0m[2m me[0m[2m first[0m[2m run[0m[2m align[0m[2m to[0m[2m see[0m[2m output[0m[2m ([0m[2mru
+  [19s] [36m[run_commands][0m npm run align -- --track=kids --lessons=5-5
+  [21s] [36m[run_commands][0m npm.cmd run align -- --track=kids --lessons=5-5
+  [25s] [90m⎿ [0m[2m[Command exited with code 1]  > ingles@0.0.0 align > node qa/checks.mjs align...[0m
+  [28s] [2m[thinking] [0m[2mNow[0m[2m I[0m[2m need[0m[2m to[0m[2m read[0m[2m kids[0m[2m/[0m[2mless[0m[2mons[
+  [31s] [90m⎿ [0m[2m100 | <div> 101 | <div class="rows"> 102 | <div> 103 | <div class="rows"><div...[0m
+  [34s] [2m[thinking] [0m[2mNow[0m[2m,[0m[2m understand[0m[2m structure[0m[2m.[0m[2m Row[0m[2m [0m[2m18[0m[2m
+  [34s] [0m[2mSection[0m[2m [0m[2m3[0m[2m rule[0m[2m:[0m[2m "[0m[2mToo[0m[2m narrow[0m[2m:[0m[2m break[0m[
+  [35s] [0m[2mSo[0m[2m do[0m[2m the[0m[2m table[0m[2m and[0m[2m paragraph[0m[2m belong[0m[2m together[0m[2m?[
+  [36s] [0m[2mRow[0m[2m [0m[2m23[0m[2m:[0m[2m "[0m[2mN[0m[2mesta[0m[2m convers[0m[2ma[0m[2m,[0m[2m a[0m[
+  [37s] [0m[2mRow[0m[2m [0m[2m59[0m[2m:[0m[2m "[0m[2mOne[0m[2m Word[0m[2m Is[0m[2m Wrong[0m[2m"[0m[2m [0m
+  [37s] [0m[2mH[0m[2mmm[0m[2m,[0m[2m [0m[2m50[0m[2mpx[0m[2m imbalance[0m[2m between[0m[2m two[0m[2m activity
+  [37s] [0m[2mLet[0m[2m me[0m[2m understand[0m[2m how[0m[2m align[0m[2m computes[0m[2m rows[0m[2m to[0m[2m kno
+  [38s] [0m[2mLet[0m[2m me[0m[2m look[0m[2m at[0m[2m git[0m[2m diff[0m[2m of[0m[2m lesson[0m[2m_[0m[2m05[0m
+  [39s] [0m[2mWait[0m[2m —[0m[2m user[0m[2m says[0m[2m track[0m[2m=k[0m[2mids[0m[2m lessons[0m[2m=[0m[2m5[0
+  [41s] [2m[thinking] [0m[2mOK[0m[2m.[0m[2m The[0m[2m lesson[0m[2m [0m[2m5[0m[2m file[0m[2m was[0m[2m re[0m
+  [41s] [0m[2mNow[0m[2m,[0m[2m I[0m[2m need[0m[2m to[0m[2m repair[0m[2m.[0m[2m Let[0m[2m me[0m[2m understand
+  [41s] [0m[2mI[0m[2m need[0m[2m to[0m[2m know[0m[2m which[0m[2m row[0m[2m has[0m[2m which[0m[2m cells[0m[2m
+  [41s] [0m[2m<div[0m[2m class[0m[2m="[0m[2mrows[0m[2m">
+  [42s] [0m[2m   [0m[2m <[0m[2mdiv[0m[2m class[0m[2m="[0m[2mrows[0m[2m">[0m[2m...
+  [42s] [0m[2m   [0m[2m <[0m[2mdiv[0m[2m class[0m[2m="[0m[2mrows[0m[2m">[0m[2m...
+  [42s] [0m[2mSo[0m[2m a[0m[2m "[0m[2mrow[0m[2m"[0m[2m is[0m[2m `.[0m[2mrows[0m[2m`[0m[2m with[0m[2m two[
+  [42s] [0m[2mLine[0m[2m [0m[2m100[0m[2m `<[0m[2mdiv[0m[2m>`[0m[2m ([0m[2mcell[0m[2m A[0m[2m of[0m[2m some
+  [42s] [0m[2m101[0m[2m `<[0m[2mdiv[0m[2m class[0m[2m="[0m[2mrows[0m[2m">[0m[2m`
+  [42s] [0m[2m103[0m[2m `<[0m[2mdiv[0m[2m class[0m[2m="[0m[2mrows[0m[2m"><[0m[2mdiv[0m[2m>[0m[2m`
+  [42s] [0m[2m121[0m[2m `<[0m[2mdiv[0m[2m class[0m[2m="[0m[2mrows[0m[2m">[0m[2m`
+  [42s] [0m[2m123[0m[2m `<[0m[2mdiv[0m[2m class[0m[2m="[0m[2mrows[0m[2m"><[0m[2mdiv[0m[2m>[0m[2m`
+  [43s] [0m[2mH[0m[2mmm[0m[2m this[0m[2m is[0m[2m a[0m[2m single[0m[2m row[0m[2m starting[0m[2m before[0m[2m
+  [44s] [2m[thinking] [0m[2mNow[0m[2m I[0m[2m understand[0m[2m:[0m[2m Row[0m[2m [0m[2m18[0m[2m must[0m[2m be
+  [44s] [0m[2mAlign[0m[2m row[0m[2m [0m[2m18[0m[2m:[0m[2m "[0m[2ma[0m[2m gym[0m[2m [[0m[2m364[0m[2m /[0m
+  [45s] [0m[2mLine[0m[2m [0m[2m15[0m[2m opens[0m[2m row[0m[2m.[0m[2m Cell[0m[2m A[0m[2m lines[0m[2m [0m[2m
+  [45s] [0m[2mThen[0m[2m line[0m[2m [0m[2m44[0m[2m opens[0m[2m another[0m[2m row[0m[2m:[0m[2m cells[0m[2m at
+  [45s] [0m[2mH[0m[2mmm[0m[2m that[0m[2m row[0m[2m has[0m[2m [0m[2m3[0m[2m cells[0m[2m.[0m[2m But[0m[2m al
+  [46s] [0m[2mWait[0m[2m the[0m[2m first[0m[2m row[0m[2m ([0m[2m15[0m[2m-[0m[2m42[0m[2m)[0m[2m has[0m[2m c
+  [47s] [0m[2mActually[0m[2m align[0m[2m row[0m[2m indexing[0m[2m likely[0m[2m counts[0m[2m every[0m[2m `.[0m[
+  [47s] [0m[2mH[0m[2mmm[0m[2m.[0m[2m Wait[0m[2m —[0m[2m maybe[0m[2m align[0m[2m's[0m[2m "[0m[2mrow[0m[2m 
+  [48s] [0m[2mLet[0m[2m me[0m[2m re[0m[2m-ex[0m[2mamine[0m[2m:[0m[2m line[0m[2m [0m[2m99[0m[2m `<[0m[2mdiv
+  [48s] [0m[2m99[0m[2m `<[0m[2mdiv[0m[2m class[0m[2m="[0m[2mrows[0m[2m">[0m[2m`[0m[2m ([0m[2mrow[0m[2m ope
+  [48s] [0m[2m101[0m[2m `<[0m[2mdiv[0m[2m class[0m[2m="[0m[2mrows[0m[2m">[0m[2m`[0m[2m (+[0m[2m1[0m[2m)
+  [48s] [0m[2m103[0m[2m `<[0m[2mdiv[0m[2m class[0m[2m="[0m[2mrows[0m[2m"><[0m[2mdiv[0m[2m>`[0m[2m (+[0m[2m
+  [48s] [0m[2m121[0m[2m `<[0m[2mdiv[0m[2m class[0m[2m="[0m[2mrows[0m[2m">[0m[2m`[0m[2m (+[0m[2m1[0m[2m)
+  [48s] [0m[2m123[0m[2m `<[0m[2mdiv[0m[2m class[0m[2m="[0m[2mrows[0m[2m"><[0m[2mdiv[0m[2m>`[0m[2m (+[0m[2m
+  [48s] [0m[2m129[0m[2m `[0m[2m</[0m[2mdiv[0m[2m>`[0m[2m closes[0m[2m row[0m[2m ([0m[2m99[0m[2m)
+  [49s] [0m[2mYes[0m[2m![0m[2m So[0m[2m row[0m[2m [0m[2m99[0m[2m-[0m[2m129[0m[2m is[0m[2m exactly[0m[2m:[
+  [49s] [0m[2mSo[0m[2m this[0m[2m row[0m[2m pairs[0m[2m the[0m[2m chart[0m[2m ([0m[2mone[0m[2m/m[0m[2more[0
+  [49s] [0m[2mPer[0m[2m rule[0m[2m:[0m[2m "[0m[2mToo[0m[2m narrow[0m[2m:[0m[2m break[0m[2m the[0m[2m row[0m
+  [50s] [0m[2mAlternatively[0m[2m break[0m[2m the[0m[2m row[0m[2m:[0m[2m table[0m[2m alone[0m[2m,[0m[2m paragr
+  [52s] [0m[2mRow[0m[2m [0m[2m23[0m[2m:[0m[2m need[0m[2m to[0m[2m identify[0m[2m.[0m[2m Cells[0m[2m "[0m[2
+  [53s] [0m[2mRow[0m[2m [0m[2m59[0m[2m:[0m[2m "[0m[2mOne[0m[2m Word[0m[2m Is[0m[2m Wrong[0m[2m"[0m[2m ([0
+  [54s] [0m[2m<div[0m[2m class[0m[2m="[0m[2mrows[0m[2m"><[0m[2mdiv[0m[2m><[0m[2mdiv[0m[2m class[0m[2m="[0m
+  [56s] [0m[2mActually[0m[2m maybe[0m[2m simpler[0m[2m to[0m[2m break[0m[2m row[0m[2m [0m[2m59[0m[2m into[0m
+  [57s] [0m[2mLet[0m[2m me[0m[2m think[0m[2m about[0m[2m what[0m[2m align[0m[2m expects[0m[2m.[0m[2m This[0m
+  [57s] [0m[2mNow[0m[2m for[0m[2m row[0m[2m [0m[2m18[0m[2m and[0m[2m [0m[2m23[0m[2m,[0m[2m add[0m[2m conte
+  [60s] [0m[2mAlternative[0m[2m:[0m[2m break[0m[2m the[0m[2m row[0m[2m.[0m[2m Table[0m[2m on[0m[2m its[0m[2m
+  [60s] [0m[2mH[0m[2mmm[0m[2m,[0m[2m but[0m[2m section[0m[2m [0m[2m3[0m[2m emphasizes[0m[2m "[0m[2mPut[0m[
+  [61s] [0m[2mLet[0m[2m me[0m[2m reconsider[0m[2m which[0m[2m is[0m[2m "[0m[2msh[0m[2morter[0m[2m cell[0m[2m
+  [61s] [0m[2mActually[0m[2m,[0m[2m wait[0m[2m.[0m[2m Let[0m[2m me[0m[2m check[0m[2m how[0m[2m equal[0m[2miz
+  [62s] [0m[2mBut[0m[2m for[0m[2m row[0m[2m [0m[2m23[0m[2m ([0m[2mparagraph[0m[2m +[0m[2m video[0m[2m),[0m
+  [63s] [0m[2mFor[0m[2m row[0m[2m [0m[2m18[0m[2m (+[0m[2m254[0m[2mpx[0m[2m at[0m[2m [0m[2m878[0m[2m width
+  [63s] [0m[2mFor[0m[2m row[0m[2m [0m[2m59[0m[2m (+[0m[2m50[0m[2mpx[0m[2m),[0m[2m add[0m[2m a[0m[2m [0m[
+  [63s] [0m[2mLet[0m[2m me[0m[2m also[0m[2m consider[0m[2m:[0m[2m does[0m[2m align[0m[2m measure[0m[2m the[0m
+  [64s] [0m[2mRow[0m[2m [0m[2m18[0m[2m:[0m[2m break[0m[2m the[0m[2m row[0m[2m.[0m[2m Structure[0m[2m [0m[2
+  [64s] [0m[2m<div[0m[2m class[0m[2m="[0m[2mrows[0m[2m">[0m[2m         [0m[2m ([0m[2mrow[0m[2m)
+  [64s] [0m[2m [0m[2m <[0m[2mdiv[0m[2m class[0m[2m="[0m[2mrows[0m[2m"><[0m[2mdiv[0m[2m>[0m[2m table[0m[2m 
+  [65s] [0m[2mActually[0m[2m cell[0m[2m A[0m[2m contents[0m[2m lines[0m[2m [0m[2m101[0m[2m-[0m[2m118[0m[2m f
+  [65s] [0m[2m99[0m[2m `<[0m[2mdiv[0m[2m class[0m[2m="[0m[2mrows[0m[2m">[0m[2m`[0m[2m row[0m[2m1[0m[2m
+  [65s] [0m[2m[N[0m[2mEW[0m[2m][0m[2m `[0m[2m</[0m[2mdiv[0m[2m>`[0m[2m closes[0m[2m row[0m[2m1[0m[2m
+  [65s] [0m[2m[N[0m[2mEW[0m[2m][0m[2m `<[0m[2mdiv[0m[2m class[0m[2m="[0m[2mrows[0m[2m">[0m[2m`[0m[2m row[
+  [65s] [0m[2m129[0m[2m `[0m[2m</[0m[2mdiv[0m[2m>`[0m[2m closes[0m[2m cell[0m[2mB[0m[2m ...[0m[2m but[0m[2
+  [65s] [0m[2mH[0m[2mmm[0m[2m the[0m[2m original[0m[2m line[0m[2m [0m[2m129[0m[2m closed[0m[2m the[0m[2m row
+  [66s] [0m[2mAlternative[0m[2m cleaner[0m[2m:[0m[2m wrap[0m[2m so[0m[2m each[0m[2m becomes[0m[2m `<[0m[2mdiv
+  [66s] [0m[2m<div[0m[2m class[0m[2m="[0m[2mrows[0m[2m">
+  [66s] [0m[2m<div[0m[2m class[0m[2m="[0m[2mrows[0m[2m">
+  [66s] [0m[2m<div[0m[2m class[0m[2m="[0m[2mrows[0m[2m"><[0m[2mdiv[0m[2m>
+  [66s] [0m[2m<div[0m[2m class[0m[2m="[0m[2mrows[0m[2m">
+  [66s] [0m[2m<div[0m[2m class[0m[2m="[0m[2mrows[0m[2m"><[0m[2mdiv[0m[2m>
+  [66s] [0m[2mwith[0m[2m two[0m[2m separate[0m[2m rows[0m[2m:
+  [66s] [0m[2m<div[0m[2m class[0m[2m="[0m[2mrows[0m[2m">
+  [66s] [0m[2m<div[0m[2m class[0m[2m="[0m[2mrows[0m[2m">
+  [66s] [0m[2m<div[0m[2m class[0m[2m="[0m[2mrows[0m[2m"><[0m[2mdiv[0m[2m>
+  [66s] [0m[2m<div[0m[2m class[0m[2m="[0m[2mrows[0m[2m">
+  [66s] [0m[2m<div[0m[2m class[0m[2m="[0m[2mrows[0m[2m">
+  [66s] [0m[2m<div[0m[2m class[0m[2m="[0m[2mrows[0m[2m"><[0m[2mdiv[0m[2m>
+  [67s] [0m[2mi[0m[2m.e[0m[2m.,[0m[2m add[0m[2m `[0m[2m</[0m[2mdiv[0m[2m>`[0m[2m after[0m[2m cell[0m[2mA[
+  [67s] [0m[2m`[0m[2m<[0m[2mdiv[0m[2m class[0m[2m="[0m[2mrows[0m[2m">[0m[2m`[0m[2m row[0m[2m2[0m[2m ([0m
+  [67s] [0m[2m`[0m[2m<[0m[2mdiv[0m[2m class[0m[2m="[0m[2mrows[0m[2m">[0m[2m`[0m[2m ([0m[2m121[0m[2m)
+  [67s] [0m[2m`[0m[2m<[0m[2mdiv[0m[2m class[0m[2m="[0m[2mrows[0m[2m"><[0m[2mdiv[0m[2m>`[0m[2m ([0m[2m123[
+  [68s] [0m[2mThat[0m[2m's[0m[2m already[0m[2m balanced[0m[2m for[0m[2m row[0m[2m2[0m[2m if[0m[2m row[0m[2m2
+  [68s] [0m[2mAnd[0m[2m row[0m[2m1[0m[2m:[0m[2m opens[0m[2m line[0m[2m99[0m[2m `<[0m[2mdiv[0m[2m class[0m[
+  [68s] [0m[2mSo[0m[2m:[0m[2m insert[0m[2m `[0m[2m</[0m[2mdiv[0m[2m>`[0m[2m after[0m[2m line[0m[2m [0m[2m1
+  [68s] [0m[2mline[0m[2m119[0m[2m `[0m[2m</[0m[2mdiv[0m[2m>`[0m[2m ([0m[2mcl[0m[2moses[0m[2m cell[0m[2mA[
+  [68s] [0m[2minsert[0m[2m `[0m[2m</[0m[2mdiv[0m[2m>`[0m[2m closes[0m[2m row[0m[2m1[0m[2m
+  [68s] [0m[2minsert[0m[2m `<[0m[2mdiv[0m[2m class[0m[2m="[0m[2mrows[0m[2m">[0m[2m`[0m[2m opens[0m[2m row[0
+  [68s] [0m[2mline[0m[2m129[0m[2m closes[0m[2m row[0m[2m2[0m[2m.[0m[2m Good[0m[2m.
+  [69s] [0m[2m<div[0m[2m class[0m[2m="[0m[2mrows[0m[2m">
+  [69s] [0m[2m<div[0m[2m class[0m[2m="[0m[2mrows[0m[2m"><[0m[2mdiv[0m[2m>
+  [69s] [0m[2m<div[0m[2m class[0m[2m="[0m[2mrows[0m[2m">
+  [69s] [0m[2m<div[0m[2m class[0m[2m="[0m[2mrows[0m[2m"><[0m[2mdiv[0m[2m>
+  [69s] [0m[2m<div[0m[2m class[0m[2m="[0m[2mrows[0m[2m">
+  [69s] [0m[2m<div[0m[2m class[0m[2m="[0m[2mrows[0m[2m">
+  [69s] [0m[2m<div[0m[2m class[0m[2m="[0m[2mrows[0m[2m"><[0m[2mdiv[0m[2m>
+  [70s] [0m[2mRow[0m[2m [0m[2m23[0m[2m:[0m[2m row[0m[2m is[0m[2m lines[0m[2m [0m[2m131[0m[2m-[0m[2m165[0m
+  [72s] [0m[2mBut[0m[2m wait[0m[2m:[0m[2m row[0m[2m height[0m[2m is[0m[2m max[0m[2m of[0m[2m cells[0m[2m =[
+  [73s] [0m[2mAlternatively[0m[2m break[0m[2m row[0m[2m [0m[2m23[0m[2m too[0m[2m:[0m[2m paragraph[0m[2m on[0m
+  [74s] [0m[2mLet[0m[2m me[0m[2m reconsider[0m[2m:[0m[2m maybe[0m[2m align[0m[2m's[0m[2m measurement[0m[2m is
+  [74s] [0m[2mI[0m[2m think[0m[2m breaking[0m[2m the[0m[2m row[0m[2m is[0m[2m the[0m[2m intended[0m[2m resolut
+  [74s] [0m[2mActually[0m[2m for[0m[2m row[0m[2m [0m[2m23[0m[2m,[0m[2m breaking[0m[2m:[0m[2m paragraph[0m[2m
+  [75s] [0m[2mHold[0m[2m on[0m[2m—[0m[2mmaybe[0m[2m equal[0m[2mize[0m[2m.js[0m[2m groups[0m[2m and[0m[2m the
+  [75s] [0m[2mLet[0m[2m me[0m[2m be[0m[2m strategic[0m[2m:[0m[2m break[0m[2m rows[0m[2m [0m[2m18[0m[2m and[
+  [75s] [0m[2mBut[0m[2m breaking[0m[2m row[0m[2m [0m[2m23[0m[2m means[0m[2m the[0m[2m video[0m[2m,[0m[2m cur
+  [76s] [0m[2mLet[0m[2m me[0m[2m implement[0m[2m row[0m[2m [0m[2m23[0m[2m break[0m[2m similarly[0m[2m.[0m[2m
+  [76s] [0m[2m131[0m[2m `<[0m[2mdiv[0m[2m class[0m[2m="[0m[2mrows[0m[2m">[0m[2m`[0m[2m row[0m[2m
+  [76s] [0m[2m133[0m[2m `<[0m[2mdiv[0m[2m class[0m[2m="[0m[2mrows[0m[2m">[0m[2m`
+  [76s] [0m[2m135[0m[2m `<[0m[2mdiv[0m[2m class[0m[2m="[0m[2mrows[0m[2m"><[0m[2mdiv[0m[2m>[0m[2m`
+  [76s] [0m[2m142[0m[2m `<[0m[2mdiv[0m[2m class[0m[2m="[0m[2mrows[0m[2m">[0m[2m`
+  [76s] [0m[2m144[0m[2m `<[0m[2mdiv[0m[2m class[0m[2m="[0m[2mrows[0m[2m"><[0m[2mdiv[0m[2m>[0m[2m`
+  [76s] [0m[2m165[0m[2m `[0m[2m</[0m[2mdiv[0m[2m>`[0m[2m closes[0m[2m row[0m[2m
+  [76s] [0m[2mBreak[0m[2m:[0m[2m after[0m[2m line[0m[2m [0m[2m140[0m[2m insert[0m[2m `[0m[2m</[0m[2mdiv[0m
+  [76s] [0m[2m<div[0m[2m class[0m[2m="[0m[2mrows[0m[2m">
+  [76s] [0m[2m<div[0m[2m class[0m[2m="[0m[2mrows[0m[2m"><[0m[2mdiv[0m[2m>
+  [77s] [0m[2mNeed[0m[2m ensure[0m[2m uniqueness[0m[2m.[0m[2m The[0m[2m `[0m[2m</[0m[2mdiv[0m[2m>\[0m[2mn[0
+  [77s] [0m[2m<div[0m[2m class[0m[2m="[0m[2mrows[0m[2m">
+  [77s] [0m[2m<div[0m[2m class[0m[2m="[0m[2mrows[0m[2m"><[0m[2mdiv[0m[2m>
+  [77s] [0m[2m<div[0m[2m class[0m[2m="[0m[2mrows[0m[2m">
+  [77s] [0m[2m<div[0m[2m class[0m[2m="[0m[2mrows[0m[2m">
+  [77s] [0m[2m<div[0m[2m class[0m[2m="[0m[2mrows[0m[2m"><[0m[2mdiv[0m[2m>
+  [77s] [0m[2mWait[0m[2m careful[0m[2m:[0m[2m old[0m[2m had[0m[2m line[0m[2m140[0m[2m `[0m[2m</[0m[2mdiv[0m
+  [78s] [0m[2m142[0m[2m `<[0m[2mdiv[0m[2m class[0m[2m="[0m[2mrows[0m[2m">[0m[2m`
+  [78s] [0m[2m144[0m[2m `<[0m[2mdiv[0m[2m class[0m[2m="[0m[2mrows[0m[2m"><[0m[2mdiv[0m[2m>[0m[2m`
+  [78s] [0m[2m140[0m[2mb[0m[2m `[0m[2m</[0m[2mdiv[0m[2m>`[0m[2m close[0m[2m row[0m[2m
+  [78s] [0m[2m`[0m[2m<[0m[2mdiv[0m[2m class[0m[2m="[0m[2mrows[0m[2m">[0m[2m`[0m[2m row[0m[2m2[0m[2m
+  [78s] [0m[2m`[0m[2m<[0m[2mdiv[0m[2m class[0m[2m="[0m[2mrows[0m[2m">[0m[2m`
+  [78s] [0m[2m`[0m[2m<[0m[2mdiv[0m[2m class[0m[2m="[0m[2mrows[0m[2m"><[0m[2mdiv[0m[2m>[0m[2m`
+  [78s] [0m[2m<div[0m[2m class[0m[2m="[0m[2mrows[0m[2m">
+  [78s] [0m[2m<div[0m[2m class[0m[2m="[0m[2mrows[0m[2m"><[0m[2mdiv[0m[2m>
+  [79s] [0m[2mLines[0m[2m [0m[2m138[0m[2m,[0m[2m139[0m[2m,[0m[2m140[0m[2m,[0m[2m141[0m[2m,[0m[2m142[0m[2
+  [79s] [0m[2m<div[0m[2m class[0m[2m="[0m[2mrows[0m[2m">
+  [79s] [0m[2m<div[0m[2m class[0m[2m="[0m[2mrows[0m[2m">
+  [79s] [0m[2m<div[0m[2m class[0m[2m="[0m[2mrows[0m[2m"><[0m[2mdiv[0m[2m>
+  [79s] [0m[2mNow[0m[2m row[0m[2m [0m[2m59[0m[2m add[0m[2m [0m[2m4[0m[2mth[0m[2m item[0m[2m.[0m[2m Insert
+  [79s] [0m[2m340[0m[2m `<[0m[2mdiv[0m[2m class[0m[2m="[0m[2mrows[0m[2m"><[0m[2mdiv[0m[2m><[0m[2mdiv[0m[2m
+  [80s] [0m[2m344[0m[2m `[0m[2m</[0m[2mdiv[0m[2m>`[0m[2m closes[0m[2m block[0m[2m?[0m[2m Actually[0m[2m [0m
+  [80s] [0m[2m<div[0m[2m class[0m[2m="[0m[2mrows[0m[2m"><[0m[2mdiv[0m[2m><[0m[2mdiv[0m[2m class[0m[2m="[0m
+  [80s] [0m[2m<p[0m[2m class[0m[2m="[0m[2mch[0m[2mips[0m[2m"[0m[2m style[0m[2m="[0m[2mdisplay[0m[2m:[0m[2m
+  [85s] [2m[thinking] [0m[2mNow[0m[2m run[0m[2m align[0m[2m.[0m
+  [85s] [36m[run_commands][0m npm.cmd run align -- --track=kids --lessons=5-5
+  [90s] [90m⎿ [0m[2m> ingles@0.0.0 align > node qa/checks.mjs align --track=kids --lessons=5-5  a...[0m
+  [100s] [0m[2mAlso[0m[2m run[0m[2m git[0m[2m diff[0m[2m stat[0m[2m and[0m[2m check[0m[2m lesson[0m[2m file[0m
+  [100s] [0m[2mCommit[0m[2m message[0m[2m must[0m[2m include[0m[2m alignment[0m[2m result[0m[2m:[0m[2m "[0m[2ma
+  [110s] [2m[thinking] [0m[2mNow[0m[2m update[0m[2m P[0m[2mENDING[0m[2m.md[0m[2m to[0m[2m mark[0m[2m S[0m[2m2
+  [110s] [0m[2mBut[0m[2m commit[0m[2m scope[0m[2m:[0m[2m the[0m[2m working[0m[2m tree[0m[2m has[0m[2m many[0m
+  [111s] [0m[2mThe[0m[2m task[0m[2m:[0m[2m "[0m[2mCommit[0m[2m and[0m[2m push[0m[2m the[0m[2m batch[0m[2m wit
+  [112s] [0m[2mActually[0m[2m the[0m[2m diff[0m[2m shows[0m[2m style[0m[2m.css[0m[2m hash[0m[2m changed[0m[2m c
+  [114s] [2m[thinking] [0m[2mless[0m[2mons[0m[2m.json[0m[2m title[0m[2m updated[0m[2m to[0m[2m "[0m[2mThere[0m
+  [115s] [0m[2mNow[0m[2m,[0m[2m should[0m[2m I[0m[2m commit[0m[2m everything[0m[2m modified[0m[2m?[0m[2m The[0
+  [118s] [2m[thinking] [0m[2mThese[0m[2m are[0m[2m repo[0m[2m-wide[0m[2m cache[0m[2m-b[0m[2must[0m[2ming[0m[2m
+  [119s] [0m[2mSince[0m[2m these[0m[2m are[0m[2m all[0m[2m generated[0m[2m by[0m[2m the[0m[2m build[0m[2m ([0m
+  [119s] [0m[2mThen[0m[2m `[0m[2mgit[0m[2m add[0m[2m -[0m[2mA[0m[2m`[0m[2m would[0m[2m include[0m[2m unt[0m
+  [119s] [0m[2mLet[0m[2m me[0m[2m update[0m[2m P[0m[2mENDING[0m[2m then[0m[2m commit[0m[2m with[0m[2m message[
+  [120s] [0m[2m"[0m[2mkids[0m[2m:[0m[2m lesson[0m[2m [0m[2m5[0m[2m aligned[0m[2m ([0m[2mevery[0m[2m measured
+  [120s] [0m[2mUser[0m[2m said[0m[2m "[0m[2mwith[0m[2m the[0m[2m alignment[0m[2m result[0m[2m in[0m[2m the[0m
+  [120s] [0m[2mLet[0m[2m me[0m[2m clear[0m[2m P[0m[2mENDING[0m[2m and[0m[2m commit[0m[2m.[0m
+  [122s] [2m[thinking] [0m[2mNow[0m[2m commit[0m[2m.[0m[2m Stage[0m[2m tracked[0m[2m changes[0m[2m.[0m[2m Let[0
+  [124s] [2m[thinking] [0m[2mThe[0m[2m map[0m[2m file[0m[2m "[0m[2mextra[0m[2m/[0m[2mlesson[0m[2m1[0m[2m-The[
+  [124s] [0m[2mNow[0m[2m commit[0m[2m.[0m[2m Use[0m[2m git[0m[2m commit[0m[2m -[0m[2mm[0m[2m.[0m[2m Message[
+  [124s] [36m[run_commands][0m git commit -m "kids: align lesson 5 batch — every measured row within 30px at 1280 and 1024px; p
+  [125s] [90m⎿ [0m[2m[main 00fc2ccf] kids: align lesson 5 batch — every measured row within 30px a...[0m
+  [131s] [2m[thinking] [0m[2mPush[0m[2m succeeded[0m[2m ([0m[2m24[0m[2mf[0m[2mdc[0m[2m87[0m[2mc[0m[2m..[0m[2
+  [132s] [0m[2mNow[0m[2m verify[0m[2m final[0m[2m state[0m[2m:[0m[2m re[0m[2m-run[0m[2m align[0m[2m to[0m[2m 
+  [132s] [36m[run_commands][0m npm.cmd run align -- --track=kids --lessons=5-5; npm.cmd run page -- --track=kids 5; git --no-pa
+  [142s] [90m⎿ [0m[2m> ingles@0.0.0 align > node qa/checks.mjs align --track=kids --lessons=5-5  a... (+2 more)[0m
+  [144s] [2m[thinking] [0m[2mInteresting[0m[2m:[0m[2m P[0m[2mENDING[0m[2m.md[0m[2m shows[0m[2m "[0m[2m2[0m[2m 
+  [146s] [2m[thinking] [0m[2mThere[0m[2m's[0m[2m an[0m[2m extra[0m[2m blank[0m[2m line[0m[2m at[0m[2m [0m[2m9
+  [146s] [0m[2m-[0m[2m ran[0m[2m align[0m[2m ✅[0m[2m
+  [146s] [0m[2m-[0m[2m repaired[0m[2m rows[0m[2m ✅[0m[2m
+  [146s] [0m[2m-[0m[2m committed[0m[2m and[0m[2m pushed[0m[2m with[0m[2m alignment[0m[2m result[0m[2m ✅[0m[2m
+DONE alignment.

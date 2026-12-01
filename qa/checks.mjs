@@ -1008,6 +1008,22 @@ function staticRules(p, src, ctx) {
   const unbundled = wrap.bad.filter(b => b.rule !== 'row-in-row').length + wrap.added;
   if (unbundled) warns.push('not wrapped: ' + unbundled + ' item(s) stand outside a cell of their own — run `node qa/checks.mjs wrap --write ' + p.rel + '`');
 
+  /* ---- the sheet owns the look, so an item carries classes and nothing else -----------------
+     A flipped card's grid, a chip row, a dialog's number badge and an item's justification were
+     written as `style` attributes in the pages and in the map's specimens, so a page copied from a
+     specimen rendered differently from the page it was copied from — the builder kept the markup and
+     dropped the styles. Those looks are rules in style.css now, and this counts what is left over:
+     a `text-align`, a `display:flex` or a column template written on an item that has a class for it.
+     A warning, not a failure: the corpus was authored before the rules existed, and a gate that reds
+     on every page is a gate nobody reads. A length parameter on an item — `--gap-w`, `--flip-h`,
+     `--rows` — is content, and is not counted. */
+  const OWNED = /(text-align|display\s*:\s*(?:flex|grid)|grid-template-columns|justify-content|margin-inline|margin-left\s*:\s*auto)/i;
+  const ITEM = /\b(qitem|qstem|face|flip-grid|flip-ask|chips|seq|say|pos|qnum|flip|lyrics)\b/;
+  const styled = [...area.querySelectorAll('[style]')].filter(el =>
+    ITEM.test(el.getAttribute('class') || '') && OWNED.test(el.getAttribute('style') || ''));
+  if (styled.length) warns.push(styled.length + ' item(s) carry presentation in a style attribute (text-align, display, columns) — the sheet owns those looks, so the attribute is stale: ' +
+    styled.slice(0, 3).map(el => '<' + el.tagName.toLowerCase() + ' class="' + el.getAttribute('class') + '">').join(', '));
+
   /* ---- the edit tool's marks never reach a saved page ---------------------------------- */
   const marks = area.querySelectorAll('[data-layout-grain],[data-layout-pin],[data-layout-sel],[contenteditable]');
   const chrome = DOMCHROME(dom);
