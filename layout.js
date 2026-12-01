@@ -204,9 +204,9 @@ var ON = false, CA = null, drag = null, hist = [], moved = 0, line = null, chipE
      flex answer, so a row that solves with unequal widths cannot make a fifth cell look like a fourth.
      A level-2 line holds four cells and a level-1 line holds four widths, so any mix that comes to four
      works: four blocks one wide, one block four wide, or two and two. A level-3 row is private to its
-     cell — it holds two and is NEVER counted upward, because a pair of items side by side is a detail
-     of that cell and not a column of the page. A drop that would make one too many shows NO LINE AT
-     ALL — the pointer has to find a place inside a cell that fits. */
+     cell — it holds up to four and is NEVER counted upward, because items side by side inside a cell
+     are a detail of that cell and not a column of the page. A drop that would make one too many shows
+     NO LINE AT ALL — the pointer has to find a place inside a cell that fits. */
   function elemKids(row) {
     var n = 0;
     for (var i = 0; i < row.children.length; i++) if (row.children[i].nodeType === 1) n++;
@@ -1139,7 +1139,7 @@ var ON = false, CA = null, drag = null, hist = [], moved = 0, line = null, chipE
     var l1 = levelOf(el) === 1 ? el : l1Of(el);
     if (l1 && colsIn(l1) > 4) console.warn('layout: level-1 line carries ' + colsIn(l1) + ' columns', l1);
     if (levelOf(el) === 2 && elemKids(el) > 4) console.warn('layout: level-2 row holds ' + elemKids(el) + ' cells', el);
-    if (levelOf(el) === 3 && elemKids(el) > 2) console.warn('layout: level-3 row holds ' + elemKids(el) + ' cells', el);
+    if (levelOf(el) === 3 && elemKids(el) > 4) console.warn('layout: level-3 row holds ' + elemKids(el) + ' cells', el);
   }
 
   function resolveAll() {
@@ -1149,13 +1149,13 @@ var ON = false, CA = null, drag = null, hist = [], moved = 0, line = null, chipE
   }
 
   /* does every line this drop touched still hold its cap? level 1: four columns, level 2: four cells,
-     level 3: two cells — and only a line that the drop made WORSE is a failure. */
+     level 3: four cells — and only a line that the drop made WORSE is a failure. */
   function capHolds(guards) {
     for (var i = 0; i < guards.length; i++) {
       var g = guards[i], lvl = levelOf(g.row);
       if (g.row.classList && g.row.classList.contains('markup-row')) continue;  /* a gallery, not a line */
       var now = lvl === 1 ? colsIn(g.row) : elemKids(g.row);
-      var max = lvl === 1 ? 4 : (lvl === 3 ? 2 : 4);
+      var max = 4;
       if (now > max && now > g.was) return false;
     }
     return true;
@@ -1256,7 +1256,7 @@ var ON = false, CA = null, drag = null, hist = [], moved = 0, line = null, chipE
     if (hist.length > 40) hist.shift();
     /* THE CAP IS A POST-CONDITION, NOT ONLY A DECISION. A gesture can reach a row by a path `fits` did
        not model — a level-2 side band that lands a line wider than four, an arrival that carries a row
-       of its own. If the drop made a line wider than four, or a level-3 row wider than two, it is taken
+       of its own. If the drop made a line wider than four, or a level-3 row wider than four, it is taken
        back before anything is counted as a move. A page that was ALREADY over stays as it is: only a
        drop that makes it worse is refused. */
     if (!capHolds(guards)) { undo(); return; }

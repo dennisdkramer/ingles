@@ -2,7 +2,7 @@
 <!doctype html>
 <html lang="en" data-eq="">
   <head>
-    <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Extra · Lesson 1 — The Capability Map</title><link rel="stylesheet" href="../style.css?v=76b0c251bc">
+    <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Extra · Lesson 1 — The Capability Map</title><link rel="stylesheet" href="../style.css?v=fa9ea9fe09">
   </head>
   <body>
     <div id="toast"></div>
@@ -1001,185 +1001,458 @@
             </div>
           </div>
           <div class="rows">
-            <div class="block" data-look="stripes">
-              <h3>
-                Matching
-              </h3>
-              <!-- #matching · pairing each item with its meaning from one shared pool -->
-              <div class="rows">
-                <div>
-                  <div class="rows">
-                    <div>
-                      <table class="chart" id="matching">
-                        <tbody>
-                          <tr>
-                            <td>
-                              <b>a</b> shared the gossip
-                            </td>
-                            <td>
-                              <span class="qnum">1.</span> <b>clocked in</b> <input class="gap" data-answer="c" style="--gap-w:3em">
-                            </td>
-                          </tr>
-                          <tr>
-                            <td>
-                              <b>b</b> got out of a situation
-                            </td>
-                            <td>
-                              <span class="qnum">2.</span> <b>spilled the tea</b> <input class="gap" data-answer="a" style="--gap-w:3em">
-                            </td>
-                          </tr>
-                          <tr>
-                            <td>
-                              <b>c</b> recorded the time you got to work
-                            </td>
-                            <td>
-                              <span class="qnum">3.</span> <b>threw shade</b> <input class="gap" data-answer="d" style="--gap-w:3em">
-                            </td>
-                          </tr>
-                          <tr>
-                            <td>
-                              <b>d</b> insulted someone indirectly
-                            </td>
-                            <td>
-                              <span class="qnum">4.</span> <b>bailed</b> <input class="gap" data-answer="b" style="--gap-w:3em">
-                            </td>
-                          </tr>
-                        </tbody>
-                      </table>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
             <div>
-              <div class="rows">
-                <div>
-                  <div class="rows">
-                    <div>
-                      <p class="dim">
-                        Write the instruction for the direction the control actually runs: the prompt carries the answer and the student supplies the word, or the prompt carries the word and the student finds the answer.<br><br>A lone keyed gap is a component beside other teaching, never an activity and never a block of its own:
-                      </p>
+              <div class="block" data-look="stripes" id="questiontypes">
+                <h3>
+                  Activity Question Types.
+                </h3>
+                <div class="rows"><div><div class="rows"><div><p class="dim">
+                  A question is never a block of its own. It sits <b>inside an activity block, beside the content it asks about</b> — a gap in the dialog line it belongs to, a tick on the map, a blank in the table the student reads — or it gathers in a <b>separate training block later on the page</b>, where the questions collect. Both are normal, and moving a question from one to the other changes nothing about how it is written.
+                </p></div></div></div></div>
+                <div class="rows"><div><div class="rows"><div><p class="dim">
+                  <b>A block that exists is a block that is well filled.</b> The types are mixed, so the student never answers the same shape six times running, and the default is about <b>six items of whatever types the block uses</b>. A block of two questions is a block that should have been part of another; a block of twelve is two blocks the lesson asked for once.
+                </p></div></div></div></div>
+                <div class="rows"><div><div class="rows"><div><p class="qnote">
+                  <b>Every set below is ordered by difficulty, and the difficulty is a lesson number.</b> The chip on each item — <span class="lvl">L1</span> <span class="lvl">L10</span> <span class="lvl">L20</span> <span class="lvl">L30</span> <span class="lvl">L40</span> <span class="lvl">L50</span> — says which lesson of a track could ask it: <b>L1</b> is the first lesson, <b>L10</b> ten lessons in, and the ladder runs 1 · 10 · 20 · 30 · 40 · 50. Our tracks end at 40; <b>L50</b> is high advanced English, where the question is about idiom and register rather than a form. <b>This is what the examples are for:</b> a builder writing lesson 23 writes its items to look like the one marked <b>L20</b> — never like the one marked <b>L40</b>. A lesson that has taught one tense asks L1 and L10 items; it does not borrow the shape of a question four lessons out.
+                </p></div></div></div></div>
+                <h4>
+                  Matching — one word against its meaning, from one pool
+                </h4>
+                <div class="rows"><div><div class="rows"><div><table class="chart" id="matching">
+                  <tbody>
+                    <tr>
+                      <td>
+                        <b>a</b> moved to a place, in the finished past
+                      </td>
+                      <td>
+                        <span class="qnum">1.</span> <b>is</b> <input class="gap" data-answer="b" style="--gap-w:3em"> <span class="lvl">L1</span>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <b>b</b> the verb be, for he, she and it
+                      </td>
+                      <td>
+                        <span class="qnum">2.</span> <b>works</b> <input class="gap" data-answer="e" style="--gap-w:3em"> <span class="lvl">L10</span>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <b>c</b> someone made it, and we do not say who
+                      </td>
+                      <td>
+                        <span class="qnum">3.</span> <b>went</b> <input class="gap" data-answer="a" style="--gap-w:3em"> <span class="lvl">L20</span>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <b>d</b> without that one thing, the result would have been different
+                      </td>
+                      <td>
+                        <span class="qnum">4.</span> <b>has finished</b> <input class="gap" data-answer="f" style="--gap-w:3em"> <span class="lvl">L30</span>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <b>e</b> does a job, for he, she and it
+                      </td>
+                      <td>
+                        <span class="qnum">5.</span> <b>was built</b> <input class="gap" data-answer="c" style="--gap-w:3em"> <span class="lvl">L40</span>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <b>f</b> done, and the result still matters now
+                      </td>
+                      <td>
+                        <span class="qnum">6.</span> <b>had it not been for the delay</b> <input class="gap" data-answer="d" style="--gap-w:3em"> <span class="lvl">L50</span>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table></div></div></div></div>
+                <h4>
+                  Fill in the blank — one word, typed into the sentence
+                </h4>
+                <div class="rows"><div><div class="rows"><div><div class="qgrid stack" id="fill" style="--rows:3">
+                  <div class="qitem">
+                    <p>
+                      <span class="qnum">1.</span> She <input class="gap" data-answer="is" style="--gap-w:3em"> a teacher. <span class="lvl">L1</span>
+                    </p>
+                  </div>
+                  <div class="qitem">
+                    <p>
+                      <span class="qnum">2.</span> He <input class="gap" data-answer="works" style="--gap-w:6em"> in a bank. <span class="lvl">L10</span>
+                    </p>
+                  </div>
+                  <div class="qitem">
+                    <p>
+                      <span class="qnum">3.</span> We <input class="gap" data-answer="went" style="--gap-w:6em"> to the beach last Sunday. <span class="lvl">L20</span>
+                    </p>
+                  </div>
+                  <div class="qitem">
+                    <p>
+                      <span class="qnum">4.</span> I <input class="gap" data-answer="have lost|'ve lost" style="--gap-w:11em"> my keys — I can't find them anywhere. <span class="lvl">L30</span>
+                    </p>
+                  </div>
+                  <div class="qitem">
+                    <p>
+                      <span class="qnum">5.</span> The report <input class="gap" data-answer="had been|was" style="--gap-w:10em"> sent before the meeting started. <span class="lvl">L40</span>
+                    </p>
+                  </div>
+                  <div class="qitem">
+                    <p>
+                      <span class="qnum">6.</span> Not until the figures <input class="gap" data-answer="are published|have been published" style="--gap-w:19em"> will we know the real cost. <span class="lvl">L50</span>
+                    </p>
+                  </div>
+                </div></div></div></div></div>
+                <h4>
+                  Multiple choice — one right answer, under selection pressure
+                </h4>
+                <div class="rows"><div><div class="rows"><div><div id="mc">
+                  <div class="qitem" data-a="b">
+                    <p class="qstem">
+                      <span class="qnum">1.</span> ___ you tired? <span class="lvl">L1</span>
+                    </p>
+                    <div class="opts compact" data-layout="row">
+                      <label class="opt"><input type="radio" name="mc1" value="a"><span>Is</span></label>
+                      <label class="opt"><input type="radio" name="mc1" value="b"><span>Are</span></label>
+                      <label class="opt"><input type="radio" name="mc1" value="c"><span>Am</span></label>
+                      <label class="opt"><input type="radio" name="mc1" value="d"><span>Be</span></label>
                     </div>
                   </div>
-                </div>
+                  <div class="qitem" data-a="b">
+                    <p class="qstem">
+                      <span class="qnum">2.</span> She ___ three languages. <span class="lvl">L10</span>
+                    </p>
+                    <div class="opts compact" data-layout="row">
+                      <label class="opt"><input type="radio" name="mc2" value="a"><span>speak</span></label>
+                      <label class="opt"><input type="radio" name="mc2" value="b"><span>speaks</span></label>
+                      <label class="opt"><input type="radio" name="mc2" value="c"><span>speaking</span></label>
+                      <label class="opt"><input type="radio" name="mc2" value="d"><span>is speak</span></label>
+                    </div>
+                  </div>
+                  <div class="qitem" data-a="b">
+                    <p class="qstem">
+                      <span class="qnum">3.</span> They ___ dinner when I called. <span class="lvl">L20</span>
+                    </p>
+                    <div class="opts compact" data-layout="row">
+                      <label class="opt"><input type="radio" name="mc3" value="a"><span>had</span></label>
+                      <label class="opt"><input type="radio" name="mc3" value="b"><span>were having</span></label>
+                      <label class="opt"><input type="radio" name="mc3" value="c"><span>have had</span></label>
+                      <label class="opt"><input type="radio" name="mc3" value="d"><span>have</span></label>
+                    </div>
+                  </div>
+                  <div class="qitem" data-a="c">
+                    <p class="qstem">
+                      <span class="qnum">4.</span> I ___ here since 2019. <span class="lvl">L30</span>
+                    </p>
+                    <div class="opts compact" data-layout="row">
+                      <label class="opt"><input type="radio" name="mc4" value="a"><span>work</span></label>
+                      <label class="opt"><input type="radio" name="mc4" value="b"><span>worked</span></label>
+                      <label class="opt"><input type="radio" name="mc4" value="c"><span>have worked</span></label>
+                      <label class="opt"><input type="radio" name="mc4" value="d"><span>am working</span></label>
+                    </div>
+                  </div>
+                  <div class="qitem" data-a="b">
+                    <p class="qstem">
+                      <span class="qnum">5.</span> The letter ___ yesterday. <span class="lvl">L40</span>
+                    </p>
+                    <div class="opts compact" data-layout="row">
+                      <label class="opt"><input type="radio" name="mc5" value="a"><span>sent</span></label>
+                      <label class="opt"><input type="radio" name="mc5" value="b"><span>was sent</span></label>
+                      <label class="opt"><input type="radio" name="mc5" value="c"><span>was sending</span></label>
+                      <label class="opt"><input type="radio" name="mc5" value="d"><span>has send</span></label>
+                    </div>
+                  </div>
+                  <div class="qitem" data-a="a">
+                    <p class="qstem">
+                      <span class="qnum">6.</span> ___ had I closed the door than the phone rang. <span class="lvl">L50</span>
+                    </p>
+                    <div class="opts compact" data-layout="row">
+                      <label class="opt"><input type="radio" name="mc6" value="a"><span>No sooner</span></label>
+                      <label class="opt"><input type="radio" name="mc6" value="b"><span>Hardly</span></label>
+                      <label class="opt"><input type="radio" name="mc6" value="c"><span>Scarcely</span></label>
+                      <label class="opt"><input type="radio" name="mc6" value="d"><span>Only</span></label>
+                    </div>
+                  </div>
+                </div></div></div></div></div>
+                <h4>
+                  Unscramble — the sentence in pieces, word order under pressure
+                </h4>
+                <div class="rows"><div><div class="rows"><div><p class="dim">
+                  The number is the order the chips are shown in, never the answer; the shuffle moves every chip off its own place. The field takes the sentence the student rebuilds.
+                </p></div></div></div></div>
+                <div class="rows"><div><div class="rows"><div><div class="qgrid stack wide" id="chunks">
+                  <div class="qitem">
+                    <p class="chips">
+                      <span class="qnum">1.</span>
+                      <span><b>1</b> teacher</span>
+                      <span><b>2</b> She</span>
+                      <span><b>3</b> is</span>
+                      <span><b>4</b> a</span>
+                    </p>
+                    <p>
+                      <input class="gap" data-answer="She is a teacher." style="--gap-w:11.7em"> <span class="lvl">L1</span>
+                    </p>
+                  </div>
+                  <div class="qitem">
+                    <p class="chips">
+                      <span class="qnum">2.</span>
+                      <span><b>1</b> bank</span>
+                      <span><b>2</b> He</span>
+                      <span><b>3</b> a</span>
+                      <span><b>4</b> works</span>
+                      <span><b>5</b> in</span>
+                    </p>
+                    <p>
+                      <input class="gap" data-answer="He works in a bank." style="--gap-w:13.1em"> <span class="lvl">L10</span>
+                    </p>
+                  </div>
+                  <div class="qitem">
+                    <p class="chips">
+                      <span class="qnum">3.</span>
+                      <span><b>1</b> Sunday</span>
+                      <span><b>2</b> We</span>
+                      <span><b>3</b> last</span>
+                      <span><b>4</b> to</span>
+                      <span><b>5</b> went</span>
+                      <span><b>6</b> beach</span>
+                      <span><b>7</b> the</span>
+                    </p>
+                    <p>
+                      <input class="gap" data-answer="We went to the beach last Sunday." style="--gap-w:22em"> <span class="lvl">L20</span>
+                    </p>
+                  </div>
+                  <div class="qitem">
+                    <p class="chips">
+                      <span class="qnum">4.</span>
+                      <span><b>1</b> homework</span>
+                      <span><b>2</b> I</span>
+                      <span><b>3</b> finished</span>
+                      <span><b>4</b> my</span>
+                      <span><b>5</b> have</span>
+                      <span><b>6</b> already</span>
+                    </p>
+                    <p>
+                      <input class="gap" data-answer="I have already finished my homework." style="--gap-w:24.7em"> <span class="lvl">L30</span>
+                    </p>
+                  </div>
+                  <div class="qitem">
+                    <p class="chips">
+                      <span class="qnum">5.</span>
+                      <span><b>1</b> started</span>
+                      <span><b>2</b> The</span>
+                      <span><b>3</b> sent</span>
+                      <span><b>4</b> letter</span>
+                      <span><b>5</b> meeting</span>
+                      <span><b>6</b> was</span>
+                      <span><b>7</b> before</span>
+                      <span><b>8</b> the</span>
+                    </p>
+                    <p>
+                      <input class="gap" data-answer="The letter was sent before the meeting started." style="--gap-w:33em"> <span class="lvl">L40</span>
+                    </p>
+                  </div>
+                  <div class="qitem">
+                    <p class="chips">
+                      <span class="qnum">6.</span>
+                      <span><b>1</b> know</span>
+                      <span><b>2</b> Not</span>
+                      <span><b>3</b> published</span>
+                      <span><b>4</b> the</span>
+                      <span><b>5</b> did</span>
+                      <span><b>6</b> until</span>
+                      <span><b>7</b> we</span>
+                      <span><b>8</b> figures</span>
+                      <span><b>9</b> were</span>
+                    </p>
+                    <p>
+                      <input class="gap" data-answer="Not until the figures were published did we know." style="--gap-w:33.7em"> <span class="lvl">L50</span>
+                    </p>
+                  </div>
+                </div></div></div></div></div>
+                <h4>
+                  Correction — one word is wrong, so write the sentence again
+                </h4>
+                <div class="rows"><div><div class="rows"><div><p class="dim">
+                  One word is wrong and it is marked in the line; the field takes the whole corrected sentence. Never two faults — a line with two stops being this type and becomes a different exercise.
+                </p></div></div></div></div>
+                <div class="rows"><div><div class="rows"><div><div class="qgrid stack wide" id="correction">
+                  <div class="qitem">
+                    <p>
+                      <span class="qnum">1.</span> He <b>have</b> a bike. <span class="lvl">L1</span>
+                    </p>
+                    <p>
+                      <input class="gap" data-answer="He has a bike." style="--gap-w:9.6em">
+                    </p>
+                  </div>
+                  <div class="qitem">
+                    <p>
+                      <span class="qnum">2.</span> She <b>go</b> to work by bus. <span class="lvl">L10</span>
+                    </p>
+                    <p>
+                      <input class="gap" data-answer="She goes to work by bus." style="--gap-w:16.5em">
+                    </p>
+                  </div>
+                  <div class="qitem">
+                    <p>
+                      <span class="qnum">3.</span> I didn't <b>went</b> to the party. <span class="lvl">L20</span>
+                    </p>
+                    <p>
+                      <input class="gap" data-answer="I didn't go to the party.|I did not go to the party." style="--gap-w:17.9em">
+                    </p>
+                  </div>
+                  <div class="qitem">
+                    <p>
+                      <span class="qnum">4.</span> I have <b>saw</b> that film twice. <span class="lvl">L30</span>
+                    </p>
+                    <p>
+                      <input class="gap" data-answer="I have seen that film twice." style="--gap-w:19.3em">
+                    </p>
+                  </div>
+                  <div class="qitem">
+                    <p>
+                      <span class="qnum">5.</span> The report <b>wrote</b> by the auditor was approved. <span class="lvl">L40</span>
+                    </p>
+                    <p>
+                      <input class="gap" data-answer="The report written by the auditor was approved." style="--gap-w:33em">
+                    </p>
+                  </div>
+                  <div class="qitem">
+                    <p>
+                      <span class="qnum">6.</span> Neither of the candidates <b>were</b> willing to concede. <span class="lvl">L50</span>
+                    </p>
+                    <p>
+                      <input class="gap" data-answer="Neither of the candidates was willing to concede." style="--gap-w:33em">
+                    </p>
+                  </div>
+                </div></div></div></div></div>
+                <h4>
+                  Dictation — hear the line once, write it down
+                </h4>
+                <div class="rows"><div><div class="rows"><div><p class="dim">
+                  The button speaks its own <code>data-say</code>, so a dictation needs no recording. The field takes the line word for word, and its width is the answer's length — a field that scrolls has stopped showing what the student wrote.
+                </p></div></div></div></div>
+                <div class="rows"><div><div class="rows"><div><div class="qgrid stack wide" id="dictation">
+                  <div class="qitem">
+                    <p>
+                      <span class="qnum">1.</span>
+                      <button class="listen" type="button" data-say="She is a teacher.">▶</button>
+                      Listen, then write it. <span class="lvl">L1</span>
+                    </p>
+                    <p>
+                      <input class="gap" data-answer="She is a teacher." style="--gap-w:11.7em">
+                    </p>
+                  </div>
+                  <div class="qitem">
+                    <p>
+                      <span class="qnum">2.</span>
+                      <button class="listen" type="button" data-say="He goes to work by bus.">▶</button>
+                      Listen, then write it. <span class="lvl">L10</span>
+                    </p>
+                    <p>
+                      <input class="gap" data-answer="He goes to work by bus." style="--gap-w:16.5em">
+                    </p>
+                  </div>
+                  <div class="qitem">
+                    <p>
+                      <span class="qnum">3.</span>
+                      <button class="listen" type="button" data-say="We went to the beach last Sunday.">▶</button>
+                      Listen, then write it. <span class="lvl">L20</span>
+                    </p>
+                    <p>
+                      <input class="gap" data-answer="We went to the beach last Sunday." style="--gap-w:22em">
+                    </p>
+                  </div>
+                  <div class="qitem">
+                    <p>
+                      <span class="qnum">4.</span>
+                      <button class="listen" type="button" data-say="I have already finished my homework.">▶</button>
+                      Listen, then write it. <span class="lvl">L30</span>
+                    </p>
+                    <p>
+                      <input class="gap" data-answer="I have already finished my homework." style="--gap-w:24.7em">
+                    </p>
+                  </div>
+                  <div class="qitem">
+                    <p>
+                      <span class="qnum">5.</span>
+                      <button class="listen" type="button" data-say="The letter was sent before the meeting.">▶</button>
+                      Listen, then write it. <span class="lvl">L40</span>
+                    </p>
+                    <p>
+                      <input class="gap" data-answer="The letter was sent before the meeting." style="--gap-w:25.4em">
+                    </p>
+                  </div>
+                  <div class="qitem">
+                    <p>
+                      <span class="qnum">6.</span>
+                      <button class="listen" type="button" data-say="Not until the figures were published did we know.">▶</button>
+                      Listen, then write it. <span class="lvl">L50</span>
+                    </p>
+                    <p>
+                      <input class="gap" data-answer="Not until the figures were published did we know." style="--gap-w:33.7em">
+                    </p>
+                  </div>
+                </div></div></div></div></div>
+                <h4>
+                  Translation — the line in Portuguese, the answer in English
+                </h4>
+                <div class="rows"><div><div class="rows"><div><p class="dim">
+                  The Portuguese line is the stem and the field takes the English. It is the same field as a correction, and it is recorded as a translation because the stem is the other language.
+                </p></div></div></div></div>
+                <div class="rows"><div><div class="rows"><div><div class="qgrid stack wide" id="translation">
+                  <div class="qitem">
+                    <p>
+                      <span class="qnum">1.</span> <span lang="pt">Ela é professora.</span> <span class="lvl">L1</span>
+                    </p>
+                    <p>
+                      <input class="gap" data-answer="She is a teacher." style="--gap-w:11.7em">
+                    </p>
+                  </div>
+                  <div class="qitem">
+                    <p>
+                      <span class="qnum">2.</span> <span lang="pt">Ele vai de ônibus para o trabalho.</span> <span class="lvl">L10</span>
+                    </p>
+                    <p>
+                      <input class="gap" data-answer="He goes to work by bus." style="--gap-w:16.5em">
+                    </p>
+                  </div>
+                  <div class="qitem">
+                    <p>
+                      <span class="qnum">3.</span> <span lang="pt">Nós fomos à praia no domingo passado.</span> <span class="lvl">L20</span>
+                    </p>
+                    <p>
+                      <input class="gap" data-answer="We went to the beach last Sunday." style="--gap-w:22em">
+                    </p>
+                  </div>
+                  <div class="qitem">
+                    <p>
+                      <span class="qnum">4.</span> <span lang="pt">Eu já terminei minha lição de casa.</span> <span class="lvl">L30</span>
+                    </p>
+                    <p>
+                      <input class="gap" data-answer="I have already finished my homework.|I've already finished my homework." style="--gap-w:25.4em">
+                    </p>
+                  </div>
+                  <div class="qitem">
+                    <p>
+                      <span class="qnum">5.</span> <span lang="pt">A carta foi enviada antes da reunião.</span> <span class="lvl">L40</span>
+                    </p>
+                    <p>
+                      <input class="gap" data-answer="The letter was sent before the meeting." style="--gap-w:25.4em">
+                    </p>
+                  </div>
+                  <div class="qitem">
+                    <p>
+                      <span class="qnum">6.</span> <span lang="pt">Só quando os números foram publicados é que soubemos.</span> <span class="lvl">L50</span>
+                    </p>
+                    <p>
+                      <input class="gap" data-answer="Not until the figures were published did we know." style="--gap-w:33.7em">
+                    </p>
+                  </div>
+                </div></div></div></div></div>
               </div>
             </div>
-          </div>
-          
-          <div class="rows">
-            <div class="block" data-look="stripes" id="fill">
-              <h3>
-                Fill in the blank
-              </h3>
-              <!-- #fill · typing the exact form into the sentence that needs it -->
-              <div class="rows"><div><div class="rows"><div><div class="qitem">
-                          <p class="dim">
-                            Unscramble - write the sentence in order:
-                          </p>
-                          <p class="chips">
-                            <span class="qnum">
-                              1.
-                            </span>
-                            <span>
-                              <b>1</b> when
-                            </span>
-                            <span>
-                              <b>2</b> I got there
-                            </span>
-                            <span>
-                              <b>3</b> he
-                            </span>
-                            <span>
-                              <b>4</b> already
-                            </span>
-                            <span>
-                              <b>5</b> had
-                            </span>
-                            <span>
-                              <b>6</b> left
-                            </span>
-                          </p>
-                          <p>
-                            <input class="gap" data-answer="He had already left when I got there." style="--gap-w:22em">
-                          </p>
-                        </div></div></div></div><div><div class="rows"><div><div class="qitem">
-                        <p class="dim">
-                          One word is wrong. Write the sentence again:
-                        </p>
-                        <p>
-                          <span class="qnum">2.</span> He <b>have</b> clocked in early.
-                        </p>
-                        <p>
-                          <input class="gap" data-answer="He has clocked in early.|He's clocked in early." style="--gap-w:16.2em">
-                        </p>
-                      </div></div></div></div></div><div class="rows">
-                <div>
-                  <div class="rows">
-                    <div class="qitem">
-                      <p>
-                        <span class="qnum">3.</span> The crew <input class="gap" data-answer="had|'d" style="--gap-w:3.5em"> loaded the truck before I arrived.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              <div><div class="rows"><div><div class="qitem">
-                        <p class="dim">
-                          <span class="qnum">
-                            4.
-                          </span>
-                          <button class="listen" type="button" data-say="I clocked in at six forty.">
-                            ▶
-                          </button>
-                          <span>
-                            Write what you hear:
-                          </span>
-                        </p>
-                        <p>
-                          <input class="gap" data-answer="I clocked in at six forty." style="--gap-w:18em">
-                        </p>
-                      </div></div></div></div></div>
-            <div class="rows"><div><div class="rows"><div><div class="qitem">
-                        <p class="dim">
-                          Say it in English:
-                        </p>
-                        <p>
-                          <span class="qnum">5.</span> <span lang="pt">Vou no banco toda sexta.</span>
-                        </p>
-                        <p>
-                          <input class="gap" data-answer="I go to the bank every Friday.|I'm going to the bank now." style="--gap-w:19em">
-                        </p>
-                      </div></div></div></div><div><div class="rows"><div><div class="qitem" data-a="b">
-                          <p class="qstem">
-                            <span class="qnum">6.</span> By the time I arrived, the crew <b>___</b> the truck.
-                          </p>
-                          <div class="opts compact" data-layout="row">
-                            <label class="opt">
-                              <input type="radio" name="mc1" value="a">
-                              <span>
-                                loaded
-                              </span>
-                            </label>
-                            <label class="opt">
-                              <input type="radio" name="mc1" value="b">
-                              <span>
-                                had loaded
-                              </span>
-                            </label>
-                            <label class="opt">
-                              <input type="radio" name="mc1" value="c">
-                              <span>
-                                were loading
-                              </span>
-                            </label>
-                            <label class="opt">
-                              <input type="radio" name="mc1" value="d">
-                              <span>
-                                load
-                              </span>
-                            </label>
-                          </div>
-                        </div></div></div></div></div></div>
-            
           </div>
           
           <div class="rows">

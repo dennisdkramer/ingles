@@ -2011,6 +2011,14 @@ p:has(>input.gap:only-child){text-align:center}
   /* a number beside an item is the item's own number and reads the same wherever it sits:
      inside a .qgrid, at the head of a chart row, or in front of a lone gap */
   .qnum{font-variant-numeric:tabular-nums}
+  /* #59 QUESTION LEVEL — the level chip on an item, and the note that explains it. A lesson's items
+     are ordered by the lesson number that could ask them; the chip says which one this item is written
+     for. USE: <span class="lvl">L20</span> beside the item, and <p class="qnote"> for the paragraph
+     that tells a builder what the ladder means. */
+  .lvl{display:inline-block;margin-left:.3em;padding:0 6px;border-radius:999px;vertical-align:1px;
+    background:var(--accent-soft);border:1px solid var(--accent-line);color:var(--ink-2);
+    font:600 11px/1.7 var(--sans);letter-spacing:.04em;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .qnote{margin:12px 0;padding:2px 0 2px 14px;border-left:3px solid var(--accent-line);color:var(--ink-2)}
   .chart tr.note td{background:#fff8ea;color:#5c5347;border-top:0;
     padding:10px 14px}
   .pr-g{color:grey}
@@ -3316,10 +3324,10 @@ html.kbd .g4-tcard:focus-visible{outline:3px solid var(--tan);outline-offset:2px
    .rows>div; VARY --level-gap, --cell-gap
    THREE LEVELS, AND THE THIRD ONE IS SILENT. A page is authored three rows deep (PEDAGOGY-MAP
    [1A]): the section's row, the row inside a cell, and the row inside that cell, whose only job is
-   to let two short things stand side by side. Level 1 and level 2 carry the spacing, level 3
+   to let up to four short things stand side by side. Level 1 and level 2 carry the spacing, level 3
    carries NONE of it — a third-level row and its cells are a positioning device, and a page that
    gained a gap when one was added would be a page whose layout changed for no reason. Its margins
-   are zeroed and its gap is the cell's own (`--cell-gap`, not `--flex-gap`), so two items placed
+   are zeroed and its gap is the cell's own (`--cell-gap`, not `--flex-gap`), so items placed
    side by side at level 3 sit exactly as far apart as they did stacked; both rules are expressible
    without any marker, because the depth is the nesting.
    WHAT THIS FORBIDS: a rule that styles `.rows` or `.rows>*` "at the root" — every row in the
@@ -3346,8 +3354,9 @@ html.kbd .g4-tcard:focus-visible{outline:3px solid var(--tan);outline-offset:2px
   :is(.block,.panel,.card,.dialog)>:is(input,textarea,select,button),
   .rows>div>:is(input,textarea,select,button){margin-block-start:0}
   /* THE THIRD LEVEL ADDS NOTHING. Three `.rows` in a chain is a third-level row, so its cells'
-     children take no margins at all: two short items side by side are placed, not spaced. Deeper
-     than three is the same rule, because a fourth level cannot exist in an authored page. */
+     children take no margins at all: two or three or four short items side by side are placed, not
+     spaced. Deeper than three is the same rule, because a fourth level cannot exist in an authored
+     page. */
   .rows .rows .rows>*>*{margin-block:0}
   /* and its GAP is the cell's own, not a row's. The items inside a third-level row were stacked in
      a cell before they were placed side by side, so two of them must sit the same distance apart
