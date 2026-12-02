@@ -42,7 +42,7 @@ passive.
   grammar an earlier lesson already built. No example leans on a structure the student has not met.
 - An exam is a milestone, not a lesson: it introduces nothing and occupies its number.
 
-## [1] - The Sound Code, and the Portuguese Shortcut - Reading a document out loud in a meeting
+## [1] - Letters Don't Have Fixed Sounds - Cognate endings - A document, a contract, a slide
    - Focus: English vowels have no fixed sound, a Portuguese ending tells you how an English word is said, and stress lands later than in the Portuguese cognate — the two codes that make a page readable out loud.
    - Concepts: `sound/letter-vs-sound`, `sound/cognate-suffix`, `sound/cognate-stress`
    - Deepens: none
@@ -64,7 +64,7 @@ passive.
    - Also carries: the subject Portuguese drops, and contractions in speech (I'm, it's, there's)
    - Real-world relevance: The first minute in a new office: who you are, where you sit, what is broken.
 
-## [3] - Pronouns: the Doer, the Receiver, and the Owner - Handing work to a person, and saying whose it is
+## [3] - Pronouns: the Person Doing, the Person Receiving, the Owner - Handing work to a person, saying whose it is
    - Focus: one pronoun per job — who does it, who it happens to, whose it is — and be takes not after the pronoun where every other verb takes do.
    - Concepts: `pronoun/subject`, `pronoun/object`, `possessive/adjective`, `be/negation`
    - Deepens: [2]
@@ -75,7 +75,7 @@ passive.
    - Also carries: isn't and aren't against don't, and the receiver standing after the verb instead of before it
    - Real-world relevance: Passing a task to a person rather than to a name, and saying plainly what is not done yet.
 
-## [4] - Nouns: a, the, Nothing, and How Much There Is - Asking for information, feedback and equipment
+## [4] - Nouns: a, the, No Article, and How Much There Is - Information, advice and equipment
    - Focus: a introduces a thing, the points back at one already known, no article speaks in general; a countable noun takes a number and a plural, a mass noun takes much and stays singular; some, any, much, many and a lot of carry the quantity.
    - Concepts: `article/a`, `article/the`, `article/zero`, `noun/countable`, `noun/uncountable`, `quantifier/much-many`, `quantifier/some-any`, `quantifier/a-lot-of`
    - Deepens: [2]
@@ -86,7 +86,7 @@ passive.
    - Also carries: mass nouns that keep a singular verb, and partitives (a piece of advice, a member of staff)
    - Real-world relevance: Asking for what you need without pluralising a mass noun and giving yourself away.
 
-## [5] - The Present Simple: Fact, Habit, Routine, Timetable - Describing a process and a working week
+## [5] - The Present Simple: Fact, Habit, Routine, Timetable - A process and a working week
    - Focus: the present simple states what is always true, what happens on a schedule and what the calendar says — never what is happening now — and only he, she and it add the -s.
    - Concepts: `present-simple/fact`, `present-simple/habit`, `present-simple/timetable`, `present-simple/stative`, `present-simple/third-person-s`
    - Deepens: [4]
@@ -97,7 +97,7 @@ passive.
    - Also carries: the three sounds of the -s, and the state verbs that refuse the continuous
    - Real-world relevance: Explaining how your team works, so a new colleague can follow it.
 
-## [6] - do-support: Negative, Question, Short Answer, Tag - Asking a colleague for something and getting an answer
+## [6] - do-support: Negative, Question, Short Answer, Tag - Asking a colleague and getting an answer
    - Focus: every verb except be takes do or does for a negative, a question, a short answer and a tag, and the -s moves onto does while the main verb returns to base.
    - Concepts: `do-support/negation`, `do-support/question`, `wh-question/order`, `short-answer/do`, `tag/do`
    - Deepens: [5]
@@ -108,7 +108,7 @@ passive.
    - Also carries: tags with do, short answers, and the wh-word pushed in front of the helper
    - Real-world relevance: Asking for a file, a decision or a confirmation, and answering in one word.
 
-## [7] - be + -ing: Now, For Now, Changing, Arranged - Explaining what you are doing on a call
+## [7] - be + -ing: Now, For a Time, Changing, Already Arranged - A call, and what is in progress this week
    - Focus: be + -ing carries what is happening now, what is true only for a while, what is changing, and what is already arranged; the state verbs refuse it.
    - Concepts: `continuous/now`, `continuous/temporary`, `continuous/changing`, `continuous/arrangement`, `stative/vs-continuous`
    - Deepens: [5], [6]
@@ -119,7 +119,7 @@ passive.
    - Also carries: state verbs that stay simple (know, need, want), and the -ing spelling rules
    - Real-world relevance: Saying what is in progress this week, against what is generally true.
 
-## [8] - The Four Light Verbs: have, do, make, go - The verbs that carry a workday's nouns
+## [8] - have, do, make and go - The verb most workday nouns take
    - Focus: four verbs carry what Portuguese splits between ter and fazer — what you have, what you do, what you make, where you go — each with the nouns it keeps.
    - Concepts: `verb/have`, `verb/do`, `verb/make`, `verb/go`, `collocation/fixed-object`
    - Deepens: [5]
@@ -130,7 +130,7 @@ passive.
    - Also carries: the do/make split against Portuguese fazer, and have + noun where Portuguese uses estar com
    - Real-world relevance: The verbs behind most of a day: a call, a decision, a trip, a mistake.
 
-## [9] - Prepositions: in, on, at, to, for - Saying where a person, a room and a document are
+## [9] - Prepositions: in, on, at, to, for - Where a person, a room and a document are
    - Focus: in is a container or a stretch, on is contact or a day, at is a point or a clock time, to is direction, and for is purpose or the person who benefits.
    - Concepts: `prep/in`, `prep/on`, `prep/at`, `prep/to`, `prep/for`, `prep/time-vs-place`, command/imperative
    - Deepens: [2]
@@ -141,7 +141,7 @@ passive.
    - Also carries: Portuguese para splitting into to and for, and the same three prepositions read in time
    - Real-world relevance: Directing someone to a room, a floor and a document without a wrong preposition.
 
-## [10] - Numbers, Dates, Money and Figures - Reading a figure, a date and a price out loud
+## [10] - Numbers, Dates, Money and Figures - A figure, a date and a price
    - Focus: a figure, a date, a clock time and a price each have their own spoken form, money is said in two parts, and a date is said with an ordinal.
    - Concepts: `number/cardinal`, `number/clock`, `number/date`, `number/price`, `number/ordinal`
    - Deepens: [9]
@@ -152,7 +152,7 @@ passive.
    - Also carries: ordinals for dates, and o'clock, half past and quarter to
    - Real-world relevance: A figure, a date and a price said once and understood the first time.
 
-## [11] - Deadlines: by, until, within, ago, in - Saying when something is due and how late you are
+## [11] - Deadlines: by, until, within, ago, in - When something is due, and how late you are
    - Focus: a deadline, a duration, a window and a point in the past are four different things, and each has its own word.
    - Concepts: `time/by`, `time/until`, `time/within`, `time/ago`, `time/in-window`
    - Deepens: [9], [10]
@@ -163,7 +163,7 @@ passive.
    - Also carries: on time against in time, and the email phrase by end of day
    - Real-world relevance: Negotiating a date, admitting a delay, and asking for an extension without drama.
 
-## [12] - The Past Simple: the Finished Event - Reporting what happened in a meeting that is over
+## [12] - The Past Simple: the Finished Event - A meeting that is over
    - Focus: the past simple is the finished event with a finished time; -ed has three sounds; the irregulars build their own form; did carries the negative and the question; was, were and there was are the past of be.
    - Concepts: `past-simple/regular-ed`, `past-simple/irregular`, `past-simple/did`, `past-simple/was-were`, `past-simple/finished-time`, `sound/ed-endings`
    - Deepens: [5], [6]
@@ -174,7 +174,7 @@ passive.
    - Also carries: the three sounds of -ed, and did taking the tense so the verb returns to base
    - Real-world relevance: A meeting that is over, told in the order it happened.
 
-## [13] - The Past Continuous: the Scene and the Interruption - Explaining what was happening when something broke
+## [13] - The Past Continuous: What Was Happening, What Interrupted It - What was going on when something broke
    - Focus: was or were + -ing sets the scene already in progress, when drops the interruption, while holds two things in parallel, and the simple past carries the finished event.
    - Concepts: `past-continuous/scene`, `past-continuous/interruption`, `past-continuous/while-when`, `past-continuous/vs-simple`
    - Deepens: [12]
@@ -185,7 +185,7 @@ passive.
    - Also carries: when against while, and the background that has to exist before the event lands
    - Real-world relevance: What was happening when something went wrong, told so nobody is blamed yet.
 
-## [14] - The Future, All Four Shapes at Once - Committing to something in a meeting and meaning it
+## [14] - The Future: going to, will, be + -ing, the Simple Present - Committing to something in a meeting
    - Focus: the future has four shapes — going to for a plan, will for the decision made while speaking, be + -ing for the arrangement in a calendar, the simple present for a timetable — and the time word makes it audible.
    - Concepts: `future/going-to`, `future/will`, `future/decision`, `future/prediction`, `future/arrangement`, `future/timetable`, `future/time-marker`
    - Deepens: [7], [12]
@@ -196,7 +196,7 @@ passive.
    - Also carries: gonna in speech, and the difference between a plan and a promise made out loud
    - Real-world relevance: Saying what will happen, what you have arranged, and what you have just decided.
 
-## [15] - The Present Perfect, All Its Uses - Answering "how long" and "have you ever" in an interview
+## [15] - The Present Perfect: Result, Experience, Duration, Time Not Finished - "How long" and "have you ever" in an interview
    - Focus: have + participle covers the result visible now, the experience, the thing that started before and is still true, and the period not yet finished — with the continuous form for a duration in progress — while since marks the point and for the length, against the simple past, which needs a finished time.
    - Concepts: `perfect/result`, `perfect/experience`, `perfect/duration`, `perfect/unfinished`, `perfect/since-for`, `perfect/vs-past-simple`, `perfect/continuous`, `perfect/participle`
    - Deepens: [12]
@@ -207,7 +207,7 @@ passive.
    - Also carries: how long questions, been against gone, and tags with have
    - Real-world relevance: An interview, a status update, and the Portuguese "trabalho aqui há cinco anos" trap.
 
-## [16] - can, could, would: Ability, Permission, Request - Asking a colleague for something without an order
+## [16] - can, could, would: Ability, Permission, Request - Asking a colleague without giving an order
    - Focus: can covers ability, permission and possibility, could is the past ability and the softer request, would you is the softest ask, and be able to carries the tenses can cannot.
    - Concepts: `modal/can-ability`, `modal/can-permission`, `modal/can-request`, `modal/could-polite`, `modal/would-request`, `modal/be-able-to`
    - Deepens: [6], [15]
@@ -218,7 +218,7 @@ passive.
    - Also carries: short answers to a request, and could you versus would you in writing
    - Real-world relevance: A favour asked across a desk, and a request that has to survive being forwarded.
 
-## [17] - Obligation, Advice and the Two Negatives - Explaining a rule and what nobody has to do
+## [17] - Obligation, Advice, and the Two Negatives: must not and don't have to - A rule, and what nobody has to do
    - Focus: have to obliges from outside, must obliges from the speaker, should advises, had better warns, and the two negatives mean opposite things — mustn't forbids while don't have to frees.
    - Concepts: `modal/obligation`, `modal/advice`, `modal/prohibition`, `modal/no-obligation`, `modal/had-better`
    - Deepens: [16]
@@ -229,7 +229,7 @@ passive.
    - Also carries: had to as the past of both must and have to, and the passive with the same modals
    - Real-world relevance: A compliance rule, a recommendation, and the difference between forbidden and unnecessary.
 
-## [18] - How Sure You Are: Deduction and Certainty - Saying what you think happened without claiming to know
+## [18] - must be, might be, can't be - Saying what you think happened without claiming to know
    - Focus: must be, might be and can't be read the same scale from three positions, and one adverb in front of the claim sets how strongly it is said.
    - Concepts: `modal/deduction`, `modal/possibility`, `adverb/certainty`
    - Deepens: [17]
@@ -240,7 +240,7 @@ passive.
    - Also carries: intonation as the last degree of certainty, and the same adverbs in an email
    - Real-world relevance: A wrong figure, an unexplained delay, and a claim you are not willing to own yet.
 
-## [19] - Comparing Two Options - Choosing between two suppliers and saying why
+## [19] - Comparing Two Options, and Saying Which One and Why - Two suppliers
    - Focus: -er or more builds the comparison and than follows it, the superlative takes the, as...as marks equality, the irregulars keep their forms, and much, way and slightly widen or narrow the gap.
    - Concepts: `comparison/comparative`, `comparison/superlative`, `comparison/as-as`, `comparison/irregular`, `comparison/intensifier`
    - Deepens: [5]
@@ -251,7 +251,7 @@ passive.
    - Also carries: less and fewer, and the difference between a comparison and a ranking
    - Real-world relevance: Two suppliers, three quotes, and one sentence that ends the discussion.
 
-## [20] - Verb + Preposition - The preposition that decides whether a sentence sounds English
+## [20] - Verb + Preposition: the Pair You Learn Together - The preposition a verb keeps
    - Focus: each verb keeps its own preposition, a different preposition is a different meaning, and the pair is the word.
    - Concepts: `prepositional-verb/fixed`, `prepositional-verb/meaning-change`, `prepositional-verb/object`
    - Deepens: [9]
@@ -262,7 +262,7 @@ passive.
    - Also carries: the object that stays after the preposition, and the same verb with a different preposition
    - Real-world relevance: The prepositions that make a sentence sound like it came from an office, not a dictionary.
 
-## [21] - Phrasal Verbs: the Particle Is the Meaning - The verbs that make a schedule move
+## [21] - Phrasal Verbs: the Word After the Verb - Moving a date, changing a plan
    - Focus: a verb plus a particle is a new verb, the particle carries the meaning, and a pronoun object sits in the middle when the verb allows it.
    - Concepts: `phrasal/particle-meaning`, `phrasal/separable`, `phrasal/object-position`, `phrasal/work-set`
    - Deepens: [20]
@@ -273,7 +273,7 @@ passive.
    - Also carries: the pronoun dropped between verb and particle (sort it out), and the formal twin of each pair
    - Real-world relevance: Rescheduling, chasing and closing an item, in the verbs people actually use.
 
-## [22] - Politeness: Direct, Soft, and Very Soft - Saying no, or asking again, without damage
+## [22] - Politeness: Direct, Soft, Very Soft - A no that does not damage the relationship
    - Focus: the same message has a direct form and a soft form, and three changes make it softer — a modal, a hedge, and a question instead of a statement.
    - Concepts: `politeness/direct-vs-soft`, `politeness/hedge`, `politeness/question-form`, `politeness/would-like`
    - Deepens: [16]
@@ -284,18 +284,18 @@ passive.
    - Also carries: would like against want, and the soft no (I'm not sure that works)
    - Real-world relevance: A no to a manager, a chase to a client, and a concern raised before it becomes a problem.
 
-## [23] - The Question Inside the Question - Asking in a meeting so it sounds like a request
+## [23] - Indirect Questions: could you tell me, do you know - A question for someone senior
    - Focus: inside a polite frame the question stops inverting, so the wh-word and the subject keep statement order.
    - Concepts: `question/embedded`, `question/indirect-order`, `question/polite-frame`
    - Deepens: [6], [22]
    - Uses: [6], [22]
    - Vocabulary: "could you tell me", "do you know", "I was wondering", "can I ask", "just to check", "quick question", "if you don't mind", "one more thing", "let me know", "how come", "which one", "when exactly", "the what?", "right then", "who said that"
    - Examples: "Could you tell me when it starts?" / "Do you know where the file is?" / "Let me know if you need anything."
-   - Clip: business/how-that-came-from-here · subs · "I don't understand how that came from here." · the question inside the question, uninverted · play it, then ask where the subject sits and what the line would be as a direct question
+   - Clip: business/how-that-came-from-here · subs · "I don't understand how that came from here." · the indirect question, uninverted · play it, then ask where the subject sits and what the line would be as a direct question
    - Also carries: the do-support that survives inside a reported question, and the frames that open an email
    - Real-world relevance: A question aimed at someone senior, where the inversion would sound like an interrogation.
 
-## [24] - Joining Two Clauses: Reason, Result, Contrast - One sentence that holds a decision and its reason
+## [24] - Joining Two Ideas: Reason, Result, Contrast - A decision and its reason, in one sentence
    - Focus: the clause that gives the reason, the result or the contrast is marked by its own word, and the word decides whether the clause can stand alone.
    - Concepts: `cohesion/cause`, `cohesion/result`, `cohesion/contrast`, `cohesion/concession`
    - Deepens: [12]
@@ -306,7 +306,7 @@ passive.
    - Also carries: punctuation of however, and the comma that separates a fronted clause
    - Real-world relevance: Explaining a decision in one sentence that cannot be misread.
 
-## [25] - Your Role as a Noun Phrase - Explaining your job so a stranger understands it
+## [25] - Describing Your Job in One Sentence - A role a stranger can understand
    - Focus: a role is a noun plus the words after it, so in charge of, responsible for and the one who say what a title cannot.
    - Concepts: `role/noun-phrase`, `role/prepositional`, `role/relative`
    - Deepens: [4], [20]
@@ -317,7 +317,7 @@ passive.
    - Also carries: the preposition each role phrase fixes, and the short answer to what do you do
    - Real-world relevance: A conference call where everyone says their role in one breath.
 
-## [26] - Replacing What Was Already Said: it, that, one, so - Keeping a fast conversation going
+## [26] - Replacing What Was Already Said: it, that, one, so - A fast exchange
    - Focus: English repeats rarely — it and that replace a whole idea, one replaces a noun, and so do I or neither did I answers with the auxiliary.
    - Concepts: `substitution/it-that`, `substitution/one`, `substitution/so-auxiliary`, `question/echo`
    - Deepens: [6]
@@ -328,7 +328,7 @@ passive.
    - Also carries: the echo question, and so do I against me too in a meeting
    - Real-world relevance: A fast exchange where repeating the noun would lose the turn.
 
-## [27] - EXAM: the First Block as One Workday - Introducing, asking, scheduling and reporting a finished task
+## [27] - EXAM: the First Block in One Workday - Introducing, asking, scheduling and reporting a finished task
    - Focus: the block is crossed as one workday — introduce yourself and your role, ask for something with do and could, place a task in the week, report a finished event, and commit to a date — and each answer is scored by family, so a family that fails is re-asked in another scene before the lesson ends.
    - Concepts: —
    - Deepens: [1]–[26]
@@ -339,7 +339,7 @@ passive.
    - Also carries: tags, short answers, hedges and deadlines across the block
    - Real-world relevance: A first week at a new job, run from the introduction to the first commitment.
 
-## [28] - Who Does It: the Passive and the Causative - Saying what was done without naming who did it
+## [28] - The Passive, and Making Someone Else Do It - A status update with the person left out
    - Focus: the passive puts the thing acted on first and drops the doer unless by names it, and have or get something done puts the action on someone else; each tense keeps its own passive shape.
    - Concepts: `passive/form`, `passive/agent`, `passive/why`, `passive/tenses`, `causative/have-done`, `causative/get-done`
    - Deepens: [12], [15]
@@ -350,7 +350,7 @@ passive.
    - Also carries: the by-phrase used only when the doer matters, and get + participle in speech
    - Real-world relevance: A status update that reports the work and leaves the person out of it.
 
-## [29] - Saying Which One You Mean: who, that, which, where - Describing a person or a document without pointing
+## [29] - Saying Which One You Mean: who, that, which, where - A person or a document, without repeating the noun
    - Focus: who names a person, that or which names a thing, where names a place, and the link disappears when it is the object of its own clause.
    - Concepts: `relative/who-that`, `relative/which`, `relative/where`, `relative/contact-clause`
    - Deepens: [24]
@@ -361,7 +361,7 @@ passive.
    - Also carries: the contact clause (the document I mentioned), and the comma that adds information instead of identifying
    - Real-world relevance: A name you cannot remember, described precisely enough to be found.
 
-## [30] - Two Verbs in a Row: -ing or to - Saying what you agreed to do, in the right shape
+## [30] - Two Verbs in a Row: -ing or to - What was agreed, said back correctly
    - Focus: the first verb fixes the shape of the second — decide, promise, offer and hope take to, avoid, mind, enjoy and suggest take -ing — and stop, remember and try change meaning with the choice.
    - Concepts: `verb-pattern/to`, `verb-pattern/ing`, `verb-pattern/meaning-change`
    - Deepens: [21]
@@ -383,7 +383,7 @@ passive.
    - Also carries: the zero conditional for a policy that is always true, and in case against if
    - Real-world relevance: A plan with a condition attached, said so nobody is surprised later.
 
-## [32] - Narrative Tenses: the Story of a Project - Telling a manager how it went, in order
+## [32] - Narrative Tenses: the Story of a Project - A project review, in order
    - Focus: a story sets its scene in the past continuous, moves with the past simple, and marks what happened earlier with had + participle; meanwhile, before that and by the time order the switches.
    - Concepts: `narrative/scene`, `narrative/sequence`, `narrative/flashback`, `past-perfect/form`, `past-perfect/by-the-time`
    - Deepens: [13], [15]
@@ -405,7 +405,7 @@ passive.
    - Also carries: I were for every subject, and the mixed case that keeps the past in the if-half
    - Real-world relevance: A retrospective where the point is the decision, not the blame.
 
-## [34] - Reported Speech: What Was Said, Asked and Told - Passing a decision to someone who was not there
+## [34] - Reported Speech: What Was Said, Asked and Told - A decision passed to someone who was not there
    - Focus: reporting steps the verb back, say and tell split by whether the listener is named, time and place words move with it, a reported question loses its inversion, and a reported request becomes asked plus to.
    - Concepts: `reported/backshift`, `reported/say-tell`, `reported/time-place`, `reported/question`, `reported/command`
    - Deepens: [32]
@@ -416,7 +416,7 @@ passive.
    - Also carries: asked and told + to for a reported request, and the pronoun that has to change with the speaker
    - Real-world relevance: Handing on a decision without adding to it.
 
-## [35] - Describing a Figure That Moves - One sentence about a chart a manager can act on
+## [35] - Describing a Chart That Goes Up and Down - A figure a manager can act on
    - Focus: a figure changing over time takes the verb of its direction and speed, and the time frame decides the tense underneath it.
    - Concepts: `data/direction`, `data/speed`, `data/comparison`, `data/time-frame`
    - Deepens: [15], [19]
@@ -438,7 +438,7 @@ passive.
    - Also carries: the chat abbreviations used between colleagues, and the tone markers that make a sentence read as annoyed
    - Real-world relevance: The same request written three ways, and the version that gets answered.
 
-## [37] - Idioms: Fixed, Flexible, and Where They Belong - The idioms that are safe in a meeting
+## [37] - Idioms: Fixed, Flexible, and Where They Are Safe - The idioms that work in a meeting
    - Focus: in some idioms no word can change, in others one word can, and whether an idiom is acceptable depends on who is in the room.
    - Concepts: `idiom/fixed`, `idiom/flexible`, `idiom/register`, `idiom/work-set`
    - Deepens: [21]
@@ -471,7 +471,7 @@ passive.
    - Also carries: back-channels (right, sure, mm-hm), and the follow-up question that keeps the other person talking
    - Real-world relevance: A colleague you see once a month, and two minutes of nothing that still has rules.
 
-## [40] - Disagreeing Without Damage - Saying no to your manager's plan
+## [40] - Disagreeing and Staying Polite - No to your manager's plan
    - Focus: an objection lands when it concedes a clause, names the risk, and offers a trade instead of a verdict.
    - Concepts: `disagreement/concede`, `disagreement/risk`, `disagreement/trade-off`, `disagreement/turn`
    - Deepens: [24], [33]
@@ -482,7 +482,7 @@ passive.
    - Also carries: the interruption frame (can I jump in), and the concession that has to come first
    - Real-world relevance: A plan you think is wrong, said so that the meeting still ends with a decision.
 
-## [41] - EXAM: the Second Block as One Project - Reporting, comparing, refusing and explaining why
+## [41] - EXAM: the Second Block in One Project - Reporting, comparing, refusing, explaining why
    - Focus: the block is crossed as one project — report a decision someone else made, compare two options with a trade-off, explain a figure that moved, disagree with a concession, and say what would have happened — and each answer is scored by family, so what fails is the grammar and not the topic.
    - Concepts: —
    - Deepens: [28]–[40]

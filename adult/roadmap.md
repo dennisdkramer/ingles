@@ -52,7 +52,7 @@ vocabulary. Two rules keep that honest rather than decorative:
   grammar an earlier lesson already built. No example leans on a structure the student has not met.
 - An exam is a milestone, not a lesson: it introduces nothing and occupies its number.
 
-## [1] - Letters Are Not Sounds, and the Portuguese Ending Is a Shortcut - A caption, a menu and a price tag
+## [1] - Letters Don't Have Fixed Sounds - Mapping cognates - A caption, a menu and a price tag
    - Focus: an English letter has no fixed sound and a Portuguese ending tells you how an English word is said — so the words you already know are readable without a guess.
    - Concepts: `sound/letter-vs-sound`, `sound/cognate-suffix`
    - Deepens: none
@@ -63,18 +63,18 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Also carries: the -tion, -sion, -able and -al endings, and stress moving back from the Portuguese cognate
    - Real-world relevance: Reading a caption, a menu and a price tag without the Portuguese guess in your ear.
 
-## [2] - Vowel Pairs, the Six Cognates That Lie, and Where the Stress Lands - Words you already know said the wrong way
+## [2] - Vowel Pairs, Six False Cognates - Some words you already know
    - Focus: two vowels together make one long sound, the pairs that decide meaning have to be heard apart, and six words that look Portuguese mean something else.
    - Concepts: `sound/vowel-pairs`, `sound/false-friend`, `sound/cognate-stress`
    - Deepens: [1]
    - Uses: [1]
    - Vocabulary: push, pull, college, library, actually, parents, pretend, meet, mean, ship, sheep, pool, beach, restaurant, problem, important, different, music, possible, conference
    - Examples: "Don't push — it's a pull door." / "My parents actually went to college." / "I said sheep, not ship."
-   - Clip: adult/i-actually-find-your-mom · subs · "No, no, I actually find your mom very off-putting." · actually means "in fact", not "atualmente" — the cognate that lies · play it, then ask what actually is doing in the sentence and what the Portuguese speaker would have said with atualmente; the class swaps it for "in fact" and hears the word stay in place
+   - Clip: adult/i-actually-find-your-mom · subs · "No, no, I actually find your mom very off-putting." · actually means "in fact", not "atualmente" — the false cognate · play it, then ask what actually is doing in the sentence and what the Portuguese speaker would have said with atualmente; the class swaps it for "in fact" and hears the word stay in place
    - Also carries: the false friends library, college, actually and pretend, and the ship/sheep pair as the test case
    - Real-world relevance: The words you are sure you know, said once so the other person does not have to guess.
 
-## [3] - Word Order, be, and the Subject English Never Drops - The state you are in, said at a door
+## [3] - Word Order, be, and the Subject English Always Needs - Who you are, where you are, how you are
    - Focus: an English sentence has a fixed order, be carries identity, description and place, and it and there fill the subject slot Portuguese leaves empty.
    - Concepts: `word-order/skeleton`, `be/identity`, `be/description`, `be/place`, `existential/it-there`
    - Deepens: [2]
@@ -85,7 +85,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Also carries: the subject Portuguese drops, and contractions as the spoken form (I'm, he's, there's)
    - Real-world relevance: How you are and how the night went, in one sentence at the door.
 
-## [4] - Pronouns: the Doer, the Receiver, and the Owner - Who did it, who it happened to, whose it is
+## [4] - Pronouns: I, me, my - Who does it, who it happens to, whose it is
    - Focus: a pronoun changes shape by the job it does — the doer, the receiver, the owner in front of a thing — and English never drops the doer, which is the habit Portuguese leaves in place.
    - Concepts: `pronoun/subject`, `pronoun/object`, `possessive/adjective`, `be/negation`
    - Deepens: [3]
@@ -96,7 +96,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Also carries: isn't and aren't for a state, and the subject a Brazilian sentence tends to hide
    - Real-world relevance: Saying who did what to whom, which is the first thing an English sentence makes you decide.
 
-## [5] - a, the, Nothing, and Saying a Place Exists - Introducing a place, then pointing at it
+## [5] - a, the, No Article, and there is - A new thing, a known thing, a thing that exists
    - Focus: a introduces something the listener does not know, the points back at one they do, no article speaks in general, there is says a thing exists, and this/that/these/those point at it.
    - Concepts: `article/a`, `article/the`, `article/zero`, `existential/there-is`, `demonstrative/this-that`
    - Deepens: [3]
@@ -107,7 +107,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Also carries: there is against there are, and the article that changes when the thing becomes known
    - Real-world relevance: Describing where something is so someone can actually find it.
 
-## [6] - Countable, Uncountable, and How Much There Is - Taking stock before people arrive
+## [6] - Countable, Uncountable, and How Much There Is - Money, food and time, and how much of each
    - Focus: a countable thing takes many and a number, a mass thing takes much and stays singular, some is positive, any is negative or a question, and a lot of survives almost everywhere.
    - Concepts: `noun/countable`, `noun/uncountable`, `quantifier/much-many`, `quantifier/some-any`, `quantifier/a-lot-of`
    - Deepens: [5]
@@ -118,7 +118,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Also carries: partitives (a couple of, a bunch of, a ton of), and a mass noun that keeps a singular verb
    - Real-world relevance: What is in the fridge and what is missing, said before anyone has to ask.
 
-## [7] - The Simple Present: Fact, Habit, Routine, and the Trap - A working week that repeats
+## [7] - The Simple Present: Fact, Habit, Routine - A week that repeats, and the -s for he, she and it
    - Focus: the simple present states what is always true, what happens on a routine, and what the timetable says — never what is happening now — and only he, she and it add the -s.
    - Concepts: `present-simple/fact`, `present-simple/habit`, `present-simple/timetable`, `present-simple/stative`, `present-simple/third-person-s`
    - Deepens: [3]
@@ -129,7 +129,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Also carries: the frequency slot (always, never, usually), and the Portuguese habit of using this form for right now
    - Real-world relevance: A week that repeats, described once so the other person can picture it.
 
-## [8] - be + -ing: Now, For Now, Changing, Arranged - A phone that is charging and a night going nowhere
+## [8] - be + -ing: Now, Only for Now, Changing, Already Planned - What is happening now, what is temporary, what is planned
    - Focus: be + -ing carries what is happening now, what is true only for a while, what is changing, and what is already arranged; the state verbs refuse it.
    - Concepts: `continuous/now`, `continuous/temporary`, `continuous/changing`, `continuous/arrangement`, `stative/vs-continuous`
    - Deepens: [7]
@@ -140,7 +140,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Also carries: the hard line against the simple present, and the stative verbs that never take -ing
    - Real-world relevance: What is going on right now, against what is generally true about you.
 
-## [9] - Questions and Short Answers with be - Finding out what happened to someone
+## [9] - Questions, Short Answers and Tags with be - The three questions that open a conversation
    - Focus: be moves in front of the subject for a question, the wh-word goes before it, the short answer repeats be, and the tag flips it.
    - Concepts: `question/be-inversion`, `question/wh-be`, `short-answer/be`, `tag/be`
    - Deepens: [3]
@@ -151,7 +151,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Also carries: tags with be (it's cold, isn't it?), and the dropped words of a spoken question
    - Real-world relevance: The three questions that open any conversation, asked fast enough to sound normal.
 
-## [10] - do-support: No, Question, Short Answer, Tag - Asking without sounding like a form
+## [10] - do and does: No, Question, Short Answer, Tag - A question that gets a real answer
    - Focus: every verb except be takes do or does for a negative, a question, a short answer and a tag, and the -s moves onto does while the main verb goes back to base.
    - Concepts: `do-support/negation`, `do-support/question`, `wh-question/order`, `short-answer/do`, `tag/do`
    - Deepens: [7], [9]
@@ -162,7 +162,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Also carries: tags with do (you work here, don't you?), and the short answer that ends the topic
    - Real-world relevance: A question that gets a real answer, and a no that does not need a second sentence.
 
-## [11] - The Four Light Verbs: have, do, make, go - An ordinary day, said with the verbs Portuguese splits
+## [11] - have, do, make and go - A normal day, in four verbs
    - Focus: have for what you hold, do for the activity, make for what you produce and go for the movement — four verbs that carry most of a day's nouns, split where Portuguese uses ter, fazer and ir.
    - Concepts: `verb/have`, `verb/do`, `verb/make`, `verb/go`, `collocation/fixed-object`
    - Deepens: [7]
@@ -173,7 +173,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Also carries: do and make against Portuguese fazer, and go home with no to
    - Real-world relevance: What you have, what you do, what you make and where you go, in one short account of a day.
 
-## [12] - Commands, let's, and Stopping Someone - Breaking up a situation before it goes further
+## [12] - Commands, don't, and let's - Telling someone to do something, to stop, or to do it with you
    - Focus: the bare verb commands, don't forbids, let's includes the speaker, and the short forms are what actually get said.
    - Concepts: `imperative/affirmative`, `imperative/negative`, `imperative/lets`
    - Deepens: [10]
@@ -184,7 +184,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Also carries: the softener that keeps a command from becoming a fight (just, come on), and the imperative that is polite by tone alone
    - Real-world relevance: The four words that stop an argument before it starts.
 
-## [13] - Numbers, Prices, Change and Plurals - Splitting a bill and reading a receipt
+## [13] - Numbers, Prices, Change and the Plural - A bill, a tip, and the change
    - Focus: a figure, a price, a clock time and a date each have their own spoken form, change is said in two parts, and the plural has its irregulars.
    - Concepts: `number/counts-and-prices`, `number/clock`, `number/ordinal`, `noun/plural-forms`
    - Deepens: [6]
@@ -195,7 +195,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Also carries: hundred against hundreds, and the plural that changes the vowel (man/men, foot/feet)
    - Real-world relevance: A bill split four ways, and the receipt nobody wants to check twice.
 
-## [14] - The Past Simple: the Finished Event - Last night, told as one block
+## [14] - The Past Simple: the Finished Event - Last night, one finished action after another
    - Focus: the past simple is the finished event with a finished time; -ed has three sounds; the irregulars build their own form; did carries the negative and the question; was, were and there was are the past of be.
    - Concepts: `past-simple/regular-ed`, `past-simple/irregular-set`, `past-simple/did`, `past-simple/was-were`, `past-simple/finished-time`, `sound/ed-endings`
    - Deepens: [7], [10]
@@ -206,7 +206,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Also carries: the three sounds of -ed, and did taking the tense so the verb returns to base
    - Real-world relevance: Last night, told in the order it happened, to someone who was not there.
 
-## [15] - The Past Continuous: the Scene, the Interruption, and What Kept Happening - What you were doing when it kicked off
+## [15] - The Past Continuous: What Was Happening, What Interrupted It, What Kept Happening - A night that got out of hand
    - Focus: was or were + -ing sets a scene already in progress, when drops the interruption, while holds two things in parallel, the simple past carries the finished event, and kept + -ing marks what would not stop.
    - Concepts: `past-continuous/scene`, `past-continuous/interruption`, `past-continuous/while-when`, `past-continuous/vs-simple`, `past-continuous/repetition`
    - Deepens: [14]
@@ -217,7 +217,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Also carries: when against while, and the scene that has to exist before the event lands
    - Real-world relevance: A night that got out of hand, told so the listener can see where it turned.
 
-## [16] - The Present Perfect: Result, Experience, Duration, Unfinished - How long you have had it, and whether you have ever done it
+## [16] - The Present Perfect: Result, Experience, Duration, Time Not Finished - How long you have had it, and whether you have ever done it
    - Focus: have + participle covers the result visible now, the experience, the thing that started before and is still true, and the period not yet over — with the continuous form for a duration in progress — while since marks the point and for the length, against the simple past, which needs a finished time.
    - Concepts: `perfect/result`, `perfect/experience`, `perfect/duration`, `perfect/unfinished`, `perfect/since-for`, `perfect/vs-past-simple`, `perfect/continuous`, `perfect/participle`
    - Deepens: [14]
@@ -228,7 +228,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Also carries: have been against have gone, the how-long question, and tags with have
    - Real-world relevance: The Portuguese "trabalho aqui há cinco anos" said the English way, and the difference between been and gone.
 
-## [17] - The Future, All Four Shapes at Once - Plans made in a chat and a promise made out loud
+## [17] - The Future: going to, will, be + -ing, the Simple Present - A plan already made, a decision made on the spot
    - Focus: the future has four shapes — going to for the plan, will for the decision made while speaking, be + -ing for the arrangement already in a calendar, the simple present for a timetable — and the time word makes it audible.
    - Concepts: `future/gonna-mode`, `future/will`, `future/decision`, `future/prediction`, `future/arrangement`, `future/timetable`, `future/time-marker`
    - Deepens: [8], [16]
@@ -239,7 +239,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Also carries: gonna as the spoken form of going to, and the difference between a plan and a decision made on the spot
    - Real-world relevance: Plans that hold, plans that fall apart, and the sentence that tells which one this is.
 
-## [18] - can, could, would: Ability, Permission, and Getting Someone to Do Something - Asking for a favour and reading the answer
+## [18] - can, could, would: Ability, Permission, Requests - A favour asked, and an answer that is really a no
    - Focus: can covers ability, permission and possibility, could is the past ability and the softer ask, would you is the softest, would you mind takes -ing, and be able to carries the tenses can cannot.
    - Concepts: `modal/can-ability`, `modal/can-permission`, `modal/can-request`, `modal/could-polite`, `modal/would-request`, `modal/be-able-to`
    - Deepens: [10], [12]
@@ -250,7 +250,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Also carries: short answers to a request, and the tone that decides whether a can sounds like an order
    - Real-world relevance: A favour asked at the door, and the answer that is really a no.
 
-## [19] - Obligation, Advice, and the Two Negatives - What you have to do and what you can skip
+## [19] - Obligation, Advice, and the Two Negatives: must not and don't have to - What you have to do, what you should do, and what you may not do
    - Focus: have to obliges from outside, must obliges from the speaker, should advises, had better warns, and the two negatives mean opposite things — mustn't forbids while don't have to frees.
    - Concepts: `modal/obligation`, `modal/advice`, `modal/prohibition`, `modal/no-obligation`, `modal/had-better`
    - Deepens: [18]
@@ -261,7 +261,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Also carries: had to as the past of both must and have to, and gotta as the spoken have got to
    - Real-world relevance: A shift you cannot miss, a rule that is not yours, and the excuse that is true.
 
-## [20] - How Sure You Are: Deduction and Certainty - Saying what you think happened without claiming it
+## [20] - must have, might have, can't have - Saying what you think happened without saying you know
    - Focus: must have, might have and can't have read one scale from three positions, and one adverb in front of the claim sets how strongly it is said.
    - Concepts: `modal/deduction`, `modal/possibility`, `adverb/certainty`
    - Deepens: [16], [19]
@@ -272,7 +272,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Also carries: the same adverbs as hedges in an argument, and intonation as the last degree of certainty
    - Real-world relevance: A phone that is off, a story that does not add up, and a claim you will not fully own.
 
-## [21] - used to, would, and What Is Not True Any More - How it was before, and the way you tell it
+## [21] - used to, would, and What Is Not True Any More - How things were before
    - Focus: used to marks the habit and the state that are gone, would marks the repeated action inside a story, and neither is the same as being used to something.
    - Concepts: `past/used-to`, `past/would-nostalgia`, `past-habit/vs-simple`, `confusion/be-used-to`
    - Deepens: [14], [15]
@@ -283,7 +283,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Also carries: be used to + -ing as the false twin, and the simple past for the single finished event
    - Real-world relevance: Two people comparing how they grew up, and one of them still doing it.
 
-## [22] - Whose Is It: mine, yours, and the Owner Alone - An argument over a charger or a seat
+## [22] - mine, yours, theirs - Whose it is, without saying the thing
    - Focus: the owner standing alone is mine, yours, ours and theirs, the owner in front of a thing came in [4], 's or of attaches the owner to the thing, and the reflexive points back at the subject.
    - Concepts: `possessive/s-genitive`, `possessive/mine-pronoun`, `pronoun/reflexive`
    - Deepens: [4]
@@ -294,7 +294,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Also carries: the 's owner against the of phrase, and the reflexive that points back at the subject
    - Real-world relevance: Whose thing it is, whose decision it was, and whose fault it is not.
 
-## [23] - Adjectives: Where They Sit and How Hard They Land - One word that says how good or how bad
+## [23] - Adjectives: Where They Go, Their Order, and How Strong They Are - One word that says how good or how bad something is
    - Focus: an adjective sits before its noun or after be, several of them keep a fixed order, and one intensifier in front sets how strong the claim is.
    - Concepts: `adjective/position`, `adjective/order`, `intensifier/very-so-really`, `intensifier/degree`
    - Deepens: [3]
@@ -305,7 +305,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Also carries: the adjective after a linking verb, and the intensifier that cannot go with a strong adjective
    - Real-world relevance: A night, a person and a decision, judged in three words or fewer.
 
-## [24] - Comparing Two, and Ranking All of Them - Which bar, which phone, which one is better
+## [24] - Comparatives and Superlatives - Which bar, which phone, which one is better
    - Focus: -er or more builds the comparison and than follows it, the superlative takes the, as...as marks equality, the irregulars keep their forms, and much, way and a bit widen or narrow the gap.
    - Concepts: `comparison/comparative-er`, `comparison/irregular`, `comparison/as-as`, `comparison/superlative`, `intensifier/much-way`
    - Deepens: [23]
@@ -316,7 +316,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Also carries: less and fewer, and the difference between a comparison and a ranking
    - Real-world relevance: Two options, one sentence, and no room left to argue.
 
-## [25] - EXAM: the First Block as One Night Out - From the door to the bill
+## [25] - EXAM: The First Block in One Night Out - Meeting someone, ordering, paying, saying what you did last week
    - Focus: the block is crossed as one night out — say what you are doing now and what you do every week, ask and answer with be and do, plan the next move, narrate what happened last week, and compare two places — and each answer is scored by family, so a family that fails is re-asked inside a different scene before the lesson ends.
    - Concepts: —
    - Deepens: [1]–[24]
@@ -327,7 +327,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Also carries: tags, short answers and reductions across the block
    - Real-world relevance: A night that runs from the hello to the split bill.
 
-## [26] - Prepositions: Meaning, and the One a Verb Keeps - The preposition that makes a sentence sound wrong
+## [26] - Prepositions: in, on, at, to, for, and the One a Verb Keeps - Where a thing is, and the preposition its verb needs
    - Focus: in is a container or a stretch, on is contact or a day, at is a point or a clock time, to is direction, for is purpose, and each verb keeps its own preposition with a meaning of its own.
    - Concepts: `preposition/to-vs-for`, `preposition/on-surface-and-days`, `preposition/in-inside-at-point`, `preposition/verb-plus-prep`
    - Deepens: [5]
@@ -338,7 +338,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Also carries: Portuguese para splitting into to and for, and the verb whose preposition changes its meaning
    - Real-world relevance: The difference between a sentence that sounds foreign and one that does not.
 
-## [27] - The get Family, and the Particle That Changes Everything - Getting out, getting over it, and getting along
+## [27] - get and look, and the Word After Them - get up, get over it, get along with someone
    - Focus: a verb plus a particle is a new verb, the particle carries the meaning, and a pronoun object sits in the middle when the verb allows it.
    - Concepts: `get/wildcard`, `get/root-phrasal-family`, `phrasal/particle-meaning`, `phrasal/object-position`
    - Deepens: [26]
@@ -349,7 +349,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Also carries: get used to against used to, and the pronoun inside the verb (get it out)
    - Real-world relevance: One word that covers leaving, coping, meeting and understanding.
 
-## [28] - Two Verbs in a Row: -ing or to - Saying what you want, tried and stopped
+## [28] - Two Verbs in a Row: -ing or to - want to go, enjoy going, stop doing
    - Focus: the first verb fixes the shape of the second — want, need, decide and hope take to, enjoy, avoid and finish take -ing — and stop, remember and try change meaning with the choice.
    - Concepts: `verb/want-to-need-to`, `verb/like-enjoy-ing`, `verb-pattern/meaning-change`
    - Deepens: [16]
@@ -360,7 +360,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Also carries: -ing after a preposition, and the two meanings that turn on one letter
    - Real-world relevance: What you want, what you stopped, and what you cannot remember doing.
 
-## [29] - Telling It in Order: the Linkers of Any Story - Retelling a night so it lands
+## [29] - Telling It in Order: the Words That Join a Story - first, then, because, but, suddenly
    - Focus: a story is held together by its linkers — the order words, the cause words and the surprise word — and each sits where its meaning belongs.
    - Concepts: `connector/time-order`, `connector/so-because`, `connector/surprise`
    - Deepens: [15]
@@ -371,7 +371,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Also carries: the closing move of a story, and the linker that has to be first in its clause
    - Real-world relevance: The same night told well and told badly, and the difference is four words.
 
-## [30] - Saying Which One You Mean: who, that, where, and When to Drop It - Describing a person, a thing, a place
+## [30] - Saying Which One You Mean: who, that, which, where - A person, a thing or a place, in one sentence
    - Focus: who names a person, that or which names a thing, where names a place, when names a time, and the link disappears when it is the object of its own clause.
    - Concepts: `relative/who-that`, `relative/where-when`, `relative/object-omission`
    - Deepens: [29]
@@ -382,7 +382,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Also carries: the contact clause (the thing I hate), and the clause that adds rather than identifies
    - Real-world relevance: Someone whose name you do not have, described so the other person knows exactly who.
 
-## [31] - If It Happens: the Real Conditional - A plan with a condition attached
+## [31] - If It Happens: the Real Conditional - A plan that depends on something else
    - Focus: a real condition puts the present in the if-half and will or going to in the result, will never follows if, unless is if-not, and when and as soon as are time rather than condition.
    - Concepts: `condition/zero`, `condition/first`, `condition/unless`, `condition/when-vs-if`
    - Deepens: [17]
@@ -393,7 +393,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Also carries: the zero conditional for a rule that is always true, and the difference between if and when
    - Real-world relevance: A plan that depends on someone else, said so the fallback is already agreed.
 
-## [32] - If It Were True: the Unreal Conditional and Wish - What you would do, and what you regret
+## [32] - If It Were True: the Unreal Conditional and wish - What you would do, and what you wish were different
    - Focus: an unreal present takes if + past and would + base, an unreal past takes if + had + participle and would have, the past form carries no past time, and wish, if only and would rather name what is not true.
    - Concepts: `condition/second`, `condition/third`, `wish-past`, `modal/would-hypothetical`
    - Deepens: [31]
@@ -404,7 +404,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Also carries: I were for every subject, and the mixed conditional that keeps the past in the if-half
    - Real-world relevance: The decision you did not take, described precisely enough to hurt.
 
-## [33] - Passing On What Someone Said - Being the messenger, and getting it right
+## [33] - Reported Speech: What Someone Said, Asked and Told - A message for someone who was not there
    - Focus: reporting steps the verb back one tense, say and tell split by whether the listener is named, time and place words move with it, a reported question loses its inversion, and a reported request becomes asked plus to.
    - Concepts: `report/backshift`, `report/say-vs-tell`, `report/time-and-place`, `report/reported-question`
    - Deepens: [14], [32]
@@ -415,7 +415,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Also carries: asked and told + to for a reported request, and the pronoun that has to move with the speaker
    - Real-world relevance: Carrying a message between two people who are not speaking.
 
-## [34] - When the Doer Does Not Matter: the Passive - What got done, and who it happened to
+## [34] - The Passive: When the Doer Does Not Matter - What was done, and who it happened to
    - Focus: the passive puts the thing acted on in the subject position and drops the doer unless by names it, get + participle is the spoken form, and each tense keeps its own passive shape.
    - Concepts: `passive/form`, `passive/by-agent`, `passive/why`, `passive/get-passive`
    - Deepens: [14], [16]
@@ -426,7 +426,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Also carries: be + participle against get + participle, and the by-phrase used only when the doer matters
    - Real-world relevance: What happened to someone, said without saying who did it.
 
-## [35] - Telling It as a Story: Three Tenses in One Night - A story with a setup, a turn and a punchline
+## [35] - Telling a Story with Three Past Tenses - A beginning, a middle and an end
    - Focus: a story sets its scene in the past continuous, moves with the past simple, and marks what happened earlier with had + participle, while meanwhile, before that and by the time order the switches between times.
    - Concepts: `past/scene-then-event`, `narrative/flashback`, `past-perfect/form`, `past-perfect/by-the-time`
    - Deepens: [15], [29]
@@ -437,7 +437,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Also carries: the flashback that has to be marked or the order is lost, and the punchline that rewards the listener
    - Real-world relevance: A story that starts in the middle and still makes sense, which is how people actually tell them.
 
-## [36] - Keeping a Conversation Alive - Back-channels, the follow-up, and the tag that checks
+## [36] - Keeping a Conversation Going: mm-hmm, the Follow-Up, the Tag - What you say while the other person talks
    - Focus: a conversation is held open by the short noises that show you are listening, by the follow-up question that returns the turn, and by the tag that checks agreement at the end of a statement.
    - Concepts: `discourse/backchannel`, `discourse/follow-up-question`, `question/tag-check`
    - Deepens: [9], [10]
@@ -448,7 +448,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Also carries: tags built from whatever auxiliary the sentence already has, and the back-channel that means keep going
    - Real-world relevance: The listener's half of a story, which is the half that keeps it coming.
 
-## [37] - Fast Speech: Linking, Elision, Weak Forms - Why you understand nothing at speed
+## [37] - Fast Speech: Linking, Elision, Weak Forms - Why fast English is hard to understand
    - Focus: fast English deletes and links — the small words flatten to a weak form, the final consonant jumps onto the next word, and the contractions are written down as the sounds they make.
    - Concepts: `sound/linking`, `sound/elision`, `sound/weak-forms`, `sound/assimilation`
    - Deepens: [1]
@@ -459,7 +459,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Also carries: the reduced form of the hedges from [18], and the one question that stops the guessing (say that again?)
    - Real-world relevance: A film, a rap verse and a group voice note, all said at the speed you cannot slow down.
 
-## [38] - Chat and Text: Writing Speech Without a Voice - A group chat where the tone has to be typed
+## [38] - Chat and Text: How Typing Carries the Tone - A group chat with no voice to carry it
    - Focus: a message writes speech in a shortened code, the tone is carried by punctuation, capitals, emoji and one abbreviation, and the same words can read as friendly or furious.
    - Concepts: `text/abbreviations`, `text/tone`, `text/dm-conventions`, `text/masked-swear`
    - Deepens: [36]
@@ -470,7 +470,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Also carries: the masked swear (f---, shi-) as written censorship, and the period that turns a short answer cold
    - Real-world relevance: A chat where nobody can hear your face, and the message still has to land the way you meant it.
 
-## [39] - AAVE: the Grammar in the Music - Habitual be, stressed BEEN, finna and negative concord
+## [39] - AAVE: Habitual be, Stressed BEEN, finna, Negative Concord - The grammar you hear in rap
    - Focus: African-American English is a grammar with rules, not broken English: habitual be marks what is always true, stressed BEEN marks what happened long ago and still matters, finna and tryna mark the immediate future and the attempt, and negative concord is systematic.
    - Concepts: `aave/habitual-be`, `aave/aspect-markers`, `aave/negative-concord`, `aave/remote-been`
    - Deepens: [19], [37]
@@ -481,7 +481,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Also carries: who speaks it and who is borrowing it, and the difference between quoting a line and putting on a voice
    - Real-world relevance: A lyric, a clip or a colleague, understood as grammar instead of as an accent.
 
-## [40] - Taboo: Strength, Camouflage and the Words You Do Not Say - Where a swear lands and where it ends you
+## [40] - Taboo: How Strong a Word Is, and Who You Cannot Say It To - Swearing, and the words you only need to recognise
    - Focus: swear words have a strength and a room, masking keeps the letter and hides the word, the strongest words are unprintable in some company, and a slur is recognition only — heard, understood, never used.
    - Concepts: `swear/core-verbs`, `swear/masked-forms`, `swear/where-not-to-use`, `taboo/slurs`, `taboo/relevance-advice`
    - Deepens: [38]
@@ -492,7 +492,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Also carries: the masked forms used in text, and the rule that a word normal inside your group can end you outside it
    - Real-world relevance: The one vocabulary a dictionary will not rank for you, and the mistake that is not corrected twice.
 
-## [41] - Tone: Sarcasm, Exaggeration, and the Roast - When the words are the opposite of the meaning
+## [41] - Tone: Sarcasm, Exaggeration, and an Insult Said as a Joke - When the words are the opposite of the meaning
    - Focus: sarcasm is made by the gap between the words and the facts plus the pitch that delivers them, exaggeration has a scale of its own, and a roast is a joke aimed at someone who is expected to give one back.
    - Concepts: `sarcasm/markers`, `hyperbole/exaggeration`, `humor/roast`, `humor/self-deprecation`
    - Deepens: [23], [36]
@@ -514,7 +514,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Also carries: the register gap between the plain word and the slang word, and the phrase that ends something without a scene
    - Real-world relevance: The vocabulary a course usually skips, taught with the part that matters attached to it.
 
-## [43] - Arguing: Escalation, Cooling, and the Boundary - Two people who are not listening yet
+## [43] - Arguing: How It Gets Worse, How It Stops, and How to Say It Is Too Much - Two people talking and not listening
    - Focus: an argument escalates through naming, blaming and repeating, and cools through lowering the volume, naming the actual issue, and stating a boundary as a line rather than a threat.
    - Concepts: `argument/hard-disagreement`, `argument/escalation`, `argument/boundaries`, `argument/de-escalation`
    - Deepens: [12], [32]
@@ -525,7 +525,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Also carries: the swear used as punctuation against the swear used as an attack, and the line that ends the exchange
    - Real-world relevance: A fight in a kitchen, and the four sentences that get it out of the room.
 
-## [44] - Register: Friend, Stranger, Boss - The same sentence at three levels
+## [44] - Who You Are Talking To: Friend, Stranger, Boss - The same sentence said three ways
    - Focus: one meaning has a spoken form, a written form and a work form, the setting picks the form, and the work register has fixed frames that do most of the politeness for you.
    - Concepts: `decorum/peer-to-peer`, `decorum/soft-disagreement`, `work/email-phrases`, `work/meeting-phrases`
    - Deepens: [23], [38]
@@ -536,7 +536,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Also carries: the soft disagreement that survives being forwarded, and the message that reads as annoyed when you did not mean it
    - Real-world relevance: The same request to a friend, a stranger and a boss, and the version that keeps the job.
 
-## [45] - EXAM: the Second Block as One Adult Day - From the meeting to the bar to the argument
+## [45] - EXAM: The Second Block in One Adult Day - Reporting, obliging, telling last night, saying no
    - Focus: the block is crossed as one day — report what someone said with the tense shifted, run the obligation family at the meeting, tell a scene-plus-interruption story from last night, handle a what-if about the future, decode a line of music with habitual be, catch a sarcastic compliment, and hold a boundary — and each answer is scored by family, so what fails is the grammar and not the topic.
    - Concepts: —
    - Deepens: [26]–[44]
