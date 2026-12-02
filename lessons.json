@@ -255,7 +255,44 @@
       "i": 36
     }
   ],
-  "adult": [],
+  "adult": [
+    {
+      "n": 1,
+      "title": "Read the Ending, Not the Letter",
+      "file": "lessons/lesson_01.html",
+      "i": 1
+    },
+    {
+      "n": 2,
+      "title": "Sheep, Ship - and Six Words That Play You",
+      "file": "lessons/lesson_02.html",
+      "i": 2
+    },
+    {
+      "n": 3,
+      "title": "The Subject Stays: Who You Are, Where You Are",
+      "file": "lessons/lesson_03.html",
+      "i": 3
+    },
+    {
+      "n": 4,
+      "title": "Who Does It, Who Gets It, and Whose It Is",
+      "file": "lessons/lesson_04.html",
+      "i": 4
+    },
+    {
+      "n": 5,
+      "title": "A Bar, the Bar, or Bars — Saying Which One You Mean",
+      "file": "lessons/lesson_05.html",
+      "i": 5
+    },
+    {
+      "n": 6,
+      "title": "Count It or Pour It — Money, Food and Time",
+      "file": "lessons/lesson_06.html",
+      "i": 6
+    }
+  ],
   "advanced-stem": [],
   "advanced-aave": [],
   "memelord-mogger": [],

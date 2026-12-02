@@ -26,14 +26,16 @@
  *   the games check    engine4's state machine, through each instance's own hooks.
  *   the index build    the derived files (lessons.json, tracks.json, the two stamps). Not a check.
  *   the queue    the finding shape, the halt, and the one idempotent write into PENDING.
+ *   the verify call   the wrap, the page check and a screenshot, in one command — nothing new.
  *   the command line      `node qa/checks.mjs <fn> …`; importing the file runs nothing.
  *
  * THE CALL SURFACE — nothing is guessed:
- *   node qa/checks.mjs <fn> …        <fn> is check2 | wrap | align | live | games | index.
+ *   node qa/checks.mjs <fn> …        <fn> is check2 | wrap | verify | align | live | games | index.
  *                                    No name, or a name that is not one of them, prints one line
  *                                    naming the file and exits 1: no menu, no list, no sweep.
- *   check2   the lesson targeting plus --static
+ *   check2   the lesson targeting plus --static (and --no-queue to print without queuing)
  *   wrap     one or more page paths and --write (or --check)
+ *   verify   one or more page paths: wrap --check, check2 and a 1440px shot in one call
  *   align    --track, --lessons, optional --widths / --tol
  *   index    --check (writes nothing; reports what is stale)
  *   live     --only=<scenario>
@@ -129,7 +131,7 @@ const LESSON_NAME = /^lesson[_-]?(\d+)(?:[-_](.*))?\.html$/;
  */
 const QA = {
   all: false,
-  fn: { check2: false, wrap: false, mk: false, align: false, live: false, games: false },
+  fn: { check2: false, wrap: false, mk: false, align: false, live: false, games: false, verify: false },
 };
 
 /**
@@ -289,7 +291,7 @@ function hasAllFlag(argv = process.argv.slice(2)) {
  *  the DISCOVERED tracks, so a page in a track that did not exist when this line was written still counts. */
 const PAGE_PATH = TRACKS.length
   ? new RegExp('(?:^|[\\s"\'\\\\/])(' + TRACKS.map(t => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')
-      + ')[\\\\/](?:lessons[\\\\/])?lesson(\\d+)(?:-[^"]*)?\\.html["\']?$')
+      + ')[\\\\/](?:lessons[\\\\/])?lesson[_ ]?(\\d+)(?:-[^"]*)?\\.html["\']?$')
   : /(?!)/;
 
 function gitPagePaths(args) {
@@ -330,7 +332,7 @@ function stampedOnly(file) {
 
 function touchedScope() {
   const seen = [...gitPagePaths(['show', '--name-only', '--pretty=format:', 'HEAD']),
-    ...gitPagePaths(['status', '--porcelain'])];
+    ...gitPagePaths(['status', '--porcelain', '--untracked-files=all'])];
   const byTrack = new Map();
   for (const p of seen) {
     if (!lessonsOnDisk(p.track).includes(p.n)) continue;
@@ -467,24 +469,27 @@ function parse(src) {
   const root = { kind: 'root', tag: '#root', children: [] };
   const stack = [root];
   const top = () => stack[stack.length - 1];
-  const text = s => { if (s) top().children.push({ kind: 'text', raw: s }); };
+  /* EVERY NODE KEEPS THE OFFSET IT STARTS AT. A defect the parser finds is a defect the builder has
+     to locate in the file it is holding, so the tree carries the position and the report names the
+     line — `</div> is never closed` alone sent two passes hunting closers by hand. */
+  const text = (s, at) => { if (s) top().children.push({ kind: 'text', raw: s, at: at || 0 }); };
   let i = 0;
 
   while (i < src.length) {
     const lt = src.indexOf('<', i);
-    if (lt < 0) { text(src.slice(i)); break; }
-    if (lt > i) text(src.slice(i, lt));
+    if (lt < 0) { text(src.slice(i), i); break; }
+    if (lt > i) text(src.slice(i, lt), i);
 
     /* a comment or a doctype is copied through, never parsed */
     if (src.startsWith('<!--', lt)) {
       const end = src.indexOf('-->', lt + 4);
       const j = end < 0 ? src.length : end + 3;
-      text(src.slice(lt, j)); i = j; continue;
+      text(src.slice(lt, j), lt); i = j; continue;
     }
     if (src[lt + 1] === '!') {
       const end = src.indexOf('>', lt);
       const j = end < 0 ? src.length : end + 1;
-      text(src.slice(lt, j)); i = j; continue;
+      text(src.slice(lt, j), lt); i = j; continue;
     }
     /* a closing tag belongs to the nearest matching element still open. A closer with nothing to
        close is kept as text, verbatim: it is the page's own defect, and a scanner that silently
@@ -498,7 +503,7 @@ function parse(src) {
         if (stack[k].tag === tag) { stack[k].close = src.slice(lt, j); stack.length = k; closed = true; break; }
       }
       if (closed) { i = j; continue; }
-      text(src.slice(lt, j)); i = j; continue;
+      text(src.slice(lt, j), lt); i = j; continue;
     }
     /* an opening tag: its raw text is taken whole, quotes honoured, so `onerror="…'…'"` survives */
     let j = lt + 1, q = null;
@@ -510,17 +515,17 @@ function parse(src) {
     }
     const raw = src.slice(lt, j + 1);
     const m = /^<([a-zA-Z][\w:-]*)/.exec(raw);
-    if (!m) { text(raw); i = j + 1; continue; }
+    if (!m) { text(raw, lt); i = j + 1; continue; }
     const tag = m[1].toLowerCase();
-    const el = { kind: 'el', tag, raw, close: '', children: [] };
+    const el = { kind: 'el', tag, raw, close: '', lt, children: [] };
     top().children.push(el);
     i = j + 1;
     if (VOID.has(tag) || /\/>$/.test(raw)) continue;          /* no children, no closer */
     if (RAWTEXT.has(tag)) {                                    /* script/style/textarea: opaque */
       const lower = src.toLowerCase();
       const at = lower.indexOf('</' + tag, i);
-      if (at < 0) { el.children.push({ kind: 'text', raw: src.slice(i) }); i = src.length; continue; }
-      if (at > i) el.children.push({ kind: 'text', raw: src.slice(i, at) });
+      if (at < 0) { el.children.push({ kind: 'text', raw: src.slice(i), at: i }); i = src.length; continue; }
+      if (at > i) el.children.push({ kind: 'text', raw: src.slice(i, at), at: i });
       const end = src.indexOf('>', at);
       const stop = end < 0 ? src.length : end + 1;
       el.close = src.slice(at, stop);
@@ -708,6 +713,15 @@ const sameCensus = (a, b) => JSON.stringify(Object.entries(a).sort()) === JSON.s
 function balance(src) {
   const tree = parse(src);
   const bad = [];
+  /* THE FINDING NAMES ITS LINE. The parse already knows where every element started; a report that
+     drops it leaves the builder to find the defect by counting tags in the file by hand. */
+  const nl = [];
+  for (let k = 0; k < src.length; k++) if (src.charCodeAt(k) === 10) nl.push(k);
+  const lineOf = pos => {
+    let lo = 0, hi = nl.length;
+    while (lo < hi) { const mid = (lo + hi) >> 1; if (nl[mid] < pos) lo = mid + 1; else hi = mid; }
+    return lo + 1;
+  };
   (function visit(n, inRaw) {
     for (const c of n.children) {
       if (c.kind === 'text') {
@@ -716,11 +730,11 @@ function balance(src) {
            inside a raw-text element is never read as a tag. */
         if (inRaw) continue;
         const m = /<\/[a-zA-Z][^>]*>/.exec(c.raw);
-        if (m) bad.push('a closer with nothing to close: ' + m[0]);
+        if (m) bad.push('line ' + lineOf((c.at || 0) + m.index) + ': a closer with nothing to close: ' + m[0]);
         continue;
       }
       if (!c.close && !VOID.has(c.tag) && !/\/>$/.test(c.raw) && !RAWTEXT.has(c.tag))
-        bad.push('<' + c.tag + '> is never closed');
+        bad.push('line ' + lineOf(c.lt || 0) + ': <' + c.tag + '> is never closed');
       visit(c, RAWTEXT.has(c.tag));
     }
   })(tree, false);
@@ -1104,7 +1118,7 @@ async function runtime(base, p, html) {
       const file = path.isAbsolute(PAGE) ? PAGE : path.join(ROOT, PAGE.replace(/\\/g, '/'));
       if (!fs.existsSync(file)) refuse('no such page: ' + PAGE);
       const rel = path.relative(ROOT, file).split(path.sep).join('/');
-      const m = /^([^/]+)\/(?:lessons\/)?lesson(\d+)-/.exec(rel);
+      const m = /^([^/]+)\/(?:lessons\/)?lesson[_ ]?(\d+)(?:-|\.|$)/.exec(rel);
       const track = m && TRACKS.includes(m[1]) ? m[1] : null;
       return [{ file, rel, track, n: m ? Number(m[2]) : null, demo: !!track && isDemo(ROOT, track) }];
     }
@@ -1179,6 +1193,10 @@ async function runtime(base, p, html) {
     JSDOM = (await import('jsdom')).JSDOM;
     const argv = flags(opts);
     const STATIC_ONLY = argv.includes('--static');
+    /* A CHECK RUN DURING A REPAIR IS NOT A REPORT. The builder runs the page check after every fix,
+       and each run used to write its findings into PENDING — which queued obsolete rows and, on a
+       page still being written, a halt batch that EXCLUDED the lesson from the checks that follow. */
+    const NOQUEUE = argv.includes('--no-queue');
     let pages;
     try { pages = scope(argv); } catch (e) { if (e === REFUSED) return 1; throw e; }
     if (!pages.length) {
@@ -1227,7 +1245,8 @@ async function runtime(base, p, html) {
       }
     } finally { await server.close(); }
 
-    queueFindings(findings, { batch: opts.batch, fn: 'check2' });
+    if (NOQUEUE) console.log('\n· findings printed above, not queued (--no-queue)');
+    else queueFindings(findings, { batch: opts.batch, fn: 'check2' });
     const total = pages.length - skipped;
     console.log('\n' + (failed
       ? '❌ ' + failed + ' of ' + total + ' page(s) failed' + (warned ? ' · ' + warned + ' warned' : '')
@@ -4346,6 +4365,10 @@ function queueFindings(list, ctx = {}) {
   if (!p) { console.log('   the queue PENDING.md is missing — the findings above are printed and not queued'); return; }
   let text = p.text;
   const said = new Set();
+  /* A FINDING'S LINE NUMBER MOVES when an earlier one is fixed, and the row it wrote must not be
+     written a second time beside the stale one: the queue is keyed by the finding with its line
+     taken out, and the line is still printed and still written. */
+  const norm = s => String(s).replace(/(^|\s)line \d+:/g, '$1');
 
   /* (a) a halt writes a batch of its own, and (b)+(c) state the exclusion and queue the follow-up */
   const byLesson = new Map();
@@ -4367,11 +4390,12 @@ function queueFindings(list, ctx = {}) {
       '',
     ].join('\n');
     text = appendBatch(text, block);
-    for (const f of fs_) said.add(f.said);
+    for (const f of fs_) said.add(norm(f.said));
   }
 
   /* fixes go under the current batch; one is made when the file has none to hold them */
-  const rest = owed.filter(f => f.disposition !== 'halt' && !said.has(f.said) && !text.includes(f.said));
+  const rest = owed.filter(f => f.disposition !== 'halt' && !said.has(norm(f.said))
+    && !text.split('\n').some(l => norm(l).includes(norm(f.said))));
   if (rest.length) {
     let cur = currentBatch(text);
     if (!cur) {
@@ -4397,15 +4421,57 @@ function queueFindings(list, ctx = {}) {
 }
 
 /* =====================================================================================
+   [VERIFY] — the three reads a built page needs, in one call
+   A pass 2 ran `wrap --check`, `check2` and `shot` as separate commands and repeated all three by
+   hand after every repair; the repairs themselves were the smaller cost. This names them in the
+   order they must run and prints one verdict. It checks nothing new — every rule below is the rule
+   its own function already applies — so it is a convenience and never a gate.
+   ===================================================================================== */
+async function verify(opts = {}) {
+  if (qaOff('verify')) return;
+  const argv = opts.argv || [];
+  const pages = argv.filter(a => !a.startsWith('--'));
+  const withShot = !argv.includes('--no-shot');
+  /* the page check queues its findings into PENDING; a run that is part of a repair loop is not a
+     report, so verify does not queue unless it is asked to with --queue. */
+  const queue = argv.includes('--queue');
+  if (!pages.length) {
+    console.log('node qa/checks.mjs verify [--no-shot] [--queue] <page.html> […]');
+    console.log('  the wrap, the page check and a screenshot at 1440px, in one call, so a repair is');
+    console.log('  judged by one command. --no-shot skips the screenshot; --queue also writes the');
+    console.log('  findings into PENDING (off by default: a check run mid-repair is not a report).');
+    return 1;
+  }
+  let bad = 0;
+  for (const p of pages) {
+    console.log('\n=== ' + p + ' — wrap');
+    if (await wrap({ pages: [p], check: true })) bad++;
+    console.log('\n=== ' + p + ' — page check');
+    if (await check2({ page: p, argv: queue ? [] : ['--no-queue'] })) bad++;
+    if (!withShot) continue;
+    console.log('\n=== ' + p + ' — screenshot');
+    const code = await new Promise(resolve => {
+      const child = spawn(process.execPath, [path.join(ROOT, 'qa', 'shot.mjs'), p], { cwd: ROOT, stdio: 'inherit' });
+      child.on('close', resolve);
+    });
+    if (code) bad++;
+  }
+  console.log('\nverify: ' + (bad
+    ? '❌ ' + bad + ' read(s) failed on ' + pages.length + ' page(s) — the lines above name each one'
+    : '✅ ' + pages.length + ' page(s): wrapped, checked' + (withShot ? ' and photographed (logs/)' : '')));
+  return bad ? 1 : 0;
+}
+
+/* =====================================================================================
    [CLI] — the call surface: `node qa/checks.mjs <fn> …`
    ===================================================================================== */
 
-const FUNCTIONS = { check2, wrap, mk, align, live, games, index };
+const FUNCTIONS = { check2, wrap, mk, align, live, games, index, verify };
 
 async function cli(argv = process.argv.slice(2)) {
   const name = argv[0];
   if (!name || !FUNCTIONS[name]) {
-    console.log('qa/checks.mjs — name one function: check2, wrap, mk, align, live, games, index.');
+    console.log('qa/checks.mjs — name one function: check2, wrap, verify, mk, align, live, games, index.');
     return 1;
   }
   return (await FUNCTIONS[name]({ argv: argv.slice(1) })) || 0;

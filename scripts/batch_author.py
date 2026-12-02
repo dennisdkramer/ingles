@@ -39,6 +39,10 @@ sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 LESSON_FILE = re.compile(r"lesson[_ ]?0*(\d+)(?!\d)", re.I)
 
+# cline draws its tool results with ANSI colour. The log is read back by every later session looking
+# for what went wrong, and the escapes are a large share of its bytes and none of its meaning.
+ANSI = re.compile(r"\x1b\[[0-9;?]*[ -/]*[@-~]")
+
 
 def cline() -> str:
     binary = shutil.which("cline")
@@ -87,6 +91,33 @@ def write_spec() -> str:
     return path
 
 
+def git(*args: str):
+    """stdout of a git command, or None when git cannot answer (absent, or no upstream)."""
+    try:
+        out = subprocess.run(
+            ["git", "--no-pager", *args],
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            errors="replace",
+        )
+    except OSError:
+        return None
+    return (out.stdout or "").strip() if out.returncode == 0 else None
+
+
+def batch_state(track: str):
+    """(pages still out of git under <track>/lessons, commits not yet on the upstream).
+
+    The align pass is told to commit and push, so a green exit is not the same as a
+    published batch: a session can answer that it is done while the pages it aligned are
+    still untracked and the branch is still ahead of its upstream. Both are read here.
+    """
+    dirty = git("status", "--porcelain", "--untracked-files=all", "--", os.path.join(track, "lessons"))
+    ahead = git("rev-list", "--count", "@{u}..HEAD")
+    return dirty, ahead
+
+
 def run_pass(binary: str, prompt: str, log_path: str, markers) -> int:
     os.makedirs(os.path.dirname(log_path), exist_ok=True)
     start = time.time()
@@ -101,9 +132,10 @@ def run_pass(binary: str, prompt: str, log_path: str, markers) -> int:
             errors="replace",
         )
         for line in proc.stdout:
-            log.write(line)
+            clean = ANSI.sub("", line)
+            log.write(clean)
             log.flush()
-            stripped = line.strip()
+            stripped = clean.strip()
             if any(k in stripped for k in markers):
                 print(f"  [{int(time.time() - start)}s] {stripped[:120]}")
         proc.wait()
@@ -126,7 +158,10 @@ def prompt_pass2(track: str, number: int, path: str) -> str:
         f"Build Lesson {number} for the {track} track: LESSON_GENERATOR.md steps 2 and 3 — the draft is "
         f"{path}, and the process reads section 1 of extra/lesson1-The Capability Map.html for pass 2 and "
         f"section 2 for Verify, and nothing else on that page. Build the page, repair everything Verify "
-        f"names, then stop. Do not align and do not commit: alignment is the batch's, at the end."
+        f"names, then stop. Two commands do that work: `node qa/checks.mjs verify {path}` runs the wrap, "
+        f"the page check and a 1440px screenshot in one call, and `node qa/checks.mjs wrap --write {path}` "
+        f"rebalances the page in place — a tag finding names its line, so go to that line and never count "
+        f"closers by hand. Do not align and do not commit: alignment is the batch's, at the end."
     )
 
 
@@ -215,6 +250,17 @@ def run_batch(track: str, count: int, do_pass1: bool, do_pass2: bool, do_align: 
         )
         if code != 0:
             print(f"FAILED alignment. Inspect logs/{track}_align_{first:02d}-{last:02d}.log")
+            sys.exit(1)
+        dirty, ahead = batch_state(track)
+        if dirty is None or ahead is None:
+            print(f"WARNING: git did not answer, so the commit and push of {track} lessons "
+                  f"{first}-{last} were not verified.")
+        elif dirty:
+            print(f"FAILED: alignment finished, but these pages are still not committed:\n{dirty}")
+            sys.exit(1)
+        elif ahead != "0":
+            print(f"FAILED: alignment finished, but HEAD is {ahead} commit(s) ahead of its "
+                  f"upstream — the batch was not pushed.")
             sys.exit(1)
         print("DONE alignment.")
 
