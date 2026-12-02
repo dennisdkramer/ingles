@@ -1352,7 +1352,10 @@ const MEASURE = () => `(() => {
      its answer, and one that does not fit its cell is what squeezes the chips above it. */
   const inside = [];
   document.querySelectorAll('.content-area .qgrid').forEach(g => {
-    const items = Array.prototype.slice.call(g.children);
+    /* the solver inserts a 1px flow-rule marker between two lines of questions (equalize.js
+       ruleFlow), and this read runs before clean() takes it back. It is a divider, not a question,
+       so it is dropped here: counted, it made every two-line flow grid read as a 1px item. */
+    const items = Array.prototype.slice.call(g.children).filter(i => !i.hasAttribute('data-flow-rule'));
     const hs = items.map(i => Math.round(i.getBoundingClientRect().height));
     if (items.length < 2) return;
     const d = Math.max(...hs) - Math.min(...hs);
