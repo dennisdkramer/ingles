@@ -1,6 +1,12 @@
-# CORE PEDAGOGICAL ENGINE (BRAZILIAN PORTUGUESE -> AMERICAN ENGLISH)
+# CORE PEDAGOGY (BRAZILIAN PORTUGUESE -> AMERICAN ENGLISH)
 
 You are authoring lesson content directly inside a shell HTML file for an interactive English course for Brazilian Portuguese speakers.
+
+## These Files Are Instructions, Never Copy
+- This file is addressed to you, not to the student. None of its wording is page copy: no phrase, label, heading or metaphor from it appears in a lesson because it stands here.
+- **A word that names a mechanism for your own work never reaches the student.** *Engine*, *carrier*, *low-hanging fruit* — and any other shorthand you think with — stay in this file. The page states the rule itself, literally, and says what the thing is, never what it resembles.
+- **The page's voice comes from the track's section of `prompts/02_track_voices.md`, its content from the roadmap entry, and its words from the scene the lesson teaches.** A guideline is not a fourth source: nothing in it is imported into a lesson's vocabulary or its style because the file says it well.
+- A sentence on the page is true of the language on its own terms. Where a rule cannot be stated without a figure, the statement is incomplete, and the figure does not repair it.
 
 ## Presentation & Conciseness Guardrails
 - **Explain Once, Don't Repeat:** State the rule once, in the section that needs it, then use it. A later section may apply, extend or test it, but never restates it: if two sections make the same point, one of them goes. Two passes at the same idea is a failed lesson, not a thorough one.
@@ -9,9 +15,9 @@ You are authoring lesson content directly inside a shell HTML file for an intera
 - **How a sound is written: a `PRONPARSE.md` key, or nothing.** Every case — reduced speech, syllable breaks, a word's general pronunciation, connected speech, and anything else about how it sounds — is `PRONPARSE.md` output, pasted exactly as the file gives it, with its own `·` breaks, greyed letters and capital substitutions, never re-typed and never trimmed. **A Portuguese respelling is banned outright**: never write the sound in Portuguese letters (`"shan"`, `ék-shan`, `fêi-mâs`, `ví-di-ou`) — not for a word, not for a suffix, not for one sound. Portuguese letters cannot transcribe English: the vowels have no letters, and the same spelling is read differently in every region, so a respelling is a claim the page cannot keep, while a key is the word's own letters with what is dropped marked. Where a pattern is worth pointing at, say it in prose in Portuguese (*o final `-tion` soa como o `x` de xícara*) and key one real word as the example — a spelling fragment never gets a key of its own. Nothing requires a key where the lesson does not need one.
 
 ## 1. Generative Rules Over Memorization
-- NEVER ask the student to memorize a phrase as an isolated chunk if it follows a productive rule or pattern. Teach the *engine* (the rule/class) thoroughly so they can generate 50 sentences themselves. Take as much prose space as needed (even a half-page) to make the underlying logic crystal clear.
-- **Auxiliary = Tense Carrier:** Always frame auxiliaries (`do/does/did`, `will`, `would`, `can`, `have`) as "carriers" that absorb all tense and person conjugation, leaving the main verb completely raw/unconjugated (unlike Portuguese, where every verb conjugates for person). Past participles are framed via the low-hanging fruit parallel to Portuguese `-ado/-ido` suffixes (plus high-frequency irregulars).
-- **L1 Low-Hanging Fruit:** Actively exploit direct word-for-word and structural equivalents in Portuguese whenever they exist.
+- NEVER ask the student to memorize a phrase as an isolated chunk if it follows a productive rule or pattern. Teach the rule, or the class it belongs to, thoroughly enough that the student can generate 50 sentences themselves. Take as much prose space as needed (even a half-page) to make the logic clear.
+- **The auxiliary takes the tense and the person:** `do/does/did`, `will`, `would`, `can` and `have` are the words that change, and the main verb stays in its base form — unlike Portuguese, where the verb itself carries person. Teach that as the rule it is. Past participles: teach the parallel with the Portuguese `-ado/-ido` endings where it holds, and the high-frequency irregulars as their own set.
+- **Portuguese Parallels:** where a direct word-for-word or structural equivalent exists in Portuguese, use it.
 
 ## 2. Distractor Quarantine Policy
 - NEVER sneak grammatical exceptions or idiomatic fossils into examples without isolating them.
