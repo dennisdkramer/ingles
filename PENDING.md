@@ -6,9 +6,6 @@ A batch and its steps must be removed from this file when all of the batch steps
 
 # [CURRENT]
 
-## [B3] - Adult lessons 2-6 align — "Lets run the align step now and see how it comes out - lessons 2-6 only, lesson 1 is broken", and the generator's own activity notes ("Pick. Interference: …") are not lesson copy `adult/lessons/lesson_02..06.html`
-### [S1] The six activity annotation lines carried into lesson 5 removed, and the guideline that asked for them corrected — in progress
-### [S2] Align — `npm run align -- --track=adult --lessons=2-6` at 1280 and 1024px, repair what it reports — pending
-### [S3] `npm run page` and `npm run build:lessons` — pending
-### [S4] Commit and push the batch — pending
+## [B4] - Lesson 1 is out of scope of the align that just ran (lessons 2-5) — "lesson 1 is broken" — `adult/lessons/lesson_01.html`
+### [S1] Find what "broken" means for lesson 1: align, check2 and a 1440px look, before any repair — pending
 
