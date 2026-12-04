@@ -5,18 +5,27 @@ progress.log
 .continue/
 IMPLEMENTATION.md
 ARCHIVED/
-qa/.css-baseline.json
-qa/_audio-analysis*.tmp.html
+generation/checks/.css-baseline.json
+generation/media/_audio-analysis*.tmp.html
+tools/preview-notes.md
 assets/_audio-src-*.mp3
 .old/
 .cache/
-qa/_*.txt
+generation/checks/_*.txt
 /*.log
 /*.err
 
 
-logs/
-scripts/__pycache__/
-scripts/_*.mjs
-scripts/_*.py
-scripts/dbg_*.py
+# Batch logs are grouped by run and never committed. The README policy is tracked.
+/batch logs/*
+!/batch logs/README.md
+**/__pycache__/
+*.pyc
+# Local generation checkpoints (kept in the lesson folder for debugging/re-authoring)
+**/lessons/*.pass1.html
+**/lessons/*.pass2.html
+**/lessons/*.pass1.wip.html
+**/lessons/*.pass2.wip.html
+**/lessons/*_wip.html
+**/lessons/*.pass2.go
+**/lessons/*.pass3.go

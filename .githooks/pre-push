@@ -1,32 +1,44 @@
 #!/bin/sh
-# .githooks/pre-push - the site is published by GitHub AFTER the push, so a defect in a .md is invisible
-# until the build dies and Pages quietly keeps the previous deployment. On 2026-11-10 that is what happened:
-# one unclosed Liquid opener in PENDING.md, two pushes that reported success, a live lesson list unchanged.
-# This runs the local half of that check before the objects leave the machine.
+# .githooks/pre-push — run the Liquid publish guard only when the push contains .md files.
+#
+# GitHub Pages builds on the server AFTER the push. A malformed .md can therefore leave the
+# previous deployment live while git reports success. The guard runs only on the Markdown
+# files changed by the refs in this push, so a code/lesson push pays no Markdown-check cost.
 #
 # Enabled with:  git config core.hooksPath .githooks
-# Skipped with:  git push --no-verify   (that flag is how the guard was skipped on 2026-11-10)
-if command -v node >/dev/null 2>&1; then
-  if ! node qa/liquid.mjs; then
-    echo ""
-    echo "pre-push refused: a .md file above would abort the GitHub Pages build."
-    echo "The push would have succeeded and the site would have kept serving the old deployment."
-    exit 1
+# Skipped with:  git push --no-verify
+
+if ! command -v node >/dev/null 2>&1; then
+  echo "pre-push: node is not on PATH; the .md Liquid check did not run."
+  exit 0
+fi
+
+zero=0000000000000000000000000000000000000000
+changed=""
+while read -r local_ref local_sha remote_ref remote_sha; do
+  [ -z "$local_ref" ] && continue
+  [ "$local_sha" = "$zero" ] && continue
+  if [ "$remote_sha" = "$zero" ]; then
+    range="$local_sha"
+  else
+    range="$remote_sha..$local_sha"
   fi
-  # lessons.json, tracks.json and the style stamp are SERVED files - GitHub Pages has no build step - so a
-  # push that leaves them behind publishes a site that does not link the lesson it just added. --check writes
-  # nothing: it only refuses.
-  #
-  # SUSPENDED 2026-11-27: the derived files cannot be rebuilt while the page naming is unsettled
-  # (`lesson_<NN>.html` against `lesson<N>-<Title>.html`), so this gate would refuse every push.
-  # Restore: remove the leading `#` from the six lines below.
-  # if ! node qa/checks.mjs index --check; then
-  #   echo ""
-  #   echo "pre-push refused: the derived files above are out of date."
-  #   echo "run:  npm run build:lessons    then commit the result"
-  #   exit 1
-  # fi
-else
-  echo "pre-push: node is not on PATH, so the .md Liquid check did not run."
+  paths=$(git diff --name-only --diff-filter=ACMR "$range" -- '*.md')
+  [ -n "$paths" ] && changed=$(printf '%s\n%s\n' "$changed" "$paths")
+done
+
+changed=$(printf '%s\n' "$changed" | awk 'NF && !seen[$0]++')
+if [ -z "$changed" ]; then
+  exit 0
+fi
+
+if ! printf '%s\n' "$changed" | while IFS= read -r file; do
+  [ -n "$file" ] || continue
+  node .githooks/md-check-prepush "$file" || exit 1
+done; then
+  echo ""
+  echo "pre-push refused: a changed .md file above would abort the GitHub Pages build."
+  echo "The push would have succeeded and the site would have kept serving the old deployment."
+  exit 1
 fi
 exit 0

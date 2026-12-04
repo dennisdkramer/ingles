@@ -26,6 +26,62 @@ var UPLOAD_FOLDER = "IAP_uploads";
 var ACCESS_TAB = "access";
 var ACCESS_HEADERS = ["email", "name", "track", "status", "ts"];
 var TEACHERS = ["dennisdkramer@gmail.com"];
+
+/* One canonical track identity: the repo-relative folder path (`tracks/Kids`).
+   Older rows may still carry the legacy folder slugs used before the track/ folder
+   move. They are canonicalized on every read and rewritten canonically the next
+   time they are touched, so no second naming scheme survives in the frontend. */
+var TRACK_PATHS = {
+  "kids": "tracks/Kids",
+  "tracks/kids": "tracks/Kids",
+  "business": "tracks/Business",
+  "tracks/business": "tracks/Business",
+  "adult": "tracks/Adult",
+  "tracks/adult": "tracks/Adult",
+  "advanced-stem": "tracks/Advanced - STEM",
+  "tracks/advanced - stem": "tracks/Advanced - STEM",
+  "advanced-aave": "tracks/Advanced - AAVE",
+  "tracks/advanced - aave": "tracks/Advanced - AAVE",
+  "memelord-mogger": "tracks/Memelord Mogger",
+  "tracks/memelord mogger": "tracks/Memelord Mogger",
+  "english-basic-portuguese": "tracks/Basic Portuguese",
+  "tracks/basic portuguese": "tracks/Basic Portuguese",
+  "gramatica-redacao": "tracks/Gramatica e Redacao",
+  "tracks/gramatica e redacao": "tracks/Gramatica e Redacao",
+  "linguagem-figurativa-giria": "tracks/Linguagem Figurativa e Giria",
+  "tracks/linguagem figurativa e giria": "tracks/Linguagem Figurativa e Giria",
+  "extra": "tracks/extra",
+  "tracks/extra": "tracks/extra"
+};
+function canonicalTrack_(value) {
+  var raw = String(value || "").trim();
+  if (!raw) return "";
+  var lower = raw.toLowerCase();
+  if (TRACK_PATHS[lower]) return TRACK_PATHS[lower];
+  return raw;
+}
+
+/* One-time/idempotent migration for both sheets. Apps Script cannot see the
+   repository's folders, so the map above is the migration table. Run this
+   function once from the Apps Script editor after deploying; every read already
+   normalizes, so the site stays correct even before the cells are rewritten. */
+function migrateTrackNames() {
+  var changed = 0;
+  var sheets = [getAccessSheet_(), getSheet_()];
+  for (var s = 0; s < sheets.length; s++) {
+    var sh = sheets[s];
+    var values = sh.getDataRange().getValues();
+    for (var i = 1; i < values.length; i++) {
+      var before = String(values[i][2] || "");
+      var after = canonicalTrack_(before);
+      if (after !== before) {
+        sh.getRange(i + 1, 3).setValue(after);
+        changed++;
+      }
+    }
+  }
+  return changed;
+}
 var CLIENT_ID = "872457390510-jsk9pooj688ogvp6hs9ca4js3iqk5n69.apps.googleusercontent.com";
 
 /* ---------- helpers ---------- */
@@ -87,7 +143,7 @@ function accessRows_() {
     out.push({
       email: String(v[i][0] || ""),
       name: String(v[i][1] || ""),
-      track: String(v[i][2] || ""),
+      track: canonicalTrack_(v[i][2]),
       status: String(v[i][3] || ""),
       ts: String(v[i][4] || ""),
       _row: i + 1
@@ -103,6 +159,7 @@ function accessRow_(email) {
 function accessUpsert_(email, name, track, status) {
   var sh = getAccessSheet_();
   var rows = accessRows_();
+  track = canonicalTrack_(track);
   for (var i = 0; i < rows.length; i++) {
     if (rows[i].email.toLowerCase() === String(email).toLowerCase()) {
       sh.getRange(rows[i]._row, 1, 1, ACCESS_HEADERS.length).setValues([[String(email), String(name || ""), String(track || ""), String(status || "pending"), new Date().toISOString()]]);
@@ -131,7 +188,7 @@ function accessTracks_(email) {
    track-less pending request is upgraded to the approved track instead of leaving a duplicate behind. */
 function accessGrant_(email, name, track, status) {
   var sh = getAccessSheet_(), rows = accessRows_(), e = String(email).toLowerCase();
-  var tr = String(track || "business"), st = String(status || "approved"), pendingRow = 0;
+  var tr = canonicalTrack_(track || "tracks/Business"), st = String(status || "approved"), pendingRow = 0;
   for (var i = 0; i < rows.length; i++) {
     if (rows[i].email.toLowerCase() !== e) continue;
     if (rows[i].track === tr) {
@@ -151,7 +208,7 @@ function accessGrant_(email, name, track, status) {
 /* remove one track (o.track) or the whole student (no track) */
 function accessRemove_(email, track) {
   var sh = getAccessSheet_(), rows = accessRows_(), e = String(email).toLowerCase();
-  var tr = track ? String(track) : "";
+  var tr = track ? canonicalTrack_(track) : "";
   for (var i = rows.length - 1; i >= 0; i--) {
     if (rows[i].email.toLowerCase() !== e) continue;
     if (tr && rows[i].track !== tr) continue;
@@ -206,7 +263,7 @@ function completedMap_() {
     var em = String(r.email || "").toLowerCase();
     if (!em) continue;
     var e = map[em] || (map[em] = { any: 0, byTrack: {}, done: {}, doneAny: [] });
-    var tr = String(r.track || "").toLowerCase();
+    var tr = canonicalTrack_(r.track).toLowerCase();
     if (!tr) {
       if (n > e.any) e.any = n;
       if (e.doneAny.indexOf(n) < 0) e.doneAny.push(n);
@@ -224,7 +281,7 @@ function completedMap_() {
 function completedFor_(map, email, track) {
   var e = map[String(email || "").toLowerCase()];
   if (!e) return 0;
-  var tr = String(track || "").toLowerCase();
+  var tr = canonicalTrack_(track).toLowerCase();
   if (!tr) {
     var m = e.any;
     for (var k in e.byTrack) if (e.byTrack[k] > m) m = e.byTrack[k];
@@ -238,7 +295,7 @@ function doneFor_(map, email, track) {
   var e = map[String(email || "").toLowerCase()];
   if (!e) return [];
   var out = [];
-  var tr = String(track || "").toLowerCase();
+  var tr = canonicalTrack_(track).toLowerCase();
   if (tr && e.done[tr]) out = out.concat(e.done[tr]);
   out = out.concat(e.doneAny);                 /* a row with no track counts toward every book */
   var uniq = [];
@@ -307,7 +364,7 @@ function doGet(e) {
   if (action === "dbg") {
     var sh2 = getSheet_();
     var dump = rowsToObjs_(sh2).slice(-50).map(function (r) {
-      return { id: r.id, email: r.email, track: r.track, lesson: r.lesson, type: r.type };
+      return { id: r.id, email: r.email, track: canonicalTrack_(r.track), lesson: r.lesson, type: r.type };
     });
     return json_({ total: sh2.getLastRow() - 1, sample: dump });
   }
@@ -315,9 +372,10 @@ function doGet(e) {
   if (action === "students") {
     var allAcc = accessRows_();
     var list = [];
+    var wantedTrack = canonicalTrack_(p.track);
     for (var i = 0; i < allAcc.length; i++) {
       if (allAcc[i].status !== "approved") continue;
-      if (p.track && allAcc[i].track !== p.track) continue;
+      if (wantedTrack && allAcc[i].track !== wantedTrack) continue;
       list.push({ email: allAcc[i].email, name: allAcc[i].name, track: allAcc[i].track });
     }
     return json_({ students: list });
@@ -377,7 +435,7 @@ function doPost(e) {
       for (var m2 = 0; m2 < mine2.length; m2++) if (mine2[m2].name) { nm2 = mine2[m2].name; break; }
       var nmF2 = nm2 || info2.name || o.name || "";
       if (tracks2.length) return json_({ status: "approved", email: info2.email, name: nmF2, track: tracks2[0], tracks: tracks2, pendingTracks: accessPending_(info2.email) });
-      var asked2 = String(o.track || "").trim();
+      var asked2 = canonicalTrack_(o.track);
       if (asked2) accessGrant_(info2.email, nmF2, asked2, "pending");
       else if (!mine2.length) accessUpsert_(info2.email, nmF2, "", "pending");
       return json_({ status: "pending", email: info2.email, name: nmF2, track: asked2, tracks: [], pendingTracks: accessPending_(info2.email) });
@@ -389,7 +447,7 @@ function doPost(e) {
       if (!o.email) return json_({ error: "missing email" });
       if (action === "approve") {
         var row3 = accessRow_(o.email);
-        var track = o.track || "business";
+        var track = canonicalTrack_(o.track || "tracks/Business");
         /* ADDS a track to a student who already has another one (multi-track access) */
         accessGrant_(o.email, (row3 && row3.name) || o.name || o.email, track, "approved");
         return json_({ result: "ok", status: "approved", email: o.email, track: track, tracks: accessTracks_(o.email) });
@@ -409,7 +467,7 @@ function doPost(e) {
       if (!isTeacher_(info5.email)) return json_({ error: "not a teacher" });
       if (!o.email) return json_({ error: "missing email" });
       accessRemove_(o.email, o.track);
-      return json_({ result: "ok", status: "removed", email: o.email, track: o.track || "", tracks: accessTracks_(o.email) });
+      return json_({ result: "ok", status: "removed", email: o.email, track: canonicalTrack_(o.track), tracks: accessTracks_(o.email) });
     }
 
     /* ---- batch grant (owner instruction 2026-11-09) ------------------------------------------------
@@ -424,7 +482,7 @@ function doPost(e) {
       if (!o.email) return json_({ error: "missing email" });
       var want = [], raw = o.tracks || [];
       for (var ri = 0; ri < raw.length; ri++) {
-        var tw = String(raw[ri] || "").trim();
+        var tw = canonicalTrack_(raw[ri]);
         if (tw && want.indexOf(tw) < 0) want.push(tw);
       }
       var mine6 = accessRowsFor_(o.email), nm6 = "";
@@ -493,7 +551,7 @@ function doPost(e) {
           if (String(o.b64).length > 45000) store = ""; // too big for a cell and the upload failed → drop inline
         }
       }
-      sh.appendRow([id, o.email || "", o.track || "", o.lesson || "", o.type || "", o.anchor || "",
+      sh.appendRow([id, o.email || "", canonicalTrack_(o.track), o.lesson || "", o.type || "", o.anchor || "",
         typeof o.data === "string" ? o.data : JSON.stringify(o.data || ""), o.author || "aluno",
         new Date().toISOString(), store]);
       return json_({ result: "ok", id: id });

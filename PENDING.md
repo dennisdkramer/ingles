@@ -1,11 +1,37 @@
 # [HANDLING]
-Author ([Bn]=(Batch), [Sn]=(Step)) two lines below [CURRENT], format as follows:
+Author ([Bn]=(Batch (eg. "Generate lesson NN")), [Sn]=(Step (eg. Pass 1))) two lines below [CURRENT], format as follows:
 `## [Bn] - <the overarching thing getting done> <The user words that guide this task compressed to 1 sentence> <artifact produced>`
+	`- [Sn] - <label "Pending"/"In Progress"/"Done"> <One short sentence describing what the step will do>`
 A batch and its steps must be removed from this file when all of the batch steps are completed. Any batch or step which is stale must be deleted.
 ---
 
 # [CURRENT]
 
-## [B4] - Lesson 1 is out of scope of the align that just ran (lessons 2-5) — "lesson 1 is broken" — `adult/lessons/lesson_01.html`
-### [S1] Find what "broken" means for lesson 1: align, check2 and a 1440px look, before any repair — pending
+## [B1] - Rethink lesson generation around three author-facing passes "Choose the most effective and efficient generation structure rather than deciding what legacy pieces to keep; first record the plan and inventory every generation-touching file." `PENDING.md` inventory + assessment
+	- [S1] - Done - Record the working understanding: Pass 1 writes asset-free pedagogical prose with h2 concept headings and h3 block-ready subheadings; Pass 2 chooses and integrates media/activities from a reusable clip library and may fetch/add clips; Pass 3 turns the settled content into the page's block/row/cell layout and runs verification. `engines/content-equalizer.js` remains the separate live-page solver.
+	- [S2] - Done - Inventory every generation-touching source file with its current role and a recommendation in `generation/rewrite-2026-12-04/INVENTORY.md`; enumerate all 129 seed media assets in `generation/rewrite-2026-12-04/MEDIA.md`.
+	- [S3] - Done - Distill the specification, state what is distinctive about the project, and propose an optimal from-scratch process in `generation/rewrite-2026-12-04/INVENTORY.md`.
+	- [S4] - Done - Reorganize the repository into engine, generation, media, test, and logging folders; move shared generation paths, direct Pass-3 index publishing, and seed `generation/activity-templates.md` with basic conventions while leaving the full extraction for joint work. `generation/rewrite-2026-12-04/INVENTORY.md`
+	- [S5] - Done - Move the `[LEVEL]` contract from `LESSON_GENERATOR.md` into `generation/language-rules.md`, rename the pedagogical core file, and update its generation references. `LESSON_GENERATOR.md` `generation/language-rules.md`
+	- [S6] - Done - Plan the extraction of language/prose rules into `generation/language-rules.md` and Pass-1-only rules into a future `generation/pass-1-teaching-prose.md`; do not execute that extraction yet. `.clinerules/GENERATE.md`
+	- [S7] - Done - Decide the Pass-1/Pass-2 output target: both are HTML fragments; Pass 3 wraps the Pass-2 fragment in `_shell.html`. `generation/pass-1-teaching-prose.md` `generation/pass-2-media-and-activities.md` `generation/pass-3-layout-and-verification.md`
+	- [S8] - Done - Draft `generation/pass-2-media-and-activities.md` and `generation/pass-3-layout-and-verification.md`, ignore local Pass-1/Pass-2 checkpoints, re-point `generation/activity-templates.md` at the relocated Capability Map, and remove the superseded interactive-block prompt plus its legacy `GENERATE.md` references. `generation/pass-2-media-and-activities.md` `generation/pass-3-layout-and-verification.md` `.gitignore` `generation/activity-templates.md`
+	- [S9] - Done - Replace the legacy draft audit with `generation/checks/pass2_audit.py`: keep answer-key, self-answer, and fragment checks, and remove media revalidation, ratio, heading, directive, and placeholder gates. `generation/checks/pass2_audit.py`
+	- [S10] - Done - Add the end-of-Pass-2 audit instruction, create the fragment-only `generation/pass-1-teaching-prose.md` with no audit references, and update `generation/batch_author.py` plus generation references. `generation/pass-1-teaching-prose.md` `generation/pass-2-media-and-activities.md` `generation/batch_author.py`
+	- [S11] - Done - Add WIP/checkpoint gating: Pass 1 self-completes, Pass 2 only promotes after `pass2_audit.py` passes, Pass 3 only promotes/commits after `generation/checks/lesson-page-check.mjs verify` passes. `generation/pass-1-teaching-prose.md` `generation/pass-2-media-and-activities.md` `generation/pass-3-layout-and-verification.md` `generation/checks/complete_pass1.py` `generation/checks/complete_pass2.py` `generation/checks/verify_pass3.py` `.gitignore`
+	- [S12] - Done - Rewrite `generation/batch_author.py` for the four invocation modes, rolling three-task pipeline, gates, retry/stop policy, logs, resume state, throttling/backoff, and commit-after-Pass-3; add `generation/checks/await_gate.py` and `generation/checks/ledger_update.py`. `generation/batch_author.py` `generation/checks/await_gate.py` `generation/checks/ledger_update.py`
+	- [S13] - Done - Migrate scripts to the current canonical `tracks/` tree: `generation/roadmap-entry.mjs`, `generation/checks/lesson-page-check.mjs`, `generation/checks/trackpaths.py`, `generation/batch_author.py`, `_shell.html`, moved lesson assets, and the derived `tracks.json`/`lessons.json`. Verify a real moved lesson and a temporary WIP page. `generation/roadmap-entry.mjs` `generation/checks/lesson-page-check.mjs` `_shell.html`
+	- [S14] - Done - Validate the migrated pipeline with checkpoint tests, one fake-Cline pass task, and a three-lesson fake-Cline rolling run through gates and final pages; exercise `--no-commit` and `--no-index`. `generation/batch_author.py`
+	- [S15] - Done - Split track voices into `tracks/Kids/voice.md`, `tracks/Business/voice.md`, and `tracks/Adult/voice.md`; move `LANGUAGE.md` into `generation/language-rules.md`; seed `generation/activity-templates.md`; leave the full markup extraction for the joint session.
+	- [S16] - Pending - Run one real lesson end-to-end through Cline and then a three-lesson rolling test covering failure/resume, cache/token behavior, and auto-commit gating. `generation/batch_author.py`
+
+## [B2] - Remove reduced-motion behavior "Remove reduced-motion behavior and its branches across JS/CSS/HTML." `engines/engine1.js` `engines/lesson-games.js` `index.html` `style.css`
+	- [S1] - Pending - Remove the `prefers-reduced-motion` media query in `engines/lesson-games.js` and all `.reduced` branches, keeping the full-motion state transitions.
+	- [S2] - Pending - Remove the duplicate motion bootstrap and `?motion=0`/`?motion=1` escape hatch from `engines/engine1.js` and `index.html`, and stop adding the `.motion` class.
+	- [S3] - Pending - Unwrap every `prefers-reduced-motion` block in `style.css` so the full-motion declarations are unconditional, and remove `html:not(.motion)` / `html.motion` gates.
+	- [S4] - Pending - Verify no `prefers-reduced-motion` or `reduceMotion` references remain, then run syntax, landing, page, and game checks with motion forced on.
+
+## [B3] - Make the generation checks callable from Windows PowerShell "run complete_pass1/complete_pass2 --words-json" `PENDING.md` `generation/pass-1-teaching-prose.md` `generation/pass-2-media-and-activities.md` `generation/checks/README.md`
+	- [S1] - Pending - Document one invocation for `--words-json` that survives PowerShell 5.1 argument parsing: the quoted JSON loses its quotes and splits at the first space inside a value, so name the form that works instead of leaving each task to rediscover it.
+	- [S2] - Pending - State in the pass contracts that a lesson file is rewritten only with the editor (UTF-8, no BOM), never with `Get-Content`/`Set-Content`, whose ANSI default double-encoded every accented character in the Pass-2 fragment.
 

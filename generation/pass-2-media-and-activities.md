@@ -1,0 +1,85 @@
+# PASS 2 — MEDIA, ELEMENTS & TRAINING
+
+## Job
+
+Turn the Pass-1 fragment into the complete teaching content of the lesson. Choose and integrate the elements and activities that make the lesson work, and write or revise the prose around them. The output is another HTML fragment: Pass 3 wraps it in the shell and owns all layout.
+
+## Read/write boundary
+
+Read only:
+
+- the lesson's `*.pass1.html` checkpoint;
+- this file and `generation/language-rules.md`;
+- the `voice.md` in the task's track folder;
+- the roadmap entry for the track and lesson named in the task, read with `node generation/roadmap-entry.mjs` using the task's canonical track and lesson number;
+- the track's `track_ledger.json` `lessons` map, including the current lesson's Pass-1 vocabulary (not `unlocked_lemmas`);
+- `generation/media/clips.json`, and `generation/media/clip-pools.json` / `generation/media/clip-patterns.json` when searching for a clip;
+- `generation/pronunciation-rules.md` when a sound needs a key;
+- `generation/media/clip.mjs`, `generation/media/audio.mjs`, and `generation/media/AUDIO.md` when acquiring or registering media;
+- `generation/activity-templates.md` for the seeded activity-item conventions. It is a working seed, not a complete Capability Map extraction.
+
+Write:
+
+- `<lesson-folder>/lesson_<NN>.pass2.wip.html`, leaving the Pass-1 checkpoint untouched;
+- new media and their manifest entries, through the media tools.
+
+Do not read other lessons, existing lesson pages, engines, or search the repository for precedent. Network access is through the named media tools, not arbitrary browsing.
+
+## Editing the Pass-1 draft
+
+Preserve what works, but do not preserve a weak draft out of sunk cost. Fix errors, split or merge sections, remove redundant headings, and rewrite where the teaching is unclear. A bad Pass-2 result can be discarded and rebuilt from the clean Pass-1 checkpoint.
+
+Every sentence added or changed follows `generation/language-rules.md` and the track voice. Expand only where the reader gains something usable: another example, an exception, a contrast, or the sentence that sets an element up and the paragraph that works on what it showed. Never pad to fill a future cell.
+
+## Media and elements
+
+An element is optional. Add one only when it does teaching work that the prose alone cannot do as well. There is no quota and no required mix.
+
+- **Clips.** Search the library first by concept, transcript words, level, pace, register, and duration. If nothing fits, use `generation/media/clip.mjs` to find, cut, measure, and register a new clip before using it. Quote its transcript exactly from the manifest. Choose `subs`, `dialog`, or `none` for a teaching reason: introductory lessons print the words; `none` belongs to a lesson about sound or delivery.
+- **Songs.** Use a real song and artist whose actual words carry the point. Name what to hear before the player, then work on the line after it. Run reduced or linked lyric words through `generation/pronunciation-rules.md`. If no usable recording exists, ship the link and untimed lyrics with a source note; never invent a recording.
+- **Dialog.** A dialog is one presentation style among many, not an obligation. Set it up, use its lines, and return to it. A `dialoggap` built from the same conversation would print its answers above it; reuse one conversation for both only when the owner explicitly asks for that.
+- **Maps and images.** Use only a canonical asset supplied for the lesson. Do not invent map geography or an image credit. Register a newly acquired image and its credit before use.
+
+Every element is integrated: the prose before it says what to notice, and the prose after it uses what the element showed. An element the lesson never returns to is decoration.
+
+## Training and activities
+
+Add training where it helps the student make the language automatic. Placement follows the teaching: immediately after a point that must be secured before moving on, after a group of related points, or at the end of the lesson. Two concepts may also be taught back-to-back without interruption when the contrast is the point.
+
+Choose the activity by what the student must do:
+
+| type | what the student does |
+|---|---|
+| `fill` | types the exact form into the sentence that needs it |
+| `mc` | chooses the one right answer among the wrong ones |
+| `matching` | pairs each item with its meaning from one shared pool |
+| `chunks` | rebuilds a sentence from its pieces |
+| `correction` | finds the wrong word and writes the sentence again |
+| `translation` | moves the taught meaning between Portuguese and English |
+| `dictation` | hears a sentence and writes it down |
+| `dialoggap` | supplies turns in a conversation |
+| `flip` | recalls single words or short phrases |
+
+Keep one exercise to one activity type and number its items from `1.`; a second type is a second exercise. Use the canonical item markup, not a remembered approximation. A `.qitem` holds one item; number it with `.qnum`. A gap or written field carries its accepted answer in `data-answer` (`|` between alternatives); a radio/checkbox item carries `data-a` naming the correct input's `value`. Use `--gap-w` at about 1.3× the longest accepted answer. Write no raw game DOM and never name a game.
+
+Pass 3 decides the surrounding block, rows, cells, grids, and looks. Write the activity's content and item markup, not its page layout.
+
+An item uses only language the lesson has taught. It never asks the student to copy a sentence already printed on the page; a meaning question about a printed line is valid, and so is an exercise whose purpose is to find something in the text.
+
+## End-of-pass audit
+
+Run the audit through the completion helper:
+
+```
+python generation/checks/complete_pass2.py tracks/Kids 01 --words-json '["new", "words"]'
+```
+
+The helper audits `lesson_<NN>.pass2.wip.html` for answer keys, self-answering items, and shell/layout constructs. It does not re-check media: the acquisition tools validate a clip or recording when it is added, and the page verification checks that referenced local files exist. Only a passing audit appends the lesson's vocabulary to the ledger and renames the WIP file to `lesson_<NN>.pass2.html`. A failure leaves the WIP file in place for repair; Pass 3 reads only the renamed file.
+
+Then confirm by reading what a script cannot judge: every element is set up and used, every item uses language the lesson taught, lyric quotations match their source, and the prose matches `generation/language-rules.md` and the track voice.
+
+If the draft is weak, rebuild it from the Pass-1 checkpoint rather than layering repairs on repairs.
+
+## Handoff
+
+Write `lesson_<NN>.pass2.wip.html` beside the Pass-1 checkpoint as an HTML fragment. Report the elements added, any media registered, and any substantial prose changes. Pass 3 reads the promoted `lesson_<NN>.pass2.html`, wraps it in the shell, and produces the final page.

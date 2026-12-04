@@ -2,7 +2,7 @@
 <!-- build: 2026-10-20T00:00:00Z -->
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>English Opens Doors</title>
-<link rel="stylesheet" href="style.css?v=0a3a8f91a1">
+<link rel="stylesheet" href="style.css?v=251e582e3f">
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 </head><body class="landing">
 <header class="brand"><img src="logo.png" onerror="this.outerHTML='<div class=logoFallback>🐕‍</div>'"><h1>ENGLISH <span>OPENS DOORS</span></h1><p class="script">Let's go <span lang="pt">· Vamos lá</span></p></header>
@@ -14,7 +14,7 @@
 <div id="welcome" class="welcome-bar"><h2 class="landing-title">Welcome · <span lang="pt">Bem-vindo</span></h2><span class="wsep">—</span><span id="gtext">Sign in with your Google account</span><div id="gbtn"></div><button id="logout" hidden title="Sign out">Logout</button><div id="needg" hidden><p>Please navigate to <a href="https://accounts.google.com/" target="_blank" rel="noopener">accounts.google.com</a> manually, or click the button below — always double-check the exact URL in your browser for security. A logged-in Google account is strictly required to enter this site.</p><p lang="pt" lang="pt">Navegue manualmente até <a href="https://accounts.google.com/" target="_blank" rel="noopener">accounts.google.com</a> ou clique no botão abaixo — confira sempre o endereço exato no seu navegador por segurança. É preciso estar conectado a uma conta Google para entrar neste site.</p><button type="button" onclick="window.open('https://accounts.google.com/','_blank')">Open accounts.google.com <span lang="pt">· Abrir</span></button><p class="dim">After you sign in to Google there, come back here and reload this page. · <span lang="pt">Depois de entrar no Google, volte aqui e recarregue a página.</span></p></div></div>
 
 <main><div class="page-container"><div class="content-area">
- 
+
  <div id="app"></div><p id="debug" class="dim"></p>
 </div>
 <footer class="landing-footer"><span lang="pt">Materiais simples e inovadores · Inglês certo EUA</span> · Simple, innovative materials · American English, done right</footer>
@@ -42,10 +42,10 @@ const BACKPACK="https://script.google.com/macros/s/AKfycbxSR8UmOwosLIgn1-AGKhgXJ
 /* TRACKS COME FROM tracks.json (written by build-lessons.mjs from the table in that file), so a NEW TRACK
    NEEDS NO EDIT IN THIS FILE. The three lines below are only the fallback for when tracks.json cannot be
    fetched. */
-let TN={kids:"Kids",business:"Business",adult:"Adult"};
+let TN={"tracks/Kids":"Kids","tracks/Business":"Business","tracks/Adult":"Adult"};
 /* per-track icon, read from track.json through tracks.json. There is NO colour here: a track's colour is
-   a hue in style.css ([data-track=…],.t-…), so index.html carries a track's NAME, never its swatch. */
-let TI={kids:"🛹",business:"💼",adult:"🔞"};
+   a hue in style.css ([data-track=…]), so index.html carries the track's canonical path, never a swatch. */
+let TI={"tracks/Kids":"🛹","tracks/Business":"💼","tracks/Adult":"🔞"};
 const $=id=>document.getElementById(id);
 /* style.css carries a version stamp BAKED INTO THE HTML by build-lessons.mjs (the hash of its own content), so the link above stays render-blocking and nothing paints before the stylesheet is applied. It was stamped HERE by JS until 2026-11-09, which swapped <link>.href while the first fetch was in flight: the browser aborted it, painted the document unstyled and then repainted — the flash the owner saw on a hard refresh. */
 /* (no runtime swap: see the note above and the stamp in the <head>) */
@@ -62,7 +62,7 @@ let PROG=null,DONE=null;
    asked about says so instead of offering the same request again. GUEST: nobody is signed in — the whole index is
    painted with every book locked, and a request sends the visitor to the sign-in line instead of the backend. */
 let PEND=[],GUEST=false,REQING={};
-let TRACKSALL=["kids","business","adult"];   /* fallback only — applyTracks() replaces it from tracks.json */
+let TRACKSALL=["tracks/Kids","tracks/Business","tracks/Adult"];   /* fallback only — applyTracks() replaces it from tracks.json */
 const SESSION_KEY="eod_session";
 async function api(action,obj){
  const body=Object.assign({action:action},obj||{});
@@ -88,7 +88,7 @@ function decodeJwt(t){
 })();
 
 /* == SHARED SOURCE: eodConfirm — this block is IDENTICAL in engine1.js and index.html (the one page that
-   loads no engine), and qa/landing.mjs fails if the two copies differ by so much as a character. ==
+   loads no engine), and tests/landing-page-check.mjs fails if the two copies differ by so much as a character. ==
    THE SITE'S ONE CONFIRMATION DIALOG (owner instruction 2026-11-09): no browser popup anywhere. Every
    confirm on the site — and every future one — calls this instead of window.confirm, because a browser
    dialog cannot be styled, blocks the whole tab, cannot speak the page's own language or voice, and is
@@ -396,14 +396,17 @@ function lessonPath(t,i){
 function applyTracks(list){
  const names=[],labels={},icons={};
  (Array.isArray(list)?list:[]).forEach(x=>{
-  const n=x&&x.name?String(x.name):"";if(!n||names.indexOf(n)>=0)return;
-  names.push(n);labels[n]=String(x.label||(n.charAt(0).toUpperCase()+n.slice(1)));
+  const n=x&&x.name?String(x.name):"";
+  /* A track's identity is its repo-relative folder path. Old cached/backend values like
+     `kids` are not a second naming scheme; ignore them and wait for canonical data. */
+  if(n.indexOf("tracks/")!==0||names.indexOf(n)>=0)return;
+  names.push(n);labels[n]=String(x.label||n.slice(n.lastIndexOf("/")+1));
   if(x.icon)icons[n]=String(x.icon);
  });
  Object.keys(TN).forEach(n=>{if(names.indexOf(n)<0)names.push(n);});
  Object.keys(TN).forEach(n=>{if(!labels[n])labels[n]=TN[n];});
  Object.keys(TI).forEach(n=>{if(!icons[n])icons[n]=TI[n];});
- names.forEach(n=>{if(!labels[n])labels[n]=n.charAt(0).toUpperCase()+n.slice(1);});
+ names.forEach(n=>{if(!labels[n])labels[n]=n.slice(n.lastIndexOf("/")+1);});
  if(names.length){TRACKSALL=names;TN=labels;TI=icons;}
 }
 /* the student index (owner instruction 2026-11-03, selector 2026-11-09): ONE COLUMN PER TRACK, whatever
@@ -470,8 +473,8 @@ async function requestTrack(t){
 let QUEUE={pending:[],approved:[]};
 /* THE lesson selector — ONE component, used by the student index and the teacher panel, so the two lists are
    identical by construction (owner instruction 2026-11-09). It sits under the continue button instead of a list
-   that was always on screen, and it is painted with the track's own hue (`--sw`, from `.t-<track>` in
-   style.css). Each item is the number plus the
+   that was always on screen, and it is painted with the track's own hue (`--sw`, from the
+   `[data-track="tracks/<Name>"]` rule in style.css). Each item is the number plus the
    lesson name: the number is plain text — never part of the link, and 2pt larger than the name via CSS — while
    the name is the only link. `locked` renders the same items inert, so a book the student does not hold still
    shows what it contains. */
@@ -494,7 +497,7 @@ function bookButton(t,locked){
    +'</div>';
  }).join('');
  return '<div class="bookdrop'+(locked?' locked':'')+'">'
-  +'<button type="button" class="bookbtn t-'+t+'" onclick="toggleBookMenu(\''+t+'\')">'+esc(trackName(t))+' ▾</button>'
+  +'<button type="button" class="bookbtn" data-track="'+esc(t)+'" onclick="toggleBookMenu(\''+t+'\')">'+esc(trackName(t))+' ▾</button>'
   +'<div class="bookmenu" id="menu_'+t+'" hidden>'+items+'</div></div>';
 }
 /* a menu opens only when it has something to show and the book is held (owner instruction 2026-11-09): a greyed
@@ -519,9 +522,9 @@ function pendingHTML(){
  return h+'</div>';
 }
 /* one switch per track (owner instruction 2026-11-09): ON = the track holds this book, OFF = it does not.
-   The fill is the track's hue from style.css (`.t-<track>`), and the thumb carries the track's icon. */
+   The fill is the track's hue from style.css (`[data-track=…]`), and the thumb carries the track's icon. */
 function trackSwitch(email,t,on){
- return '<label class="tswitch t-'+t+(on?' on':'')+'" data-k="'+esc(email+'|'+t)+'" title="'+esc(TN[t])+'">'
+ return '<label class="tswitch'+(on?' on':'')+'" data-track="'+esc(t)+'" data-k="'+esc(email+'|'+t)+'" title="'+esc(TN[t])+'">'
   +'<input type="checkbox"'+(on?' checked':'')+' onchange="toggleTrack(this,\''+esc(email)+'\',\''+esc(t)+'\')" aria-label="'+esc(TN[t])+'">'
   +'<span class="tsw-track"><span class="tsw-thumb">'+esc(TI[t]||"")+'</span></span></label>';
 }

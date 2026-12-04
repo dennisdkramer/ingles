@@ -1,0 +1,56 @@
+[
+  {
+    "name": "kids",
+    "label": "Kids",
+    "icon": "🛹",
+    "order": 1
+  },
+  {
+    "name": "business",
+    "label": "Business",
+    "icon": "💼",
+    "order": 2
+  },
+  {
+    "name": "adult",
+    "label": "Adult",
+    "icon": "🔞",
+    "order": 3
+  },
+  {
+    "name": "advanced-stem",
+    "label": "Advanced STEM",
+    "icon": "🔬",
+    "order": 4
+  },
+  {
+    "name": "advanced-aave",
+    "label": "Advanced AAVE",
+    "icon": "🎤",
+    "order": 5
+  },
+  {
+    "name": "memelord-mogger",
+    "label": "Memelord Mogger",
+    "icon": "😎",
+    "order": 6
+  },
+  {
+    "name": "english-basic-portuguese",
+    "label": "English → Basic Portuguese",
+    "icon": "🔁",
+    "order": 7
+  },
+  {
+    "name": "gramatica-redacao",
+    "label": "Gramática e Redação",
+    "icon": "✍️",
+    "order": 8
+  },
+  {
+    "name": "linguagem-figurativa-giria",
+    "label": "Linguagem Figurativa e Giria",
+    "icon": "🎭",
+    "order": 9
+  }
+]

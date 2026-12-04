@@ -1,5 +1,5 @@
 {
-  "kids": [
+  "tracks/Kids": [
     {
       "n": 1,
       "title": "A Letra Engana, o Final Entrega",
@@ -35,9 +35,33 @@
       "title": "have, do, make, go — Four Verbs, One Whole Day",
       "file": "lessons/lesson_06.html",
       "i": 6
+    },
+    {
+      "n": 7,
+      "title": "The Simple Present: Always True, Never Right Now",
+      "file": "lessons/lesson_07.html",
+      "i": 7
+    },
+    {
+      "n": 8,
+      "title": "do and does: Questions, Nos and Short Answers",
+      "file": "lessons/lesson_08.html",
+      "i": 8
+    },
+    {
+      "n": 9,
+      "title": "Mine, Yours, Theirs: Whose Thing Is It?",
+      "file": "lessons/lesson_09.html",
+      "i": 9
+    },
+    {
+      "n": 10,
+      "title": "always, never, still: Your Day From Alarm to Bed",
+      "file": "lessons/lesson_10.html",
+      "i": 10
     }
   ],
-  "business": [
+  "tracks/Business": [
     {
       "n": 1,
       "title": "The English you already know — and the part that will fool you",
@@ -255,7 +279,7 @@
       "i": 36
     }
   ],
-  "adult": [
+  "tracks/Adult": [
     {
       "n": 1,
       "title": "Read the Ending, Not the Letter",
@@ -293,10 +317,10 @@
       "i": 6
     }
   ],
-  "advanced-stem": [],
-  "advanced-aave": [],
-  "memelord-mogger": [],
-  "english-basic-portuguese": [],
-  "gramatica-redacao": [],
-  "linguagem-figurativa-giria": []
+  "tracks/Advanced - STEM": [],
+  "tracks/Advanced - AAVE": [],
+  "tracks/Memelord Mogger": [],
+  "tracks/Basic Portuguese": [],
+  "tracks/Gramatica e Redacao": [],
+  "tracks/Linguagem Figurativa e Giria": []
 }

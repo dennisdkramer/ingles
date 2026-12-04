@@ -1,54 +1,54 @@
 [
   {
-    "name": "kids",
+    "name": "tracks/Kids",
     "label": "Kids",
     "icon": "🛹",
     "order": 1
   },
   {
-    "name": "business",
+    "name": "tracks/Business",
     "label": "Business",
     "icon": "💼",
     "order": 2
   },
   {
-    "name": "adult",
+    "name": "tracks/Adult",
     "label": "Adult",
     "icon": "🔞",
     "order": 3
   },
   {
-    "name": "advanced-stem",
+    "name": "tracks/Advanced - STEM",
     "label": "Advanced STEM",
     "icon": "🔬",
     "order": 4
   },
   {
-    "name": "advanced-aave",
+    "name": "tracks/Advanced - AAVE",
     "label": "Advanced AAVE",
     "icon": "🎤",
     "order": 5
   },
   {
-    "name": "memelord-mogger",
+    "name": "tracks/Memelord Mogger",
     "label": "Memelord Mogger",
     "icon": "😎",
     "order": 6
   },
   {
-    "name": "english-basic-portuguese",
+    "name": "tracks/Basic Portuguese",
     "label": "English → Basic Portuguese",
     "icon": "🔁",
     "order": 7
   },
   {
-    "name": "gramatica-redacao",
+    "name": "tracks/Gramatica e Redacao",
     "label": "Gramática e Redação",
     "icon": "✍️",
     "order": 8
   },
   {
-    "name": "linguagem-figurativa-giria",
+    "name": "tracks/Linguagem Figurativa e Giria",
     "label": "Linguagem Figurativa e Giria",
     "icon": "🎭",
     "order": 9

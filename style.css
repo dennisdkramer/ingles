@@ -82,15 +82,15 @@
      data-track takes the hue for its unkinded/teach blocks (train and show still win); the landing
      chip and the teacher switch derive their fill from the same number. A tenth track is one line
      here plus its folder, and changing a colour never restamps a page. */
-  [data-track="kids"],.t-kids{--track-h:92}
-  [data-track="business"],.t-business{--track-h:244}
-  [data-track="adult"],.t-adult{--track-h:38}
-  [data-track="advanced-stem"],.t-advanced-stem{--track-h:188}
-  [data-track="advanced-aave"],.t-advanced-aave{--track-h:300}
-  [data-track="memelord-mogger"],.t-memelord-mogger{--track-h:113}
-  [data-track="english-basic-portuguese"],.t-english-basic-portuguese{--track-h:206}
-  [data-track="gramatica-redacao"],.t-gramatica-redacao{--track-h:359}
-  [data-track="linguagem-figurativa-giria"],.t-linguagem-figurativa-giria{--track-h:277}
+  [data-track="tracks/Kids"]{--track-h:92}
+  [data-track="tracks/Business"]{--track-h:244}
+  [data-track="tracks/Adult"]{--track-h:38}
+  [data-track="tracks/Advanced - STEM"]{--track-h:188}
+  [data-track="tracks/Advanced - AAVE"]{--track-h:300}
+  [data-track="tracks/Memelord Mogger"]{--track-h:113}
+  [data-track="tracks/Basic Portuguese"]{--track-h:206}
+  [data-track="tracks/Gramatica e Redacao"]{--track-h:359}
+  [data-track="tracks/Linguagem Figurativa e Giria"]{--track-h:277}
   /* the chip's fill: one recipe for every track, so no track can shout louder than another */
   .bookbtn,.tswitch{--sw:oklch(90% .10 var(--track-h,65))}
 }
@@ -252,7 +252,7 @@
 }
 
 /* #92 PRON — <ruby>word<rp>(</rp><rt>key</rt><rp>)</rp></ruby>.
-     USE: a reminder of how one already-taught word is said; the rt is the PRONPARSE.md answer and rp is never omitted. Vary: none */
+     USE: a reminder of how one already-taught word is said; the rt is the generation/pronunciation-rules.md answer and rp is never omitted. Vary: none */
 @layer rx{
   ruby{ruby-position:over}
   ruby rt{font-size:.85em;font-family:var(--sans);font-weight:600;color:var(--ink-2);
@@ -1762,7 +1762,7 @@ p:has(>input.gap:only-child){text-align:left}
      white separation without the spacing eating into the 355px the map is tall */
   table.comic td.strip>svg{box-shadow:0 0 0 4px var(--paper)}
   /* A CELL HOLDING A DRAWING THAT WIDTHS ITSELF. The solver measures prose and tables; a `.vz-map` is
-     neither, and it is measured by `fixedFrameWidth` in equalize.js, which lets such a cell take its
+     neither, and it is measured by `fixedFrameWidth` in engines/content-equalizer.js, which lets such a cell take its
      share of the row so the drawing is never squeezed or overlapped. Nothing here is specific to one
      page: any row of drawings sorts itself out this way. */
   .rows>div>div>.vz-map{margin-inline:auto}
@@ -2018,7 +2018,7 @@ p:has(>input.gap:only-child){text-align:left}
      and wrap when they do not, so four short questions read 4×1, questions long enough to take half
      the width read 2×2, and a thin block takes one per line. Nothing is sized by hand: each item keeps
      its own width, and the sheet's balance pass squares off a last line that holds one question (see
-     equalize.js). USE: <div class="qgrid flow"> its .qitem </div> — no --rows and no --cols. */
+     engines/content-equalizer.js). USE: <div class="qgrid flow"> its .qitem </div> — no --rows and no --cols. */
   .qgrid.flow{display:flex;flex-wrap:wrap;align-items:flex-start;gap:12px 28px}
   .qgrid.flow>.qitem{flex:0 1 auto;min-width:0;max-width:100%;margin:0}
 /* A QUESTION'S LINE IS ONE LINE. A field is drawn to the length of its answer, so in a narrow column
@@ -2030,7 +2030,7 @@ p:has(>input.gap:only-child){text-align:left}
 .qgrid.flow>.qitem>p:has(>input.gap)>input.gap{flex:0 1 auto;min-width:4em;margin:0}
   /* A RULE BETWEEN TWO ROWS OF QUESTIONS. A flow packs greedily, so without a mark the last question of
      one line and the first of the next read as one run of questions. Which items share a line is only
-     knowable after layout, so equalize.js places a full-width marker after the last item of every line
+     knowable after layout, so engines/content-equalizer.js places a full-width marker after the last item of every line
      but the last; the line, its 2px of air above and below, and its hue all come from here. USE: none —
      a page never writes it, and the save path takes it back out. */
   .qgrid.flow>.flow-rule{flex:0 0 100%;height:0;margin:2px 0;border-top:1px solid var(--accent-line);
@@ -2073,7 +2073,7 @@ p:has(>input.gap:only-child){text-align:left}
   body.editing #hlLayer,body.editing #noteLayer{display:none}
   body.editing mark.nb.has-rec{background-image:none}
   body.editing .content-area{outline:2px dashed var(--blue);outline-offset:4px}
-  /* #77 LAYOUT — layout.js, teacher only and only inside edit mode. The outline of what is
+  /* #77 LAYOUT — engines/layout-editor.js, teacher only and only inside edit mode. The outline of what is
      being dragged, the line that shows where it lands, and the chip that counts the moves.
      Every rule here is a build tool's chrome: a student's page never carries .layout-on.
      USE: engine2 opens the layer with edit mode. Vary: --accent (the line), --paper (chip) */
@@ -2215,7 +2215,7 @@ p:has(>input.gap:only-child){text-align:left}
     #printRoot .pr-radio.pr-on{color:var(--ink);font-weight:600}
     #printRoot .pr-radio.pr-off{color:#8a8072}
   }
-/* Tier-1 game block (engine4.js); the authored radios are what persists */
+/* Tier-1 game block (engines/lesson-games.js); the authored radios are what persists */
 .game{--edge:var(--ink);margin:14px 0;padding:12px 16px;background:var(--paper);border:2px solid var(--edge);border-radius:16px;box-shadow:5px 5px 0 var(--tan)}
 .game-stage{position:relative;height:340px;overflow:hidden;background:#eef4f7;border:2px dashed var(--tan);border-radius:12px;touch-action:manipulation}
 .game:not(.is-on) .game-stage{display:none}
@@ -2241,11 +2241,11 @@ html.kbd .target:focus-visible{outline:3px solid var(--tan);outline-offset:2px;b
 .game-score-line{margin:10px 0 0;text-align:center;font-weight:700}
 
 /* the default view is the game's own intro screen; the authored list is the FALLBACK, shown only when
-   nothing claimed the block (engine4.js missing/failed, or an unknown data-game) — no .g4-ready */
+   nothing claimed the block (engines/lesson-games.js missing/failed, or an unknown data-game) — no .g4-ready */
 .game.g4-ready .game-list{display:none}
 .game:not(.g4-ready) .game-start{display:none}
 .game.g4 .g4-intro{position:absolute;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;padding:12px;opacity:1;transition:opacity .5s ease}
-/* THE RUN'S OWN CARD COMES AND GOES OVER .5s (qa/NOTES.md, item [37]): the intro is the Play again card, and
+/* THE RUN'S OWN CARD COMES AND GOES OVER .5s (tools/preview-notes.md, item [37]): the intro is the Play again card, and
    it used to be cut with `display:none` — the one instant swap left at the root of every game. It now fades
    out over .5s when Play is pressed and back in over .5s when the run is handed back, and while it is
    invisible it takes no clicks and no focus. */
@@ -2274,14 +2274,14 @@ html.kbd .target:focus-visible{outline:3px solid var(--tan);outline-offset:2px;b
 .g4-intro-meta b{font-weight:800}
 /* the intro's Play button is a button like every other, but it lives INSIDE `.g4-stage`, and the stage's own
    rule paints stage buttons in ink — which is the button's background too, so the label vanished. It is
-   cream on ink here, as `button` says (qa/NOTES.md 99). */
+   cream on ink here, as `button` says (tools/preview-notes.md 99). */
 .g4-intro .game-start{font-size:16px;padding:10px 22px;color:var(--cream)}
 .game.g4 .g4-stage{position:relative;margin:10px 0 0;height:380px;overflow:hidden;background:linear-gradient(#eaf3f8,#dce9f2);border:2px solid var(--ink);border-radius:14px}
 /* the scene: a finished picture of the place the game happens in; it sits under everything, for the
    whole run, so play never happens on a bare colour */
 .g4-scene{position:absolute;inset:0;z-index:0;overflow:hidden}
 .g4-scene svg{display:block;width:100%;height:100%}
-/* THE HAND-OVER IS ONE CROSSFADE (qa/NOTES.md, item [40]): the picture that is leaving is a ghost laid over
+/* THE HAND-OVER IS ONE CROSSFADE (tools/preview-notes.md, item [40]): the picture that is leaving is a ghost laid over
    the stage, fading out while the picture that is arriving fades in underneath it. Both run the same .5s from
    the same frame, so an item change still takes the one frame it always took - never .5s out and then
    .5s in. The ghost takes no pointer and no tab; the class on the arriving nodes is taken off again by the
@@ -2337,7 +2337,7 @@ html.kbd .target:focus-visible{outline:3px solid var(--tan);outline-offset:2px;b
 .g4-timebar{position:absolute;left:0;right:0;bottom:0;z-index:6;height:8px;background:rgba(24,33,54,.12)}
 .g4-timebar i{display:block;height:100%;width:100%;background:var(--green);transition:width .1s linear,background .2s}
 .g4-timebar.low i{background:#c92a2a}
-/* ---- engine4.js games, part 2: each game styles itself; only the shared furniture is common ---- */
+/* ---- engines/lesson-games.js games, part 2: each game styles itself; only the shared furniture is common ---- */
 .g4-again,.g4-lever{margin:8px auto 0;display:block;padding:6px 12px;background:var(--ink);color:var(--cream);border:0;border-radius:10px;font:700 13px var(--ui-tight);box-shadow:3px 3px 0 var(--tan);cursor:pointer}
 /* stackDrop: a tower you build out of answers. There is no question on the stage — the task is telling
    the right phrase from the wrong one, so the answers ARE the whole of what is read, and the blocks are
@@ -2371,7 +2371,7 @@ html.kbd .target:focus-visible{outline:3px solid var(--tan);outline-offset:2px;b
 .g4-prize.won{opacity:1;animation:g4spin 1s ease-in-out 2}
 /* stackDrop — the finish: the flagpole he runs and jumps to, the coin it knocks out, the run-and-jump, and
    the face-first fall when the tower never reached the roof. The pole is a pole: a steel shaft with a knob
-   on top and a pennant that waves while it stands (qa/NOTES.md 36). */
+   on top and a pennant that waves while it stands (tools/preview-notes.md 36). */
 .g4-flag{position:absolute;width:26px;height:78px;opacity:0;transition:opacity .18s ease;pointer-events:none;z-index:3}
 .g4-pole{position:absolute;left:0;bottom:0;width:4px;height:78px;border-radius:2px;background:linear-gradient(#c9ced6,#8b949f);box-shadow:1px 0 0 rgba(24,33,54,.35)}
 .g4-pole::before{content:'';position:absolute;left:-5px;top:-6px;width:14px;height:14px;border-radius:50%;background:#ffd05a;border:2px solid #b9854c}
@@ -2397,7 +2397,7 @@ html.kbd .target:focus-visible{outline:3px solid var(--tan);outline-offset:2px;b
 .g4-bossart.down{animation:g4bossdown .9s ease-in forwards}
 @keyframes g4bossdown{to{transform:translateX(-50%) translateY(22px) rotate(-6deg);opacity:.28}}
 .g4-flyblk{position:absolute;z-index:8;min-width:46px;max-width:72%;padding:4px 10px;background:var(--paper);border:2px solid var(--ink);border-radius:9px;color:var(--ink);font:700 12.5px var(--ui-tight);text-align:center;pointer-events:none;box-shadow:3px 3px 0 var(--tan);
-  /* the flight is also the size change (qa/NOTES.md 30): the card leaves the tray at the tray's size and
+  /* the flight is also the size change (tools/preview-notes.md 30): the card leaves the tray at the tray's size and
      lands at the block's, so it never moves over and then pops bigger. `overflow:hidden` keeps the word
      inside it while the box is still narrow, and `box-sizing:border-box` makes the target width the
      block's own outer width */
@@ -2408,7 +2408,7 @@ html.kbd .target:focus-visible{outline:3px solid var(--tan);outline-offset:2px;b
 .g4-towerpads{position:absolute;right:10px;bottom:10px;display:flex;flex-direction:column;gap:30px;width:300px;height:auto}
 /* the answer blocks stand bottom-right as a vertical pair, 30px apart; each is EXACTLY one tower block
    tall (`--ah`, published by the presentation), so the card that flies onto the stack is already the
-   height of the block it becomes and nothing jumps in size on landing (qa/NOTES.md 30) */
+   height of the block it becomes and nothing jumps in size on landing (tools/preview-notes.md 30) */
 .g4-towerpads .g4-padbtn{flex:0 0 auto;min-height:44px;height:var(--ah,44px)}
 .g4-raceopts{display:flex;gap:8px;position:absolute;left:10px;right:10px;bottom:10px}
 .g4-raceopt{flex:1 1 0;min-width:0;padding:8px 10px;margin:0;background:var(--paper);border:2px solid var(--ink);border-radius:10px;box-shadow:3px 3px 0 var(--tan);font:700 13.5px var(--ui-tight);color:var(--ink);cursor:pointer}
@@ -2416,7 +2416,7 @@ html.kbd .target:focus-visible{outline:3px solid var(--tan);outline-offset:2px;b
 .g4-marker{position:absolute;left:68px;width:0;height:0;border-left:7px solid transparent;border-right:7px solid transparent;border-bottom:11px solid var(--ink);transition:bottom .3s ease}
 .g4-slot,.g4-car{border-radius:6px;background:var(--ink);border:2px solid var(--tan)}
 .g4-padbtn{flex:1 1 0;min-width:0;display:flex;align-items:center;justify-content:center;padding:0 8px;background:var(--paper);border:2px solid var(--ink);border-radius:10px;box-shadow:3px 3px 0 var(--tan);color:var(--ink);font:700 13px var(--ui-tight);line-height:1.1;cursor:pointer;overflow:hidden;
-  /* the choice text stays on one line (qa/NOTES.md 30): the tray is 300px wide, and a wrapped option read as
+  /* the choice text stays on one line (tools/preview-notes.md 30): the tray is 300px wide, and a wrapped option read as
      two options stacked in one button */
   white-space:nowrap;text-overflow:ellipsis}
 .g4-padbtn.ok{border-color:var(--green);background:var(--greenbg)}
@@ -2436,33 +2436,33 @@ html.kbd .target:focus-visible{outline:3px solid var(--tan);outline-offset:2px;b
 .g4-gapg.no .g4-gapg-t{background:#fdeaea;color:#7d1f1f;opacity:1}
 .g4-gapg.reveal .g4-gapg-t{opacity:1;animation:g4pulse .7s ease-in-out 2}
 /* the resting height before the first frame is the middle of the sky, so the bird is centred from the moment
-   the stage is laid out, not from the moment the loop happens to reach him (qa/NOTES.md, item [31]) */
+   the stage is laid out, not from the moment the loop happens to reach him (tools/preview-notes.md, item [31]) */
 .g4-bird{position:absolute;left:64px;top:calc(50% - 17px);width:46px;height:34px;z-index:3;pointer-events:none}
 .g4-bird.ok{filter:drop-shadow(0 0 5px rgba(47,158,68,.95))}
 .g4-bird.no{filter:drop-shadow(0 0 5px rgba(201,42,42,.95))}
 /* no `.g4-bird.through`: a right gap used to leap him 150px forward and fade him out, which read as the
-   bird resetting instead of flying on (qa/NOTES.md 31). The gap keeps its green mark; he keeps his place */
+   bird resetting instead of flying on (tools/preview-notes.md 31). The gap keeps its green mark; he keeps his place */
 .g4-wing{transform-box:fill-box;transform-origin:82% 84%}
 .g4-bird.flap .g4-wing{animation:g4wing .26s ease}
 /* skeetRange — a disc per option thrown across the range on its own arc, one crosshair, one shot. The
    ring is drawn with a radial gradient so it needs no art file, and the option's plaque sits ON the
    disc, not under it: the disc is what the student aims at, so the word has to fly with it. */
-/* every game's stage is 100px taller than the old 240px at the class root (qa/NOTES.md 27), so a lane,
+/* every game's stage is 100px taller than the old 240px at the class root (tools/preview-notes.md 27), so a lane,
    a stack or a bird has room without each plugin asking for its own height */
 .g4-range{position:absolute;inset:0;cursor:crosshair;touch-action:manipulation}
 .g4-target{position:absolute;left:0;top:0;width:112px;height:78px;padding:0;margin:0;background:transparent;border:0;box-shadow:none;color:var(--ink);cursor:crosshair;transform:translate(0,0);will-change:transform}
 .g4-ring{position:absolute;left:50%;top:0;width:58px;height:58px;margin-left:-29px;border-radius:50%;background:radial-gradient(circle at 50% 50%,#fff8ea 0 30%,var(--tan) 31% 42%,#fff8ea 43% 58%,var(--ink) 59% 66%,#fff8ea 67%);box-shadow:2px 2px 0 rgba(24,33,54,.22)}
-/* the flying target is a DUCK (qa/NOTES.md 27): the word rides on the plaque exactly as before, and the
+/* the flying target is a DUCK (tools/preview-notes.md 27): the word rides on the plaque exactly as before, and the
    bird flaps and bobs so the range reads as a flock rather than a rack of discs */
 .g4-duck{position:absolute;left:50%;top:2px;width:88px;height:59px;margin-left:-44px;overflow:visible;
   color:inherit;transition:filter .18s ease}
 .g4-duck-wing,.g4-duck-tail,.g4-duck-flap{transform-box:fill-box}
 /* the wings sweep BACK over the body: each wing is mirrored on the DUCK's own x axis, not its own bbox —
-   mirrored in place it would keep its coordinates and vanish behind the body (qa/NOTES.md 27). The flap
+   mirrored in place it would keep its coordinates and vanish behind the body (tools/preview-notes.md 27). The flap
    is a rotation on a group INSIDE that mirror, so the two never share a pivot */
 .g4-duck-wing{transform-box:view-box;transform-origin:48px 32px;transform:scaleX(-1)}
 .g4-duck-flap{transform-origin:20% 90%;animation:g4flapd .44s ease-in-out infinite}
-/* BOTH WINGS BEAT ON ONE CLOCK (qa/NOTES.md, item [27]): the far wing used to carry a -.22s delay, so the
+/* BOTH WINGS BEAT ON ONE CLOCK (tools/preview-notes.md, item [27]): the far wing used to carry a -.22s delay, so the
    pair alternated; it now starts with the near wing and the only thing separating them is its lighter
    paint. Appearance is untouched — same keyframes, same pivot, same opacity. */
 .g4-duck-wing-far{opacity:.72}
@@ -2515,7 +2515,7 @@ html.kbd .target:focus-visible{outline:3px solid var(--tan);outline-offset:2px;b
    snake. The door SWINGS open on the pick, so the answer is the thing behind it. */
 .g4-mines{position:absolute;left:10px;right:10px;top:8px;bottom:8px}
 /* the street stays on the stage for the whole run: a new question changes the doors under it, and the
-   frontage is never faded out and back in (qa/NOTES.md 76) */
+   frontage is never faded out and back in (tools/preview-notes.md 76) */
 .g4-discs,.g4-street{position:absolute;inset:0}
 /* the boardwalk: packed dust with a wheel track, so the doors stand ON something */
 .g4-road{position:absolute;left:-10px;right:-10px;bottom:0;height:74px;background:linear-gradient(#c79b62,#a97c45);border-top:3px solid #8a6537;box-shadow:inset 0 7px 10px rgba(0,0,0,.14)}
@@ -2525,7 +2525,7 @@ html.kbd .target:focus-visible{outline:3px solid var(--tan);outline-offset:2px;b
    bottom edge is hidden there. Both were at 54px, which left every doorway hanging 20px below the wall
    it is set into. */
 .g4-doors{position:absolute;left:0;right:0;top:38%;bottom:69px;display:flex;align-items:flex-end;justify-content:center;gap:10px;transform:translateX(100px)}
-/* THE DOORS' FOOT IS THE BUILDING'S FOOT (qa/NOTES.md, item [33]): `bottom:54px` is the `.g4-facade`'s own
+/* THE DOORS' FOOT IS THE BUILDING'S FOOT (tools/preview-notes.md, item [33]): `bottom:54px` is the `.g4-facade`'s own
    bottom, so the row of doorways ends on the same line the saloon ends on — measured, the last pixel of
    every doorway and of the frontage are the same y. */
 /* the saloon itself: one timber frontage behind every doorway, so all four doors are entrances to the
@@ -2604,13 +2604,13 @@ html.kbd .target:focus-visible{outline:3px solid var(--tan);outline-offset:2px;b
 .g4-door.no .g4-doorsign{border-color:#c92a2a;background:#fdeaea;animation:g4shake-x .34s ease}
 .g4-door.reveal .g4-doorsign{animation:g4pulse .7s ease-in-out 2}
 .g4-runner{position:absolute;left:50%;bottom:0;width:84px;height:128.8px;margin-left:-42px;z-index:4;transform-origin:50% 100%;transition:transform .42s cubic-bezier(.3,1.1,.6,1),opacity .3s ease;pointer-events:none}
-/* HE IS 30% SMALLER (qa/NOTES.md, item [33]): 120x184 became 84x128.8, both x0.7, the art’s own proportion.
-   AND HE STANDS ON THE BOTTOM OF THE FRAME (qa/NOTES.md, item [33] again, the "guys starting/resting
+/* HE IS 30% SMALLER (tools/preview-notes.md, item [33]): 120x184 became 84x128.8, both x0.7, the art’s own proportion.
+   AND HE STANDS ON THE BOTTOM OF THE FRAME (tools/preview-notes.md, item [33] again, the "guys starting/resting
    position should be the bottom of the game frame"): `bottom` is 0, not the 59.2px he was floated at when
    only his top edge was allowed to stay put. His feet are the frame’s feet, in the start card and in the
    street, and the fall is a rotation on those feet rather than a drop below them. */
 /* he goes in: the step through the doorway and the fade are ONE movement — he walks up and INTO the
-   opening and FADES, he does not shrink (qa/NOTES.md 33: "dont make him shrink, just fade") */
+   opening and FADES, he does not shrink (tools/preview-notes.md 33: "dont make him shrink, just fade") */
 .g4-runner.enter{opacity:0;transform:translate(var(--dx, 0),-40px) !important;transition:transform .46s cubic-bezier(.32,.9,.5,1),opacity .46s ease .1s}
 @keyframes g4reel{0%,100%{transform:translate(var(--dx,0),0)}25%{transform:translate(calc(var(--dx,0) - 5px),-2px)}
   50%{transform:translate(calc(var(--dx,0) + 5px),0)}75%{transform:translate(calc(var(--dx,0) - 3px),-1px)}}
@@ -2618,7 +2618,7 @@ html.kbd .target:focus-visible{outline:3px solid var(--tan);outline-offset:2px;b
 /* the bite reels him where he STANDS: the shake has to carry his own x (`--dx`), because a bare
    translateX keyframe drops the inline transform the walk put on him and he snaps back to the middle
    of the road for the length of the animation — the one moment he must not move. */
-/* ## GAMES — engine4.js after engine2.js on any page with a `.game` block. `.g4-*` is engine-drawn: never author or restyle it.
+/* ## GAMES — engines/lesson-games.js after engine2.js on any page with a `.game` block. `.g4-*` is engine-drawn: never author or restyle it.
      data-game is a skin. Content is the same for every skin. */
 /* ## GAME LEVERS — `data-*` on the `.game` element, read by the runner:
      data-time (ms per item, 0 = no deadline) · data-limit (s for the run) · data-retry (default 1) · data-shuffle (default on) ·
@@ -2642,21 +2642,21 @@ html.kbd .target:focus-visible{outline:3px solid var(--tan);outline-offset:2px;b
 .g4-wgrid{display:flex;flex-direction:column;gap:4px}
 .g4-wrow{display:flex;gap:4px;justify-content:center}
 .g4-tile{width:30px;height:30px;display:flex;align-items:center;justify-content:center;border:2px solid var(--tan);border-radius:6px;font:800 15px var(--ui-tight);background:var(--paper);
-  /* the letter cards look slightly raised (qa/NOTES.md 32): a light top edge inside and a soft drop under,
+  /* the letter cards look slightly raised (tools/preview-notes.md 32): a light top edge inside and a soft drop under,
      plus the glyph's own shadow, so a row reads as tiles on the wall rather than flat squares */
   box-shadow:inset 0 2px 0 rgba(255,255,255,.85),inset 0 -2px 0 rgba(0,0,0,.12),0 2px 3px rgba(24,33,54,.28);
   text-shadow:0 1px 0 rgba(255,255,255,.7),0 -1px 0 rgba(0,0,0,.18)}
 .g4-tile.ok{background:var(--green);border-color:var(--green);color:#fff}
 .g4-tile.near{background:#d9a13c;border-color:#d9a13c;color:#fff}
 .g4-tile.no{background:#9aa4b2;border-color:#9aa4b2;color:#fff}
-/* THE LETTERS FADE OUT WHEN THE NEXT PROMPT ARRIVES (qa/NOTES.md, item [32]): `retire` takes the letter and
+/* THE LETTERS FADE OUT WHEN THE NEXT PROMPT ARRIVES (tools/preview-notes.md, item [32]): `retire` takes the letter and
    its colour away over .5s while the CARD stays exactly where it is on the wall — the grid never blinks and
    nothing moves, only the ink goes */
 .g4-tile.retire{color:transparent;background:var(--paper);border-color:var(--tan);
   transition:color .5s ease,background-color .5s ease,border-color .5s ease}
 .g4-wtype{width:200px;padding:7px 10px;border:2px solid var(--ink);border-radius:8px;font:700 14px var(--ui-tight);text-align:center}
 /* wordleBoard: a wall of faint SQUARE tiles behind the board. The tiles are drawn in CSS pixels, not as an
-   SVG pattern in a stretched viewBox (qa/NOTES.md 32): the old pattern was laid out in a 400x240 box and
+   SVG pattern in a stretched viewBox (tools/preview-notes.md 32): the old pattern was laid out in a 400x240 box and
    then stretched to the stage, so every tile came out 3x wider than it was tall and the grid did not line up
    with anything. A CSS grid is square at any stage size and needs no art. */
 .g4-wbg{position:absolute;inset:0;pointer-events:none;opacity:.5;
@@ -2679,12 +2679,12 @@ html.kbd .target:focus-visible{outline:3px solid var(--tan);outline-offset:2px;b
 .g4-climber.cheer,.g4-lclimber.at-top{animation:g4cheer .5s ease 2}
 .g4-lprompt{position:absolute;left:74px;right:2px;top:0;min-height:54px;display:flex;align-items:center;justify-content:center;padding:8px 10px;overflow:hidden;background:var(--paper);border:2px solid var(--ink);border-radius:11px;box-shadow:3px 3px 0 var(--tan);font:700 13px/1.25 var(--ui-tight);text-align:center;transition:transform .3s ease}
 .g4-lprompt-t{position:relative;z-index:1}
-/* the two finishes (qa/NOTES.md 65): the money he throws off the top of the card, and the dog that takes
+/* the two finishes (tools/preview-notes.md 65): the money he throws off the top of the card, and the dog that takes
    the ladder down when a point was missed. Neither is a state of the board — each is one animation. */
 .g4-cash{position:absolute;width:34px;height:20px;margin-left:-17px;opacity:0;pointer-events:none;z-index:6}
 .g4-cash .g4-art{display:block;width:100%;height:100%}
 .g4-cash.fall{animation:g4cashfall .78s cubic-bezier(.45,0,.85,.6) forwards}
-/* THE BILLS FLOAT DOWN OFF THE BRIEFCASE (qa/NOTES.md, item [37]): every note leaves the case in the same
+/* THE BILLS FLOAT DOWN OFF THE BRIEFCASE (tools/preview-notes.md, item [37]): every note leaves the case in the same
    frame and drifts down to the card it was aimed at, ending exactly on it (--dx / --dy) and staying there */
 .g4-cash.float{animation:g4billfall 1.05s cubic-bezier(.32,.02,.62,1) forwards}
 @keyframes g4billfall{
@@ -2692,7 +2692,7 @@ html.kbd .target:focus-visible{outline:3px solid var(--tan);outline-offset:2px;b
   12%{opacity:1}
   55%{transform:translate(calc(var(--dx,0px) * .62),calc(var(--dy,0px) * .62)) rotate(calc(var(--rot,0deg) * .55))}
   100%{opacity:1;transform:translate(var(--dx,0px),var(--dy,0px)) rotate(var(--rot,0deg))}}
-/* THE OPEN BRIEFCASE OF CASH (qa/NOTES.md, item [37]): it stands on the prompt card, 100px clear of the
+/* THE OPEN BRIEFCASE OF CASH (tools/preview-notes.md, item [37]): it stands on the prompt card, 100px clear of the
    ladder, and it is never a control. It fades in over .5s — nothing on this stage may pop into being. */
 .g4-case{position:absolute;width:64px;height:40px;z-index:5;pointer-events:none;opacity:0;transition:opacity .5s ease}
 .g4-case.on{opacity:1}
@@ -2709,18 +2709,18 @@ html.kbd .target:focus-visible{outline:3px solid var(--tan);outline-offset:2px;b
 .g4-lclimber.oncard{transition:bottom .38s ease,left .8s ease}
 .g4-lclimber.walking{animation:g4walk .38s steps(2,end) infinite}
 .g4-gap{width:100%;height:100%;text-align:center;text-transform:uppercase;border:2px solid var(--ink);border-radius:6px;font:800 15px var(--ui-tight);background:var(--paper);
-  /* clicking a square highlights it (qa/NOTES.md 34): the field under the caret wears the accent ring and a
+  /* clicking a square highlights it (tools/preview-notes.md 34): the field under the caret wears the accent ring and a
      tinted fill, so which square is being typed into is never in doubt */
   cursor:text}
 .g4-gap:focus{outline:0;border-color:var(--accent);background:var(--sunken);
   box-shadow:0 0 0 3px color-mix(in oklab,var(--accent) 30%,transparent)}
-/* a solved word is LOCKED: the letters stay green and cannot be retyped over (qa/NOTES.md 34) */
+/* a solved word is LOCKED: the letters stay green and cannot be retyped over (tools/preview-notes.md 34) */
 .g4-gap.ok:focus{box-shadow:0 0 0 3px color-mix(in oklab,var(--green) 30%,transparent)}
 .g4-gap[readonly]{cursor:default}
 .g4-gap.from{background:#fff8ea;border-color:var(--tan)}
 .g4-gap.ok{border-color:var(--green);background:var(--greenbg)}
 .g4-echo{position:absolute;left:12px;right:12px;top:74px;bottom:10px;display:flex;flex-direction:column;justify-content:center;gap:10px}
-/* the prompt card belongs to a run, not to the start screen (qa/NOTES.md 52) */
+/* the prompt card belongs to a run, not to the start screen (tools/preview-notes.md 52) */
 .g4-echo.off .g4-echo-say{display:none}
 .g4-echo-say{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;min-height:42px;padding:7px 12px;background:var(--paper);border:2px solid var(--ink);border-radius:12px;box-shadow:3px 3px 0 var(--tan);font:700 15px var(--ui-tight);line-height:1.25}
 .g4-echo-w{padding:1px 7px;background:var(--greenbg);border:2px solid var(--green);border-radius:7px;animation:g4land2 .28s ease}
@@ -2787,7 +2787,7 @@ html.kbd .target:focus-visible{outline:3px solid var(--tan);outline-offset:2px;b
 .g4-bingo.open .g4-count-rush{visibility:visible}
 @keyframes g4count{0%{opacity:0;transform:scale(.45)}22%{opacity:1;transform:scale(1.12)}
   60%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.9)}}
-/* THE CELL AND THE CARD (qa/NOTES.md, item [36]): the button is the CELL and keeps the grid track it always
+/* THE CELL AND THE CARD (tools/preview-notes.md, item [36]): the button is the CELL and keeps the grid track it always
    had; the card is the `.g4-btile` face inside it, 10px in from every edge, so the tiles get smaller while
    the grid, the card wrap, the curtain and the deadline measure exactly as before — the curtain covers the
    wrap and the rush card is placed from it, so neither can move. The face keeps its own paper, its border
@@ -2801,7 +2801,7 @@ html.kbd .target:focus-visible{outline:3px solid var(--tan);outline-offset:2px;b
    word is a decision they made rather than a sound that arrived while they were reading the page */
 .g4-begin{flex:0 0 auto;padding:7px 16px;background:var(--paper);color:var(--ink);border:2px solid var(--ink);border-radius:10px;
   font:700 13px var(--ui-tight);box-shadow:3px 3px 0 var(--tan);cursor:pointer;
-  /* the button is not on the start screen and fades in once the game is running (qa/NOTES.md 36); its
+  /* the button is not on the start screen and fades in once the game is running (tools/preview-notes.md 36); its
      label never changes, so it is the same instruction every round */
   opacity:0;transition:opacity .5s ease}
 .game.is-on .g4-begin{opacity:1}
@@ -2904,12 +2904,12 @@ html.kbd .g4-pick-btn:focus-visible{outline:3px solid var(--tan);outline-offset:
   /* one pair of numbers decides the pot and where its flowers come from: the blooms hang off the pot's own
      rim, so a taller pot never leaves them floating above it and a shorter one never buries them. The pot
      keeps its drawn proportions (`width` alone; height follows from the art's own 120:84 ratio), which is
-     what makes it read as a pot rather than a squashed tub (qa/NOTES.md 29) */
+     what makes it read as a pot rather than a squashed tub (tools/preview-notes.md 29) */
   --pot-w:104px;--pot-h:73px;--pot-sit:26px}
 .g4-bucket .g4-art{position:absolute;left:50%;bottom:var(--pot-sit);width:var(--pot-w);height:auto;
   transform:translateX(-50%);transition:transform .18s ease}
 .g4-bucket-t{position:absolute;left:50%;bottom:0;transform:translateX(-50%);z-index:2;display:block;max-width:100%;padding:2px 7px;background:var(--paper);border:2px solid var(--ink);border-radius:8px;box-shadow:2px 2px 0 var(--tan);white-space:nowrap;overflow:hidden}
-/* THE STEMS GO INTO THE POT (qa/NOTES.md, item [29]): the blooms' feet used to stop exactly on the pot's top
+/* THE STEMS GO INTO THE POT (tools/preview-notes.md, item [29]): the blooms' feet used to stop exactly on the pot's top
    edge, so the flowers sat ON the rim instead of in it. They now come 8px lower — inside the dark opening at
    the pot's crest — and each bloom is twice its old size (72x108, was 36x54). The background and the pot
    itself are untouched. */
@@ -2958,9 +2958,9 @@ html.kbd .g4-pick-btn:focus-visible{outline:3px solid var(--tan);outline-offset:
 /* the garden is a GARDEN, not a stadium: the cells are capped and centred, so a wide stage cannot stretch
    a molehill into a pancake (the mound is drawn as a share of its cell, so cell shape is the whole look) */
 .g4-grid{position:absolute;left:14px;right:14px;top:52px;bottom:18px;display:grid;grid-template-columns:repeat(3,minmax(0,200px));grid-auto-rows:1fr;justify-content:center;gap:10px;z-index:2}
-/* each mole surfaces from its OWN LITTLE MOLEHILL, drawn directly under it (qa/NOTES.md 88): the hill
+/* each mole surfaces from its OWN LITTLE MOLEHILL, drawn directly under it (tools/preview-notes.md 88): the hill
    is a mound of the same soil as the garden with a dark opening at its crest. THE MOLE COMES OUT OF THE
-   HOLE, not from behind it (qa/NOTES.md: "make the moles appear to be coming out of the holes, not
+   HOLE, not from behind it (tools/preview-notes.md: "make the moles appear to be coming out of the holes, not
    hidden BEHIND the holes") — so the layering is three deep: the mound and its opening are drawn BEHIND
    the mole (`.g4-hole::before`), the mole's own body is above them, and only the hill's front lip stands
    in front of its base (`.g4-dirt`), which is what makes the body read as rising out of the opening
@@ -2980,7 +2980,7 @@ html.kbd .g4-pick-btn:focus-visible{outline:3px solid var(--tan);outline-offset:
    never be left standing in the hole below (that is what hid its word under the next mound) */
 .g4-mole.rise{animation:g4rise .26s cubic-bezier(.34,1.56,.64,1) var(--rise-t,0ms) both}
 @keyframes g4rise{0%{transform:translateY(104%)}100%{transform:translateY(0)}}
-/* THE WORD FADES IN WITH ITS OWN MOLE (qa/NOTES.md, item [28], and item [40] for the rule): the .3s fade
+/* THE WORD FADES IN WITH ITS OWN MOLE (tools/preview-notes.md, item [28], and item [40] for the rule): the .3s fade
    starts on the beat that mole rises on, handed down in --card-t, so the word is read as the mole surfaces
    instead of after the whole row has. There is no base `opacity:0`: with `both` the animation holds the
    word hidden until its delay, and if a mole is marked before the fade has finished the mark’s own
@@ -3028,7 +3028,7 @@ html.kbd .g4-tcard:focus-visible{outline:3px solid var(--tan);outline-offset:2px
 .g4-yard{position:absolute;inset:0;z-index:2;
   --rail:140px;--car0:46px;--step:6px;--deck:289px;
   /* the whole train is a fixed 76% of the yard whatever its length, so these are the values for a train of
-     EIGHT cars — the longest. `trainGeom()` in engine4.js overwrites every one of them from the block's own
+     EIGHT cars — the longest. `trainGeom()` in engines/lesson-games.js overwrites every one of them from the block's own
      count, and the still behind the start card calls it with 8. A pitch is 76/(n+1.2) of the yard; the
      1.2 is the locomotive's share, and --shift is half of it, which is what centres engine-plus-wagons.
      --gut is HALF the 4px gutter each wagon keeps on its right, added back once so the last wagon's right
@@ -3037,7 +3037,7 @@ html.kbd .g4-tcard:focus-visible{outline:3px solid var(--tan);outline-offset:2px
   --gut:2px;
   --gap:calc((100% - var(--tw)) / 2)}
 /* the yard is a PLACE: sky above, two hazed ridges of hills on the horizon, and the ground the rails are
-   laid on — not a flat beige field (qa/NOTES.md 89) */
+   laid on — not a flat beige field (tools/preview-notes.md 89) */
 .g4-tsky{position:absolute;inset:0;z-index:0;pointer-events:none;
   background:linear-gradient(#bfe0ee 0,#dfeef5 46%,#eef2e4 100%)}
 .g4-tmount{position:absolute;left:-2%;right:-2%;top:12%;height:32%;z-index:0;pointer-events:none;opacity:.92}
@@ -3135,17 +3135,17 @@ html.kbd .g4-tcard:focus-visible{outline:3px solid var(--tan);outline-offset:2px
    car pitch, so a wider stage moves engine, wagons and loaders together. The train and the crew share ONE
    offset (--shift) from the yard's own --gap, which is what keeps each man under his own wagon at the start. */
 .g4-ttrain{position:absolute;left:calc(var(--gap) + var(--shift) + var(--gut));width:var(--tw);bottom:var(--rail);height:96px;z-index:4;pointer-events:none}
-/* the locomotive is one drawn side view (engine4.js → ART.engine). It is ONE CAR PITCH WIDE and stands one
+/* the locomotive is one drawn side view (engines/lesson-games.js → ART.engine). It is ONE CAR PITCH WIDE and stands one
    pitch to the left of the wagons, both read from the geometry the engine sets — so an eight-car train has
    a small engine beside narrow wagons and a two-car train has a big engine beside wide ones, and the whole
-   assembly is the same share of the yard either way (qa/NOTES.md 94). Its wheels are bottom-aligned with
+   assembly is the same share of the yard either way (tools/preview-notes.md 94). Its wheels are bottom-aligned with
    the flatbeds' own, which hang 6px under the rail line, so the whole train stands on one line. */
 .g4-tloco{position:absolute;left:calc(var(--locoOut) * -1);bottom:-6px;width:calc(var(--pitchBox) * 1.3);height:78px}
 .g4-tloco svg{display:block;width:100%;height:100%;overflow:visible}
 /* ONE LOADER PER CAR, in front of his own deck: the crew row carries the SAME left/width as the train — the
    same --gap plus the same --shift — and each man is placed on his car's pitch, so at the start he stands
    exactly under the wagon he serves. He is its own row in the yard, NOT a child of the train's box, so when
-   the train pulls out he stays where he stands and watches it go (qa/NOTES.md 99). He stands on the ground
+   the train pulls out he stays where he stands and watches it go (tools/preview-notes.md 99). He stands on the ground
    UNDER the rail with his arms up at the deck line, so he is in front of the wagon and his hands are where
    the adjective arrives — and he is short enough that the load on the deck stays readable above him. */
 .g4-tcrew{position:absolute;left:calc(var(--gap) + var(--shift) + var(--gut));width:var(--tw);bottom:calc(var(--rail) - 66px);height:36px;
@@ -3176,10 +3176,10 @@ html.kbd .g4-tcard:focus-visible{outline:3px solid var(--tan);outline-offset:2px
 .g4-tbody{position:absolute;left:0;right:0;bottom:9px;height:16px;
   background:linear-gradient(#7f6b4e,#5b4a33);border:2px solid #3a2d1c;border-radius:3px;
   box-shadow:inset 0 2px 0 rgba(255,255,255,.22)}
-/* THE BED RISES DOWN THE TRAIN (qa/NOTES.md, item [39]): the light brown bed on top of a flatbed is 8px
+/* THE BED RISES DOWN THE TRAIN (tools/preview-notes.md, item [39]): the light brown bed on top of a flatbed is 8px
    taller per position: the front car keeps the 9px it has always been and every car behind adds one step, and
    it grows UPWARD off the deck, so the wagons themselves never move. Each car carries its own --k (build() in
-   engine4.js); a bed with no --k reads as the front car, which is what the start card and its still want. */
+   engines/lesson-games.js); a bed with no --k reads as the front car, which is what the start card and its still want. */
 .g4-tdeckbed{position:absolute;left:5px;right:5px;bottom:100%;height:calc(9px + 8px * var(--k,0));
   border:2px solid #6b5233;border-bottom:0;border-radius:3px 3px 0 0;background:rgba(160,132,90,.45)}
 .g4-twheels{position:absolute;left:0;right:0;bottom:-6px;height:14px}

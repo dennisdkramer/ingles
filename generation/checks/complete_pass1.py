@@ -1,0 +1,66 @@
+"""Mark a Pass-1 WIP fragment complete.
+
+Checks the fragment is non-empty and has no shell/layout constructs, appends the
+lesson's taught vocabulary to the ledger, then renames
+`lesson_<NN>.pass1.wip.html` to `lesson_<NN>.pass1.html`. The renamed file is
+the only thing Pass 2 is allowed to read.
+
+Usage:
+  python generation/checks/complete_pass1.py tracks/Kids 01 --words-json '["word", "phrase"]'
+"""
+
+import argparse
+import json
+import os
+import sys
+
+from bs4 import BeautifulSoup
+
+from trackpaths import lesson_paths
+from ledger_update import update_ledger
+from pass2_audit import check_fragment
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description="Complete a Pass-1 fragment.")
+    parser.add_argument("track")
+    parser.add_argument("lesson", type=int)
+    parser.add_argument("--words-json", required=True)
+    args = parser.parse_args(argv)
+
+    paths = lesson_paths(args.track, args.lesson)
+    wip, final = paths["pass1_wip"], paths["pass1"]
+    if not wip.exists():
+        if final.exists():
+            print(f"pass1: {final} is already complete")
+            return 0
+        print(f"pass1: no WIP fragment at {wip}")
+        return 1
+    text = wip.read_text(encoding="utf-8")
+    if not text.strip():
+        print(f"pass1: {wip} is empty")
+        return 1
+    soup = BeautifulSoup(text, "html.parser")
+    problems = check_fragment(soup)
+    if soup.find("h1") is None:
+        problems.append("the fragment has no <h1> lesson title")
+    if problems:
+        print("pass1: the WIP is not a valid fragment:")
+        for problem in problems[:10]:
+            print("  " + problem)
+        return 1
+    try:
+        words = json.loads(args.words_json)
+        if not isinstance(words, list):
+            raise ValueError("not a JSON array")
+        result = update_ledger(args.track, args.lesson, words)
+    except Exception as exc:
+        print(f"pass1: could not update the ledger: {exc}")
+        return 1
+    os.replace(wip, final)
+    print(f"pass1: COMPLETE {final} (+{result['added']} word(s), {result['total']} total)")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

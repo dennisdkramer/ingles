@@ -1,0 +1,2219 @@
+
+<!doctype html>
+<html lang="en" data-eq="">
+  <head>
+    <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Extra · Lesson 1 — The Capability Map</title><link rel="stylesheet" href="../../style.css?v=251e582e3f">
+  </head>
+  <body>
+    <div id="toast"></div>
+    <header class="brand">
+      <img src="../../logo.png" onerror="this.outerHTML='<div class=logoFallback>🐕‍</div>'">
+      <h1>
+        EXTRA <span>DEMO 1</span>
+      </h1>
+      <div id="controlbar" class="control-bar"></div>
+      <div id="barhelp" class="barhelp">
+        An open page — no login. The whole build, from the words to the finished page. In edit mode a click types, <b>Shift+drag</b> moves a block, <b>Alt+click</b> centres the item under the pointer; <b>Save to repo</b> keeps the result.
+      </div>
+    </header>
+    <main id="page">
+      <div class="page-container">
+        <div class="content-area">
+          <h1>
+            Lesson Generation<br>
+          </h1>
+          <h2 id="s1">
+            &nbsp;Pass 2 — The Process
+          </h2>
+          <div class="rows">
+            <div>
+              <div class="rows">
+                <div>
+                  <div class="rows">
+                    <div>
+                      <p class="dim center">
+                        <b>Pass 1 hands you text</b> - writes headings, paragraphs, a chart's content, stems and option keys - never a <code>.rows</code>, a cell or a block.&nbsp; You build the page with all of that according to this section: every container, every grouping, and every placement is yours. When finished,&nbsp;<b>Verify</b>&nbsp;the page (<b>section 2)</b>, and when <b>all lessons in a task are verified</b>, <b>Align</b>&nbsp;them (<b>section 3)</b>.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+                <div>
+                  <div class="rows">
+                    <div>
+                      <p class="dim center">
+                        <b>Maintain the teaching text that Pass 1 hands you</b>: In a perfect world, pass 1 hands you a lesson that needs no alteration, only formatting. However, you have the authority to fix errors, split a massive text block, or consolidate teaching and remove unnecessary headlines - group or rearrange items to improve flow, add training items if training is thin. You may also expand the teaching prose where it is thin — the sentence that sets an element up, the paragraph that works on what it showed, a rule stated in one line that a second instance, an exception or a contrast would make usable. That expansion adds something a reader can use, and is never filler: no sentence that restates what is already on the page, no padding to fill a cell. Add instances, never a proposition — another useful example of a rule the page already states, the exception that rule carries, a contrast — written in the level, register and voice Pass 1 drafted.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="rows">
+            <div class="block">
+              <h3>
+                Build the containers
+              </h3>
+              <div class="rows">
+                <div>
+                  <div class="rows">
+                    <div>
+                      <p>
+                        <b>Build every container in the page yourself.</b> Pass 1 hands you text and no layout — no <code>.rows</code>, no cell, no block — so decide the rows, the cells inside them, and which items share a cell. Then run <code>node generation/checks/lesson-page-check.mjs wrap --write &lt;page&gt;</code>: it gives every item you left standing on its own the row and cell it must have, and it groups nothing, so a page of loose paragraphs comes back as one row per paragraph. Do not hand-write a <code>&lt;div&gt;</code> to quiet a complaint — the next run reads it as content. Read what the run reports: <code>+0</code> means the tool found nothing left for it to box, and whatever <code>check2</code> still reports at that point is yours to fix.
+                      </p>
+                      <p class="dim">
+                        <b>Build what the notes name, and then delete them.</b> A note says what its element carries — a chart's rows, who speaks each line, the words a key sits above, the sentence to mark, the song's line — so build the element from that and re-decide nothing.
+                      </p>
+                      <p class="dim">
+                        <b>Use <code>.row</code> only for a line of chips or buttons.</b> Build page layout with <code>.rows</code> and their cells, which are reserved for it. <b>A block with no <code>data-look</code> is the standard block</b> — this one — and it holds normal teaching and explanatory content. <b>Use the other looks freely, wherever the content is what that look is for:</b> <code>outline</code> for what stands out, <code>tape</code> for a note pinned beside the point, <code>tint</code> for content one track shares, <code>dark</code> for a night scene, <code>stripes</code> for a block of keyed controls. A page that uses none of them is a normal page. <b>One row of a section may be a single paragraph of bare text, and it is the section's first; every row after it holds one or more blocks,</b> each the size its content makes it.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="block" data-look="float">
+              <h3>
+                The Process
+              </h3>
+              <div class="rows"><div><div class="rows"><div><p>
+                <span class="f-serif">Text that applies to the whole section may be a bare <code>&lt;p&gt;</code> in the section's first row, or it may be a block with <code>data-look="float"</code> and a heading, like this one. Float changes the paint, not the grouping: the block stays in the flow, transparent, with no frame drawn around it. Declare the look on the block, never infer it from what the block holds.</span>
+              </p></div></div></div></div>
+              <div class="rows"><div><div class="rows"><div><p class="dim">
+                <b>Read this section as instruction, and read every element as the markup that builds it.</b> Copy an element's markup — or its alternative as presented in its linked markup box — and never copy its item count (unless directed), its specific positioning, or its prose style: those belong to the example.
+              </p></div></div></div></div>
+            </div>
+          </div>
+          <div class="rows">
+            <div>
+              <div class="block" data-look="outline">
+                <h3>
+                  Rows and the shapes they take
+                </h3>
+                <div class="rows">
+                  <div>
+                    <div class="rows">
+                      <div>
+                        <p>
+                          <b>Build the page in 3 layers of flexbox rows.</b> Level 1 is a horizontal row inside the <code>.content-area</code>. Level 2 is the row inside each of its cells. Level 3 is the row inside a level-2 cell, and that is where an item sits — it is what lets you place this paragraph beside its sister paragraph. Place every element at one of those three depths, and nowhere else.
+                        </p>
+                      </div>
+                      <div>
+                        <p>
+                          <b>Choose the position of items within a block or row by how they can best be presented.</b> A list of vocabulary items often read better as a chart, short questions can get 4 adjacent cells, an option set works well as a chip run rather than a row of small cells. Style a block that contains very important or stand-out content with&nbsp;<code>data-look="outline"</code>.
+                        </p>
+                      </div>
+                    </div>
+                    <div class="rows">
+                      <div>
+                        <p>
+                          <b>Decide which items share a row, which items share a cell, and which side each cell sits on — and leave the widths alone.</b> The solver sizes every cell from what it holds when the page loads, so author no <code>flex</code> and no width on a cell: an authored width is stale on the next screen. The solver leaves a cell that widths itself — a chart, an activity block, a map, a player — at its own width, and the blank paper beside it is the page saying the element has no neighbour. <b>Never leave a chart, a player, a map or an activity block alone in a row:</b> it shares the cell, or the row, with the prose that uses it, or it goes inside the block that holds that prose.
+                        </p>
+                      </div>
+                    </div>
+                    <div class="rows">
+                      <div>
+                        <p>
+                          <b>Give the row any shape the content asks for.</b> Build three cells when three things are peers — a paragraph, a chart and a list beside each other; two cells when one thing is bigger than the rest, or when a chunk of small items belongs together in one cell; one cell when the thing is one wide thing. <b>Do not stop at two cells in every row: that splits the row and goes no further.</b> A row of three, or a cell holding two stacked items beside one that holds a paragraph, is the same decision carried on. Split a row wherever the content splits, and stop where it stops. Work contrast the same way, by position or colour — opposites or two tenses side by side, an element set apart so it is seen as distinct.
+                        </p>
+                      </div>
+                    </div>
+                    <div class="rows">
+                      <div>
+                        <p>
+                          <b>Fill the row with the items, not with one item per line.</b> Items of one kind — four short questions, the options of a set, a run of single words — read across the page in two or three cells, never stacked down a column with the width of the page sitting empty beside them. Where the items belong to one block, the block lays them out itself: <code>.qgrid stack</code> with <code>--rows</code> saying how many stand above each other, so six short items fill three abreast. The same items may instead take two or three cells of the row, one block each, when the row needs balancing — the one block is the shape to reach for first, because a block is what a teacher reads as one exercise. Length decides which: one blank, one option and one word go across; a correction, a translation and a stem that is a whole sentence keep a line of their own.
+                        </p>
+                      </div>
+                    </div>
+
+                  </div>
+                  <div>
+                    <div class="rows">
+                      <div>
+                        <p>
+                          <b>Build the shape the content wants.</b> Take a block of three paragraphs where one is bigger and carries the point: build two cells, the important one whole in one cell and <b>the other two stacked on top of each other in the other</b>. Put that cell on the left when the big paragraph has to be read first, on the right when the small ones set it up, and either way when the order carries nothing — that last one is your call, not a rule. A cell is there for what you can drag beside it, not for the one thing it holds.
+                        </p>
+                      </div>
+                    </div>
+                    <div class="rows">
+                      <div>
+                        <p>
+                          <b>Use this page as a set of parts, and decide each time which parts you need.</b> The blocks, elements and placements above and below&nbsp;show how content can be grouped together — in and out of a block, one cell or three, an element beside the prose that uses it — and how each lays itself out. Take a shape from here when it suits what you are building; what the page cannot tell you is whether that shape fits your content. Lifting a whole arrangement because it is already there, and bending the content to fit it, is the way to get this wrong.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="rows">
+            <div>
+              <div class="rows">
+                <div>
+                  <div class="rows">
+                    <div>
+                      <table class="chart">
+                        <thead>
+                          <tr class="bare">
+                            <th colspan="3"></th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr>
+                            <td>
+                              <b>borrow</b>
+                            </td>
+                            <td>
+                              take something, give it back later
+                            </td>
+                            <td>
+                              <span lang="pt">emprestar</span> also covers <i>lend</i>
+                            </td>
+                          </tr>
+                          <tr>
+                            <td>
+                              <span class="c-ink2">lend</span>
+                            </td>
+                            <td>
+                              <span class="c-ink2">give something, get it back later</span>
+                            </td>
+                            <td>
+                              <span class="c-ink2">one Portuguese word for both directions</span>
+                            </td>
+                          </tr>
+                          <tr>
+                            <td>
+                              <b>owe</b>
+                            </td>
+                            <td>
+                              still have to give it back
+                            </td>
+                            <td>
+                              <span lang="pt">dever</span> also means <i>must</i>
+                            </td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="rows">
+                <div>
+                  <div class="rows">
+                    <div>
+                      <figure class="tlw" id="axis" data-tense="simple-present">
+                        <p class="tlw-say">
+                          <span class="pos-n pos-subj">I</span> <span class="pos-m pos-v an">work</span> <span class="pos-prep">at</span> <span class="pos-adj">the</span> <span class="pos-n">shop</span>.
+                        </p>
+                        <i class="tln-arc" data-arc="l" aria-hidden="true">
+                          <i class="tln-fly">
+                            <svg class="tln-curve" viewBox="0 0 24 21" preserveAspectRatio="none">
+                              <path pathLength="100" d="M24 0 Q 14 10 5 21"></path>
+                            </svg>
+                          </i>
+                        </i>
+                        <i class="tln-arc" data-arc="r" aria-hidden="true">
+                          <i class="tln-fly">
+                            <svg class="tln-curve" viewBox="0 0 24 21" preserveAspectRatio="none">
+                              <path pathLength="100" d="M24 0 Q 14 10 5 21"></path>
+                            </svg>
+                          </i>
+                        </i>
+                        <div class="tln">
+                          <b class="tln-before">
+                            before
+                          </b>
+                          <i class="tln-past"></i>
+                          <i class="tln-head">
+                            <svg class="tln-star" viewBox="0 0 24 24" aria-hidden="true">
+                              <path d="M12 2 14.7 9.3 22 12l-7.3 2.7L12 22l-2.7-7.3L2 12l7.3-2.7Z"></path>
+                            </svg>
+                            <b>
+                              now
+                            </b>
+                          </i>
+                          <i class="tln-ahead"></i>
+                          <i class="tln-end">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                              <path d="M3 12h13M11 7l5 5-5 5M16 7l5 5-5 5"></path>
+                            </svg>
+                          </i>
+                          <b class="tln-then">
+                            then
+                          </b>
+                          <i class="tln-out" data-dir="l"></i>
+                          <i class="tln-out" data-dir="r"></i>
+                          <span class="tln-gloss" data-at="before">
+                            sempre assim
+                          </span>
+                          <span class="tln-gloss" data-at="now">
+                            descreve
+                          </span>
+                          <span class="tln-gloss" data-at="then">
+                            fato
+                          </span>
+                        </div>
+                      </figure>
+                    </div>
+                    <div>
+                      <div class="rows">
+                        <div>
+                          <figure class="tlw" data-tense="present-perfect">
+                            <p class="tlw-say">
+                              <span class="pos-n pos-subj">I</span> <span class="pos-m">'ve</span> <span class="pos-v an">lost</span> <span class="pos-adj">my</span> <span class="pos-n pos-o">keys</span>.
+                            </p>
+                            <div class="tln">
+                              <b class="tln-before">
+                                before
+                              </b>
+                              <i class="tln-past"></i>
+                              <i class="tln-head">
+                                <svg class="tln-star" viewBox="0 0 24 24" aria-hidden="true">
+                                  <path d="M12 2 14.7 9.3 22 12l-7.3 2.7L12 22l-2.7-7.3L2 12l7.3-2.7Z"></path>
+                                </svg>
+                                <b>
+                                  now
+                                </b>
+                              </i>
+                              <i class="tln-ahead"></i>
+                              <i class="tln-end">
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                  <path d="M3 12h13M11 7l5 5-5 5M16 7l5 5-5 5"></path>
+                                </svg>
+                              </i>
+                              <b class="tln-then">
+                                then
+                              </b>
+                              <i class="tln-span"></i>
+                              <span class="tln-gloss" data-at="before">
+                                começou
+                              </span>
+                              <span class="tln-gloss" data-at="now">
+                                o resultado
+                              </span>
+                            </div>
+                          </figure>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="block" data-look="dark">
+              <h3>
+                Dark
+              </h3>
+              <div class="rows">
+                <div>
+                  <div class="rows">
+                    <div>
+                      <div class="rows">
+                        <div>
+                          <p class="center">
+                            <b>'Night mode' block, used optionally for content that relates to the night or night life.&nbsp;</b><code>data-look="dark"</code>
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- THE PAGE'S CONTRACT — a drawn example is the markup you copy, whole, as it stands.     The box named by the same token carries what the drawing cannot: its alternates, its options,     and the rules the drawing does not show. Open that box when you choose the element, and not     before — the drawing is what builds the page, and the box is what you check the build against.     A drawing's comment is its label, never part of it: the token, and what the element is for.     A FRAME BELONGS TO THE ELEMENT. Where a drawing needs an edge — the map, the player, the words under a clip, a conversation — the border is the element's own rule in the sheet, so every copy of the markup is framed alike and the ring never grows past what it wraps. The markup never carries a frame: no style attribute with a border on one copy, and no wrapper figure.     IN A BLOCK OR OUT OF ONE. An element stands free when it is what the passage is about — the     player, a map, a chart with its own prose beside it. It goes in a block when it needs a     headline, a look, or a neighbour, or when several things share one frame. A block is as wide     as the cell it stands in: nothing carries a width of its own, and a narrower block stands     beside something rather than being narrowed.     A DRAWING IS ONE CELL. What stands beside it — the sentence a chart is read against, the rule a     contrast breaks, the paragraph that decodes a player — build it into the same .rows yourself, because     wrap --write boxes the nodes it is given and groups nothing.     HOW MANY ITEMS. A block is not opened until the teaching fills it. A couple of loose questions join a     block that already holds content; a set with weight of its own earns its own block. One type or a mix,     whichever the teaching needs — the count is the teaching's to decide, because a number written here     becomes the number used, and a quota is a count instead of a decision. -->
+          <div class="rows">
+            <div>
+              <div class="rows">
+                <div>
+                  <div class="rows">
+                    <div>
+                      <table class="chart" id="chart">
+                        <tbody>
+                          <tr class="bare">
+                            <th colspan="3"></th>
+                          </tr>
+                          <tr>
+                            <th class="vlab" rowspan="3">
+                              <span>
+                                Regular
+                              </span>
+                            </th>
+                            <td>
+                              walk
+                            </td>
+                            <td>
+                              walked
+                            </td>
+                          </tr>
+                          <tr>
+                            <td>
+                              call
+                            </td>
+                            <td>
+                              called
+                            </td>
+                          </tr>
+                          <tr>
+                            <td>
+                              start
+                            </td>
+                            <td>
+                              started
+                            </td>
+                          </tr>
+                        </tbody>
+                        <tbody>
+                          <tr class="bare">
+                            <th colspan="3"></th>
+                          </tr>
+                          <tr>
+                            <th class="vlab" rowspan="3">
+                              <span>
+                                Irregular
+                              </span>
+                            </th>
+                            <td>
+                              go
+                            </td>
+                            <td>
+                              went
+                            </td>
+                          </tr>
+                          <tr>
+                            <td>
+                              take
+                            </td>
+                            <td>
+                              took
+                            </td>
+                          </tr>
+                          <tr>
+                            <td>
+                              buy
+                            </td>
+                            <td>
+                              bought
+                            </td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div>
+              <div class="block" data-look="tint">
+                <h3>
+                  Tint
+                </h3>
+                <div class="rows">
+                  <div>
+                    <div class="rows">
+                      <div>
+                        <p class="center">
+                          For content that is<b> particularly relevant or specific to one track - gains its hue.&nbsp;</b>Style with&nbsp;<code>data-look="tint"</code>.<br>
+                        </p>
+                      </div>
+                    </div>
+                    <div class="rows">
+                      <div>
+                        <p class="center">
+                          <button type="button" class="glossbtn" id="gloss" popovertarget="d1">Clock in</button> before eight.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="block" data-look="tape">
+              <h3>
+                Tape
+              </h3>
+              <div class="rows">
+                <div>
+                  <div class="rows">
+                    <div>
+                      <p class="center">
+                        <b>For</b> a note pinned onto the page — a tip, an aside, a reminder. Never two in one row. <code>data-look="tape"</code>.
+                      </p>
+                    </div>
+                  </div>
+                  <div class="rows">
+                    <div>
+                      <p class="center" id="ruby-sound">
+                        <ruby>The<rp>(</rp><rt>Thə</rt><rp>)</rp></ruby> <ruby>library<rp>(</rp><rt>li·br<span class="pr-g">e</span>·ry</rt><rp>)</rp></ruby> <ruby>closes<rp>(</rp><rt>clo·s<span class="pr-g">e</span>s</rt><rp>)</rp></ruby> <ruby>at<rp>(</rp><rt>ət</rt><rp>)</rp></ruby> <ruby>six<rp>(</rp><rt>six</rt><rp>)</rp></ruby>. <br><br>
+                      </p>
+                      <p class="center" id="ruby-translation">
+                        &nbsp;I ca<span class="pr-g">n't</span> <ruby>r<span class="pr-g">ə</span>·cord<rp>(</rp><rt><span lang="pt">gravar</span></rt><rp>)</rp></ruby> i<span class="pr-g">t</span> t<span class="pr-g">o</span>·night.
+                      </p>
+                    </div>
+                    <div>
+                      <div class="rows">
+                        <div>
+                          <div
+                          class="pair-stack center"
+                          id="pair"
+                        >
+                            <div class="side" data-state="wrong">
+                              <p>
+                                <i class="mark"></i> I <b>am knowing</b> the answer.
+                              </p>
+                            </div>
+                            <div class="side" data-state="correct">
+                              <p>
+                                <i class="mark"></i> I <b>know</b> the answer.
+                              </p>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="rows">
+            <div>
+              <div class="block" data-look="outline" id="song">
+                <h3>
+                  A Song the Lesson Uses
+                </h3>
+                <div class="rows">
+                  <div>
+                    <div class="rows"><div><p><b>A song is optional, and a song that is used is used.</b> Never add one to satisfy a format. When the lesson does use one, build its region the way this block builds its own: a sentence before the player, the player, and a paragraph after it — in that order, because that is the order the student needs them.</p></div></div>
+                    <div class="rows"><div><p><b>Name what to hear before the player plays.</b> The first slot is the sentence that names the line and the one thing to catch in it. Without it the student presses play and hears a song.</p></div></div>
+                    
+                  <div class="rows"><div><p class="dim"><i>The set-up: the sentence that names the line, and what to hear in it — a slot, not the sentence.</i></p></div></div></div>
+                  <div><div class="rows"><div><figure class="vz-play" id="music-country-roads" style="--clip-w:240px">
+                          <h4>
+                            Take Me Home, Country Roads
+                          </h4> <p class="dim"> John Denver, 1971 </p>
+                          <audio
+                            class="vz-audio"
+                            src="../../assets/audio/country-roads.mp3"
+                            data-duration="29.71"
+                            preload="metadata"
+                          ></audio>
+                          <div class="vz-controls">
+                            <button class="vz-btn" type="button" aria-label="play" aria-pressed="false">
+                              ▶
+                            </button>
+                            <span class="vz-time" data-now="">
+                              0:00
+                            </span>
+                            <div
+                              class="vz-bar"
+                              role="slider"
+                              tabindex="0"
+                              aria-label="Play position"
+                              aria-valuemin="0"
+                              aria-valuemax="100"
+                              aria-valuenow="0"
+                              aria-valuetext="0:00 of 0:29"
+                            >
+                              <span class="vz-fill" style="width: 0%;"></span>
+                              <span class="vz-knob" style="left: 0%;"></span>
+                            </div>
+                            <span class="vz-time" data-dur="">
+                              0:29
+                            </span>
+                          </div>
+                        </figure></div></div><div class="rows"><div><ol class="vz-lyrics" data-play="music-country-roads">
+                          <li data-t="2.018" role="button" tabindex="0">
+                            Country roads, take me home
+                          </li>
+                          <li data-t="7.948" role="button" tabindex="0">
+                            To the place I belong
+                          </li>
+                          <li data-t="13.708" role="button" tabindex="0">
+                            West Virginia, mountain mamma
+                          </li>
+                          <li data-t="19.488" role="button" tabindex="0">
+                            Take me home, country roads
+                          </li>
+                        </ol></div></div></div><div>
+                    
+                    
+                    <div class="rows"><div><p><b>Work on the line after the player stops.</b> The second slot is the paragraph that does something with what was heard: the words that shrank, what they are made of, what the line means. A player with nothing after it is decoration, however good the song.</p></div></div><div class="rows"><div><p class="dim"><i>The follow-up: the paragraph that works on the line — what was said, what it means, what it proves. A slot, not the paragraph.</i></p></div></div>
+                  </div>
+                </div>
+                <!-- #song · a song's own words, heard and read at once, in a region the lesson set up and then worked on -->
+              </div>
+            </div>
+          </div>
+          <div class="rows">
+            <div>
+              <div class="block" data-look="outline" id="clip">
+                <h3>
+                  The Clip
+                </h3>
+                <div class="rows">
+                  <div>
+                    <div class="rows"><div><p><b>A clip is optional too, and its words are the clip's, never yours.</b> Quote the exchange as it is cut: never a sentence you would have preferred, never a re-cut of the scene.</p></div></div>
+                    <div class="rows"><div><p><b>Pick the form before you build it.</b> <code>subs</code> prints the transcript inside the frame, <code>dialog</code> builds the exchange as speakers, <code>none</code> leaves the picture alone because the lesson works from the sound. The form decides what the student reads.</p></div></div>
+                    <div class="rows"><div><p><b>Same two slots as the song's.</b> Name what to catch before the player; work on the line after it. What follows the follow-up is training, and it must not be answerable by looking up: a gap filled from a turn printed above is answered by reading the transcript instead of by knowing the language. A question asking what a printed turn <i>means</i> is fine — the transcript is not the answer key, and the rule below says how to build one.</p></div></div>
+                  </div>
+                  <div>
+                    <div class="rows"><div><p class="dim"><i>The set-up: what to catch in the exchange, and which two turns carry it — a slot, not the sentence.</i></p></div></div>
+                    <div class="rows">
+                      <div>
+                        <figure class="vz-play" id="clip-how-did-you-get-it">
+                          <div class="vz-frame">
+                            <video
+                              class="vz-video"
+                              src="../../assets/clips/kids/how-did-you-get-it.mp4"
+                              data-duration="20.03"
+                              playsinline=""
+                              preload="metadata"
+                            ></video>
+                            <div class="vz-controls">
+                              <button class="vz-btn" type="button" aria-label="play" aria-pressed="false">
+                                ▶
+                              </button>
+                              <span class="vz-time" data-now="">
+                                0:01
+                              </span>
+                              <div
+                                class="vz-bar"
+                                role="slider"
+                                tabindex="0"
+                                aria-label="Play position"
+                                aria-valuemin="0"
+                                aria-valuemax="100"
+                                aria-valuenow="6"
+                                aria-valuetext="0:01 of 0:20"
+                              >
+                                <span class="vz-fill" style="width: 6.42179%;"></span>
+                                <span class="vz-knob" style="left: 6.42179%;"></span>
+                              </div>
+                              <span class="vz-time" data-dur="">
+                                0:20
+                              </span>
+                            </div>
+                            <ol class="vz-sub">
+                              <li data-t="0.25">
+                                That's not possible, guys.
+                              </li>
+                              <li data-t="1.13">
+                                I got a cheating skill.
+                              </li>
+                              <li data-t="2.57">
+                                Look, I already got—
+                              </li>
+                              <li data-t="3.45">
+                                Wait, what? Wait&mdash; how did you get it?
+                              </li>
+                              <li data-t="6.89">
+                                Oh, there is&mdash; I thought&mdash;
+                              </li>
+                              <li data-t="9.37">
+                                How'd you do it, bro?
+                              </li>
+                              <li data-t="13.45">
+                                Oh, I got it. I got it.
+                              </li>
+                              <li data-t="14.65">
+                                I can do it. I did it.
+                              </li>
+                            </ol>
+                          </div>
+                        </figure>
+                      </div>
+                    </div>
+                    <div class="rows"><div><p class="dim"><i>The follow-up: the paragraph that works on the cited line — what was said in it, and what it proves. A slot, not the paragraph.</i></p></div></div>
+                  </div>
+                </div>
+                <div class="rows">
+                  <div>
+                    <div class="rows"><div><p><b>Ask what a printed line means, never what it spells.</b> One question, on a turn the transcript can repeat but cannot answer — here <i>"I got a cheating skill"</i>, asked what it means rather than how it is written. The answer is a choice, so the words being above does not give it away. <b>Make the answer rest on words the student can already read:</b> here <i>cheating</i> names the unfairness and <i>skill</i> names an ability, so the option that says he gained an unfair advantage is the one the line supports. A meaning question whose answer turns on guessing the scene is a coin toss, not a question.</p></div></div>
+                    <div class="rows"><div><div class="qitem" data-a="b"><p class="qstem"><span class="qnum">1.</span> No clipe, <b>“I got a cheating skill”</b> quer dizer:</p><div class="opts qopts"><label class="opt"><input type="radio" name="mcclip" value="a"><span><span lang="pt">Aprendi o truque sozinho.</span></span></label><label class="opt"><input type="radio" name="mcclip" value="b"><span><span lang="pt">Ganhei uma vantagem desonesta.</span></span></label><label class="opt"><input type="radio" name="mcclip" value="c"><span><span lang="pt">Peguei a habilidade de outro jogador.</span></span></label><label class="opt"><input type="radio" name="mcclip" value="d"><span><span lang="pt">Trapaceei para conseguir essa habilidade.</span></span></label></div></div></div></div>
+                  <div class="rows"><div><div class="qitem" data-a="c"><p class="qstem"><span class="qnum">2.</span> No clipe, <b>“Oh, I got it. I got it.”</b> quer dizer:</p><div class="opts qopts"><label class="opt"><input type="radio" name="mcclip2" value="a"><span><span lang="pt">Peguei o objeto que estava ali.</span></span></label><label class="opt"><input type="radio" name="mcclip2" value="b"><span><span lang="pt">Ganhei essa habilidade de outra pessoa.</span></span></label><label class="opt"><input type="radio" name="mcclip2" value="c"><span><span lang="pt">Entendi — pode continuar.</span></span></label><label class="opt"><input type="radio" name="mcclip2" value="d"><span><span lang="pt">Comprei o que ele estava vendendo.</span></span></label></div></div></div></div>
+                    <div class="rows"><div><div class="qitem" data-a="a"><p class="qstem"><span class="qnum">3.</span> No clipe, ele pergunta: “How'd you <b>___</b> it, bro?”</p><div class="opts qopts"><label class="opt"><input type="radio" name="mcclip3" value="a"><span>do</span></label><label class="opt"><input type="radio" name="mcclip3" value="b"><span>did</span></label><label class="opt"><input type="radio" name="mcclip3" value="c"><span>done</span></label><label class="opt"><input type="radio" name="mcclip3" value="d"><span>make</span></label></div></div></div><div><div class="qitem"><p><span class="qnum">4.</span> No clipe, ele diz que é capaz: “I <input class="gap" data-answer="can do it" style="--gap-w:8em">.”</p></div></div></div>
+                  </div>
+                </div>
+                <!-- #clip · a real exchange, cut and proved: the three ways its words can arrive -->
+              </div>
+            </div>
+          </div>
+          <div class="rows">
+            <div>
+              <!-- #flip · rote training on single words and short phrases, one prompt at a time -->
+              <div class="block" data-look="stripes" id="flip">
+                <h3>
+                  Flash Cards
+                </h3>
+                <h4 class="flip-ask" aria-live="polite">
+                  get out of a situation you don't want
+                </h4>
+                <div class="rows">
+                  <div>
+                    <div class="rows">
+                      <div>
+                        <div class="flip-grid">
+                          <label class="flip" style="--flip-h:112px">
+                            <input type="checkbox">
+                            <span class="card3d">
+                              <span class="face">
+                                <b>
+                                  borrow
+                                </b>
+                                <span class="dim"> the verb </span>
+                              </span>
+                              <span class="face back">
+                                <b>
+                                  take it now, give it back later
+                                </b>
+                              </span>
+                            </span>
+                          </label>
+                          <label class="flip" style="--flip-h:112px">
+                            <input type="checkbox">
+                            <span class="card3d">
+                              <span class="face">
+                                <b>
+                                  lend
+                                </b>
+                                <span class="dim"> the verb </span>
+                              </span>
+                              <span class="face back">
+                                <b>
+                                  give it now, get it back later
+                                </b>
+                              </span>
+                            </span>
+                          </label>
+                          <label class="flip" style="--flip-h:112px">
+                            <input type="checkbox">
+                            <span class="card3d">
+                              <span class="face">
+                                <b>
+                                  owe
+                                </b>
+                                <span class="dim"> the verb </span>
+                              </span>
+                              <span class="face back">
+                                <b>
+                                  you still have to give it back
+                                </b>
+                              </span>
+                            </span>
+                          </label>
+                          <label class="flip" style="--flip-h:112px">
+                            <input type="checkbox">
+                            <span class="card3d">
+                              <span class="face">
+                                <b>
+                                  spill the tea
+                                </b>
+                                <span class="dim"> the phrase </span>
+                              </span>
+                              <span class="face back">
+                                <b>
+                                  share the gossip
+                                </b>
+                              </span>
+                            </span>
+                          </label>
+                          <label class="flip" style="--flip-h:112px">
+                            <input type="checkbox">
+                            <span class="card3d">
+                              <span class="face">
+                                <b>
+                                  throw shade
+                                </b>
+                                <span class="dim"> the phrase </span>
+                              </span>
+                              <span class="face back">
+                                <b>
+                                  insult someone indirectly
+                                </b>
+                              </span>
+                            </span>
+                          </label>
+                          <label class="flip" style="--flip-h:112px">
+                            <input type="checkbox">
+                            <span class="card3d">
+                              <span class="face">
+                                <b>
+                                  clock in
+                                </b>
+                                <span class="dim"> the phrase </span>
+                              </span>
+                              <span class="face back">
+                                <b>
+                                  record the time you get to work
+                                </b>
+                              </span>
+                            </span>
+                          </label>
+                          <label class="flip" style="--flip-h:112px">
+                            <input type="checkbox">
+                            <span class="card3d">
+                              <span class="face">
+                                <b>
+                                  hang out
+                                </b>
+                                <span class="dim"> the phrase </span>
+                              </span>
+                              <span class="face back">
+                                <b>
+                                  spend time somewhere with people
+                                </b>
+                              </span>
+                            </span>
+                          </label>
+                          <label class="flip" style="--flip-h:112px">
+                            <input type="checkbox">
+                            <span class="card3d">
+                              <span class="face">
+                                <b>
+                                  bail
+                                </b>
+                                <span class="dim"> the verb </span>
+                              </span>
+                              <span class="face back">
+                                <b>
+                                  get out of a situation you don't want
+                                </b>
+                              </span>
+                            </span>
+                          </label>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="rows">
+            <div>
+              <div class="rows">
+                <div>
+                  <div class="rows">
+                    <div>
+                      <p class="center"><b>Where the training goes is a decision about the lesson, not about the element.</b> A block of questions behind each concept, uninterrupted teaching with one quiz closing the page — any of those is right when the lesson wants it; what an element needs is the prose that uses it, never an activity bolted underneath it.&nbsp;<br><b>Do not give an element a block of its own and a sentence pointing at it, and never leave one alone in a row:</b> an element that widths itself sits beside the prose that uses it, or inside the block that holds it. A page that says “listen to this”, plays it, and moves on has left the student to work out why it was there — the prose that follows the element is where it earns its place: what it showed, what to hear in it, what it proves.<br>
+                      </p>
+                    </div>
+                  </div>
+                  
+                </div>
+              </div>
+            </div>
+            <div class="block" data-look="stripes">
+              <h3>
+                Street map
+              </h3>
+              <!-- #map · a town drawn once, so places and routes have somewhere to point -->
+              <div class="rows">
+                <div>
+                  <div class="rows">
+                    <div>
+                      <div class="qitem" data-a="post office">
+                        <p class="qstem">
+                          <span>Style blocks that contain keyed controls with&nbsp;</span><code>data-look="stripes"</code><span>. The map may be referred to by any quantity of questions and should not be redrawn with more than one activity on a single lesson page.<br></span>
+                        </p>
+                        <div class="vz-map" id="map">
+                          <svg viewBox="0 0 360 240" role="img" aria-label="a street map: High Street and Low Street crossed by Mill Lane and Park Lane, with nine places, each named on a sign in the drawing — a station with a canopy and a platform clock, a café with a striped awning and two tables outside, a park with trees behind railings, a bank with a columned front and steps, a library with tall windows, a post office with a mailbox on the sidewalk, a bus stop with a shelter and a bench, a market with two stalls, and a hotel with a door canopy">
+                            <!-- MAP GEOMETRY — THE ONE TABLE. Every number in this drawing, and every tick a lesson lays over it,       is read from this table, so a tick can never sit off its building.         canvas      360 x 240         columns     left x 4-112 · Mill Lane x 116-128 · middle x 132-244 · Park Lane x 248-260 · right x 264-356         rows        top y 6-76 · High Street y 80-92 · middle y 96-160 · Low Street y 164-176 · bottom y 180-234         tick %      left 16% · middle 52% · right 86%    top 27.75% · middle 63.2% · bottom 95%       a tick sits at the BOTTOM CENTRE of its place, so the checkbox never covers the name       THE NINE PLACES, by column and row:         top     station (left)   café (middle)     park (right)         middle  bank (left)      library (middle)  post office (right)         bottom  bus stop (left)  market (middle)   hotel (right)       A lesson copies this drawing verbatim — viewBox, streets, nine places, signs, labels and the       table above — and writes only its own question and its own tick labels. No page draws its own map. -->
+                            <rect x="0" y="0" width="360" height="240" style="fill:var(--paper)"></rect>
+                            <g style="fill:var(--tan);opacity:.45"> <rect x="0" y="80" width="360" height="12"></rect> <rect x="0" y="164" width="360" height="12"></rect> <rect x="116" y="0" width="12" height="240"></rect> <rect x="248" y="0" width="12" height="240"></rect> </g>
+                            <g style="stroke:var(--ink);stroke-width:.8;opacity:.4;fill:none"> <path d="M0 80h360M0 92h360M0 164h360M0 176h360M116 0v240M128 0v240M248 0v240M260 0v240"></path> </g>
+                            <g style="stroke:var(--paper);stroke-width:1.4;stroke-dasharray:6 7;opacity:.95;fill:none"> <path d="M0 86h138M196 86h56M0 170h360M122 0v70M122 104v136M254 0v70M254 104v136"></path> </g>
+                            <g style="fill:var(--paper);opacity:.95"> <rect x="152" y="81" width="4" height="10"></rect> <rect x="160" y="81" width="4" height="10"></rect> <rect x="168" y="81" width="4" height="10"></rect> <rect x="176" y="81" width="4" height="10"></rect> <rect x="184" y="81" width="4" height="10"></rect> </g>
+                            <g style="fill:var(--ink);opacity:.07"> <rect x="12.5" y="32.5" width="94" height="44"></rect> <rect x="140.5" y="36.5" width="100" height="40"></rect> <rect x="16.5" y="114.5" width="88" height="34"></rect> <rect x="138.5" y="102.5" width="80" height="52"></rect> <rect x="272.5" y="104.5" width="80" height="46"></rect> <rect x="272.5" y="186.5" width="82" height="44"></rect> </g>
+                            <!-- STATION — left, top -->
+                            <g style="fill:var(--paper);stroke:var(--ink);stroke-width:1.6"> <rect x="10" y="30" width="94" height="44"></rect> <path d="M6 30h102v-7H6z"></path> </g>
+                            <g style="fill:var(--ink);opacity:.55"> <path d="M8 25h20v2H8zM34 25h20v2H34zM60 25h20v2H60zM86 25h20v2H86z"></path> </g>
+                            <g style="stroke:var(--ink);stroke-width:1.3;fill:none"> <circle cx="92" cy="42" r="5.5"></circle> <path d="M92 42v-3M92 42h2.2"></path> <path d="M16 42h12v10H16zM34 42h12v10H34zM52 42h12v10H52z"></path> <path d="M20 74v-9h12v9"></path> <path d="M10 74h94"></path> </g>
+                            <g style="fill:var(--tan);stroke:var(--ink);stroke-width:1"><rect x="21.3" y="30" width="71.4" height="18" rx="1"></rect></g>
+                            <g style="fill:var(--ink);font-size:12px;font-weight:300;font-family:var(--sans);letter-spacing:1px;text-anchor:middle;paint-order:stroke;stroke:var(--ink);stroke-width:1;stroke-linejoin:round">
+                            <text x="57" y="43">STATION</text> </g>
+                            <!-- CAFÉ — middle, top -->
+                            <g style="fill:var(--paper);stroke:var(--ink);stroke-width:1.6"> <rect x="138" y="34" width="100" height="40"></rect> </g>
+                            <g style="fill:var(--tan);stroke:var(--ink);stroke-width:1.4"> <path d="M134 34h108l-5-9h-98z"></path> </g>
+                            <g style="stroke:var(--ink);stroke-width:.9;opacity:.5;fill:none"> <path d="M146 25v9M158 25v9M170 25v9M182 25v9M194 25v9M206 25v9M218 25v9M230 25v9"></path> </g>
+                            <g style="stroke:var(--ink);stroke-width:1.3;fill:none"> <path d="M146 48h20v12h-20z"></path> <path d="M176 48h28v10h-28z"></path> <path d="M216 48v26M216 48h14v18h-14"></path> <path d="M148 74h84"></path> </g>
+                            <g style="fill:var(--tan);stroke:var(--ink);stroke-width:1"><rect x="173.2" y="34" width="47.7" height="18" rx="1"></rect></g>
+                            <g style="fill:var(--ink);font-size:12px;font-weight:300;font-family:var(--sans);letter-spacing:1px;text-anchor:middle;paint-order:stroke;stroke:var(--ink);stroke-width:1;stroke-linejoin:round">
+                            <text x="197" y="47">CAFÉ</text> </g>
+                            <!-- PARK — right, top -->
+                            <g style="fill:var(--green);opacity:.2"> <rect x="266" y="10" width="88" height="58"></rect> </g>
+                            <g style="fill:var(--green);opacity:.5;stroke:var(--ink);stroke-width:1.2"> <circle cx="286" cy="44" r="9"></circle> <circle cx="306" cy="50" r="8"></circle> <circle cx="330" cy="42" r="10"></circle> </g>
+                            <g style="stroke:var(--ink);stroke-width:1.5;fill:none"> <path d="M286 53v8M306 58v5M330 52v9"></path> <path d="M266 66h88"></path> <path d="M270 66v8M278 66v8M286 66v8M294 66v8M302 66v8M310 66v8M318 66v8M326 66v8M334 66v8M342 66v8M350 66v8"></path> </g>
+                            <g style="fill:var(--paper);stroke:var(--ink);stroke-width:1"> <rect x="258.5" y="6" width="47" height="14" rx="1"></rect> <path d="M282 20v6"></path> </g>
+                            <g style="fill:var(--ink);font-size:12px;font-weight:300;font-family:var(--sans);letter-spacing:1px;text-anchor:middle;paint-order:stroke;stroke:var(--ink);stroke-width:1;stroke-linejoin:round">
+                            <text x="282" y="16.8">PARK</text> </g>
+                            <!-- BANK — left, middle -->
+                            <g style="fill:var(--paper);stroke:var(--ink);stroke-width:1.6"> <path d="M12 112l46-12 46 12z"></path> <rect x="14" y="112" width="88" height="34"></rect> </g>
+                            <g style="stroke:var(--ink);stroke-width:2;fill:none"> <path d="M26 118v22M44 118v22M62 118v22M80 118v22M92 118v22"></path> </g>
+                            <g style="stroke:var(--ink);stroke-width:1.4;fill:none"> <path d="M10 146h96M6 152h104"></path> </g>
+                            <g style="fill:var(--tan);stroke:var(--ink);stroke-width:1"><rect x="19.2" y="98" width="47.7" height="18" rx="1"></rect></g>
+                            <g style="fill:var(--ink);font-size:12px;font-weight:300;font-family:var(--sans);letter-spacing:1px;text-anchor:middle;paint-order:stroke;stroke:var(--ink);stroke-width:1;stroke-linejoin:round">
+                            <text x="43" y="111">BANK</text> </g>
+                            <!-- LIBRARY — middle, middle -->
+                            <g style="fill:var(--paper);stroke:var(--ink);stroke-width:1.6"> <rect x="136" y="100" width="80" height="52"></rect> </g>
+                            <g style="stroke:var(--ink);stroke-width:1.2;fill:var(--paper)"> <rect x="144" y="118" width="10" height="30"></rect> <rect x="160" y="118" width="10" height="30"></rect> <rect x="176" y="118" width="10" height="30"></rect> <rect x="192" y="118" width="10" height="30"></rect> </g>
+                            <g style="stroke:var(--ink);stroke-width:1.4;fill:none"> <path d="M136 152h80M132 157h88"></path> </g>
+                            <g style="fill:var(--tan);stroke:var(--ink);stroke-width:1"><rect x="140.3" y="102" width="71.4" height="18" rx="1"></rect></g>
+                            <g style="fill:var(--ink);font-size:12px;font-weight:300;font-family:var(--sans);letter-spacing:1px;text-anchor:middle;paint-order:stroke;stroke:var(--ink);stroke-width:1;stroke-linejoin:round">
+                            <text x="176" y="115">LIBRARY</text> </g>
+                            <!-- POST OFFICE — right, middle -->
+                            <g style="fill:var(--paper);stroke:var(--ink);stroke-width:1.6"> <rect x="270" y="102" width="80" height="46"></rect> </g>
+                            <g style="stroke:var(--ink);stroke-width:1.2;fill:var(--paper)"> <rect x="278" y="120" width="16" height="12"></rect> <rect x="300" y="120" width="16" height="12"></rect> <path d="M320 134v14h12v-14"></path> </g>
+                            <g style="fill:var(--blue);stroke:var(--ink);stroke-width:1.3"> <rect x="340" y="126" width="12" height="22" rx="2"></rect> </g>
+                            <g style="stroke:var(--ink);stroke-width:1;fill:none"> <path d="M342 133h8M340 130h12"></path> </g>
+                            <g style="fill:var(--tan);stroke:var(--ink);stroke-width:1"><rect x="260.5" y="102" width="87" height="18" rx="1"></rect></g>
+                            <g style="fill:var(--ink);font-size:11px;font-weight:300;font-family:var(--sans);letter-spacing:0.4px;text-anchor:middle;paint-order:stroke;stroke:var(--ink);stroke-width:1;stroke-linejoin:round">
+                            <text x="304" y="115">POST OFFICE</text> </g>
+                            <!-- BUS STOP — left, bottom -->
+                            <g style="stroke:var(--ink);stroke-width:1.6;fill:none"> <path d="M10 190h56"></path> <path d="M14 190v40M62 190v40"></path> <path d="M22 208h34v5H22z"></path> <path d="M26 213v8M52 213v8"></path> </g>
+                            <g style="fill:var(--paper);stroke:var(--ink);stroke-width:1.4"> <rect x="74" y="194" width="18" height="22" rx="2"></rect> </g>
+                            <g style="stroke:var(--ink);stroke-width:.9;opacity:.6;fill:none"> <path d="M78 200h10M78 205h10M78 210h10"></path> </g>
+                            <g style="fill:var(--tan);stroke:var(--ink);stroke-width:1"><rect x="15.4" y="180" width="71.3" height="18" rx="1"></rect></g>
+                            <g style="fill:var(--ink);font-size:11px;font-weight:300;font-family:var(--sans);letter-spacing:0.4px;text-anchor:middle;paint-order:stroke;stroke:var(--ink);stroke-width:1;stroke-linejoin:round">
+                            <text x="51" y="193">BUS STOP</text> </g>
+                            <!-- MARKET — middle, bottom -->
+                            <g style="fill:var(--tan);stroke:var(--ink);stroke-width:1.4"> <path d="M134 196l24-10 24 10z"></path> <path d="M186 196l24-10 24 10z"></path> </g>
+                            <g style="stroke:var(--ink);stroke-width:1.3;fill:none"> <path d="M140 196v30M176 196v30M192 196v30M228 196v30"></path> <path d="M140 214h36M192 214h36"></path> </g>
+                            <g style="fill:var(--paper);stroke:var(--ink);stroke-width:1"> <circle cx="150" cy="205" r="3"></circle> <circle cx="164" cy="205" r="3"></circle> <circle cx="202" cy="205" r="3"></circle> <circle cx="216" cy="205" r="3"></circle> </g>
+                            <g style="fill:var(--tan);stroke:var(--ink);stroke-width:1"><rect x="143.3" y="182" width="63.5" height="18" rx="1"></rect></g>
+                            <g style="fill:var(--ink);font-size:12px;font-weight:300;font-family:var(--sans);letter-spacing:1px;text-anchor:middle;paint-order:stroke;stroke:var(--ink);stroke-width:1;stroke-linejoin:round">
+                            <text x="175" y="195">MARKET</text> </g>
+                            <!-- HOTEL — right, bottom -->
+                            <g style="fill:var(--paper);stroke:var(--ink);stroke-width:1.6"> <rect x="270" y="184" width="82" height="44"></rect> </g>
+                            <g style="stroke:var(--ink);stroke-width:1.2;fill:var(--paper)"> <rect x="276" y="202" width="12" height="10"></rect> <rect x="294" y="202" width="12" height="10"></rect> <rect x="330" y="202" width="12" height="10"></rect> <path d="M310 210v18h14v-18"></path> </g>
+                            <g style="fill:var(--tan);stroke:var(--ink);stroke-width:1.3"> <path d="M306 210h22l-4-7h-14z"></path> </g>
+                            <g style="fill:var(--tan);stroke:var(--ink);stroke-width:1"><rect x="267.2" y="184" width="55.6" height="18" rx="1"></rect></g>
+                            <g style="fill:var(--ink);font-size:12px;font-weight:300;font-family:var(--sans);letter-spacing:1px;text-anchor:middle;paint-order:stroke;stroke:var(--ink);stroke-width:1;stroke-linejoin:round">
+                            <text x="295" y="197">HOTEL</text> </g>
+                            <g style="fill:var(--ink);font-size:13px;font-weight:500;font-style:italic;font-family:var(--serif);text-anchor:middle;filter:drop-shadow(0 0 2.4px var(--paper)) drop-shadow(0 0 2px var(--paper)) drop-shadow(0 0 1.2px var(--paper)) drop-shadow(0 0 0.6px var(--paper))">
+                            <text x="180" y="89.6">High Street</text>
+                            <text x="180" y="173.6">Low Street</text>
+                            <text transform="translate(124.7,120) rotate(-90)">Mill Lane</text>
+                            <text transform="translate(256.7,120) rotate(-90)">Park Lane</text> </g>
+                          </svg>
+                          <div class="qopts">
+                            <label class="opt" style="position:absolute;left:16%;top:27.75%; transform:translate(-50%,-50%)" aria-label="the station">
+                              <input type="checkbox" value="station">
+                            </label>
+                            <label class="opt" style="position:absolute;left:52%;top:27.75%;transform:translate(-50%,-50%)" aria-label="the café">
+                              <input type="checkbox" value="cafe">
+                            </label>
+                            <label class="opt" style="position:absolute;left:86%;top:27.75%;transform:translate(-50%,-50%)" aria-label="the park">
+                              <input type="checkbox" value="park">
+                            </label>
+                            <label class="opt" style="position:absolute;left:16%;top:63.2%;transform:translate(-50%,-50%)" aria-label="the bank">
+                              <input type="checkbox" value="bank">
+                            </label>
+                            <label class="opt" style="position:absolute;left:52%;top:63.2%;transform:translate(-50%,-50%)" aria-label="the library">
+                              <input type="checkbox" value="library">
+                            </label>
+                            <label class="opt" style="position:absolute;left:86%;top:63.2%;transform:translate(-50%,-50%)" aria-label="the post office">
+                              <input type="checkbox" value="post office">
+                            </label>
+                            <label class="opt" style="position:absolute;left:16%;top:95%;transform:translate(-50%,-50%)" aria-label="the bus stop">
+                              <input type="checkbox" value="bus stop">
+                            </label>
+                            <label class="opt" style="position:absolute;left:52%;top:95%;transform:translate(-50%,-50%)" aria-label="the market">
+                              <input type="checkbox" value="market">
+                            </label>
+                            <label class="opt" style="position:absolute;left:86%;top:95%; transform:translate(-50%,-50%)" aria-label="the hotel">
+                              <input type="checkbox" value="hotel">
+                            </label>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="rows">
+                    <div>
+                      <p class="pos" id="pos">
+                        He&nbsp;<span class="pos-m">needs to</span> <span class="pos-v">carry</span> <span class="pos-adj">the</span> <span class="pos-n pos-o">box</span> <span class="pos-adv">carefully</span> <span class="pos-prep">to</span> <span class="pos-adj">the</span> <span class="pos-n">post office</span>, <span class="pos-join" data-rel="contrast">but</span> <span class="pos-n pos-subj">he</span> <span class="pos-m pos-v">is</span> <span class="pos-adj">tired</span>.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="block" data-look="stripes" id="dialog">
+              <!-- #dialoggap · answering inside a conversation the lesson wrote -->
+              <h3>
+                Dialog&nbsp;
+              </h3>
+              <div class="rows">
+                <div>
+                  <div class="rows">
+                    <div>
+                      <ol class="seq" data-mode="turns" id="dialoggap">
+                        <li data-side="left">
+                          <span class="who">
+                            Jess
+                          </span>
+                          <span class="say">
+                            Did you post the letter?
+                          </span>
+                        </li>
+                        <li data-side="right">
+                          <span class="who">
+                            Mike
+                          </span>
+                          <span class="say">
+                            <span class="qnum">
+                              1.
+                            </span>Three times. I <input class="gap" data-answer="have|'ve" style="--gap-w:3.5em" id="gap"> already posted it.
+                          </span>
+                        </li>
+                        <li data-side="left">
+                          <span class="who">
+                            Jess
+                          </span>
+                          <span class="say">
+                            Then why is it still on the table?
+                          </span>
+                        </li>
+                        <li data-side="right">
+                          <span class="who">
+                            Mike
+                          </span>
+                          <span class="say">
+                            Because it is still in the pile by the door. I posted the bills this morning.
+                          </span>
+                        </li>
+                      </ol>
+                    <div>
+                      
+                    </div></div>
+                  </div>
+                <div class="rows"><div><p class="pos">
+                        <span class="pos-n pos-subj">I</span> <span class="pos-m pos-v">gave</span> <span class="pos-n pos-i" id="recipient" data-side="right">her<i class="pos-i-arr" aria-hidden="true">
+                          <svg viewBox="0 0 20 18" fill="none">
+                            <path class="shaft" d="M18.5 1.8C12 2.2 7.2 6 6.4 13"></path>
+                            <path class="head" d="M2.2 10.2 6.4 13.8 10.2 10.4"></path>
+                          </svg>
+                        </i></span> <span class="pos-adj">the</span> <span class="pos-n pos-o">book</span>.
+                      </p></div></div></div>
+              </div>
+            </div>
+          </div>
+          <div class="rows">
+            <div>
+              <div class="block" data-look="stripes" id="questiontypes">
+                <h3>
+                  Activity Question Types.
+                </h3>
+                <div class="rows"><div><div class="rows"><div><p class="dim">
+                  A question is never a block of its own. It sits <b>inside an activity block, beside the content it asks about</b> — a gap in the dialog line it belongs to, a tick on the map, a blank in the table the student reads — or it gathers in a <b>separate training block later on the page</b>, where the questions collect. Both are normal, and moving a question from one to the other changes nothing about how it is written.
+                </p></div></div></div></div>
+                <div class="rows"><div><div class="rows"><div><p class="dim">
+                  <b>A block that exists is a block that is well filled.</b> The types are mixed, so the student never answers the same shape six times running, and the default is about <b>4-10 items of whatever types the block uses</b>. A block of two questions is a block that should have been part of another. Activity blocks may become games to aid in engagement and training.</p></div></div></div></div>
+                <div class="rows"><div><div class="rows"><div><p class="qnote">
+                  <b>Every set below is ordered by difficulty, and the difficulty is a lesson number.</b> The chip on each item — <span class="lvl">L1</span> <span class="lvl">L10</span> <span class="lvl">L20</span> <span class="lvl">L30</span> <span class="lvl">L40</span> <span class="lvl">L50</span> — gives an idea of the lesson number that could ask it:&nbsp;<b>L1</b> is the first lesson, <b>L10</b> ten lessons in, and the ladder runs 1 · 10 · 20 · 30 · 40 · 50. Our tracks end around lesson 40; <b>L50</b> is high advanced English, with questions about idiom and nuance wrapped in complex phrases. <b>This is what the examples are for:</b> a builder writing lesson 23 writes its items to look like the one marked <b>L20</b> — never like the one marked <b>L1</b>.&nbsp;</p></div></div></div></div>
+                <h4>
+                  Matching — one word against its meaning, from one pool
+                </h4>
+                <div class="rows"><div><div class="rows"><div><table class="chart" id="matching">
+                  <tbody>
+                    <tr>
+                      <td>
+                        <b>a</b> was true for a long time before, and is not true now
+                      </td>
+                      <td class="gcol">
+                        <span class="qnum">1.</span> <input class="gap" data-answer="b" style="--gap-w:3em">
+                      </td>
+                      <td>
+                        <b>is</b> <span class="lvl">L1</span>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <b>b</b> the verb be, for he, she and it
+                      </td>
+                      <td class="gcol">
+                        <span class="qnum">2.</span> <input class="gap" data-answer="e" style="--gap-w:3em">
+                      </td>
+                      <td>
+                        <b>doesn't work</b> <span class="lvl">L10</span>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <b>c</b> we are sure it happened, because everything points to it
+                      </td>
+                      <td class="gcol">
+                        <span class="qnum">3.</span> <input class="gap" data-answer="a" style="--gap-w:3em">
+                      </td>
+                      <td>
+                        <b>used to live there</b> <span class="lvl">L20</span>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <b>d</b> without that one thing, the result would have been different
+                      </td>
+                      <td class="gcol">
+                        <span class="qnum">4.</span> <input class="gap" data-answer="f" style="--gap-w:3em">
+                      </td>
+                      <td>
+                        <b>has finished</b> <span class="lvl">L30</span>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <b>e</b> the no is made with do, and the verb stays plain
+                      </td>
+                      <td class="gcol">
+                        <span class="qnum">5.</span> <input class="gap" data-answer="c" style="--gap-w:3em">
+                      </td>
+                      <td>
+                        <b>must have forgotten</b> <span class="lvl">L40</span>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <b>f</b> done, and the result still matters now
+                      </td>
+                      <td class="gcol">
+                        <span class="qnum">6.</span> <input class="gap" data-answer="d" style="--gap-w:3em">
+                      </td>
+                      <td>
+                        <b>had it not been for the delay</b> <span class="lvl">L50</span>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table></div></div></div></div>
+                <h4>
+                  Fill in the blank — one word, typed into the sentence
+                </h4>
+                <div class="rows"><div><div class="rows"><div><div class="qgrid flow" id="fill">
+                  <div class="qitem">
+                    <p>
+                      <span class="qnum">1.</span> She <input class="gap" data-answer="is" style="--gap-w:3em"> a teacher. <span class="lvl">L1</span>
+                    </p>
+                  </div>
+                  <div class="qitem">
+                    <p>
+                      <span class="qnum">2.</span> He <input class="gap" data-answer="works" style="--gap-w:6em"> in a bank. <span class="lvl">L10</span>
+                    </p>
+                  </div>
+                  <div class="qitem">
+                    <p>
+                      <span class="qnum">3.</span> We <input class="gap" data-answer="went" style="--gap-w:6em"> to the beach last Sunday. <span class="lvl">L20</span>
+                    </p>
+                  </div>
+                  <div class="qitem">
+                    <p>
+                      <span class="qnum">4.</span> I <input class="gap" data-answer="have lost|'ve lost" style="--gap-w:11em"> my keys — I can't find them anywhere. <span class="lvl">L30</span>
+                    </p>
+                  </div>
+                  <div class="qitem">
+                    <p>
+                      <span class="qnum">5.</span> The report <input class="gap" data-answer="had been|was" style="--gap-w:10em"> sent before the meeting started. <span class="lvl">L40</span>
+                    </p>
+                  </div>
+                  <div class="qitem">
+                    <p>
+                      <span class="qnum">6.</span> Not until the figures <input class="gap" data-answer="are published|have been published" style="--gap-w:19em"> will we know the real cost. <span class="lvl">L50</span>
+                    </p>
+                  </div>
+                </div></div></div></div></div>
+                <h4>
+                  Multiple choice — one right answer, under selection pressure
+                </h4>
+                <div class="rows"><div><div class="rows"><div><div class="qgrid flow" id="mc">
+                  <div class="qitem" data-a="b">
+                    <p class="qstem">
+                      <span class="qnum">1.</span> ___ you tired? <span class="lvl">L1</span>
+                    </p>
+                    <div class="opts compact">
+                      <label class="opt"><input type="radio" name="mc1" value="a"><span>Is</span></label>
+                      <label class="opt"><input type="radio" name="mc1" value="b"><span>Are</span></label>
+                      <label class="opt"><input type="radio" name="mc1" value="c"><span>Am</span></label>
+                      <label class="opt"><input type="radio" name="mc1" value="d"><span>Be</span></label>
+                    </div>
+                  </div>
+                  <div class="qitem" data-a="b">
+                    <p class="qstem">
+                      <span class="qnum">2.</span> She ___ three languages. <span class="lvl">L10</span>
+                    </p>
+                    <div class="opts compact">
+                      <label class="opt"><input type="radio" name="mc2" value="a"><span>speak</span></label>
+                      <label class="opt"><input type="radio" name="mc2" value="b"><span>speaks</span></label>
+                      <label class="opt"><input type="radio" name="mc2" value="c"><span>speaking</span></label>
+                      <label class="opt"><input type="radio" name="mc2" value="d"><span>is speak</span></label>
+                    </div>
+                  </div>
+                  <div class="qitem" data-a="b">
+                    <p class="qstem">
+                      <span class="qnum">3.</span> They ___ dinner when I called. <span class="lvl">L20</span>
+                    </p>
+                    <div class="opts compact">
+                      <label class="opt"><input type="radio" name="mc3" value="a"><span>had</span></label>
+                      <label class="opt"><input type="radio" name="mc3" value="b"><span>were having</span></label>
+                      <label class="opt"><input type="radio" name="mc3" value="c"><span>have had</span></label>
+                      <label class="opt"><input type="radio" name="mc3" value="d"><span>have</span></label>
+                    </div>
+                  </div>
+                  <div class="qitem" data-a="c">
+                    <p class="qstem">
+                      <span class="qnum">4.</span> I ___ here since 2019. <span class="lvl">L30</span>
+                    </p>
+                    <div class="opts compact">
+                      <label class="opt"><input type="radio" name="mc4" value="a"><span>work</span></label>
+                      <label class="opt"><input type="radio" name="mc4" value="b"><span>worked</span></label>
+                      <label class="opt"><input type="radio" name="mc4" value="c"><span>have worked</span></label>
+                      <label class="opt"><input type="radio" name="mc4" value="d"><span>am working</span></label>
+                    </div>
+                  </div>
+                  <div class="qitem" data-a="b">
+                    <p class="qstem">
+                      <span class="qnum">5.</span> The letter ___ yesterday. <span class="lvl">L40</span>
+                    </p>
+                    <div class="opts compact">
+                      <label class="opt"><input type="radio" name="mc5" value="a"><span>sent</span></label>
+                      <label class="opt"><input type="radio" name="mc5" value="b"><span>was sent</span></label>
+                      <label class="opt"><input type="radio" name="mc5" value="c"><span>was sending</span></label>
+                      <label class="opt"><input type="radio" name="mc5" value="d"><span>has send</span></label>
+                    </div>
+                  </div>
+                  <div class="qitem" data-a="a">
+                    <p class="qstem">
+                      <span class="qnum">6.</span> ___ had I closed the door than the phone rang. <span class="lvl">L50</span>
+                    </p>
+                    <div class="opts compact">
+                      <label class="opt"><input type="radio" name="mc6" value="a"><span>No sooner</span></label>
+                      <label class="opt"><input type="radio" name="mc6" value="b"><span>Hardly</span></label>
+                      <label class="opt"><input type="radio" name="mc6" value="c"><span>Scarcely</span></label>
+                      <label class="opt"><input type="radio" name="mc6" value="d"><span>Only</span></label>
+                    </div>
+                  </div>
+                </div></div></div></div></div>
+                <h4>
+                  Unscramble — the sentence in pieces, word order under pressure
+                </h4>
+                <div class="rows"><div><div class="rows"><div><p class="dim">
+                  The number is the item's own, in front of the pieces; a chip carries its word and nothing else — no order number and no capital, because a chip that keeps the sentence's capital shows which word comes first. The shuffle moves every chip off its own place, and the field takes the sentence the student rebuilds.
+                </p></div></div></div></div>
+                <div class="rows"><div><div class="rows"><div><div class="qgrid flow" id="chunks">
+                  <div class="qitem">
+                    <p class="chips">
+                      <span class="qnum">1.</span>
+                      <span>teacher</span>
+                      <span>she</span>
+                      <span>is</span>
+                      <span>a</span>
+                    </p>
+                    <p>
+                      <input class="gap" data-answer="She is a teacher." style="--gap-w:11.7em"> <span class="lvl">L1</span>
+                    </p>
+                  </div>
+                  <div class="qitem">
+                    <p class="chips">
+                      <span class="qnum">2.</span>
+                      <span>bank</span>
+                      <span>he</span>
+                      <span>a</span>
+                      <span>works</span>
+                      <span>in</span>
+                    </p>
+                    <p>
+                      <input class="gap" data-answer="He works in a bank." style="--gap-w:13.1em"> <span class="lvl">L10</span>
+                    </p>
+                  </div>
+                  <div class="qitem">
+                    <p class="chips">
+                      <span class="qnum">3.</span>
+                      <span>sunday</span>
+                      <span>we</span>
+                      <span>last</span>
+                      <span>to</span>
+                      <span>went</span>
+                      <span>beach</span>
+                      <span>the</span>
+                    </p>
+                    <p>
+                      <input class="gap" data-answer="We went to the beach last Sunday." style="--gap-w:22em"> <span class="lvl">L20</span>
+                    </p>
+                  </div>
+                  <div class="qitem">
+                    <p class="chips">
+                      <span class="qnum">4.</span>
+                      <span>homework</span>
+                      <span>i</span>
+                      <span>finished</span>
+                      <span>my</span>
+                      <span>have</span>
+                      <span>already</span>
+                    </p>
+                    <p>
+                      <input class="gap" data-answer="I have already finished my homework." style="--gap-w:24.7em"> <span class="lvl">L30</span>
+                    </p>
+                  </div>
+                  <div class="qitem">
+                    <p class="chips">
+                      <span class="qnum">5.</span>
+                      <span>started</span>
+                      <span>the</span>
+                      <span>sent</span>
+                      <span>letter</span>
+                      <span>meeting</span>
+                      <span>was</span>
+                      <span>before</span>
+                      <span>the</span>
+                    </p>
+                    <p>
+                      <input class="gap" data-answer="The letter was sent before the meeting started." style="--gap-w:33em"> <span class="lvl">L40</span>
+                    </p>
+                  </div>
+                  <div class="qitem">
+                    <p class="chips">
+                      <span class="qnum">6.</span>
+                      <span>know</span>
+                      <span>not</span>
+                      <span>published</span>
+                      <span>the</span>
+                      <span>did</span>
+                      <span>until</span>
+                      <span>we</span>
+                      <span>figures</span>
+                      <span>were</span>
+                    </p>
+                    <p>
+                      <input class="gap" data-answer="Not until the figures were published did we know." style="--gap-w:33.7em"> <span class="lvl">L50</span>
+                    </p>
+                  </div>
+                </div></div></div></div></div>
+                <h4>
+                  Correction — one word is wrong, so write the sentence again
+                </h4>
+                <div class="rows"><div><div class="rows"><div><p class="dim">
+                  One word is wrong and it is marked in the line; the field takes the whole corrected sentence. Never two faults — a line with two stops being this type and becomes a different exercise.
+                </p></div></div></div></div>
+                <div class="rows"><div><div class="rows"><div><div class="qgrid flow" id="correction">
+                  <div class="qitem">
+                    <p>
+                      <span class="qnum">1.</span> He <b>have</b> a bike. <span class="lvl">L1</span>
+                    </p>
+                    <p>
+                      <input class="gap" data-answer="He has a bike." style="--gap-w:9.6em">
+                    </p>
+                  </div>
+                  <div class="qitem">
+                    <p>
+                      <span class="qnum">2.</span> She <b>go</b> to work by bus. <span class="lvl">L10</span>
+                    </p>
+                    <p>
+                      <input class="gap" data-answer="She goes to work by bus." style="--gap-w:16.5em">
+                    </p>
+                  </div>
+                  <div class="qitem">
+                    <p>
+                      <span class="qnum">3.</span> I didn't <b>went</b> to the party. <span class="lvl">L20</span>
+                    </p>
+                    <p>
+                      <input class="gap" data-answer="I didn't go to the party.|I did not go to the party." style="--gap-w:17.9em">
+                    </p>
+                  </div>
+                  <div class="qitem">
+                    <p>
+                      <span class="qnum">4.</span> I have <b>saw</b> that film twice. <span class="lvl">L30</span>
+                    </p>
+                    <p>
+                      <input class="gap" data-answer="I have seen that film twice." style="--gap-w:19.3em">
+                    </p>
+                  </div>
+                  <div class="qitem">
+                    <p>
+                      <span class="qnum">5.</span> The report <b>wrote</b> by the auditor was approved. <span class="lvl">L40</span>
+                    </p>
+                    <p>
+                      <input class="gap" data-answer="The report written by the auditor was approved." style="--gap-w:33em">
+                    </p>
+                  </div>
+                  <div class="qitem">
+                    <p>
+                      <span class="qnum">6.</span> Neither of the candidates <b>were</b> willing to concede. <span class="lvl">L50</span>
+                    </p>
+                    <p>
+                      <input class="gap" data-answer="Neither of the candidates was willing to concede." style="--gap-w:33em">
+                    </p>
+                  </div>
+                </div></div></div></div></div>
+                <h4>
+                  Dictation — hear the line once, write it down
+                </h4>
+                <div class="rows"><div><div class="rows"><div><p class="dim">
+                  The heading names the type, so an item carries no instruction: the button speaks its own <code>data-say</code>, the number follows it, and the field takes the line word for word. A field that scrolls has stopped showing what the student wrote.
+                </p></div></div></div></div>
+                <div class="rows"><div><div class="rows"><div><div class="qgrid flow" id="dictation">
+                  <div class="qitem">
+                    <p>
+                      <button class="listen" type="button" data-say="She is a teacher.">▶</button>
+                      <span class="qnum">1.</span>
+                      <input class="gap" data-answer="She is a teacher." style="--gap-w:11.7em"> <span class="lvl">L1</span>
+                    </p>
+                  </div>
+                  <div class="qitem">
+                    <p>
+                      <button class="listen" type="button" data-say="He goes to work by bus.">▶</button>
+                      <span class="qnum">2.</span>
+                      <input class="gap" data-answer="He goes to work by bus." style="--gap-w:16.5em"> <span class="lvl">L10</span>
+                    </p>
+                  </div>
+                  <div class="qitem">
+                    <p>
+                      <button class="listen" type="button" data-say="We went to the beach last Sunday.">▶</button>
+                      <span class="qnum">3.</span>
+                      <input class="gap" data-answer="We went to the beach last Sunday." style="--gap-w:22em"> <span class="lvl">L20</span>
+                    </p>
+                  </div>
+                  <div class="qitem">
+                    <p>
+                      <button class="listen" type="button" data-say="I have already finished my homework.">▶</button>
+                      <span class="qnum">4.</span>
+                      <input class="gap" data-answer="I have already finished my homework." style="--gap-w:24.7em"> <span class="lvl">L30</span>
+                    </p>
+                  </div>
+                  <div class="qitem">
+                    <p>
+                      <button class="listen" type="button" data-say="The letter was sent before the meeting.">▶</button>
+                      <span class="qnum">5.</span>
+                      <input class="gap" data-answer="The letter was sent before the meeting." style="--gap-w:25.4em"> <span class="lvl">L40</span>
+                    </p>
+                  </div>
+                  <div class="qitem">
+                    <p>
+                      <button class="listen" type="button" data-say="Not until the figures were published did we know.">▶</button>
+                      <span class="qnum">6.</span>
+                      <input class="gap" data-answer="Not until the figures were published did we know." style="--gap-w:33.7em"> <span class="lvl">L50</span>
+                    </p>
+                  </div>
+                </div></div></div></div></div>
+                <h4>
+                  Translation — the line in Portuguese, the answer in English
+                </h4>
+                <div class="rows"><div><div class="rows"><div><p class="dim">
+                  The Portuguese line is the stem and the field takes the English. It is the same field as a correction, and it is recorded as a translation because the stem is the other language.
+                </p></div></div></div></div>
+                <div class="rows"><div><div class="rows"><div><div class="qgrid flow" id="translation">
+                  <div class="qitem">
+                    <p>
+                      <span class="qnum">1.</span> <span lang="pt">Ela é professora.</span> <span class="lvl">L1</span>
+                    </p>
+                    <p>
+                      <input class="gap" data-answer="She is a teacher." style="--gap-w:11.7em">
+                    </p>
+                  </div>
+                  <div class="qitem">
+                    <p>
+                      <span class="qnum">2.</span> <span lang="pt">Ele vai de ônibus para o trabalho.</span> <span class="lvl">L10</span>
+                    </p>
+                    <p>
+                      <input class="gap" data-answer="He goes to work by bus." style="--gap-w:16.5em">
+                    </p>
+                  </div>
+                  <div class="qitem">
+                    <p>
+                      <span class="qnum">3.</span> <span lang="pt">Nós fomos à praia no domingo passado.</span> <span class="lvl">L20</span>
+                    </p>
+                    <p>
+                      <input class="gap" data-answer="We went to the beach last Sunday." style="--gap-w:22em">
+                    </p>
+                  </div>
+                  <div class="qitem">
+                    <p>
+                      <span class="qnum">4.</span> <span lang="pt">Eu já terminei minha lição de casa.</span> <span class="lvl">L30</span>
+                    </p>
+                    <p>
+                      <input class="gap" data-answer="I have already finished my homework.|I've already finished my homework." style="--gap-w:25.4em">
+                    </p>
+                  </div>
+                  <div class="qitem">
+                    <p>
+                      <span class="qnum">5.</span> <span lang="pt">A carta foi enviada antes da reunião.</span> <span class="lvl">L40</span>
+                    </p>
+                    <p>
+                      <input class="gap" data-answer="The letter was sent before the meeting." style="--gap-w:25.4em">
+                    </p>
+                  </div>
+                  <div class="qitem">
+                    <p>
+                      <span class="qnum">6.</span> <span lang="pt">Só quando os números foram publicados é que soubemos.</span> <span class="lvl">L50</span>
+                    </p>
+                    <p>
+                      <input class="gap" data-answer="Not until the figures were published did we know." style="--gap-w:33.7em">
+                    </p>
+                  </div>
+                </div></div></div></div></div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="rows">
+            <div>
+              <div class="rows">
+                <div>
+                  <div class="rows">
+                    <div>
+                      <p class="dim">
+                        <b>You may also turn any activity into a game, and reshape that activity to fit it</b> — its items, its options, its answers, the order it asks them in — because a game is a skin over an activity and some activities teach better as one. Do not change what the section teaches while you reshape it: the point stays, the level stays, and no item asks for vocabulary the lesson has not taught. Write the game, its form and the reason it beats the plain activity in the commit message, so the choice can be read back.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="block" id="controls">
+                <h3>
+                  The Games
+                </h3>
+                <div class="rows">
+                  <div>
+                    <div class="rows">
+                      <div>
+                        <p class="center">
+                          <b>Don’t add a game just to have one.</b> A game is a skin over an activity the lesson already wanted: the activity is chosen first, and a reskinned game is that activity in another skin, never an element of its own. Use one only where it is materially better than the plain activity.
+                        </p>
+                      </div>
+                      <div>
+                        <p class="dim center">
+                          A <code>.game</code> draws its own edge, so it stands at page level and is never put inside a <code>.block</code>. Every game reads the same content — <code>.game-list &gt; .qitem</code>, each with a <code>.qstem</code> and radio options, <code>data-a</code> marking the right one — so that list is what prints and what the student answers if the script never runs; <code>data-game</code> chooses only the presentation, never the content. A game in a quiz section carries <code>data-retry="0"</code>; a training game carries nothing. <b>A <code>.listen</code> in the item's stem makes the round SPOKEN</b>: the runner says its <code>data-say</code> on the frame the round opens and keeps a 🔊 replay on the HUD, so a game can ask "which word did you hear?" — <code>data-sound="0"</code> mutes both, and <code>bingoCard</code> is the one presentation that times its own clip and is left alone.
+                        </p>
+                      </div>
+                    </div>
+                    <div class="rows">
+                      <div>
+                        <p>
+                          <b>This table is where a game is chosen, and the only place it is chosen.</b> A section that wants a game picks one row here; the second column is the price of using it — what the section's items and teaching have to be for that presentation to work. A row marked <b>IGNORE</b> is not a choice: that presentation is not offered, so a section that would have wanted it keeps the plain activity instead, and no page is built with it.
+                        </p>
+                      </div>
+                    </div>
+                    <div class="rows">
+                      <div>
+                        <table class="chart">
+                          <thead>
+                            <tr>
+                              <th>
+                                <code>data-game</code>
+                              </th>
+                              <th>
+                                What the student does, and what the section must contain for it
+                              </th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            <tr>
+                              <td>
+                                <code>skeetRange</code>
+                              </td>
+                              <td>
+                                Telling the right word from near misses, fast: two to four options per item and a stem of a few words. More than four: keep the four that tempt. No options: write them, from what this level confuses with the right answer.
+                              </td>
+                            </tr>
+                            <tr>
+                              <td>
+                                <code>whackMole</code>
+                              </td>
+                              <td>
+                                One word or short phrase per answer, recognised under a clock. A long stem shrinks to the deciding words, or moves into the section's prose with the item carrying only the word.
+                              </td>
+                            </tr>
+                            <tr>
+                              <td>
+                                <code>catchBasket</code>
+                              </td>
+                              <td>
+                                <b>IGNORE</b> — not offered to the builder.
+                              </td>
+                            </tr>
+                            <tr>
+                              <td>
+                                <code>stackDrop</code>
+                              </td>
+                              <td>
+                                <b>IGNORE</b> — not offered to the builder.
+                              </td>
+                            </tr>
+                            <tr>
+                              <td>
+                                <code>flapGate</code>
+                              </td>
+                              <td>
+                                <b>IGNORE</b> — not offered to the builder.
+                              </td>
+                            </tr>
+                            <tr>
+                              <td>
+                                <code>mineGrid</code>
+                              </td>
+                              <td>
+                                One answer among four doors. Two or three options: add one a student at this level would genuinely consider. Five or more: keep the four whose mistakes differ from each other.
+                              </td>
+                            </tr>
+                            <tr>
+                              <td>
+                                <code>wordleBoard</code>
+                              </td>
+                              <td>
+                                Spelling one word from a clue, so the section teaches words rather than forms. One item per word: the word keyed, a clue the student can act on. Single words, and all one length inside a block.
+                              </td>
+                            </tr>
+                            <tr>
+                              <td>
+                                <code>crosswordBoard</code>
+                              </td>
+                              <td>
+                                A set of single words that share letters, each with a clue. If the lesson's words don't share letters, take a subset that does, or build the set from words the course has already taught.
+                              </td>
+                            </tr>
+                            <tr>
+                              <td>
+                                <code>echoPads</code>
+                              </td>
+                              <td>
+                                <b>IGNORE</b> — not offered to the builder.
+                              </td>
+                            </tr>
+                            <tr>
+                              <td>
+                                <code>bingoCard</code>
+                              </td>
+                              <td>
+                                A word heard once and found among tiles: one item per word, the tiles as its options with the right one keyed, and something to hear on each — a <code>.listen</code> clip, or the game itself speaking the answer. The section's teaching then includes hearing the word, not only reading it.
+                              </td>
+                            </tr>
+                            <tr>
+                              <td>
+                                <code>ladderRun</code>
+                              </td>
+                              <td>
+                                A run of short items the student should by now be sure of: a right answer climbs a rung, a miss slides back. The stem is drawn at the top of the rail, so one short question.
+                              </td>
+                            </tr>
+                            <tr>
+                              <td>
+                                <code>bossRaid</code>
+                              </td>
+                              <td>
+                                A long drill: ten items or more of one kind, where repetition is the point and the fight is what makes sitting through it bearable. An exam warm-up, or a form the student keeps missing.
+                              </td>
+                            </tr>
+                            <tr>
+                              <td>
+                                <code>trainOrder</code>
+                              </td>
+                              <td>
+                                <b>IGNORE</b> — not offered to the builder.
+                              </td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+                    </div>
+                    <div class="rows">
+                      <div>
+                        <div class="rows">
+                          <div>
+                            <div class="rows">
+                              <div>
+                                <p class="dim">
+                                  Every presentation takes the same authored item: a <code>.qitem</code> inside <code>.game-list</code>, its words in <code>.qstem</code>, its options as radio labels, and <code>data-a</code> naming the right one. <code>data-game</code> changes only how that item is shown, never what it says. So: choose a row from the table above for the job the section has, open that one entry below, and read no other — a page built from a presentation the lesson did not choose is the wrong picture with the right content in it.
+                                </p>
+                              </div>
+                            </div>
+                          </div>
+                          <div>
+                            <div class="rows">
+                              <div>
+                                <p class="dim">
+                                  Levers on <code>.game</code>, all optional: <code>data-time</code> (ms per item, 0 = no deadline — this is the difficulty) · <code>data-limit</code> (seconds for the whole run) · <code>data-retry="0"</code> where the block is the page's quiz, because a replay would let the student edit the evidence · <code>data-shuffle</code> · <code>data-rounds</code> · <code>data-prompt</code> · <code>data-sound</code>.
+                                </p>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="rows">
+                      <div>
+                        <p class="dim">
+                          Any of these may be used on any lesson. None is reserved for the section that happens to ask for it, and none is the default: read the row as what the student will <i>do</i>, pick the presentation whose shape matches the work the section needs, and then <b>either reskin the activity the lesson already has, or add to it and rewrite its items until it fits</b> — a game is a skin, so the activity is what changes, never the point the section makes. A course where every page reaches for the same one has taught the game and not the English, so vary it. The commit message says which presentation, which activity it came from, and what you changed.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="rows">
+            <div>
+              <div class="rows">
+                <div>
+                  <div class="rows">
+                    <div>
+                      <div class="rows">
+                        <div>
+                          <details class="reveal" id="game-skeetRange">
+                            <summary>
+                              skeetRange — telling the right word from near misses, fast
+                            </summary>
+                            <div class="body">
+                              <div>
+                                <pre>&lt;div class="game" data-game="skeetRange" data-time="6000"&gt;  &lt;p class="game-how"&gt;one line: how to play&lt;/p&gt;  &lt;div class="game-list"&gt;    &lt;div class="qitem" data-a="a"&gt;      &lt;div class="qline"&gt;&lt;span class="qnum"&gt;1.&lt;/span&gt;        &lt;span class="qstem"&gt;the prompt&lt;/span&gt;&lt;/div&gt;      &lt;div class="qopts"&gt;        &lt;label&gt;&lt;input type="radio" name="g1" value="a"&gt;borrow&lt;/label&gt;        …one label per option, two to four…      &lt;/div&gt;    &lt;/div&gt;    …one .qitem per item…  &lt;/div&gt;  &lt;button class="game-start" type="button"&gt;▶ Play&lt;/button&gt;&lt;/div&gt;</pre>
+                                <p class="dim">
+                                  Two to four options per item, one disc each; <code>data-time</code> is both the deadline and the flight time, and the range runs it 30% slower than written.
+                                </p>
+                              </div>
+                            </div>
+                          </details>
+                          <details class="reveal" id="game-mineGrid">
+                            <summary>
+                              mineGrid — one answer among four doors, and three snakes
+                            </summary>
+                            <div class="body">
+                              <div>
+                                <pre>&lt;div class="game" data-game="mineGrid"&gt;  &lt;p class="game-how"&gt;Pick the door with the right answer. Three snakes end the run.&lt;/p&gt;  &lt;div class="game-list"&gt;    &lt;div class="qitem" data-a="c"&gt;      &lt;div class="qline"&gt;&lt;span class="qnum"&gt;1.&lt;/span&gt;        &lt;span class="qstem"&gt;She ____ worked here since 2019.&lt;/span&gt;&lt;/div&gt;      &lt;div class="qopts"&gt;        &lt;label&gt;&lt;input type="radio" name="g1" value="a"&gt;is&lt;/label&gt;        &lt;label&gt;&lt;input type="radio" name="g1" value="b"&gt;has&lt;/label&gt;        &lt;label&gt;&lt;input type="radio" name="g1" value="c"&gt;'s&lt;/label&gt;        &lt;label&gt;&lt;input type="radio" name="g1" value="d"&gt;was&lt;/label&gt;      &lt;/div&gt;    &lt;/div&gt;    …one .qitem per question…  &lt;/div&gt;  &lt;button class="game-start" type="button"&gt;▶ Play&lt;/button&gt;&lt;/div&gt;</pre>
+                                <p class="dim">
+                                  <b>Exactly four options</b> — the street holds four doors, and a block written for this game writes four, not two or three. The question is drawn by the game on its own board, so it does not also appear on the HUD line.
+                                </p>
+                              </div>
+                            </div>
+                          </details>
+                          <details class="reveal" id="game-wordleBoard">
+                            <summary>
+                              wordleBoard — spelling one word letter by letter, from its clue
+                            </summary>
+                            <div class="body">
+                              <div>
+                                <pre>&lt;div class="game" data-game="wordleBoard" data-lives="2"&gt;  &lt;p class="game-how"&gt;Type the word the clue describes, then press Enter.&lt;/p&gt;  &lt;div class="game-list"&gt;    &lt;div class="qitem" data-answer="cooked"&gt;      &lt;div class="qline"&gt;&lt;span class="qnum"&gt;1.&lt;/span&gt;        &lt;span class="qstem"&gt;exhausted; finished; done for&lt;/span&gt;&lt;/div&gt;    &lt;/div&gt;    …one .qitem per word…  &lt;/div&gt;  &lt;button class="game-start" type="button"&gt;▶ Play&lt;/button&gt;&lt;/div&gt;</pre>
+                                <p class="dim">
+                                  No options: the word is <code>data-answer</code> on the item and the clue is its <code>.qstem</code>. Every word in one block holds the same length, because the board's tiles are built once for the first word. <code>data-lives</code> on the block (default 2) — a word missed costs one. Green is the right letter in the right place, amber the right letter in the wrong one; guessing the word answers the item.
+                                </p>
+                              </div>
+                            </div>
+                          </details>
+                          <details class="reveal" id="game-crosswordBoard">
+                            <summary>
+                              crosswordBoard — a set of words that cross, each clued
+                            </summary>
+                            <div class="body">
+                              <div>
+                                <pre>&lt;div class="game" data-game="crosswordBoard"&gt;  &lt;p class="game-how"&gt;Fill the grid from the clues.&lt;/p&gt;  &lt;div class="game-list"&gt;    &lt;div class="qitem" data-answer="borrow"&gt;      &lt;div class="qline"&gt;&lt;span class="qnum"&gt;1.&lt;/span&gt;        &lt;span class="qstem"&gt;take something and give it back&lt;/span&gt;&lt;/div&gt;    &lt;/div&gt;    &lt;div class="qitem" data-answer="lend"&gt;      &lt;div class="qline"&gt;&lt;span class="qnum"&gt;2.&lt;/span&gt;        &lt;span class="qstem"&gt;give something for a while&lt;/span&gt;&lt;/div&gt;    &lt;/div&gt;    …one .qitem per word of the set…  &lt;/div&gt;  &lt;button class="game-start" type="button"&gt;▶ Play&lt;/button&gt;&lt;/div&gt;</pre>
+                                <p class="dim">
+                                  No options: <b>every</b> item carries <code>data-answer</code> (the word) and <code>.qstem</code> (its clue). The board lays the whole set out at once — the first word across, each later one placed where it crosses an existing letter, and anything that cannot cross dropped to its own row — so the set wants words that share letters, and a shared letter is typed once and fills both.
+                                </p>
+                              </div>
+                            </div>
+                          </details>
+                        </div>
+                        <div>
+                          <details class="reveal" id="game-bingoCard">
+                            <summary>
+                              bingoCard — hearing a word once and finding it before the curtain falls
+                            </summary>
+                            <div class="body">
+                              <div>
+                                <pre>&lt;div class="game" data-game="bingoCard"&gt;  &lt;p class="game-how"&gt;Press Begin Round, listen once, and click the word you heard.&lt;/p&gt;  &lt;div class="game-list"&gt;    &lt;div class="qitem" data-a="b"&gt;      &lt;div class="qline"&gt;&lt;span class="qnum"&gt;1.&lt;/span&gt;        &lt;span class="qstem"&gt;&lt;button class="listen" type="button" data-say="borrow"&gt;▶&lt;/button&gt;&lt;/span&gt;&lt;/div&gt;      &lt;div class="qopts"&gt;        &lt;label&gt;&lt;input type="radio" name="g1" value="a"&gt;lend&lt;/label&gt;        &lt;label&gt;&lt;input type="radio" name="g1" value="b"&gt;borrow&lt;/label&gt;        &lt;label&gt;&lt;input type="radio" name="g1" value="c"&gt;bring&lt;/label&gt;      &lt;/div&gt;    &lt;/div&gt;    …one .qitem per item…  &lt;/div&gt;  &lt;button class="game-start" type="button"&gt;▶ Play&lt;/button&gt;&lt;/div&gt;</pre>
+                                <p class="dim">
+                                  <code>data-a</code> is the right option, or the item may leave it off and let a <code>.listen</code> chip's <code>data-say</code> name the answer. Leave <code>data-time</code> at 0 — this game has its own countdown, and nothing is said until the student presses Begin, so the one chance at the word is their decision. The tiles are the item's options plus decoys from the rest of the block.
+                                </p>
+                              </div>
+                            </div>
+                          </details>
+                          <details class="reveal" id="game-whackMole">
+                            <summary>
+                              whackMole — recognition under a clock
+                            </summary>
+                            <div class="body">
+                              <div>
+                                <pre>&lt;div class="game" data-game="whackMole" data-time="5000"&gt;  &lt;p class="game-how"&gt;Hit the right word before it ducks.&lt;/p&gt;  &lt;div class="game-list"&gt;    &lt;div class="qitem" data-a="b"&gt;      &lt;div class="qline"&gt;&lt;span class="qnum"&gt;1.&lt;/span&gt;        &lt;span class="qstem"&gt;to take something and give it back&lt;/span&gt;&lt;/div&gt;      &lt;div class="qopts"&gt;        &lt;label&gt;&lt;input type="radio" name="g1" value="a"&gt;lend&lt;/label&gt;        &lt;label&gt;&lt;input type="radio" name="g1" value="b"&gt;borrow&lt;/label&gt;      &lt;/div&gt;    &lt;/div&gt;    …one .qitem per item…  &lt;/div&gt;  &lt;button class="game-start" type="button"&gt;▶ Play&lt;/button&gt;&lt;/div&gt;</pre>
+                                <p class="dim">
+                                  One mole per option — the options are what surfaces from the holes, so two options make a thin garden; <code>data-time</code> is the deadline for the hit.
+                                </p>
+                              </div>
+                            </div>
+                          </details>
+                          <details class="reveal" id="game-ladderRun">
+                            <summary>
+                              ladderRun — one rung per right answer, climbing to the question itself
+                            </summary>
+                            <div class="body">
+                              <div>
+                                <pre>&lt;div class="game" data-game="ladderRun"&gt;  &lt;p class="game-how"&gt;Every right answer is one rung. A miss slides you back.&lt;/p&gt;  &lt;div class="game-list"&gt;    &lt;div class="qitem" data-a="a"&gt;      &lt;div class="qline"&gt;&lt;span class="qnum"&gt;1.&lt;/span&gt;        &lt;span class="qstem"&gt;I've been here ____ 2019.&lt;/span&gt;&lt;/div&gt;      &lt;div class="qopts"&gt;        &lt;label&gt;&lt;input type="radio" name="g1" value="a"&gt;since&lt;/label&gt;        &lt;label&gt;&lt;input type="radio" name="g1" value="b"&gt;for&lt;/label&gt;        &lt;label&gt;&lt;input type="radio" name="g1" value="c"&gt;from&lt;/label&gt;      &lt;/div&gt;    &lt;/div&gt;    …one .qitem per rung…  &lt;/div&gt;  &lt;button class="game-start" type="button"&gt;▶ Play&lt;/button&gt;&lt;/div&gt;</pre>
+                                <p class="dim">
+                                  <code>.qitem</code> per rung, options are the answers. The <code>.qstem</code> is drawn as a board at the top of the rail — what the student climbs toward is the question. A wrong answer keeps what was earned and slides back to every fifth rung, so the top is reached only when every answer was right.
+                                </p>
+                              </div>
+                            </div>
+                          </details>
+                          <details class="reveal" id="game-bossRaid">
+                            <summary>
+                              bossRaid — a long drill with a fight around it
+                            </summary>
+                            <div class="body">
+                              <div>
+                                <pre>&lt;div class="game" data-game="bossRaid" data-time="8000"&gt;  &lt;p class="game-how"&gt;Every right answer is your fighter's attack.&lt;/p&gt;  &lt;div class="game-list"&gt;    &lt;div class="qitem" data-a="b"&gt;      &lt;div class="qline"&gt;&lt;span class="qnum"&gt;1.&lt;/span&gt;        &lt;span class="qstem"&gt;He said he ____ send it by Friday.&lt;/span&gt;&lt;/div&gt;      &lt;div class="qopts"&gt;        &lt;label&gt;&lt;input type="radio" name="g1" value="a"&gt;will&lt;/label&gt;        &lt;label&gt;&lt;input type="radio" name="g1" value="b"&gt;would&lt;/label&gt;        &lt;label&gt;&lt;input type="radio" name="g1" value="c"&gt;would have&lt;/label&gt;      &lt;/div&gt;    &lt;/div&gt;    …one .qitem per question…  &lt;/div&gt;  &lt;button class="game-start" type="button"&gt;▶ Play&lt;/button&gt;&lt;/div&gt;</pre>
+                                <p class="dim">
+                                  <code>.qitem</code> per question, options are the answers, <code>data-time</code> the deadline. The student picks one of three fighters on the intro card and the right answer lands as that fighter's attack; a wrong one is the boss's turn, and three hits taken end the run. Nothing about the fighter is authored.
+                                </p>
+                              </div>
+                            </div>
+                          </details>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="rows markup-row">
+            <details class="reveal" id="markup-clip" data-mk-for="figure.vz-play:has(.vz-video)">
+              <summary>
+                Markup — #clip-how-did-you-get-it · the figure, and the three forms its words arrive in
+              </summary>
+              <div class="body">
+                <div>
+                  <pre>&lt;!-- THREE FORMS, ONE ELEMENT. `lines` prints a four-line window that lights as it plays; `dialog` prints the
+     whole exchange in the house dialog box; `none` prints nothing and the section's activity asks about the
+     words. The words are ALWAYS a separate element after the figure, naming it by its id. --&gt;
+
+&lt;figure class="vz-play" id="clip-&lt;slug&gt;"&gt;
+  &lt;div class="vz-frame"&gt;
+    &lt;video class="vz-video" src="../../assets/clips/Kids/example.mp4" data-duration="21.69"
+           playsinline preload="metadata"&gt;&lt;/video&gt;
+    &lt;div class="vz-controls"&gt;&lt;button class="vz-btn"&gt;▶&lt;/button&gt;
+      &lt;span class="vz-time" data-now&gt;0:00&lt;/span&gt;
+      &lt;div class="vz-bar" role="slider" tabindex="0" aria-label="seek"&gt;&lt;span class="vz-fill"&gt;&lt;/span&gt;&lt;span class="vz-knob"&gt;&lt;/span&gt;&lt;/div&gt;
+      &lt;span class="vz-time" data-dur&gt;0:00&lt;/span&gt;&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/figure&gt;
+
+&lt;!-- lines: a four-line window, in the level-3 cell below the picture --&gt;
+&lt;ol class="vz-lyrics is-window" data-play="clip-&lt;slug&gt;"&gt;
+  &lt;li data-t="0.25"&gt;the line exactly as the transcript has it&lt;/li&gt;
+&lt;/ol&gt;
+
+&lt;!-- dialog: one li per turn. THE SIDE IS THE SPEAKER'S, never the line's index --&gt;
+&lt;ol class="seq" data-mode="turns" data-play="clip-&lt;slug&gt;"&gt;
+  &lt;li data-t="0.25" data-side="left"&gt;&lt;span class="who"&gt;Jess&lt;/span&gt;&lt;span class="say"&gt;Did you post it?&lt;/span&gt;&lt;/li&gt;
+  &lt;li data-t="1.13" data-side="right"&gt;&lt;span class="who"&gt;Mike&lt;/span&gt;&lt;span class="say"&gt;Three times.&lt;/span&gt;&lt;/li&gt;
+&lt;/ol&gt;
+
+&lt;!-- none: the figure alone, no list at all --&gt;
+
+&lt;!-- --sp="Jess,Mike" names the speakers when the capture names nobody; .who carries the name --&gt;
+&lt;!-- data-duration is the length the file really has, measured at cut time: never estimate it --&gt;
+
+&lt;!-- WHETHER THE PICTURE OPENS ON A STILL IS media-player.js's JOB: `preload="metadata"` decodes no frame, and every
+     clip opens on a fade from black, so the player parks it half a second in and the browser paints that
+     frame — the bar still reads 0:00 and playback starts at the clip's first frame. Write `preload="metadata"`
+     and nothing else — no poster image, no preload="auto" (a clip is 0.2–1.8 MB and `auto` downloads it on
+     page draw) --&gt;</pre>
+                </div>
+              </div>
+            </details>
+            <details class="reveal" id="markup-pair" data-mk-for=".pair-stack">
+              <summary>
+                Markup — #pair · a right form against the wrong one the student would reach for · the two sides, stacked or in columns
+              </summary>
+              <div class="body">
+                <div>
+                  <pre>&lt;div class="pair-stack"&gt;  &lt;div class="side" data-state="wrong"&gt;&lt;p&gt;&lt;i class="mark"&gt;&lt;/i&gt; the sentence that is wrong&lt;/p&gt;&lt;/div&gt;  &lt;div class="side" data-state="correct"&gt;&lt;p&gt;&lt;i class="mark"&gt;&lt;/i&gt; the sentence that is right&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;&lt;!-- data-state colours the side; the .mark element draws the glyph --&gt;&lt;!-- .sides (two columns) is the other arrangement, for a block whose whole content is the pair --&gt;&lt;!-- .pair-stack.center centres the two sides in a cell that holds nothing else — the class, never a     style attribute on the stack or on a side --&gt;</pre>
+                </div>
+              </div>
+            </details>
+            <details class="reveal" id="markup-pos" data-mk-for="p.pos">
+              <summary>
+                Markup — #pos · making a sentence's structure visible by marking the job each word does · the spans, and the fence around a group
+              </summary>
+              <div class="body">
+                <div>
+                  <pre>&lt;p class="pos"&gt;  &lt;span class="pos-adj"&gt;The old&lt;/span&gt;  &lt;span class="pos-n pos-subj"&gt;man&lt;/span&gt;  &lt;span class="pos-m"&gt;can&lt;/span&gt;  &lt;span class="pos-v"&gt;carry&lt;/span&gt;  &lt;span class="pos-n pos-o"&gt;the box&lt;/span&gt;  …, &lt;span class="pos-join" data-rel="contrast"&gt;but&lt;/span&gt; …&lt;/p&gt;&lt;table class="poschart"&gt;…one column per group…&lt;/table&gt;</pre>
+                  <p class="dim">
+                    <code>data-rel</code>: add · contrast · alternative · cause · condition · time · place · comparison · content.
+                  </p>
+                  <p class="dim">
+                    Marks go on the words that carry the lesson's point, and on no others — <code>node tools/parts-of-speech.mjs "&lt;sentence&gt;"</code> labels a whole sentence and prints the spans, which are pasted and never typed by hand, and a sentence whose every word is marked shows nothing. <b>If the marks do not land on the words the lesson teaches, leave the sentence unmarked and move on</b> — a sentence is never rewritten to suit the tagger. Where a page must show the parts without the marks, the part of speech goes in parentheses above the word.
+                  </p>
+                </div>
+              </div>
+            </details>
+            <details class="reveal" id="markup-recipient" data-mk-for=".pos-n.pos-i">
+              <summary>
+                Markup — #recipient · showing where a movement ends, and which of the two orders puts it there · both sentences, and the arrow
+              </summary>
+              <div class="body">
+                <div>
+                  <pre>&lt;!-- the recipient: no line of its own, an arrow from the side the direct object sits on --&gt;I gave &lt;span class="pos-n pos-i" data-side="right"&gt;her  &lt;i class="pos-i-arr" aria-hidden="true"&gt;    &lt;svg viewBox="0 0 20 18" fill="none"&gt;      &lt;path class="shaft" d="M18.5 1.8C12 2.2 7.2 6 6.4 13"/&gt;      &lt;path class="head" d="M2.2 10.2 6.4 13.8 10.2 10.4"/&gt;    &lt;/svg&gt;  &lt;/i&gt;&lt;/span&gt; the book.I gave it to &lt;span class="pos-n pos-i" data-side="left"&gt;her…&lt;/span&gt;</pre>
+                </div>
+              </div>
+            </details>
+            <details class="reveal" id="markup-ruby-translation" data-mk-for="#ruby-translation">
+              <summary>
+                Markup — #ruby-translation · a translation read in place, above the word it explains · the ruby, and the fallback text
+              </summary>
+              <div class="body">
+                <div>
+                  <pre>&lt;p class="center"&gt;I can't  &lt;ruby&gt;record&lt;rp&gt;(&lt;/rp&gt;&lt;rt&gt;gravar&lt;/rt&gt;&lt;rp&gt;)&lt;/rp&gt;&lt;/ruby&gt;  it tonight.&lt;/p&gt;&lt;!-- .center is the sheet's own utility for a line that stands on its own: an item is centred by its     class, never by a style attribute — a style written on a specimen is a style the builder drops --&gt;</pre>
+                </div>
+              </div>
+            </details>
+            <details class="reveal" id="markup-ruby-sound" data-mk-for="#ruby-sound">
+              <summary>
+                Markup — #ruby-sound · how a word is said, syllable by syllable, above it · the ruby, and the key it is pasted from
+              </summary>
+              <div class="body">
+                <div>
+                  <pre>&lt;p class="center"&gt;&lt;ruby&gt;library&lt;rp&gt;(&lt;/rp&gt;&lt;rt&gt;  &lt;b&gt;li&lt;/b&gt;·&lt;b&gt;br&lt;/b&gt;&lt;span class="pr-g"&gt;e&lt;/span&gt;&lt;b&gt;ry&lt;/b&gt;&lt;/rt&gt;&lt;rp&gt;)&lt;/rp&gt;&lt;/ruby&gt;&lt;/p&gt;&lt;!-- the rt holds generation/pronunciation-rules.md's answer for the word, pasted --&gt;</pre>
+                  <p class="dim">
+                    The key is the answer <code>generation/pronunciation-rules.md</code> gives for that word or phrase, pasted as it comes: <code>·</code> a syllable break, a greyed letter written and not said, <code>ə</code> the schwa. <code>rp</code> is never omitted. <b>It is copied, never typed</b>, and never re-spelled from your own reading.
+                  </p>
+                </div>
+              </div>
+            </details>
+            <details class="reveal" id="markup-gloss" data-mk-for=".glossbtn">
+              <summary>
+                Markup — #gloss · a special case explained in a card at its word, without leaving the line · the button and the popover
+              </summary>
+              <div class="body">
+                <div>
+                  <pre>&lt;p&gt;  &lt;button class="glossbtn" popovertarget="d1"&gt;Clock in&lt;/button&gt;  before eight.&lt;/p&gt;&lt;div class="defcard" popover id="d1"&gt;  &lt;b&gt;clock in&lt;/b&gt;bater o ponto — the punch clock at work,  not &lt;i&gt;entrar&lt;/i&gt;.&lt;/div&gt;</pre>
+                  <p class="dim">
+                    One card per <code>id</code>, opened at its word by <code>popovertarget</code>.
+                  </p>
+                </div>
+              </div>
+            </details>
+            <details class="reveal" id="markup-axis" data-mk-for="#axis">
+              <summary>
+                Markup — #axis · where a form sits in time, drawn against now · the sentence, the line, and the marks on it
+              </summary>
+              <div class="body">
+                <div>
+                  <pre>&lt;figure class="tlw" data-tense="simple-past"&gt;  &lt;p class="tlw-say"&gt;I &lt;span class="pos-m pos-v an"&gt;wrote&lt;/span&gt; it.&lt;/p&gt;  &lt;i class="tln-link" data-mark="dot"&gt;…tapered tail, swept barb…&lt;/i&gt;  &lt;div class="tln"&gt;    &lt;b class="tln-before"&gt;before&lt;/b&gt;&lt;i class="tln-past"&gt;&lt;/i&gt;    &lt;i class="tln-head"&gt;…star…&lt;b&gt;now&lt;/b&gt;&lt;/i&gt;    &lt;i class="tln-ahead"&gt;&lt;/i&gt;&lt;i class="tln-end"&gt;…double chevron…&lt;/i&gt;    &lt;b class="tln-then"&gt;then&lt;/b&gt;  &lt;/div&gt;&lt;/figure&gt;</pre>
+                  <p class="dim">
+                    <code>.tlgrid</code> holds a family — one line per tense, <code>&lt;h4&gt;</code> naming a cell. A bare <code>.tln</code> with no <code>.tlw</code> draws the axis alone. <code>data-grow="1"</code> fills the container, <code>data-grow="2"</code> takes the anchor string's width. Marks: <code>tln-span</code> · <code>tln-that</code> · <code>tln-bar</code> · <code>tln-gloss</code> · <code>tln-arc</code> · <code>tln-out</code> (the two on a <code>simple-present</code> figure, which carries no <code>tln-link</code>). <code>data-tense</code>: simple-present · present-continuous · present-perfect · simple-past · past-continuous · past-perfect · going-to · future-perfect.
+                  </p>
+                  <p class="dim">
+                    A perfect tense's mark is the band: <code>tln-span</code> runs from the past to NOW and does not travel — a band that travels says "again and again". <code>data-tense</code> on the figure places the line; the page never positions it.
+                  </p>
+                </div>
+              </div>
+            </details>
+            <details class="reveal" id="markup-chart" data-mk-for=".chart:has(> tbody > tr > th.vlab)">
+              <summary>
+                Markup — #chart · many items that share columns, read as a set · the table, the split chart, and the labels beside it
+              </summary>
+              <div class="body">
+                <div>
+                  <pre>&lt;table class="chart"&gt;…&lt;/table&gt;</pre>
+                  <pre>&lt;table class="chart"&gt;  &lt;tbody&gt;    &lt;tr class="bare"&gt;&lt;th colspan="3"&gt;&lt;/th&gt;&lt;/tr&gt;    &lt;tr&gt;&lt;th class="vlab" rowspan="3"&gt;&lt;span&gt;Regular&lt;/span&gt;&lt;/th&gt;        &lt;td&gt;walk&lt;/td&gt;&lt;td&gt;walked&lt;/td&gt;&lt;/tr&gt;    …  &lt;/tbody&gt;&lt;/table&gt;</pre>
+                  <p class="dim">
+                    A chart carries no title of its own: the sentence beside it names it, and the chart wears no frame but its own. <code>tr.bare</code> collapses a nameless header row to a <b>3px</b> rule, never deleted — headings are authored only where the student needs them to read the table. <code>th.vlab</code> puts a family label outside the frame: only where the table holds <b>two or more families</b>, <code>rowspan</code> counting that family's own items, so it changes with the list; never for a single family, where the label only repeats the sentence beside it, and the cell the chart stands in gives the label its 48px. <b>A chart that carries a <code>th.vlab</code> is as wide as its own items</b> — never stretched to its cell. <code>tr.note</code> is one remark row across the chart. <code>data-structure="pair"</code> &gt; <code>.sides</code> &gt; two <code>.side</code>, the same number of children in each.
+                  </p>
+                  <p class="dim">
+                    A chart holds any set the student reads as a set — a word beside its translation, the options an activity draws from, a table the lesson explains a paragraph later, the reference a student comes back to. Any number of columns; one column is a chart. What it owes the page is a reason to be there: beside it, above it, or in the lesson's own promise to explain it.
+                  </p>
+                  <p class="dim">
+                    <b>A chart of words stands beside the prose that reads it.</b> Its columns hold what each column is for — a word, a form, a short example — so a chart that comes out narrower than the page is the page saying its sentence belongs next to it, never blank paper to its right. <b>A column is never widened by parking an explanation in a cell</b> — the sentence that explains the chart stands outside it, in the prose above or beside.
+                  </p>
+                  <pre>&lt;div class="rows"&gt;  &lt;div&gt;…the sentence, and the chart it reads…&lt;/div&gt;  &lt;div&gt;    &lt;table class="chart"&gt;…&lt;/table&gt;  &lt;/div&gt;&lt;/div&gt;</pre>
+                </div>
+              </div>
+            </details>
+            <details class="reveal" id="markup-map" data-mk-for=".vz-map">
+              <summary>
+                Markup — #map · a town drawn once, so places and routes have somewhere to point · the drawing, and the same drawing as a question
+              </summary>
+              <div class="body">
+                <div>
+                  <pre>&lt;!-- as a display: copy this drawing whole — this viewBox, these two roads and two lanes, all nine     places and the map-geometry table — and write nothing inside the svg. --&gt;&lt;div class="vz-map"&gt;  &lt;svg viewBox="0 0 360 240" role="img"       aria-label="everything the drawing shows, named"&gt;…the same drawing, all nine places…&lt;/svg&gt;&lt;/div&gt;</pre>
+                  <p class="dim">
+                    The wrapper is the drawing's own box — 533 × 355, the 3:2 of its viewBox — never wider. <code>--map-w</code> sets a narrower map where the page needs one. <code>aria-label</code> names everything in the drawing: it is all a screen reader gets. <b>The drawing carries its own geometry table — canvas, road positions, the tick percentages and the nine places by column and row — and a lesson copies all of it verbatim.</b> A page that needs a place the drawing does not show asks about one that it does: a new place means redrawing this one drawing for every page, never a second map.
+                  </p>
+                  <pre>&lt;!-- as an activity: the same drawing, a tick at each place, and one key --&gt;&lt;div class="block" data-look="stripes"&gt;  &lt;div class="qitem" data-a="bank"&gt;    &lt;p class="qstem"&gt;any text that points at one place&lt;/p&gt;    &lt;div class="vz-map"&gt;      &lt;svg viewBox="0 0 360 240" …&gt;…the same drawing, all nine places…&lt;/svg&gt;      &lt;div class="qopts"&gt;        &lt;label class="opt" style="position:absolute;left:16%;top:27.75%; transform:translate(-50%,-50%)" aria-label="the station"&gt;          &lt;input type="checkbox" value="station"&gt;&lt;/label&gt;        …one label per place, at that place's point in % of the drawing…        &lt;label class="opt" style="position:absolute;left:86%;top:95%; transform:translate(-50%,-50%)" aria-label="the hotel"&gt;          &lt;input type="checkbox" value="hotel"&gt;&lt;/label&gt;      &lt;/div&gt;    &lt;/div&gt;  &lt;/div&gt;&lt;/div&gt;</pre>
+                  <p class="dim">
+                    Each place gets its own checkbox at that place's <b>bottom centre</b>, where it never covers the name: its <code>value</code> the place, its <code>aria-label</code> the name the drawing shows — and the answer is the one place named by <code>data-a</code> on the <code>.qitem</code>, the same key a radio group uses. The <code>.qstem</code> is free text. The tick's position is a percentage of the drawing, so it stays on its place at any width.
+                  </p>
+                </div>
+              </div>
+            </details>
+            <details class="reveal" id="markup-audio" data-mk-for="figure.vz-play:has(.vz-audio)">
+              <summary>
+                Markup — #music-country-roads · a song's own words, heard and read at once · the player, the timed lyrics, and the credit line
+              </summary>
+              <div class="body">
+                <div>
+                  <pre>&lt;figure class="vz-play"&gt;  &lt;h4&gt;the song's own name&lt;/h4&gt;  &lt;p class="dim"&gt;the performer&lt;/p&gt;  &lt;audio class="vz-audio" src="../../assets/audio/example.mp3" data-duration="35.87"         controls preload="metadata"&gt;&lt;/audio&gt;  &lt;div class="vz-controls"&gt;    &lt;button class="vz-btn" type="button" aria-label="play"            aria-pressed="false"&gt;▶&lt;/button&gt;    &lt;span class="vz-time" data-now&gt;0:00&lt;/span&gt;    &lt;div class="vz-bar" role="slider" tabindex="0" aria-valuemin="0"         aria-valuemax="100" aria-valuenow="0"&gt;      &lt;span class="vz-fill"&gt;&lt;/span&gt;&lt;span class="vz-knob"&gt;&lt;/span&gt;    &lt;/div&gt;    &lt;span class="vz-time" data-dur&gt;0:00&lt;/span&gt;  &lt;/div&gt;  &lt;ol class="vz-lyrics"&gt;    &lt;li data-t="0.02"&gt;one line of the song&lt;/li&gt;    …  &lt;/ol&gt;  &lt;p&gt;one paragraph explaining the words, never the block&lt;/p&gt;&lt;/figure&gt;&lt;!-- no usable recording: the same figure, the player swapped for a link and the lyrics written out --&gt;&lt;figure class="vz-play"&gt;  &lt;h4&gt;the song's own name&lt;/h4&gt;  &lt;p class="dim"&gt;the performer&lt;/p&gt;  &lt;p&gt;&lt;a href="https://…"&gt;hear it online — the quoted line starts at 0:42&lt;/a&gt;&lt;/p&gt;  &lt;ol class="vz-lyrics"&gt;    &lt;li&gt;one line of the song, written out&lt;/li&gt;    …  &lt;/ol&gt;  &lt;p&gt;one paragraph explaining the words, never the block&lt;/p&gt;&lt;/figure&gt;</pre>
+                  <p class="dim">
+                    <code>data-t</code> and <code>data-duration</code> come from <code>generation/media/audio.mjs</code>, never typed by eye. The song's own name is the <code>h4</code>, the performer the credit line under it. <b>Ship the same figure without the player when the song has no usable recording</b>: the link carries the time the quoted line starts, the lyrics are written out with no <code>data-t</code> because nothing plays, and the credit line under the link says where the song came from.
+                  </p>
+                </div>
+              </div>
+            </details>
+            <details class="reveal" id="markup-dialog" data-mk-for=".seq[data-mode='turns']">
+              <summary>
+                Markup — #dialog · a conversation the lesson writes, each line on its speaker's side · the turn list
+              </summary>
+              <div class="body">
+                <div>
+                  <pre>&lt;ol class="seq" data-mode="turns"&gt;  &lt;li data-side="left"&gt;&lt;span class="who"&gt;Jess&lt;/span&gt;&lt;span class="say"&gt;Did you post it?&lt;/span&gt;&lt;/li&gt;  &lt;li data-side="right"&gt;&lt;span class="who"&gt;Mike&lt;/span&gt;&lt;span class="say"&gt;Three times.&lt;/span&gt;&lt;/li&gt;&lt;!-- the drawn conversation is this same list with a gap in it (#dialoggap): drop the .qnum and the     input and this is the plain form the #dialog block is --&gt;&lt;!-- a line's side is its SPEAKER's side, never its place in the list: every line carries data-side; the     speaker who opens the dialog takes the left, the second speaker takes the right, and any further speaker     joins the first on the left. A line that follows another by the SAME speaker keeps its .who and     style.css hides it --&gt;</pre>
+                </div>
+              </div>
+            </details>
+            <details class="reveal" id="markup-controls" data-mk-for=".vz-controls">
+              <summary>
+                Markup — #controls · every activity · the rules every control obeys: its name is its key, one number per control, progress on the block · read before any activity's own box
+              </summary>
+              <div class="body">
+                <div>
+                  <pre>&lt;!-- READ THIS BEFORE AN ACTIVITY'S OWN BOX: these rules hold for every control in every activity --&gt;&lt;!-- A CONTROL'S NAME IS ITS KEY, AND THE KEY IS A NUMBER — a&lt;section&gt;c&lt;block letter&gt;&lt;item&gt;.     a7c2 is section 7's third block, second item. One name for a whole radio group, one for a whole     checkbox group; a set of items gets its own name per item (mc1, mc2), so two items never share     one group --&gt;&lt;!-- TWO CONTROLS IN ONE CELL TAKE TWO NUMBERS: both share the cell's words and its first offset, and     Complete draws one key pill per control — two fields with one number draw one answer over the     other --&gt;&lt;!-- A CONTROL LEFT UNNAMED FALLS BACK TO THE WORDS AROUND IT PLUS A POSITION, AND A POSITION MOVES.     Name every control --&gt;&lt;!-- A BLOCK REPORTS ITS OWN PROGRESS: data-state="done" on its .block is the sheet's green frame,     written when every question in the block has an answer and taken away when one is emptied. A     teaching block holds no control and never reports --&gt;&lt;!-- THE FOUR CONTROLS, chosen by what the student must do: a gap, a radio, a checkbox, a written field.     A gap holds anything that fits on the line; a written field (.write) is for an answer that cannot —     a paragraph, a list, several sentences — because a gap that has to scroll has stopped showing its     answer --&gt;&lt;!-- ONE ITEM, ONE ELEMENT: a .qitem holds the prompt and the answer line, never two paragraphs, so an     item is one thing to drag and one thing to delete --&gt;&lt;!-- A STEM AND THE FIELD THAT ANSWERS IT ARE ONE .qitem AND SHARE ONE JUSTIFICATION. The item carries it     and both halves inherit: a centred field under a flush-left stem reads as two different questions.     Never write text-align on one half — write the pair --&gt;&lt;!-- EVERY ITEM IS NUMBERED: &lt;span class="qnum"&gt;1.&lt;/span&gt; beside the control it numbers, the count running     through the block and starting again at 1 in the next one, so a teacher can name an item --&gt;&lt;!-- A GAP IS KEYED BY data-answer, | between accepted forms; a radio or checkbox group by data-a on the     .qitem. --gap-w is 1.3x the width of the longest accepted answer, written in em with the field's own     padding included, and 9em where there is no key. Never 100%, never calc() --&gt;&lt;!-- AN ITEM MAY SIT INSIDE A CHART: any activity item — a gap, a radio pair, a checkbox pair — can be one     of a chart's rows where the shared columns are what the student has to read it against. The row     holds the item with its control, and the table stays the frame. A row of bare radios is not     markable: its cell needs a .qitem with data-a, or the engine has no key to read --&gt;</pre>
+                </div>
+              </div>
+            </details>
+            <details class="reveal" id="markup-flip" data-mk-for="#flip">
+              <summary>
+                Markup — #flip · rote training on single words and short phrases, one prompt at a time · the prompt, the grid, and the pick
+              </summary>
+              <div class="body">
+                <div>
+                  <pre>&lt;div class="block" data-look="stripes" id="flip"&gt;  &lt;h4 class="flip-ask" aria-live="polite"&gt;…&lt;/h4&gt;  &lt;div class="flip-grid"&gt;    &lt;label class="flip" style="--flip-h:112px"&gt;      &lt;input type="checkbox"&gt;      &lt;span class="card3d"&gt;        &lt;span class="face"&gt;&lt;b&gt;the item&lt;/b&gt;&lt;span class="dim"&gt;what it is&lt;/span&gt;&lt;/span&gt;        &lt;span class="face back"&gt;&lt;b&gt;what it means&lt;/b&gt;&lt;/span&gt;      &lt;/span&gt;    &lt;/label&gt;    …eight cards, four to a row, two rows…  &lt;/div&gt;&lt;/div&gt;&lt;!-- THE BEHAVIOUR SHIPS IN engines/lesson-flip-cards.js, loaded by the page shell: copy this markup and no script --&gt;&lt;!-- the prompt is one card's back, in a centred h4, and it is the whole prompt · any number of cards may be turned in a round --&gt;&lt;!-- --flip-h is the height both faces share --&gt;&lt;!-- no data-answer and no data-a here: the block cannot be a quiz --&gt;</pre>
+                </div>
+              </div>
+            </details>
+            <details class="reveal" id="markup-dialoggap" data-mk-for=".seq[data-mode='turns']">
+              <summary>
+                Markup — #dialoggap · the turns with each place to produce marked and numbered — the conversation used as the activity
+              </summary>
+              <div class="body">
+                <div>
+                  <pre>&lt;ol class="seq" data-mode="turns"&gt;&lt;li data-side="right"&gt;&lt;span class="who"&gt;Mike&lt;/span&gt;    &lt;span class="say"&gt;      &lt;span class="qnum"&gt;1.&lt;/span&gt;      Three times. I &lt;input class="gap" data-answer="have|'ve" style="--gap-w:4em"&gt; already posted it.&lt;/span&gt;&lt;/li&gt;&lt;li data-side="left"&gt;&lt;span class="who"&gt;Jess&lt;/span&gt;    &lt;span class="say"&gt;      &lt;span class="qnum"&gt;2.&lt;/span&gt;      Not yet — I need &lt;input class="gap" data-answer="two days" style="--gap-w:5em"&gt; to read it.&lt;/span&gt;&lt;/li&gt;&lt;!-- the number sits outside the bubble, on the side that faces the middle of the dialog: the sheet places it, so the page writes a plain &lt;span class="qnum"&gt; in the bubble and nothing more --&gt;&lt;/ol&gt;</pre>
+                </div>
+              </div>
+            </details>
+            <details class="reveal" id="markup-mc" data-mk-for=".qitem[data-a]">
+              <summary>
+                Markup — #mc · choosing the one right answer among the wrong ones — a word, a form, a meaning or a fact · the stem, the options, the key
+              </summary>
+              <div class="body">
+                <div>
+                  <pre>&lt;div class="qitem" data-a="b"&gt;  &lt;p class="qstem"&gt;the line the student reads&lt;/p&gt;  &lt;div class="qopts"&gt;    &lt;label class="opt"&gt;&lt;input type="radio" name="mc1" value="a"&gt;&lt;span&gt;option&lt;/span&gt;&lt;/label&gt;    &lt;label class="opt"&gt;&lt;input type="radio" name="mc1" value="b"&gt;&lt;span&gt;option&lt;/span&gt;&lt;/label&gt;    …four, each with its own value…  &lt;/div&gt;&lt;/div&gt;&lt;!-- data-a on the .qitem is the key and matches the value of the right input · one .qitem per item --&gt;&lt;!-- a set of items gets its own name per item (mc1, mc2), so two items never share one radio group --&gt;&lt;!-- AN OPTION SET FLOWS: the sheet lies its options on one line and wraps only what will not fit —     four one-word options read 4x1, and long ones fill each line before they break. Write no     data-layout --&gt;&lt;!-- AN OPTION SET IS JUSTIFIED BY ITS ITEM: a .qitem is centred, so its options are centred as a set —     never one half centred and the other flush left. The sheet does it; write no alignment. --&gt;</pre>
+                  <pre>&lt;div class="qgrid stack" style="--rows:2"&gt;  &lt;div class="qitem" data-a="b"&gt;…item 1, its stem and its options…&lt;/div&gt;  &lt;div class="qitem" data-a="c"&gt;…item 2…&lt;/div&gt;  …six short items, three abreast…&lt;/div&gt;&lt;!-- THE ITEMS ARE SHORT, SO THEY READ ACROSS THE BLOCK: .qgrid stack lays them in columns, --rows saying     how many stand above each other — 2 here, so six items fill three cells across --&gt;&lt;!-- one item per line down the whole block is a column of a page used as a list, and the width of the     page sits empty beside it --&gt;&lt;!-- the block's items are what read across; the wrapper is inside the block, and the block itself is     still the one container pass 2 places --&gt;&lt;!-- long items — a correction, a translation, a stem that is a whole sentence — keep a line of their     own: --rows:1 only where every item in the block is short --&gt;</pre>
+                </div>
+              </div>
+            </details>
+            <details class="reveal" id="markup-matching" data-mk-for="#matching">
+              <summary>
+                Markup — #matching · pairing each item with its meaning from one shared pool · the lettered meanings, the numbered items and their blanks
+              </summary>
+              <div class="body">
+                <div>
+                  <pre>&lt;table class="chart" id="matching"&gt;  &lt;tr&gt;    &lt;td&gt;&lt;b&gt;a&lt;/b&gt; the first meaning&lt;/td&gt;    &lt;td class="gcol"&gt;&lt;span class="qnum"&gt;1.&lt;/span&gt; &lt;input class="gap" data-answer="c" style="--gap-w:3em"&gt;&lt;/td&gt;    &lt;td&gt;&lt;b&gt;the phrase&lt;/b&gt; &lt;span class="lvl"&gt;L10&lt;/span&gt;&lt;/td&gt;  &lt;/tr&gt;  …one row per item…&lt;/table&gt;&lt;!-- THE POOL IS COLUMN 1 and it is never touched: the lettered meanings in order --&gt;&lt;!-- COLUMN 2 IS THE NUMBER AND ITS BLANK, and it carries class="gcol", which draws the dotted rule     down its right edge and keeps the cell left-aligned. Nothing about it is written in a style     attribute: the sheet draws it --&gt;&lt;!-- COLUMN 3 IS THE WORD the blank is matched to, with its lesson-level chip, so a row reads     "1. ___ | is" and never looks like a fill in the blank: the word is on the far side of the rule,     where the answer column of a fill item would not be --&gt;&lt;!-- the pool's letters run in order and the items do not: no row's letter is the meaning at that row's     place in the pool, and one swapped pair is not a shuffle — the whole order is re-dealt --&gt;&lt;!-- each .gap keys the letter it expects --&gt;</pre>
+                </div>
+              </div>
+            </details>
+            <details class="reveal" id="markup-correction" data-mk-for="input.gap">
+              <summary>
+                Markup — #correction · finding the one word that is wrong and writing the sentence again · the marked line, the answer field
+              </summary>
+              <div class="body">
+                <div>
+                  <pre>&lt;p class="dim"&gt;One word is wrong. Write the sentence again.&lt;/p&gt;&lt;div class="qitem"&gt;  &lt;p&gt;&lt;span class="qnum"&gt;3.&lt;/span&gt; He &lt;b&gt;have&lt;/b&gt; clocked in early.&lt;/p&gt;  &lt;input class="gap" data-answer="He has clocked in early.|He's clocked in early."         style="--gap-w:16.2em"&gt;&lt;/div&gt;&lt;!-- the wrong word is marked in the line; a single-line .gap takes the corrected sentence --&gt;&lt;!-- THE STEM AND THE FIELD ARE ONE .qitem AND CARRY NO JUSTIFICATION OF THEIR OWN: the item centres     both halves, so writing text-align on the stem alone leaves the answer centred under a flush-left     question. Write the pair, never the half --&gt;&lt;!-- made a .write instead, it asks for more than a line · data-answer takes the forms, | between them --&gt;&lt;!-- used as a translation, the line above is Portuguese and the gap holds the English: the block is then     recorded as a translation activity and not as a correction --&gt;</pre>
+                </div>
+              </div>
+            </details>
+            <details class="reveal" id="markup-dictation" data-mk-for=".listen">
+              <summary>
+                Markup — #dictation · hearing a sentence once and writing it down · the play button and the answer field
+              </summary>
+              <div class="body">
+                <div>
+                  <pre>&lt;div class="qitem"&gt;  &lt;p class="dim"&gt;    &lt;span class="qnum"&gt;4.&lt;/span&gt;    &lt;button class="listen" type="button" data-say="I clocked in at six forty."&gt;▶&lt;/button&gt;    &lt;span&gt;Listen, then write what you hear.&lt;/span&gt;  &lt;/p&gt;  &lt;textarea class="write" rows="2" style="--lines:2" data-answer="I clocked in at six forty."            placeholder="what you hear"&gt;&lt;/textarea&gt;&lt;/div&gt;&lt;!-- .listen speaks its data-say text, so dictation needs no recording --&gt;&lt;!-- the instruction line and the field are the same .qitem, so the words the student types take the     item's justification — centre both halves or neither --&gt;&lt;!-- --lines is the box's height in text lines (2 here) --&gt;&lt;!-- with a .vz-play player in the block instead, the same field is the dictation --&gt;&lt;!-- a one-word answer needs no .write: a .gap after the .listen button takes data-answer the same way,     and the block is still a dictation --&gt;&lt;!-- as a translation it is the same field: data-say carries the Portuguese (or the English) and the answer     is the other language — it is a translation, not a dictation --&gt;</pre>
+                </div>
+              </div>
+            </details>
+            <details class="reveal" id="markup-chunks" data-mk-for=".chips">
+              <summary>
+                Markup — #chunks · rebuilding a sentence from its pieces, word order under pressure · the shuffled chips and the answer line
+              </summary>
+              <div class="body">
+                <div>
+                  <pre>&lt;p class="dim"&gt;Unscramble - write the sentence in order:&lt;/p&gt;&lt;div class="qitem"&gt;  &lt;p class="chips"&gt;&lt;span class="qnum"&gt;1.&lt;/span&gt;    &lt;span&gt;never&lt;/span&gt;    &lt;span&gt;that&lt;/span&gt;    …  &lt;/p&gt;  &lt;p&gt;&lt;input class="gap" style="--gap-w:9em"&gt;&lt;/p&gt;&lt;/div&gt;&lt;!-- no text-align is written on the answer line: a paragraph holding only a gap is centred by the     sheet, so no page has to remember it --&gt;&lt;!-- one set or as many as the activity needs: a further .chips over its own answer line --&gt;&lt;!-- this activity's instruction is the line above the chips --&gt;&lt;!-- the chips are in a full shuffle: no chip sits at its own place in the sentence, and one moved chip     is not a shuffle — the whole order is re-dealt. a chip carries its word only — no order number and no capital, because a chip that keeps the sentence's capital shows which word comes first --&gt;&lt;!-- the item's number sits at the head of the words, on their line and outside the chips — never alone on the answer line --&gt;</pre>
+                </div>
+              </div>
+            </details>
+            <details class="reveal" id="markup-fill" data-mk-for="#fill">
+              <summary>
+                Markup — #fill · typing the exact form into the sentence that needs it · the blank, typed or picked
+              </summary>
+              <div class="body">
+                <div>
+                  <pre>&lt;div class="block" data-look="stripes" id="fill"&gt;  &lt;h3&gt;Fill in the blank&lt;/h3&gt;  &lt;p&gt;what the line asks the student to complete&lt;/p&gt;  &lt;p&gt;&lt;span class="qnum"&gt;1.&lt;/span&gt; Mike &lt;input class="gap" data-answer="has" style="--gap-w:5em"&gt; already posted it.&lt;/p&gt;  &lt;!-- the same blank with options instead of a field: a .qitem, the blank written ___ in the stem, and       3 or 4 options of one or two words. A block of nothing but option blanks counts as mc; a       block that mixes typed and option blanks counts as fill --&gt;  &lt;!-- opts compact keeps three or four one-word options on one line: the radio and the padding       shrink, the option text does not --&gt;  &lt;div class="qitem" data-a="b"&gt;    &lt;p class="qstem"&gt;&lt;span class="qnum"&gt;2.&lt;/span&gt; By the time I arrived, the crew &lt;b&gt;___&lt;/b&gt; the truck.&lt;/p&gt;    &lt;div class="opts compact"&gt;      &lt;label class="opt"&gt;&lt;input type="radio" name="fb1" value="a"&gt;&lt;span&gt;loaded&lt;/span&gt;&lt;/label&gt;      …had loaded (the key) · were loading · load — one value each, three or four options…    &lt;/div&gt;  &lt;/div&gt;&lt;/div&gt;&lt;!-- a gap inside the sentence the block already carries: the line is the stem --&gt;&lt;!-- one gap or several lines, whichever the content needs; each gap is keyed on its own --&gt;</pre>
+                </div>
+              </div>
+            </details>
+            <details class="reveal" id="markup-gap" data-mk-for="input.gap">
+              <summary>
+                Markup — #gap · a keyed blank inside a sentence — a component, not an activity · the gap and its key
+              </summary>
+              <div class="body">
+                <div>
+                  <pre>&lt;p&gt;&lt;span class="qnum"&gt;1.&lt;/span&gt; I'm &lt;input class="gap" data-answer="in"    style="--gap-w:3em"&gt; the café.&lt;/p&gt;&lt;!-- data-answer keys it, | separates accepted forms, and --gap-w is 1.3x the longest     accepted answer in em. A gap that needs to scroll has stopped showing its answer. --&gt;</pre>
+                </div>
+              </div>
+            </details>
+          </div>
+          <h2 id="s2">
+            Verify
+          </h2>
+          <div class="rows">
+            <div>
+              <div class="rows">
+                <div>
+                  <div class="rows">
+                    <div>
+                      <p>
+                        Before the page is called finished:
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="rows">
+                <div>
+                  <div class="rows">
+                    <div>
+                      <ul>
+                        <li>
+                          An option set lies its options on one line and wraps only what will not fit — four one-word options read 4×1 — and no page picks the layout.
+                        </li>
+                        <li>
+                          Check every block, class and attribute against this page. An element this page does not draw is not used, and a class remembered from another page is not used.
+                        </li>
+                        <li>
+                          Every translation reads as a Brazilian colleague would write it. A calque, a wrong tense or a missing subjunctive is a defect.
+                        </li>
+                        <li>
+                          A music section teaches something the sound carries.
+                        </li>
+                        <li>
+                          No asset comment is left in the page — <code>MUSIC_HERE</code>, <code>CLIP_HERE</code>, <code>MAP_HERE</code>. One still there means it was never built, or it was built and the comment was not deleted.
+                        </li>
+                        <li>
+                          Look at the page you built: <code>node tests/screenshot-page.mjs &lt;page&gt;</code> writes it to <code>batch logs/</code> in slices at 1440px — the sheet is a fixed 1400px wide, so the whole page is only seen at that width. A width is the one thing nothing else here reads for you, and a section that collapsed while every check printed clean is what a page nobody looked at looks like.
+                        </li>
+                        <li>
+                          Every chart, player, map and activity block shares its cell or its row with the prose that uses it, and its row fills the width of the page — never a drawing alone with blank paper beside it.
+                        </li>
+                        <li>
+                          Every paragraph outside a block reads at its own width, or stands beside a cell that fills the content area. Two or three words a line is a row that collapsed above it, never a narrow column.
+                        </li>
+                        <li>
+                          An activity's short items read across the block in two or three cells — <code>.qgrid stack</code> — because one item per line down the page is a list where the width was free.
+                        </li>
+                        <li>
+                          Then run <code>npm run page</code> and <code>npm run build:lessons</code>, and repair any failure in its own lesson.
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="rows">
+                <div>
+                  <div class="rows">
+                    <div>
+                      <p>
+                        The lesson is finished when that is clean. Go on to the next lesson; the alignment pass runs once, at the end of the batch, in this same task.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <h2 id="s3">
+            Align
+          </h2>
+          <div class="rows">
+            <div>
+              <div class="rows">
+                <div>
+                  <div class="rows">
+                    <div>
+                      <p>
+                        Run this once every lesson in the batch is finished and green — before the batch is committed:
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="rows">
+                <div>
+                  <div class="rows">
+                    <div>
+                      <pre>npm run align -- --track=&lt;track&gt; --lessons=&lt;range&gt;</pre>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="rows">
+                <div>
+                  <div class="rows">
+                    <div>
+                      <ul>
+                        <li>
+                          A row is uneven when its two cells differ by more than 30px of content. A row of one cell is not measured.
+                        </li>
+                        <li>
+                          Too narrow: break the row, or give the wide cell the line. Short of content: give it content.
+                        </li>
+                        <li>
+                          Put the repair in the shorter cell, and only after you check that the two cells belong together. If they were grouped for size, balance or a filled line, that grouping was never a claim about content — break the row instead.
+                        </li>
+                        <li>
+                          Where the two cells really do belong together, an activity takes one more item of the kind it runs — the case it has not asked for, the exception the section named. A teaching cell takes the example, the contrast or the note the section stopped short of, or an open-licence picture cropped to what the cell asks for and kept in <code>assets/</code> with its credit line.
+                        </li>
+                        <li>
+                          A question standing far taller than its neighbours in a <code>.qgrid</code> is the same imbalance: move it out of the grid onto its own line, and never shorten a question to fit a share of the page.
+                        </li>
+                        <li>
+                          Rewrap last. A line is not cut to reach a height, and a headline that comes out cut is reworded shorter — never left cut.
+                        </li>
+                        <li>
+                          Repeat until the pass prints no row above 30px, then run <code>npm run page</code> and <code>npm run build:lessons</code> again, and state the alignment result in the commit message.
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="rows">
+                <div>
+                  <div class="rows">
+                    <div>
+                      <p>
+                        Run <code>build:lessons</code> before pushing: a page pushed without it is live but unlisted, and the hash it stamps is what fetches a changed stylesheet on the next load.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <footer>
+          MATERIAIS SIMPLES E INOVADORES · INGLES CERTO EUA
+        </footer>
+      </div>
+    </main><script>const BACKPACK="https://script.google.com/macros/s/AKfycbxSR8UmOwosLIgn1-AGKhgXJvdqOVkzMqrTwdlWNF9kOkt-256TqTacOsQlo6JyHplR/exec";const SECRET="abreportas2025", TRACK="tracks/extra", L=1;/* OPEN: a link is enough — no gate, so no visitor is sent to the index. A visitor with no session reads and re-arranges the page and is told, at each answer, that logging in is what saves it; a visitor who IS logged in is saved as on a page of their own track. */ window.OPEN=true;</script><script src="../../engines/pronkey.js"></script><script src="../../engines/engine1.js"></script><script src="../../engines/engine2.js"></script><script src="../../engines/lesson-games.js"></script><script src="../../engines/lesson-flip-cards.js"></script><!-- BLOCK SCRIPTS ARE DECLARED BY THE HEADER OF THE CSS THEY USE --><script src="../../engines/media-player.js"></script><script src="../../engines/content-equalizer.js?v=056085f610"></script><script>if(!window.__A)document.body.insertAdjacentHTML("afterbegin",'<div style="background:#a33327;color:#fff;padding:10px;text-align:center;font:600 14px system-ui">⚠ engine1.js não carregou — confira se o arquivo existe em engines/ e está completo.</div>');else if(!window.__B)document.body.insertAdjacentHTML("afterbegin",'<div style="background:#a33327;color:#fff;padding:10px;text-align:center;font:600 14px system-ui">⚠ engine2.js não carregou — confira se o arquivo existe em engines/ e está completo.</div>');</script>
+  </body>
+</html>
+
