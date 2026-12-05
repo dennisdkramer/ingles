@@ -1,4 +1,8 @@
 {
+  // Project text is UTF-8 without BOM. Do not guess a different encoding.
+  "files.encoding": "utf8",
+  "files.autoGuessEncoding": false,
+
   // Generated / scratch trees VS Code should not watch.
   // node_modules is default-excluded by VS Code, but stated here so a settings
   // reset or a second machine cannot silently re-enable it.
