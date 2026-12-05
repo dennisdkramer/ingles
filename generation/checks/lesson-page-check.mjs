@@ -20,8 +20,9 @@
  *   the page check  everything about a page's markup and its running state — structure, blocks, items,
  *              markup boxes, the wrap, and (runtime) engines, anchors, games, console.
  *   the alignment pass    rendered geometry: a row's shorter cell against its neighbour, at measured widths.
- *              It is also the step that reads each page and marks its Portuguese `lang="pt"`, and adds the
- *              quiz: language is the reader's judgement, and this file makes none.
+ *              It is also the step that reads each page and marks native-language phrases with the
+ *              resolved markup tag, and adds the quiz: language is the reader's judgement, and this file
+ *              makes none.
  *   the live pass     what only a painted page can answer: layout, a real selection, the sheet round trip.
  *   the games check    engine4's state machine, through each instance's own hooks.
  *   the index build    the derived files (lessons.json, tracks.json, the two stamps). Not a check.
@@ -1271,9 +1272,9 @@ async function runtime(base, p, html) {
 /* =====================================================================================
    [ALIGN] — the end-of-batch pass: rendered geometry, and the two things a reader does last
    The geometry is measured here, on a real browser, at measured widths. The other two jobs of
-   this step are the reader's and have no code here: marking every Portuguese phrase `lang="pt"` (it is
-   done on the page as it stands, never during the build), and writing the quiz from what the
-   lesson taught. Both are the step's own work, and neither is a check.
+   this step are the reader's and have no code here: marking every native-language phrase with the
+   resolved markup tag (it is done on the page as it stands, never during the build), and writing the
+   quiz from what the lesson taught. Both are the step's own work, and neither is a check.
    ===================================================================================== */
 export const { align, chromePath } = (() => {
   const EMAIL = 'align.qa@ingles.test';
@@ -1903,9 +1904,10 @@ function wireBackpack(cdp) {
       var junk = p.closest('script,style,.pop,#hlLayer,#toast,.markup-row,mark,.game');
       if (junk) continue;
       /* a PAIR: two adjacent inline runs inside one block — the multi-node anchor B-F4 is about. Read
-         before the LANGUAGE filter and before the candidate filters: the block holding an English example
-         is often marked `lang="pt"` as a whole (English included), and a Portuguese block's own text has
-         accents, so a phrase test would drop it while its two inline runs are exactly the pair. */
+         before the LANGUAGE filter and before the candidate filters: a block holding a target-language
+         example is often marked with the native language as a whole (target included), and a native
+         block's own text can have diacritics, so a phrase test would drop it while its two inline runs
+         are exactly the pair. */
       var box = p.closest('p,li,dd,dt,td,blockquote');
       if (box && !pairs.some(function (x) { return x.host === box }) && box.getBoundingClientRect().height > 0) {
         var runs = [].slice.call(box.querySelectorAll('b,strong,i,em')).filter(function (e) {
@@ -1933,13 +1935,19 @@ function wireBackpack(cdp) {
           }
         }
       }
-      if (p.closest('[lang="pt"]')) continue;
+      var nativeTag = String(document.documentElement.getAttribute('data-native-markup') || 'pt').toLowerCase();
+      var nativeHost = p;
+      while (nativeHost && nativeHost !== document.documentElement) {
+        if (nativeHost.nodeType === 1 && String(nativeHost.getAttribute('lang') || '').toLowerCase() === nativeTag) break;
+        nativeHost = nativeHost.parentElement;
+      }
+      if (nativeHost && nativeHost !== document.documentElement) continue;
       var fold = p.closest('details'); if (fold && !fold.open) continue;
       var host = p.closest('p,li,td,th,dd,dt,blockquote,b,strong,i,em,span');
       if (!host) continue;
       var t = trim(n.data), words = t.split(/\s+/).filter(Boolean);
       if (words.length < 2 || words.length > 6) continue;
-      if (/[0-9\/|]/.test(t) || /[^\x20-\x7e]/.test(t)) continue;
+      if (/[0-9\/|]/.test(t) || /[\p{S}\p{C}]/u.test(t)) continue;
       if (!seen[t]) {
         seen[t] = 1;
         var loc = Q.find(t, 0);
@@ -1956,7 +1964,7 @@ function wireBackpack(cdp) {
     /* PROSE FIRST. A chart's table header holds a suffix pattern like `-ant / -ent`, which is a run of text
        but nothing anyone drags; a highlighted example or a paragraph is what the reader actually selects.
        Ranked, not filtered, so a page of tables still yields a fixture — it just yields one only after the
-       prose. The inline runs rank first because on a teaching page that is where the English lives. */
+       prose. The inline runs rank first because on a teaching page that is where the target language lives. */
     var rank = function (h) {
       return /^(B|STRONG|I|EM)$/.test(h) ? 0 : h === 'P' ? 1 : h === 'LI' ? 2 : h === 'BLOCKQUOTE' ? 3 : 4;
     };

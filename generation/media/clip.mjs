@@ -28,7 +28,7 @@
  *     mumbled or buried under music is not.
  *   - WITHHOLDING THE WORDS IS A LESSON DECISION, NOT A SETTING. `none` belongs to a lesson that is *about*
  *     the clip's sound or delivery. In the introductory lessons a clip always prints its words: a student
- *     with no English cannot decode a line they have never seen.
+ *     with no target-language captions cannot decode a line they have never seen.
  *   - NO BURNED-IN SUBTITLES (they double up with ours). A bleeped word stays as the gap the captions show — a
  *     lesson may ask what was said.
  *   - THE KIDS TRACK CHECKS THE WHOLE WINDOW, not only the taught line.
@@ -90,6 +90,7 @@ import path from 'path';
 import os from 'os';
 import { execFile } from 'child_process';
 import { promisify } from 'util';
+import { readLanguageProfile } from '../language_profile.mjs';
 
 const run = promisify(execFile);
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')), '..', '..');
@@ -157,11 +158,41 @@ const flag = name => argv.includes('--' + name);
 const BROWSER = (argv.find(a => a.startsWith('--browser=')) || '').slice('--browser='.length);
 const COOKIES = (argv.find(a => a.startsWith('--cookies=')) || '').slice('--cookies='.length);
 
+/* Existing commands without --track keep their historical English defaults. A track is what makes
+   acquisition reproduce the media language its lesson will teach. */
+const DEFAULT_MEDIA_LANGUAGE = {
+  targetLanguage: 'American English',
+  targetLocale: 'en-US',
+  targetMarkup: 'en',
+  audioTags: ['eng', 'en'],
+};
+function mediaLanguage() {
+  const raw = arg('track');
+  if (!raw || raw === 'shared') return DEFAULT_MEDIA_LANGUAGE;
+  return readLanguageProfile(canonicalTrack(raw));
+}
+function targetCaptionKeys(language) {
+  const base = String(language.targetMarkup || 'en').toLowerCase();
+  const locale = String(language.targetLocale || base);
+  const keys = [base];
+  if (base === 'en') keys.push('en-orig');
+  keys.push(locale, locale.toLowerCase());
+  if (base === 'en') keys.push('en-GB', 'en-en');
+  return [...new Set(keys)];
+}
+function captionMatches(lang, language) {
+  const value = String(lang || '').toLowerCase();
+  const base = String(language.targetMarkup || 'en').toLowerCase();
+  return value === base || value.startsWith(base + '-');
+}
+
 
 const die = msg => { console.error('clip: ' + msg); process.exit(1); };
 
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-const norm = s => s.toLowerCase().replace(/[’']/g, "'").replace(/\[[^\]]*\]/g, ' ').replace(/[^a-z0-9' ]+/g, ' ').replace(/\s+/g, ' ').trim();
+/* Keep every script's letters and marks. An ASCII-only fold makes accented words collide with
+   unrelated words and removes the distinction the lesson is teaching. */
+const norm = s => s.toLowerCase().replace(/[’']/g, "'").replace(/\[[^\]]*\]/g, ' ').replace(/[^\p{L}\p{N}' ]+/gu, ' ').replace(/\s+/g, ' ').trim();
 
 /* `--allow="Aang,Appa"` — the names the captions mangle. Auto-captions write "Yang" for Aang and "Apple"
    for Appa, and a phrase containing one would otherwise never be found. An allowed word is removed from
@@ -390,7 +421,7 @@ function reportMeasure(m, force) {
 
 /* ---- the source and its captions ------------------------------------------------------------ */
 
-async function findSource(query) {
+async function findSource(query, language = DEFAULT_MEDIA_LANGUAGE) {
   /* Some uploads answer "this video is not available" and yt-dlp exits non-zero while still printing the
      results it did get. The partial JSON is worth keeping: a show whose videos are mostly blocked usually
      still has a few that are not, and the list is how we find out which. */
@@ -406,10 +437,10 @@ async function findSource(query) {
   const list = (table.entries || []).filter(Boolean);
   if (!list.length) die('no usable result for "' + query + '" — every hit is unavailable or empty');
 
-  console.log('candidates for "' + query + '":');
+  console.log('candidates for "' + query + '" (' + language.targetLanguage + '):');
   for (const v of list) {
-    const human = Object.keys(v.subtitles || {}).filter(k => k.startsWith('en'));
-    const auto = Object.keys(v.automatic_captions || {}).filter(k => k.startsWith('en'));
+    const human = Object.keys(v.subtitles || {}).filter(k => captionMatches(k, language));
+    const auto = Object.keys(v.automatic_captions || {}).filter(k => captionMatches(k, language));
     console.log('  ' + v.id + '  ' + String(clock(v.duration)).padStart(6) +
       '  ' + (human.length ? 'human:' + human.join('/') : auto.length ? 'auto:' + auto.join('/') : 'NO CAPTIONS') +
       '  ' + String(v.title).slice(0, 62));
@@ -424,14 +455,14 @@ async function findSource(query) {
  * A POOL is a show's indexed sources. Selection is a search over the pool, not a memory of famous
  * scenes: `generation/media/clip-pools.json` names the uploads, and every candidate comes out of their captions.
  */
-async function loadPool(name) {
+async function loadPool(name, language = DEFAULT_MEDIA_LANGUAGE) {
   if (!fs.existsSync(POOLS)) die('no ' + path.relative(ROOT, POOLS) + ' — a pool is a list of indexed source ids');
   const table = JSON.parse(fs.readFileSync(POOLS, 'utf8'));
   const ids = table[name];
   if (!ids || !ids.length) die('no pool "' + name + '" in ' + path.relative(ROOT, POOLS));
   const out = [];
   for (const id of ids) {
-    try { out.push(await loadSource(id)); }
+    try { out.push(await loadSource(id, language)); }
     catch (err) { console.error('pool: skipping ' + id + ' — ' + err.message); }
   }
   if (!out.length) die('pool "' + name + '" yielded no indexed source');
@@ -473,32 +504,35 @@ function scanFor(src, pat, span) {
 }
 
 
-async function loadSource(idOrUrl) {
+async function loadSource(idOrUrl, language = DEFAULT_MEDIA_LANGUAGE) {
   fs.mkdirSync(CACHE, { recursive: true });
   const id = (idOrUrl.match(/[?&]v=([\w-]{11})/) || idOrUrl.match(/^([\w-]{11})$/) || [])[1] || idOrUrl;
   const cached = path.join(CACHE, id + '.json');
   if (fs.existsSync(cached) && !flag('reindex')) {
     const saved = JSON.parse(fs.readFileSync(cached, 'utf8'));
-    if (saved.v === CACHE_V) {
+    if (saved.v !== CACHE_V) {
+      console.log('index: ' + clock(saved.duration) + ' cached by an older parser — rebuilding');
+    } else if (captionMatches(saved.lang, language)) {
       console.log('index: ' + saved.rows.length + ' lines, ' + clock(saved.duration) + ', ' +
         (saved.human ? 'human captions (' + saved.lang + ')' : 'auto captions (' + saved.lang + ')'));
       return saved;
+    } else {
+      console.log('index: cached ' + saved.lang + ' captions are not ' + language.targetLanguage + ' — rebuilding');
     }
-    console.log('index: ' + clock(saved.duration) + ' cached by an older parser — rebuilding');
   }
 
   const meta = await ytDlp('https://www.youtube.com/watch?v=' + id, { dumpSingleJson: true, skipDownload: true });
   const pick = (obj) => {
     const keys = Object.keys(obj || {});
-    const order = ['en', 'en-orig', 'en-US', 'en-GB', 'en-en'];
-    for (const k of order) if (obj && obj[k]) return { lang: k, tracks: obj[k] };
-    const any = keys.find(k => k.startsWith('en'));
+    for (const k of targetCaptionKeys(language)) if (obj && obj[k]) return { lang: k, tracks: obj[k] };
+    const base = String(language.targetMarkup || '').toLowerCase();
+    const any = keys.find(k => k === base || k.toLowerCase().startsWith(base + '-'));
     return any ? { lang: any, tracks: obj[any] } : null;
   };
   const human = pick(meta.subtitles);
   const auto = pick(meta.automatic_captions);
   const chosen = human || auto;
-  if (!chosen) die('this upload has no English captions — pick another source');
+  if (!chosen) die('this upload has no ' + language.targetLanguage + ' captions — pick another source');
 
   const track = chosen.tracks.find(t => t.ext === 'vtt') || chosen.tracks[0];
   const res = await fetch(track.url);
@@ -584,16 +618,18 @@ function parseSrt(text) {
  * and a cut that costs a seek: the same transcript rules apply, and `file` is what `cut()` cuts from.
  * The parsed track is cached beside the YouTube indexes so a scan over it is instant.
  */
-async function loadSubsSource(subsPath, moviePath) {
+async function loadSubsSource(subsPath, moviePath, language = DEFAULT_MEDIA_LANGUAGE) {
   const abs = path.resolve(ROOT, subsPath);
   if (!fs.existsSync(abs)) die('no subtitle file at ' + subsPath);
   fs.mkdirSync(CACHE, { recursive: true });
+  /* Captions and audio must be the same language; the profile is the single source of truth. */
+  const sourceLang = language.targetMarkup;
   const id = 'file-' + path.basename(abs).replace(/[^\w-]+/g, '-');
   const cached = path.join(CACHE, id + '.json');
   const stamp = fs.statSync(abs).mtimeMs;
   if (fs.existsSync(cached) && !flag('reindex')) {
     const saved = JSON.parse(fs.readFileSync(cached, 'utf8'));
-    if (saved.stamp === stamp) {
+    if (saved.stamp === stamp && saved.lang === sourceLang) {
       saved.file = moviePath ? path.resolve(ROOT, moviePath) : saved.file;
       console.log('index: ' + saved.rows.length + ' lines from ' + subsPath +
         (saved.duration ? ', ' + clock(saved.duration) : ''));
@@ -606,7 +642,7 @@ async function loadSubsSource(subsPath, moviePath) {
   const saved = {
     v: CACHE_V,
     id, title: path.basename(abs), duration: rows[rows.length - 1].end,
-    human: true, lang: 'en', rows, stamp,
+    human: true, lang: sourceLang, rows, stamp,
     file: moviePath ? path.resolve(ROOT, moviePath) : '',
   };
   fs.writeFileSync(cached, JSON.stringify(saved, null, 1));
@@ -694,24 +730,24 @@ const ENCODER = () => ['-c:v', 'libx264', '-crf', '20', '-preset', 'slow', '-pix
   '-c:a', 'aac', '-ac', '1', '-b:a', '128k', '-ar', '48000',
   '-movflags', '+faststart'];
 
-async function cut(src, a, b, outAbs, lead, tail, height, audio, slug, fadeSec = 0.35) {
+async function cut(src, a, b, outAbs, lead, tail, height, audio, slug, fadeSec = 0.35, language = DEFAULT_MEDIA_LANGUAGE) {
   const start = Math.max(0, src.rows[a - 1].start - lead);
   const end = Math.min(src.duration || src.rows[b - 1].end + tail, src.rows[b - 1].end + tail);
-  return cutSpan(src, start, end, outAbs, height, audio, slug, fadeSec);
+  return cutSpan(src, start, end, outAbs, height, audio, slug, fadeSec, language);
 }
 
 /* THE CUT ITSELF TAKES A SPAN, not a line range. `--recut` rebuilds a shipped clip from the window in its
    own `comment`, which is a pair of seconds and not a pair of caption lines. */
-async function cutSpan(src, start, end, outAbs, height, audio, slug, fadeSec = 0.35) {
+async function cutSpan(src, start, end, outAbs, height, audio, slug, fadeSec = 0.35, language = DEFAULT_MEDIA_LANGUAGE) {
   const ff = await ffmpegBin();
   const dur = Math.max(0.5, end - start);
   const fade = Math.min(fadeSec, dur / 3);
   const afade = ['-af', soundChain(dur, fadeSec)];
 
   /* THE VOICE IS FOUND BEFORE THE CUT. A dubbed film's first audio stream is the dub, and `--audio` used to
-     default to it; every clip then shipped in Spanish over English captions. The picker reads the file's
-     stream tags, so the default is the English track and an explicit `--audio` still wins. */
-  const aIdx = src.file ? await pickAudio(src.file, audio) : (audio || 0);
+     default to it. The picker reads the file's stream tags, so the default is the track's target language
+     and an explicit `--audio` still wins. */
+  const aIdx = src.file ? await pickAudio(src.file, audio, language) : (audio || 0);
 
   if (src.file) {
     /* A LOCAL FILE IS CUT WHERE IT SITS. `-ss` before `-i` seeks by index, so twenty seconds of a 4.9 GB
@@ -869,11 +905,11 @@ function remember(entry) {
 
 /**
  * WHICH VOICE. A film with five dubs lists them in the container, and the only one a lesson may hear is the
- * one the captions were read in. `--audio=<n>` still wins when a source keeps its English somewhere else,
- * but the default is now found, not assumed: the first stream tagged `eng` (or `en`) is taken, and the choice
- * is printed so the cut says which voice it used.
+ * one the captions were read in. `--audio=<n>` still wins when a source keeps its target-language audio
+ * somewhere else, but the default is now found, not assumed: the first stream in the profile's audio-tag
+ * list is taken, and the choice is printed so the cut says which voice it used.
  */
-async function pickAudio(file, requested) {
+async function pickAudio(file, requested, language = DEFAULT_MEDIA_LANGUAGE) {
   if (requested !== '' && requested != null && Number.isFinite(+requested)) return +requested;
   const ff = await ffmpegBin();
   let text = '';
@@ -884,9 +920,10 @@ async function pickAudio(file, requested) {
   let m;
   while ((m = re.exec(text))) tracks.push({ stream: +m[1], lang: (m[2] || '').toLowerCase() });
   if (!tracks.length) die('no audio stream in ' + path.basename(file));
-  const hit = tracks.findIndex(t => t.lang === 'eng' || t.lang === 'en');
+  const wanted = (language.audioTags || []).map(t => String(t).toLowerCase());
+  const hit = tracks.findIndex(t => wanted.includes(t.lang));
   if (hit < 0) {
-    die('no English audio in ' + path.basename(file) + ' (has ' +
+    die('no ' + language.targetLanguage + ' audio in ' + path.basename(file) + ' (has ' +
       tracks.map(t => t.lang || '?').join(', ') + ') — pick one with --audio=<n>');
   }
   console.log('audio: stream #0:' + tracks[hit].stream + ' (' + tracks[hit].lang + ') of ' +
@@ -987,6 +1024,7 @@ async function recut(what) {
   const height = +arg('height', 240);
   const audio = arg('audio');
   const film = arg('file') ? path.resolve(ROOT, arg('file')) : '';
+  const language = track === 'shared' ? DEFAULT_MEDIA_LANGUAGE : readLanguageProfile(track);
   const ok = [], bad = [];
 
   for (const f of files) {
@@ -1034,7 +1072,7 @@ async function recut(what) {
        file it produced; the file is what the lesson's page already prints a length for, so the span is
        re-cut from its start for exactly the length that shipped. The length check below then proves it. */
     const spanEnd = before.duration ? +m[2] + before.duration : +m[3];
-    await cutSpan(src, +m[2], spanEnd, abs, height, audio, slug);
+    await cutSpan(src, +m[2], spanEnd, abs, height, audio, slug, 0.35, language);
 
     /* THE CHECK NAMES THE FAULT IT CLOSES. Chapters and the keyframe spacing broke seeking; the channel
        count and the bitrate are what a lesson was listening to; the length must not drift, or the page's
@@ -1048,10 +1086,10 @@ async function recut(what) {
     else {
       if (after.audio.kbps < 120) fails.push('audio ' + after.audio.kbps + ' kb/s');
       if (!/mono/i.test(after.audio.layout)) fails.push('not mono (' + after.audio.layout + ')');
-      /* THE VOICE MUST BE THE LANGUAGE THE CAPTIONS WERE READ IN. A clip carrying the Spanish dub under an
-         English transcript is the one fault a listener finds and no length, bitrate or keyframe check does. */
-      if (after.audio.lang && after.audio.lang !== 'eng' && after.audio.lang !== 'en' && src.file)
-        fails.push('voice is ' + after.audio.lang + ', not English');
+      /* THE VOICE MUST BE THE LANGUAGE THE CAPTIONS WERE READ IN. A clip carrying the wrong dub under the
+         transcript is a fault no length, bitrate or keyframe check finds. */
+      if (after.audio.lang && !(language.audioTags || []).includes(after.audio.lang) && src.file)
+        fails.push('voice is ' + after.audio.lang + ', not ' + language.targetLanguage);
     }
     if (gap > 1.5) fails.push('keyframes ' + gap.toFixed(2) + ' s apart');
     if (before.duration && Math.abs(after.duration - before.duration) > 0.15)
@@ -1101,7 +1139,8 @@ const USAGE = [
 ].join('\n');
 
 (async function main() {
-  if (arg('find-source')) { await findSource(arg('find-source')); return; }
+  const language = mediaLanguage();
+  if (arg('find-source')) { await findSource(arg('find-source'), language); return; }
 
   /* A SHIPPED CLIP IS REBUILT FROM ITSELF. The window stays; only the encoder changes. */
   if (arg('recut')) { await recut(arg('recut')); return; }
@@ -1114,8 +1153,8 @@ const USAGE = [
     /* A FILE IN THE LIBRARY IS A POOL OF ONE. `--subs` may stand where `--pool` would, so a downloaded
        season is scanned for a concept exactly like a show's captions are. */
     const pool = arg('subs')
-      ? [await loadSubsSource(arg('subs'), arg('file'))]
-      : await loadPool(poolName);
+      ? [await loadSubsSource(arg('subs'), arg('file'), language)]
+      : await loadPool(poolName, language);
     const pat = loadPattern(concept);
     const span = +arg('span', 3);
     const limit = +arg('limit', 12);
@@ -1146,7 +1185,7 @@ const USAGE = [
   const subsArg = arg('subs');
   if (!source && !subsArg) { console.log(USAGE); process.exit(2); }
 
-  const loaded = subsArg ? await loadSubsSource(subsArg, arg('file')) : await loadSource(source);
+  const loaded = subsArg ? await loadSubsSource(subsArg, arg('file'), language) : await loadSource(source, language);
   if (argv.some(a => a === '--list' || a.startsWith('--list='))) {
     printList(loaded, +arg('from', 1), +arg('to', 40));
     return;
@@ -1241,7 +1280,7 @@ const USAGE = [
     meta = { start: Math.max(0, loaded.rows[a - 1].start - lead), end: loaded.rows[b - 1].end + tail, measured: 0 };
   } else {
     fs.mkdirSync(path.dirname(abs), { recursive: true });
-    meta = await cut(loaded, a, b, abs, lead, tail, height, arg('audio'), slug, fade);
+    meta = await cut(loaded, a, b, abs, lead, tail, height, arg('audio'), slug, fade, language);
   }
 
   const clipLines = lines.map(l => ({ t: +(l.start - meta.start).toFixed(2), text: l.text, sp: l.sp }));

@@ -1,6 +1,8 @@
 # PRONPARSE
 
-You receive a word or phrase as input. Return the same text in our markup - the first 20 words, then ignore the rest - no explanation, no quotes, no JSON, no code fence, no markup other than the two spans below. Keep the input's own capitalisation and punctuation.
+**Language profile:** target `en-US` (American English), native `pt-BR` (Brazilian Portuguese). This is the current pair's pronunciation profile; the resolver returns it only for en-US/pt-BR.
+
+You receive a word or phrase as input. Return the same text in our markup - up to the first 20 words, then ignore the rest. No explanation, no quotes, no JSON, no code fence, no markup outside what is directed on this page. Keep the input's own capitalisation and punctuation.
 
 ## [VOICE]
 
@@ -21,7 +23,7 @@ The word's letters are **never reordered**, and vowel rendering as ə and the be
 ## Examples
 
 ### [SUBSTITUTIONS] Of consonants (su-, -tion, -ought/-aught, -ough) in these specific phonetic edge cases to aid Brazilian learners
-**NO OTHER SUBSTITUTION OR REMOVAL OF CONSONANTS IS ALLOWED**
+**NO OTHER SUBSTITUTION OR REMOVAL OF CONSONANTS IS ALLOWED**. NO IPA. No phonetic respelling.
 
 A **capital** is a substitution: it stands for the sound the word's own letters cannot show a Brazilian reader. Capitals appear nowhere else in the markup.
 

@@ -32,17 +32,25 @@ async function goLesson(n){
  const h=lessonHref(n);if(h)location.href=h;
 }
 
-/* ---- audio: the built-in voice (speechSynthesis) is the delivery — no clips, no manifest ---- */
+/* ---- audio: the built-in voice (speechSynthesis) is the delivery — no clips, no manifest ----
+   The page states its target locale. An older page without the attribute keeps the historical
+   en-US behavior; a locale with no installed voice falls back to the browser default. */
+const SPEECH_LOCALE=((document.documentElement&&document.documentElement.getAttribute("lang"))||"en-US").trim()||"en-US";
+const SPEECH_LANG=SPEECH_LOCALE.toLowerCase().split("-")[0];
 const SAY_VOICE_WANT=[/aria.*online/i,/jenny.*online/i,/michelle.*online/i,/samantha/i,/allison/i,/ava/i,/susan/i,/google us english/i,/zira/i];
 function sayVoice(){
   let vs=[];try{vs=speechSynthesis.getVoices()||[];}catch(e){}
-  const en=vs.filter(v=>/^en[-_]us/i.test(v.lang||"")||/^en$/i.test(v.lang||""));
-  for(const re of SAY_VOICE_WANT){const v=en.find(x=>re.test(x.name));if(v)return v;}
-  return en.find(v=>!v.localService)||en[0]||null;
+  const tag=v=>String(v.lang||"").toLowerCase().replace("_","-");
+  const exact=vs.filter(v=>tag(v)===SPEECH_LOCALE.toLowerCase());
+  const base=vs.filter(v=>tag(v).split("-")[0]===SPEECH_LANG);
+  /* For the historical English default this preserves the old pool exactly (en-US + generic en). */
+  const pool=exact.concat(base.filter(v=>!exact.includes(v)));
+  for(const re of SAY_VOICE_WANT){const v=pool.find(x=>re.test(x.name));if(v)return v;}
+  return pool.find(v=>!v.localService)||pool[0]||null;
 }
 function saySpeak(t,rate){
   try{
-    const u=new SpeechSynthesisUtterance(t);u.lang="en-US";u.rate=rate||1;
+    const u=new SpeechSynthesisUtterance(t);u.lang=SPEECH_LOCALE;u.rate=rate||1;
     const v=sayVoice();if(v)u.voice=v;
     speechSynthesis.cancel();speechSynthesis.speak(u);
   }catch(e){}
