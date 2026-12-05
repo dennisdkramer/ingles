@@ -10,7 +10,7 @@ Read only:
 
 - this file and `generation/language-rules.md`;
 - the `voice.md` in the task's track folder;
-- the roadmap entry for the track and lesson named in the task, read with `node generation/roadmap-entry.mjs` using the task's canonical track and lesson number;
+- the roadmap context for the track and lesson named in the task, read with `node generation/roadmap-entry.mjs --pass=1` using the task's canonical track and lesson number: the full current entry without its `Clip:` line, plus the heading and `Focus:` lines of the prior three lessons;
 - the prior-lesson vocabulary in that track's `track_ledger.json` `lessons` map (not `unlocked_lemmas`);
 - `generation/pronunciation-rules.md` when a sound needs a key.
 
@@ -31,7 +31,7 @@ A table may present a paradigm, a contrast, or a set when that is the clearest t
 
 ## Prose
 
-Follow `generation/language-rules.md` and the track voice for every sentence. Use the prior-lesson vocabulary snapshot to bring earlier words back where they fit naturally, without re-teaching, glossing, or drilling them. Use the roadmap headings to connect new material to the lessons that introduced its prerequisites.
+Follow `generation/language-rules.md` and the track voice for every sentence. Vocabulary from the prior 2 lessons is preferred in early lesson examples over current lesson vocabulary items which have not yet been taught. Using prior-lesson grammatical concepts in current-lesson examples is also encouraged where they fit naturally. Use the roadmap headings to connect new material to the lessons that introduced its prerequisites.
 
 Write the explanation the concept needs, then stop. Do not repeat a rule in different words, add filler, or invent awkward English to avoid a word the student has not met. There is no required editor-call count and no obligation to preserve a weak draft: rewrite when that produces the better lesson.
 

@@ -13,7 +13,7 @@ if (!path) {
 const src = fs.readFileSync(path, 'utf8').replace(/^\uFEFF/, '');
 const lines = src.split(/\r?\n/);
 
-const REQ = ['Focus', 'Concepts', 'Deepens', 'Uses', 'Vocabulary', 'Examples', 'Also carries', 'Real-world relevance'];
+const REQ = ['Focus', 'Concepts', 'Deepens', 'Uses', 'Vocabulary', 'Examples', 'Also carries'];
 const entries = [];
 let cur = null;
 
@@ -79,12 +79,11 @@ for (const e of entries) {
   }
 }
 
-/* THE CLIP LINE. `Clip: <show>/<slug> · <mode> · "<line>" · <purpose> · <follow-up>` — the file, how the
-   words are printed, the line the clip proves, what the lesson does with it, and the activity after it.
-   TWO THINGS ARE CHECKED, because both are promises the line makes and both are facts: the slug names a clip
-   that exists, and the quoted words really are in that clip's transcript. The SHAPE of the line is the
-   author's — a roadmap may write it however it likes, name a mode or not, and add whatever follow-up it
-   wants. `Clip: —` means the lesson teaches without one. */
+/* THE CLIP LINE. `Clip: <track>/<slug> · <mode> · "<line>" · <what it shows>` — the file, how the
+   words are printed, the quoted line, and the linguistic feature it makes audible. It is media metadata,
+   not a classroom procedure. TWO THINGS ARE CHECKED, because both are promises the line makes and both
+   are facts: the slug names a clip that exists, and the quoted words really are in that clip's transcript.
+   `Clip: —` means the lesson teaches without one. */
 let manifest = { clips: [] };
 try { manifest = JSON.parse(fs.readFileSync('generation/media/clips.json', 'utf8')); } catch { /* optional until clips exist */ }
 const flat = s => String(s).toLowerCase().replace(/[’']/g, "'").replace(/[^a-z0-9' ]+/g, ' ').replace(/\s+/g, ' ').trim();

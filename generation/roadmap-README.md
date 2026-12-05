@@ -54,7 +54,7 @@ neither exists the label set is derived from the `teaches:` lines, which is the 
 | Exams: no `teaches:`, no vocabulary items, `Focus:` present, `Uses:` present, and `Uses:` = `-ExamUses` labels when that is set | exams silently becoming lessons; exams that list 40 labels instead of diagnosing 10 |
 | No vocabulary item repeated in another lesson unless the later lesson names it in `deepens:`; no bare particle (`up`, `on`, `by`, ...) | the 10 duplicates that had to be repaired late in the run |
 | Item ledger, when present: every item is used somewhere and at the lesson the ledger claims | a ledger filled in at the end, which catches nothing |
-| Every entry carries its 7 fields in order (exams: Focus/Uses) | dropped `Real-world relevance` / `Examples` lines |
+| Every entry carries its 6 fields in order (exams: Focus/Uses) | dropped metadata or `Examples` lines |
 | No `page`/`section`/`class`/`chapter` meta references; no `register` label or `Register:` field | spec bans the entry naming a page, a class or a width |
 
 Thresholds are parameters, so a different track's decisions can be encoded instead of argued with.

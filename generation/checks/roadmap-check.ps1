@@ -263,7 +263,7 @@ function Test-OneRoadmap([string]$file) {
             continue
         }
         if ($lesson -le 0) { continue }
-        if ($line -match '^\s*-\s*(Focus|teaches|Deepens|Uses|Vocabulary|Examples|Real-world relevance):\s*(.*)$') {
+        if ($line -match '^\s*-\s*(Focus|teaches|Deepens|Uses|Vocabulary|Examples):\s*(.*)$') {
             $field = $Matches[1]; $value = $Matches[2]
             if ($lessons[$lesson].fields -notcontains $field) { $lessons[$lesson].fields += $field }
             switch ($field) {
@@ -503,7 +503,7 @@ function Test-OneRoadmap([string]$file) {
 
     Say ''
     Say '--- ENTRY FIELDS ---'
-    $expectedFields = @('Focus', 'teaches', 'Deepens', 'Uses', 'Vocabulary', 'Examples', 'Real-world relevance')
+    $expectedFields = @('Focus', 'teaches', 'Deepens', 'Uses', 'Vocabulary', 'Examples')
     $fieldProblems = 0
     foreach ($k in ($lessons.Keys | Sort-Object)) {
         $f = $lessons[$k].fields

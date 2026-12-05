@@ -11,7 +11,7 @@ Read only:
 - the lesson's `*.pass1.html` checkpoint;
 - this file and `generation/language-rules.md`;
 - the `voice.md` in the task's track folder;
-- the roadmap entry for the track and lesson named in the task, read with `node generation/roadmap-entry.mjs` using the task's canonical track and lesson number;
+- the current lesson's `Vocabulary:`, `Examples:`, and `Clip:` lines only, read with `node generation/roadmap-entry.mjs --pass=2` using the task's canonical track and lesson number;
 - the track's `track_ledger.json` `lessons` map, including the current lesson's Pass-1 vocabulary (not `unlocked_lemmas`);
 - `generation/media/clips.json`, and `generation/media/clip-pools.json` / `generation/media/clip-patterns.json` when searching for a clip;
 - `generation/pronunciation-rules.md` when a sound needs a key;

@@ -1,22 +1,19 @@
 /**
- * entry.mjs — the roadmap as pass 1 is allowed to see it.
+ * roadmap-entry.mjs — the roadmap as each generation pass is allowed to see it.
  *
- * WHAT IT IS FOR. A lesson is written against one roadmap entry, but it has to know what the other lessons
- * are about: what was taught two lessons ago, what this lesson sets up, what the course has already spent.
- * Reading the whole roadmap to get that is forty kilobytes for one lesson's work, and it invites the writer
- * to imitate its neighbours' prose instead of its own entry.
+ * PASS 1 gets the heading and Focus lines of the prior three lessons and the full current entry without
+ * its `Clip:` line. The prior entries are cross-reference context; the current entry is the only entry
+ * whose fields carry instructions. Media assignment belongs to Pass 2.
  *
- * SO THE INPUT IS TWO THINGS. Every heading — `## [n] - the concept - the context` — so lessons can be
- * cross-referenced by name, and the full entry for the lesson being written, which is the only entry whose
- * fields (Focus, Concepts, Uses, Vocabulary, Examples) carry instructions. Nothing else is printed: the
- * `Deepens:`/`Uses:` pointers are not followed, because the lesson they name may be thirty lessons back and
- * the heading list already says what it was.
+ * PASS 2 gets the current lesson's `Vocabulary:`, `Examples:`, and `Clip:` lines only. Its teaching
+ * context comes from the promoted Pass-1 fragment and its vocabulary history from track_ledger.json.
  *
- *   node generation/roadmap-entry.mjs tracks/Business 12        lessons 12 on the business roadmap
- *   node generation/roadmap-entry.mjs tracks/Kids --next        the entry `current_lesson` points at
- *   node generation/roadmap-entry.mjs tracks/Adult 7 --headings every heading only (no entry)
+ *   node generation/roadmap-entry.mjs tracks/Kids 8 --pass=1
+ *   node generation/roadmap-entry.mjs tracks/Kids 8 --pass=2
+ *   node generation/roadmap-entry.mjs tracks/Kids --next --pass=1
  *
- * Exit 1, printing what exists, when the lesson is not on the roadmap.
+ * Exactly one --pass mode is required. Exit 2 on a bad invocation; exit 1, printing what exists, when
+ * the lesson is not on the roadmap.
  */
 import fs from 'fs';
 import path from 'path';
@@ -24,6 +21,12 @@ import path from 'path';
 const argv = process.argv.slice(2);
 const flags = new Set(argv.filter(a => a.startsWith('--')));
 const args = argv.filter(a => !a.startsWith('--'));
+const p1 = flags.has('--pass=1'), p2 = flags.has('--pass=2');
+if (p1 === p2) {
+  console.error('usage: node generation/roadmap-entry.mjs <track> <lesson>|--next (--pass=1|--pass=2)');
+  process.exit(2);
+}
+const pass = p1 ? 1 : 2;
 
 /* A track is a folder. The task may give `Kids` or the repo-relative path
    `tracks/Kids`; either resolves to the actual folder name and is returned with
@@ -58,7 +61,7 @@ if (!trackDir) {
       .filter(d => d.isDirectory() && fs.existsSync(path.join('tracks', d.name, 'roadmap.md')))
       .map(d => d.name)
     : [];
-  console.error('usage: node generation/roadmap-entry.mjs tracks/Kids 12|--next [--headings]');
+  console.error('usage: node generation/roadmap-entry.mjs <track> <lesson>|--next (--pass=1|--pass=2)');
   console.error(`no roadmap found for "${trackArg || ''}". Tracks with a roadmap: ${available.join(', ') || '(none)'}`);
   process.exit(2);
 }
@@ -89,17 +92,39 @@ if (flags.has('--next')) {
   catch { console.error('--next needs a readable ' + ledger); process.exit(1); }
 }
 
-console.log(`== ${file} — the headings, for cross-reference only`);
-for (const e of entries) console.log(e.head);
-console.log(`== ${entries.length} lessons: ${entries[0].n}..${entries[entries.length - 1].n}`);
-
-if (flags.has('--headings')) process.exit(0);
-
 const entry = entries.find(e => e.n === wanted);
 if (!entry) {
   console.error(`\nlesson ${wanted} is not on ${file}. The lessons there are: ${entries.map(e => e.n).join(', ')}`);
   process.exit(1);
 }
-console.log(`\n== lesson ${entry.n} — the entry you write this lesson against`);
-console.log(entry.head);
-console.log(entry.body.join('\n').replace(/^\n+/, ''));
+
+if (pass === 1) {
+  const at = entries.indexOf(entry);
+  const prior = entries.slice(Math.max(0, at - 3), at);
+  console.log(`== ${file} — pass 1 context`);
+  for (const e of prior) {
+    console.log(e.head);
+    const focus = e.body.find(line => /^\s*-\s*Focus:/.test(line));
+    if (focus) console.log(focus);
+  }
+  console.log(`\n== lesson ${entry.n} — full entry except Clip`);
+  console.log(entry.head);
+  const body = [];
+  for (const line of entry.body) {
+    if (/^\s*-\s*Clip:/.test(line)) continue;
+    if (!line.trim() && body.length && !body[body.length - 1].trim()) continue;
+    body.push(line);
+  }
+  while (body.length && !body[body.length - 1].trim()) body.pop();
+  console.log(body.join('\n').replace(/^\n+/, ''));
+} else {
+  const wantedFields = new Set(['Vocabulary', 'Examples', 'Clip']);
+  let keep = false;
+  console.log(`== ${file} — pass 2 fields`);
+  console.log(entry.head);
+  for (const line of entry.body) {
+    const field = line.match(/^\s*-\s*([^:]+):/);
+    if (field) keep = wantedFields.has(field[1]);
+    if (keep && line.trim()) console.log(line);
+  }
+}
