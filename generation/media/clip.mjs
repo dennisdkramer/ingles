@@ -163,7 +163,6 @@ const COOKIES = (argv.find(a => a.startsWith('--cookies=')) || '').slice('--cook
 const DEFAULT_MEDIA_LANGUAGE = {
   targetLanguage: 'American English',
   targetLocale: 'en-US',
-  targetMarkup: 'en',
   audioTags: ['eng', 'en'],
 };
 function mediaLanguage() {
@@ -172,7 +171,7 @@ function mediaLanguage() {
   return readLanguageProfile(canonicalTrack(raw));
 }
 function targetCaptionKeys(language) {
-  const base = String(language.targetMarkup || 'en').toLowerCase();
+  const base = String(language.targetLocale || 'en-US').toLowerCase().split('-')[0];
   const locale = String(language.targetLocale || base);
   const keys = [base];
   if (base === 'en') keys.push('en-orig');
@@ -182,7 +181,7 @@ function targetCaptionKeys(language) {
 }
 function captionMatches(lang, language) {
   const value = String(lang || '').toLowerCase();
-  const base = String(language.targetMarkup || 'en').toLowerCase();
+  const base = String(language.targetLocale || 'en-US').toLowerCase().split('-')[0];
   return value === base || value.startsWith(base + '-');
 }
 
@@ -525,7 +524,7 @@ async function loadSource(idOrUrl, language = DEFAULT_MEDIA_LANGUAGE) {
   const pick = (obj) => {
     const keys = Object.keys(obj || {});
     for (const k of targetCaptionKeys(language)) if (obj && obj[k]) return { lang: k, tracks: obj[k] };
-    const base = String(language.targetMarkup || '').toLowerCase();
+    const base = String(language.targetLocale || '').toLowerCase().split('-')[0];
     const any = keys.find(k => k === base || k.toLowerCase().startsWith(base + '-'));
     return any ? { lang: any, tracks: obj[any] } : null;
   };
@@ -623,7 +622,7 @@ async function loadSubsSource(subsPath, moviePath, language = DEFAULT_MEDIA_LANG
   if (!fs.existsSync(abs)) die('no subtitle file at ' + subsPath);
   fs.mkdirSync(CACHE, { recursive: true });
   /* Captions and audio must be the same language; the profile is the single source of truth. */
-  const sourceLang = language.targetMarkup;
+  const sourceLang = String(language.targetLocale || 'en-US').split('-')[0];
   const id = 'file-' + path.basename(abs).replace(/[^\w-]+/g, '-');
   const cached = path.join(CACHE, id + '.json');
   const stamp = fs.statSync(abs).mtimeMs;

@@ -14,7 +14,7 @@ Read only:
 - the current lesson's `Vocabulary:`, `Examples:`, and `Clip:` lines only, read with `node generation/roadmap-entry.mjs --pass=2` using the task's canonical track and lesson number (its focus comes from the Pass-1 checkpoint, not a repeated roadmap heading);
 - the track's `track_ledger.json` `lessons` map, including the current lesson's Pass-1 vocabulary (not `unlocked_lemmas`);
 - `generation/media/clips.json`, and `generation/media/clip-pools.json` / `generation/media/clip-patterns.json` when searching for a clip;
-- the resolved language profile: call `node generation/language_profile.mjs <track>` and use its target/native names, locales, and markup tags. Follow `pronunciationPath` only when it is non-null; the current en-US/pt-BR pair resolves to `generation/pronunciation-rules.md`, and a missing pair profile means no pronunciation markup;
+- the resolved language profile: call `node generation/language_profile.mjs <track>` and use its target/native names and locales. Follow `pronunciationPath` only when it is non-null; the current en-US/pt-BR pair resolves to `generation/pronunciation-rules.md`, and a missing pair profile means no pronunciation markup;
 - `generation/media/clip.mjs`, `generation/media/audio.mjs`, and `generation/media/AUDIO.md` when acquiring or registering media, passing the canonical `--track=<track>` so captions, audio, and transcript matching use the same profile;
 - `generation/activity-templates.md` for the seeded activity-item conventions. It is a working seed, not a complete Capability Map extraction.
 
@@ -30,7 +30,7 @@ Do not read other lessons, existing lesson pages, engines, or search the reposit
 Preserve what works, but do not preserve a weak draft out of sunk cost. Fix errors, split or merge sections, remove redundant headings, and rewrite where the teaching is unclear. A bad Pass-2 result can be discarded and rebuilt from the clean Pass-1 checkpoint.
 
 Every sentence added or changed follows `generation/language-rules.md` and the track voice. Expand only where the reader gains something usable: another example, an exception, a contrast, or the sentence that sets an element up and the paragraph that works on what it showed. Never pad to fill a future cell.
-
+- **Sections divide concepts, blocks divide for organization.** One section is the default: split only where the split earns its place in clarity. Meaning, formation and contraction are aspects of one ability, not three sections.
 ## Media and elements
 
 An element is optional. Add one only when it does teaching work that the prose alone cannot do as well. There is no quota and no required mix.
@@ -44,6 +44,12 @@ Every element is integrated: the prose before it says what to notice, and the pr
 
 ## Training and activities
 
+
+- **Flash cards are for the set whose meaning must arrive instantly** — a vocabulary lesson, a set of idioms, a family of irregular forms. Where the lesson's target is a form instead of a word, the cards have nothing to hold and are left out.
+- **A block is opened when the teaching fills it.** A few loose questions join a block that already holds content; your decision about what the teaching needs sets the count, there is no quota or limit.
+- **An item never introduces vocabulary the lesson has not taught.** 
+- **Training is thorough and the student should be comfortable and well-practiced with the lesson concepts and vocabulary when they finish.**
+- **A question is never copied from the lesson.** The student must not be able to read the answer off the page he is answering on: an item may reuse a word, a form or a frame, never a sentence the lesson has already printed. The one exception is an activity whose whole point is *finding* the answer in the text — and then the finding is what the item asks for, not the copying.
 Add training where it helps the student make the language automatic. Placement follows the teaching: immediately after a point that must be secured before moving on, after a group of related points, or at the end of the lesson. Two concepts may also be taught back-to-back without interruption when the contrast is the point.
 
 Choose the activity by what the student must do:

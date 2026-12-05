@@ -546,14 +546,15 @@ function textMode(on) {
 }
 
 /* ---- FORMATTING: what the page already owns, from a hotkey or from the bar --------------------
-   THE OUTPUT IS THE SHEET'S OWN VOCABULARY: <b>, <i>, <code>, <span lang="pt">, and one class from
-   the editor's palette (.c-…, .f-…). No inline colour and no inline font-family, for two reasons:
-   `fullPageHTML()` strips both from a saved page, and a class is re-pointed by a dark look while an
-   inline value is not. JUSTIFICATION IS THE ONE INLINE STYLE, on the item the caret is in — the same
-   property engines/layout-editor.js's Alt+click centring writes, and the save keeps it.
+   THE OUTPUT IS THE SHEET'S OWN VOCABULARY: <b>, <i>, <code>, <span data-native>, and one class from
+   the editor's palette (.c-…, .f-…). Legacy pages also keep their <span lang="pt"> native spans.
+   No inline colour and no inline font-family, for two reasons: `fullPageHTML()` strips both from a
+   saved page, and a class is re-pointed by a dark look while an inline value is not. JUSTIFICATION IS
+   THE ONE INLINE STYLE, on the item the caret is in — the same property engines/layout-editor.js's
+   Alt+click centring writes, and the save keeps it.
    EVERY COMMAND IS THE BROWSER'S OWN (execCommand), so Ctrl+Z walks back through a format exactly as
    it walks back through typing — the page's structure is not touched. */
-const FM_SW = [['c-ink', 'Ink'], ['c-ink2', 'Second ink'], ['c-dim', 'Grey'], ['c-ptw', 'Portuguese'],
+const FM_SW = [['c-ink', 'Ink'], ['c-ink2', 'Second ink'], ['c-dim', 'Grey'], ['c-ptw', 'Ochre'],
   ['c-accent', 'Accent'], ['c-blue', 'Blue'], ['c-green', 'Green'], ['c-err', 'Red'], ['c-warn', 'Amber']];
 const FM_FAM = [['f-serif', 'Serif'], ['f-mono', 'Mono'], ['f-display', 'Display'], ['f-sans', 'Sans']];
 const FM_ALIGN = [['left', 'Left'], ['center', 'Centre'], ['right', 'Right'], ['justify', 'Justify']];
@@ -561,8 +562,8 @@ const FM_KEEP = { B: 1, I: 1, EM: 1, STRONG: 1, CODE: 1, BR: 1 };
 const FM_CLASS = /^(c-(ink2?|dim|ptw|accent|blue|green|err|warn)|f-(serif|mono|display|sans))$/;
 let fmBar = null;
 function fmVar(cls) { return cls === 'c-ink2' ? '--ink-2' : '--' + cls.slice(2); }
-/* a fragment in, safe HTML out: the tags above, `lang="pt"`, the palette classes, and text. Anything
-   else — a wrapper div, a style, a foreign class — is unwrapped and its content kept. */
+/* a fragment in, safe HTML out: the tags above, the native role, the palette classes, and text.
+   Anything else — a wrapper div, a style, a foreign class — is unwrapped and its content kept. */
 function fmClean(src, drop) {
   const box = document.createElement('div');
   (function walk(node, out) {
@@ -576,10 +577,12 @@ function fmClean(src, drop) {
            class is inherited and the inner one still paints. */
         const cls = String(n.getAttribute('class') || '').split(/\s+/)
           .filter(c => FM_CLASS.test(c) && !(drop && drop.test(c)));
-        const pt = n.getAttribute('lang') === 'pt';
-        if (!cls.length && !pt) { walk(n, out); continue; }
+        const native = n.hasAttribute('data-native');
+        const legacyPt = !document.documentElement.hasAttribute('data-native-role') && n.getAttribute('lang') === 'pt';
+        if (!cls.length && !native && !legacyPt) { walk(n, out); continue; }
         const sp = document.createElement('span');
-        if (pt) sp.setAttribute('lang', 'pt');
+        if (native) sp.setAttribute('data-native', '');
+        if (legacyPt) sp.setAttribute('lang', 'pt');
         if (cls.length) sp.setAttribute('class', cls.join(' '));
         walk(n, sp); out.appendChild(sp); continue;
       }
@@ -592,6 +595,13 @@ function fmClean(src, drop) {
 }
 function fmSel() { const s = window.getSelection(); return s && s.rangeCount ? s : null; }
 function fmHost() { return window.editText && window.editText.host(); }
+/* The native role is data-native on new pages. A legacy page has no role-marker contract, so its
+   existing lang=pt spans remain native; the page marker keeps that fallback out of new tracks. */
+function fmIsNative(n) {
+  if (!n || !n.getAttribute) return false;
+  if (n.hasAttribute('data-native')) return true;
+  return !document.documentElement.hasAttribute('data-native-role') && n.getAttribute('lang') === 'pt';
+}
 /* the element of the selection that already carries this format, if any */
 function fmInside(def) {
   const s = fmSel(), host = fmHost();
@@ -599,6 +609,7 @@ function fmInside(def) {
   let n = s.anchorNode;
   n = n && n.nodeType === 1 ? n : (n && n.parentElement);
   for (; n && n !== host; n = n.parentElement) {
+    if (def.native && fmIsNative(n)) return n;
     if (def.tag && n.tagName === def.tag.toUpperCase()) return n;
     if (def.lang && n.getAttribute && n.getAttribute('lang') === def.lang) return n;
     if (def.cls && n.classList && n.classList.contains(def.cls)) return n;
@@ -618,8 +629,9 @@ function fmWrap(def) {
   const drop = def.cls ? (/^c-/.test(def.cls) ? /^c-/ : /^f-/) : null;
   const body = fmClean(s.getRangeAt(0).cloneContents(), drop);
   const open = def.tag ? '<' + def.tag + '>'
-    : def.lang ? '<span lang="' + def.lang + '">'
-      : '<span class="' + def.cls + '">';
+    : def.native ? '<span data-native>'
+      : def.lang ? '<span lang="' + def.lang + '">'
+        : '<span class="' + def.cls + '">';
   document.execCommand('insertHTML', false, open + body + (def.tag ? '</' + def.tag + '>' : '</span>'));
   return true;
 }
@@ -655,7 +667,7 @@ function fmApply(key) {
   if (key === 'b') document.execCommand('bold');
   else if (key === 'i') document.execCommand('italic');
   else {
-    const def = key === 'code' ? { tag: 'code' } : key === 'pt' ? { lang: 'pt' } : { cls: key };
+    const def = key === 'code' ? { tag: 'code' } : key === 'native' ? { native: true } : { cls: key };
     const have = fmInside(def);
     if (have) fmUnwrap(have); else fmWrap(def);
   }
@@ -678,7 +690,7 @@ function fmBuild() {
   let html = '<button type="button" data-fm="b" title="Bold — Alt+B"><b>B</b></button>' +
     '<button type="button" data-fm="i" title="Italic — Alt+I"><i>I</i></button>' +
     '<button type="button" data-fm="code" title="Code — Alt+C">&lt;/&gt;</button>' +
-    '<button type="button" data-fm="pt" title="Portuguese — Alt+P" lang="pt">PT</button>' +
+    '<button type="button" data-fm="native" title="Native language — Alt+P">N</button>' +
     '<span class="fm-sep"></span>';
   FM_SW.forEach(c => {
     html += '<button type="button" class="fm-sw" data-fm="' + c[0] + '" title="' + c[1] +
@@ -731,7 +743,7 @@ function fmPaint() {
     let on = false;
     if (k === 'b' || k === 'i') { try { on = document.queryCommandState(k === 'b' ? 'bold' : 'italic'); } catch (e) { } }
     else if (k === 'code') on = !!fmInside({ tag: 'code' });
-    else if (k === 'pt') on = !!fmInside({ lang: 'pt' });
+    else if (k === 'native') on = !!fmInside({ native: true });
     else if (k.indexOf('al-') === 0) { const h = fmHost(); on = !!h && String(h.style.textAlign || '') === k.slice(3); }
     else on = !!fmInside({ cls: k });
     b.setAttribute('aria-pressed', on ? 'true' : 'false');
@@ -762,7 +774,7 @@ document.addEventListener('selectionchange', () => {
 document.addEventListener('keydown', e => {
   if (!fmOn() || !fmHost() || !e.altKey || e.ctrlKey || e.metaKey) return;
   const k = String(e.key || '').toLowerCase();
-  const fmt = { b: 'b', i: 'i', c: 'code', p: 'pt' };
+  const fmt = { b: 'b', i: 'i', c: 'code', p: 'native' };
   if (fmt[k]) { e.preventDefault(); e.stopPropagation(); fmApply(fmt[k]); return; }
   const al = { '1': 'left', '2': 'center', '3': 'right', '4': 'justify' };
   if (al[k]) { e.preventDefault(); e.stopPropagation(); fmAlign(al[k]); fmPaint(); }
@@ -853,7 +865,7 @@ function ansQstem(radio){let el=radio&&radio.closest?radio.closest("label"):null
  return null}
 /* THE TEXT A GAP ANSWERS = the nearest ancestor that carries text: its own parent for a normal prompt
    ("a ___ locker"), the ROW for a gap alone in a table cell (<td><input class="gap"></td>), the BLOCK for a
-   lone .blanks line whose only text is the sibling Portuguese (`lang="pt"`) gloss. (hlBlockOf is no help: a <div> IS a text
+   lone .blanks line whose only text is the sibling native-role (`data-native`) gloss. (hlBlockOf is no help: a <div> IS a text
    block, so the empty wrapper would be the block.)
 
    ITS PLACE = the ordinal among the gaps sharing that anchor (-1, -2, …) whenever the parent holds more than

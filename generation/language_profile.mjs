@@ -4,11 +4,11 @@
  *
  *   node generation/language_profile.mjs tracks/Kids
  *
- * The voice file owns the human-readable language identity, the exact locale
- * used by speech/pronunciation behaviour, and the short markup language used
- * in HTML. This module is the single implementation of that contract for the
- * Node tools. It prints JSON so a generation pass can fill shell placeholders
- * without reading or interpreting voice.md itself.
+ * The voice file owns the human-readable language identity and the exact
+ * locale used by speech, captions, and pronunciation behaviour. Native support
+ * text is marked by role (`data-native`), so this profile carries no HTML
+ * markup-language tag. This module is the single implementation for the Node
+ * tools and prints JSON for generation passes.
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -19,10 +19,8 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const FIELDS = {
   'target language': 'targetLanguage',
   'target locale': 'targetLocale',
-  'target markup language': 'targetMarkup',
   'native language': 'nativeLanguage',
   'native locale': 'nativeLocale',
-  'native markup language': 'nativeMarkup',
 };
 
 /* ffmpeg records ISO 639-2 where it can. Keep this explicit: an unsupported
@@ -83,10 +81,8 @@ export function readLanguageProfile(track) {
     track: path.relative(ROOT, dir).replace(/\\/g, '/'),
     targetLanguage: '',
     targetLocale: '',
-    targetMarkup: '',
     nativeLanguage: '',
     nativeLocale: '',
-    nativeMarkup: '',
   };
 
   for (const line of text.split(/\r?\n/)) {
@@ -99,13 +95,11 @@ export function readLanguageProfile(track) {
     if (!profile[key]) throw new Error(`${filename}: missing "${key}" in the Language profile`);
   }
   if (!/^[a-z]{2,3}(?:-[a-z0-9]{2,8})*$/i.test(profile.targetLocale)
-    || !/^[a-z]{2,3}(?:-[a-z0-9]{2,8})*$/i.test(profile.nativeLocale)
-    || !/^[a-z]{2,3}(?:-[a-z0-9]{2,8})*$/i.test(profile.targetMarkup)
-    || !/^[a-z]{2,3}(?:-[a-z0-9]{2,8})*$/i.test(profile.nativeMarkup)) {
-    throw new Error(`${filename}: language locales and markup tags must be valid language tags`);
+    || !/^[a-z]{2,3}(?:-[a-z0-9]{2,8})*$/i.test(profile.nativeLocale)) {
+    throw new Error(`${filename}: language locales must be valid language tags`);
   }
 
-  const audioBase = profile.targetMarkup.toLowerCase().split('-')[0];
+  const audioBase = profile.targetLocale.toLowerCase().split('-')[0];
   const pronunciation = pronunciationFor(profile.targetLocale, profile.nativeLocale);
   return {
     ...profile,

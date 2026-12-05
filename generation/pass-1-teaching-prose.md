@@ -12,7 +12,7 @@ Read only:
 - the `tracks/<track>/voice.md`;
 - the roadmap context: call `node generation/roadmap-entry.mjs --pass=1` using the task's canonical track and lesson number;
 - the **known vocabulary** (from prior lessons in the track) in `tracks/<track>/track_ledger.json` `lessons` map;
-- the resolved language profile: call `node generation/language_profile.mjs <track>` and use its target/native names, locales, and markup tags. Follow `pronunciationPath` only when it is non-null; the current en-US/pt-BR pair resolves to `generation/pronunciation-rules.md`, and a missing pair profile means no pronunciation markup.
+- the resolved language profile: call `node generation/language_profile.mjs <track>` and use its target/native names and locales. Follow `pronunciationPath` only when it is non-null; the current en-US/pt-BR pair resolves to `generation/pronunciation-rules.md`, and a missing pair profile means no pronunciation markup.
 
 Write `lesson_<NN>.pass1.wip.html` in the task's lesson folder. Do not read other lessons, existing lesson pages, engines, or search the repository for precedent.
 
@@ -23,7 +23,7 @@ The checkpoint is an HTML fragment, not a document. It contains:
 - one `<h1>` lesson title that states the high-level concept or content of the lesson in as few words as possible, written in the track voice;
 - one to three `<h2>` headings naming the lesson's broad concepts;
 - `<h3>` headings - when useful for teaching organization - naming as clearly and literally as possible, in 10 words or less, what its section is doing, teaching, showing, or contains.
-- paragraphs, lists, tables, native-language `<span>` elements carrying the profile's `nativeMarkup` tag, and pronunciation markup only when the resolved pair has a profile.
+- paragraphs, lists, tables, native-language `<span data-native>` elements, and pronunciation markup only when the resolved pair has a profile.
 
 It does not contain `<html>`, `<head>`, `<body>`, `<section>`, `<div>`, `<figure>`, `<video>`, `<audio>`, `<script>`, `<style>`, `.rows`, `.block`, `.qitem`, `data-look`, inline layout styles, comments, placeholders, element IDs, answer keys, containers or layout decisions.
 

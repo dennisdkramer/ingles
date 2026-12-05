@@ -15,7 +15,7 @@ A native US English speaker talking to friends at the fastest rate possible — 
   plain ə                   	→ a vowel (or vowel pair), heard as a schwa
   <span class="pr-g">x</span>  	→ letter(s) not heard at full value
   ·                         	→ syllable break inside a word
-  <span lang="pt">XR</span>	→ [SUBSTITUTIONS] only, marked with PT sounds
+  <span data-native>XR</span>	→ [SUBSTITUTIONS] only, in the native-language role
 ```
 
 The word's letters are **never reordered**, and vowel rendering as ə and the below [SUBSTITUTIONS] cases are the **only accepted alterations** of the original letters. Sandhi'd letters are marked up as though the following word began with a consonant.
@@ -48,10 +48,10 @@ A **capital** is a substitution: it stands for the sound the word's own letters 
 - **No other respelling, ever.** A key never writes a Portuguese approximation of the sound — no `"shan"`, no `ék`, no `fêi-mâs`, no `ví-di-ou`. A word with no substitution keeps its own letters, with `[ ]` marking what is not heard at full value and `ə` marking the reduced vowel.
 
 ```
-Sure, sugar. → <span lang="pt">XR</span>, <span lang="pt">X</span>·g<span class="pr-g">ə</span>r.
-Nation, station, education. → Na·<span lang="pt">XN</span>, sta·<span lang="pt">XN</span>, e·du·ca·<span lang="pt">XN</span>.
-I thought we taught that we'd had a drought → I th<span lang="pt">O<span class="pr-g">T</span></span> we t<span lang="pt">O<span class="pr-g">T</span></span> tha<span class="pr-g">t</span> w<span class="pr-g">e</span>'d <span class="pr-g">h</span>ad a dr<span lang="pt">O<span class="pr-g">T</span></span>
-The dough was rough though. → The d<span lang="pt">O</span> was r<span lang="pt">AF</span> th<span lang="pt">O</span>.
+Sure, sugar. → <span data-native>XR</span>, <span data-native>X</span>·g<span class="pr-g">ə</span>r.
+Nation, station, education. → Na·<span data-native>XN</span>, sta·<span data-native>XN</span>, e·du·ca·<span data-native>XN</span>.
+I thought we taught that we'd had a drought → I th<span data-native>O<span class="pr-g">T</span></span> we t<span data-native>O<span class="pr-g">T</span></span> tha<span class="pr-g">t</span> w<span class="pr-g">e</span>'d <span class="pr-g">h</span>ad a dr<span data-native>O<span class="pr-g">T</span></span>
+The dough was rough though. → The d<span data-native>O</span> was r<span data-native>AF</span> th<span data-native>O</span>.
 A ghoul at the ghost house. → A ghoul a<span class="pr-g">t</span> the gho<span class="pr-g">s</span>t hou<span class="pr-g">se</span>.
 ```
 

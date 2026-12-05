@@ -1935,13 +1935,11 @@ function wireBackpack(cdp) {
           }
         }
       }
-      var nativeTag = String(document.documentElement.getAttribute('data-native-markup') || 'pt').toLowerCase();
-      var nativeHost = p;
-      while (nativeHost && nativeHost !== document.documentElement) {
-        if (nativeHost.nodeType === 1 && String(nativeHost.getAttribute('lang') || '').toLowerCase() === nativeTag) break;
-        nativeHost = nativeHost.parentElement;
-      }
-      if (nativeHost && nativeHost !== document.documentElement) continue;
+      /* New pages mark the native role directly. Legacy pages have no data-native spans, so an
+         English-target page's explicit lang=pt is treated as the same role; a Portuguese-target
+         page's target text must not be filtered as though it were native English. */
+      if (p.closest('[data-native]')) continue;
+      if (/^en\b/i.test(document.documentElement.lang || '') && p.closest('[lang="pt"]')) continue;
       var fold = p.closest('details'); if (fold && !fold.open) continue;
       var host = p.closest('p,li,td,th,dd,dt,blockquote,b,strong,i,em,span');
       if (!host) continue;

@@ -160,11 +160,10 @@
   input,textarea,[contenteditable]{cursor:text;caret-color:auto}
   p:last-child,li:last-child{margin-bottom:0}
   b,strong{font-weight:700}
-  /* Existing pages carry no role marker; keep their Portuguese-native styling. New shells mark the
-     native role by emitting lang on the native span/block, so target text cannot inherit it. */
-  html:not([data-native-markup]) :lang(pt){font-style:italic}
-  html[data-native-markup="pt"] [lang="pt"],
-  html[data-native-markup="en"] [lang="en"]{font-style:italic}
+  /* New pages mark the native role directly. Legacy pages have no role marker anywhere, so keep
+     their Portuguese-native styling; a Basic page's target Portuguese cannot match the legacy rule. */
+  [data-native]{font-style:italic}
+  html:not([data-native-role]) :lang(pt){font-style:italic}
   a{color:var(--ink);font-weight:600;text-underline-offset:.18em;
     text-decoration-thickness:.07em;text-decoration-color:var(--accent-line)}
   a:hover{text-decoration-color:var(--accent)}
@@ -1563,9 +1562,8 @@ p:has(>input.gap:only-child){text-align:left}
     margin:.2em 0 .7em;line-height:1.5;max-width:var(--measure,62ch)}
   /* Native-language text is italic AND ochre; a target-language quotation stays italic in ink, so the
      two never look like the same voice (an `i` inside a native phrase keeps the phrase's colour) */
-  html:not([data-native-markup]) :lang(pt){color:var(--ptw)}
-  html[data-native-markup="pt"] [lang="pt"],
-  html[data-native-markup="en"] [lang="en"]{color:var(--ptw)}
+  [data-native]{color:var(--ptw)}
+  html:not([data-native-role]) :lang(pt){color:var(--ptw)}
   /* the activity's prompt line — the sentence right under the heading of a `train` block.
      Quarantined with the kind hue: the look is declared now */
   /* the page's own subtitle, directly under the lesson title */
