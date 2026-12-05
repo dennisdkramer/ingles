@@ -16,11 +16,6 @@ A batch and its steps must be removed from this file when all of the batch steps
 	- [S1] - Pending - Work out the chart's exact contents, placement, and translation source with the owner before editing the pass; this is a final reading judgment, not a new automatic gate.
 
 
-## [B3] - Make the generation checks callable from Windows PowerShell "run complete_pass1/complete_pass2 --words-json" `PENDING.md` `generation/pass-1-teaching-prose.md` `generation/pass-2-media-and-activities.md` `generation/checks/README.md`
-	- [S1] - Pending - Document one invocation for `--words-json` that survives PowerShell 5.1 argument parsing: the quoted JSON loses its quotes and splits at the first space inside a value, so name the form that works instead of leaving each task to rediscover it.
-	- [S2] - Pending - State in the pass contracts that a lesson file is rewritten only with the editor (UTF-8, no BOM), never with `Get-Content`/`Set-Content`, whose ANSI default double-encoded every accented character in the Pass-2 fragment.
-
-
 ## PARKED [B2] - Remove reduced-motion behavior "Remove reduced-motion behavior and its branches across JS/CSS/HTML." `engines/engine1.js` `engines/lesson-games.js` `index.html` `style.css`
 	- [S1] - Pending - Remove the `prefers-reduced-motion` media query in `engines/lesson-games.js` and all `.reduced` branches, keeping the full-motion state transitions.
 	- [S2] - Pending - Remove the duplicate motion bootstrap and `?motion=0`/`?motion=1` escape hatch from `engines/engine1.js` and `index.html`, and stop adding the `.motion` class.

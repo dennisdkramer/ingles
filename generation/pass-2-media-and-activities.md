@@ -21,6 +21,7 @@ Read only:
 Write:
 
 - `tracks/<track>/lesson_<NN>.pass2.wip.html`, leaving the Pass-1 checkpoint untouched;
+- at handoff, `tracks/<track>/lesson_<NN>.pass2.words.json`, written with the editor (UTF-8, no BOM);
 - new media and their manifest entries, through the media tools.
 
 Do not read other lessons, existing lesson pages, engines, or search the repository for precedent. Network access is through the named media tools, not arbitrary browsing.
@@ -86,13 +87,13 @@ An item uses only language the lesson has taught. It never asks the student to c
 
 ## End-of-pass audit
 
-Run the audit through the completion helper:
+First use the editor (UTF-8, no BOM) to write `lesson_<NN>.pass2.words.json` beside the WIP fragment. It contains a JSON array of the vocabulary this pass adds (`["new", "words"]`; use `[]` when it adds none). Then run the audit through the completion helper:
 
 ```
-python generation/checks/complete_pass2.py tracks/Kids 01 --words-json '["new", "words"]'
+python generation/checks/complete_pass2.py tracks/Kids 01 --words-file tracks/Kids/lessons/lesson_01.pass2.words.json
 ```
 
-The helper audits `lesson_<NN>.pass2.wip.html` for answer keys, self-answering items, and shell/layout constructs. It does not re-check media: the acquisition tools validate a clip or recording when it is added, and the page verification checks that referenced local files exist. Only a passing audit appends the lesson's vocabulary to the ledger and renames the WIP file to `lesson_<NN>.pass2.html`. A failure leaves the WIP file in place for repair; Pass 3 reads only the renamed file.
+The helper audits `lesson_<NN>.pass2.wip.html` for answer keys, self-answering items, and shell/layout constructs. It does not re-check media: the acquisition tools validate a clip or recording when it is added, and the page verification checks that referenced local files exist. Only a passing audit appends the lesson's vocabulary to the ledger and renames the WIP file to `lesson_<NN>.pass2.html`; only then does the helper delete the temporary words file. PowerShell receives only a file path, so it never parses the JSON. A failure leaves the WIP and words file in place for repair; Pass 3 reads only the renamed file.
 
 Then confirm by reading what a script cannot judge: every element is set up and used, every item uses language the lesson taught, lyric quotations match their source, and the prose matches `generation/language-rules.md` and the track voice.
 

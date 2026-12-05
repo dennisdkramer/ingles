@@ -6,18 +6,17 @@ lesson's taught vocabulary to the ledger, then renames
 the only thing Pass 2 is allowed to read.
 
 Usage:
-  python generation/checks/complete_pass1.py tracks/Kids 01 --words-json '["word", "phrase"]'
+  python generation/checks/complete_pass1.py tracks/Kids 01 --words-file tracks/Kids/lessons/lesson_01.pass1.words.json
 """
 
 import argparse
-import json
 import os
 import sys
 
 from bs4 import BeautifulSoup
 
 from trackpaths import lesson_paths
-from ledger_update import update_ledger
+from ledger_update import add_words_source, discard_words_file, update_ledger, words_from_source
 from pass2_audit import check_fragment
 
 
@@ -25,7 +24,7 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description="Complete a Pass-1 fragment.")
     parser.add_argument("track")
     parser.add_argument("lesson", type=int)
-    parser.add_argument("--words-json", required=True)
+    add_words_source(parser, required=True)
     args = parser.parse_args(argv)
 
     paths = lesson_paths(args.track, args.lesson)
@@ -50,14 +49,17 @@ def main(argv=None):
             print("  " + problem)
         return 1
     try:
-        words = json.loads(args.words_json)
-        if not isinstance(words, list):
-            raise ValueError("not a JSON array")
+        words = words_from_source(args)
         result = update_ledger(args.track, args.lesson, words)
     except Exception as exc:
         print(f"pass1: could not update the ledger: {exc}")
         return 1
     os.replace(wip, final)
+    if args.words_file:
+        try:
+            discard_words_file(args.words_file)
+        except OSError as exc:
+            print(f"pass1: WARNING could not delete {args.words_file}: {exc}", file=sys.stderr)
     print(f"pass1: COMPLETE {final} (+{result['added']} word(s), {result['total']} total)")
     return 0
 

@@ -6,7 +6,7 @@ write of the latest file, so one pass cannot overwrite another pass's words.
 `unlocked_lemmas` is legacy and is left untouched.
 
 Usage:
-  python generation/checks/ledger_update.py tracks/Kids 01 --words-json '["word", "phrase"]'
+  python generation/checks/ledger_update.py tracks/Kids 01 --words-file tracks/Kids/lessons/lesson_01.words.json
 """
 
 import argparse
@@ -18,6 +18,54 @@ import time
 from pathlib import Path
 
 from trackpaths import ledger_path
+
+WORDS_FILE_SUFFIX = ".words.json"
+
+
+def _as_word_list(raw, source):
+    try:
+        words = json.loads(raw)
+    except json.JSONDecodeError as exc:
+        raise ValueError(f"{source} is not valid JSON: {exc}") from exc
+    if not isinstance(words, list):
+        raise ValueError(f"{source} must contain a JSON array")
+    return words
+
+
+def add_words_source(parser, *, required):
+    """Add the two vocabulary input forms without requiring JSON on the CLI."""
+    source = parser.add_mutually_exclusive_group(required=required)
+    source.add_argument(
+        "--words-file",
+        help=f"UTF-8 JSON array in a *{WORDS_FILE_SUFFIX} temp file; deleted after success",
+    )
+    # Kept for non-PowerShell callers that safely construct native arguments.
+    source.add_argument("--words-json", help=argparse.SUPPRESS)
+    return source
+
+
+def words_from_source(args):
+    """Read vocabulary from --words-file, --words-json, or an empty default."""
+    file_name = getattr(args, "words_file", None)
+    if file_name is not None:
+        path = Path(file_name)
+        if not path.name.endswith(WORDS_FILE_SUFFIX):
+            raise ValueError(f"--words-file must name a *{WORDS_FILE_SUFFIX} temp file")
+        if not path.is_file():
+            raise FileNotFoundError(f"words file not found: {path}")
+        return _as_word_list(path.read_text(encoding="utf-8"), f"words file {path}")
+    raw = getattr(args, "words_json", None)
+    if raw is None:
+        return []
+    return _as_word_list(raw, "--words-json")
+
+
+def discard_words_file(path):
+    """Delete only the deliberately named temporary vocabulary handoff."""
+    path = Path(path)
+    if not path.name.endswith(WORDS_FILE_SUFFIX):
+        raise ValueError(f"refusing to delete non-temp file {path}")
+    path.unlink()
 
 
 def update_ledger(track: str, number: int, words) -> dict:
@@ -63,21 +111,23 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description="Append a lesson's vocabulary to its track ledger.")
     parser.add_argument("track")
     parser.add_argument("lesson", type=int)
-    parser.add_argument("--words-json", required=True, help="JSON array of words/phrases")
+    add_words_source(parser, required=True)
     args = parser.parse_args(argv)
     try:
-        words = json.loads(args.words_json)
-    except json.JSONDecodeError as exc:
-        print(f"ledger: --words-json is not valid JSON: {exc}")
-        return 2
-    if not isinstance(words, list):
-        print("ledger: --words-json must be a JSON array")
+        words = words_from_source(args)
+    except Exception as exc:
+        print(f"ledger: {exc}")
         return 2
     try:
         result = update_ledger(args.track, args.lesson, words)
     except Exception as exc:
         print(f"ledger: {exc}")
         return 1
+    if args.words_file:
+        try:
+            discard_words_file(args.words_file)
+        except OSError as exc:
+            print(f"ledger: WARNING could not delete {args.words_file}: {exc}", file=sys.stderr)
     print(f"ledger: lesson {result['lesson']} +{result['added']} word(s), "
           f"{result['total']} total, current_lesson={result['current_lesson']}")
     return 0

@@ -21,8 +21,8 @@
 Every lesson gets its own Cline context; lessons never share a task. A task may run all three passes for its lesson, but it reads each pass file only when it reaches that pass.
 
 ## [CHECKPOINTS] — a pass is complete only when its final checkpoint exists
-- **Pass 1** writes `lesson_<NN>.pass1.wip.html`, then `python generation/checks/complete_pass1.py T NN --words-json '[...]'` validates the fragment, appends the taught vocabulary to the ledger, and renames it to `lesson_<NN>.pass1.html`.
-- **Pass 2** writes `lesson_<NN>.pass2.wip.html`, then `python generation/checks/complete_pass2.py T NN --words-json '[...]'` runs `generation/checks/pass2_audit.py`. Only a passing audit appends the vocabulary and renames the file to `lesson_<NN>.pass2.html`.
+- **Pass 1** writes `lesson_<NN>.pass1.wip.html` and a temporary UTF-8 `lesson_<NN>.pass1.words.json`, then `python generation/checks/complete_pass1.py T NN --words-file T/lessons/lesson_<NN>.pass1.words.json` validates the fragment, appends the taught vocabulary to the ledger, renames it to `lesson_<NN>.pass1.html`, and deletes the temporary words file.
+- **Pass 2** writes `lesson_<NN>.pass2.wip.html` and a temporary UTF-8 `lesson_<NN>.pass2.words.json`, then `python generation/checks/complete_pass2.py T NN --words-file T/lessons/lesson_<NN>.pass2.words.json` runs `generation/checks/pass2_audit.py`. Only a passing audit appends the vocabulary, renames the file to `lesson_<NN>.pass2.html`, and deletes the temporary words file.
 - **Pass 3** writes `lesson_<NN>_wip.html`, then `python generation/checks/verify_pass3.py T NN` runs `generation/checks/lesson-page-check.mjs verify --no-shot`. Only a passing verify renames it to `lesson_<NN>.html`, rebuilds `lessons.json`/`tracks.json`, and commits the page and indexes. A failure leaves the WIP file and commits nothing.
 - A downstream pass reads only the non-WIP checkpoint. A failed pass leaves its WIP file for repair or retry; it is never consumed as input.
 

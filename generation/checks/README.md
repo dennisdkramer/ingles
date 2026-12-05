@@ -11,4 +11,10 @@ These are the only checks that run automatically during lesson generation.
 | `lesson-page-check.mjs` | Called by `verify_pass3.py` and by manual inspection tools | The browser/DOM/page-state checks. Also exports the index builder and the on-demand live/game helpers used by `tests/`. |
 | `await_gate.py` | Rolling batch only | Waits for the batch to open the next pass gate. It is not a content check and is not used by manual pass commands. |
 
+### Vocabulary handoff
+
+Passes 1 and 2 write lesson-specific `lesson_<NN>.pass1.words.json` / `lesson_<NN>.pass2.words.json` files beside the WIP fragment when reaching their handoff, using the editor with UTF-8 and no BOM. The JSON file contains an array of the words to append (or `[]` when a pass adds no vocabulary). `--words-file <path>` passes only the path through the shell; the completion helper reads the array, appends it to `track_ledger.json`, promotes the WIP, and then deletes the temporary file. Validation, audit, or ledger failures leave the file for repair or retry.
+
+`--words-json` is still accepted for callers that construct native process arguments safely, but it is not the documented PowerShell path. `--words-file` only deletes files whose names end in `.words.json`; a failed run leaves the temp file ignored by `**/lessons/*.words.json`.
+
 Everything under `tests/` is on-demand. Nothing there runs automatically during generation or when the landing page is rebuilt.

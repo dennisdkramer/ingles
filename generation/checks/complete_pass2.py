@@ -5,24 +5,23 @@ and Pass 3 never sees a final `lesson_<NN>.pass2.html`. On a pass, the lesson's
 vocabulary is appended to the ledger and the WIP file is promoted.
 
 Usage:
-  python generation/checks/complete_pass2.py tracks/Kids 01 [--words-json '["word"]']
+  python generation/checks/complete_pass2.py tracks/Kids 01 --words-file tracks/Kids/lessons/lesson_01.pass2.words.json
 """
 
 import argparse
-import json
 import os
 import subprocess
 import sys
 
 from trackpaths import ROOT, lesson_paths
-from ledger_update import update_ledger
+from ledger_update import add_words_source, discard_words_file, update_ledger, words_from_source
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description="Audit and complete a Pass-2 fragment.")
     parser.add_argument("track")
     parser.add_argument("lesson", type=int)
-    parser.add_argument("--words-json", default="[]")
+    add_words_source(parser, required=False)
     args = parser.parse_args(argv)
 
     paths = lesson_paths(args.track, args.lesson)
@@ -44,14 +43,17 @@ def main(argv=None):
         print(f"pass2: NOT complete — the audit failed; {wip} is left for repair")
         return audit.returncode
     try:
-        words = json.loads(args.words_json)
-        if not isinstance(words, list):
-            raise ValueError("not a JSON array")
+        words = words_from_source(args)
         result = update_ledger(args.track, args.lesson, words)
     except Exception as exc:
         print(f"pass2: the audit passed but the ledger could not be updated: {exc}")
         return 1
     os.replace(wip, final)
+    if args.words_file:
+        try:
+            discard_words_file(args.words_file)
+        except OSError as exc:
+            print(f"pass2: WARNING could not delete {args.words_file}: {exc}", file=sys.stderr)
     print(f"pass2: COMPLETE {final} (+{result['added']} word(s), {result['total']} total)")
     return 0
 

@@ -36,10 +36,10 @@ Follow `generation/language-rules.md` and the track voice for every sentence. Vo
 Write the explanation the concept needs, then stop. Do not repeat a rule in different words, add filler, or invent awkward target-language wording to avoid a word the student has not met. There is no required editor-call count and no obligation to preserve a weak draft: rewrite when that produces the better lesson.
 
 ## Handoff
-When authoring is finished mark it complete:
+When authoring is finished, use the editor (UTF-8, no BOM) to write `lesson_<NN>.pass1.words.json` beside the WIP fragment. It contains the lesson's taught vocabulary as a JSON array, for example `["word", "phrase"]`. Then mark the pass complete:
 
 ```
-python generation/checks/complete_pass1.py tracks/Kids 01 --words-json '["word", "phrase"]'
+python generation/checks/complete_pass1.py tracks/Kids 01 --words-file tracks/Kids/lessons/lesson_01.pass1.words.json
 ```
 
-The helper checks the fragment, appends the lesson's taught vocabulary to the track ledger, and renames `lesson_<NN>.pass1.wip.html` to `lesson_<NN>.pass1.html`. Pass 2 reads only the renamed file. Report the title and target concepts.
+The helper checks the fragment, appends the lesson's taught vocabulary to the track ledger, renames `lesson_<NN>.pass1.wip.html` to `lesson_<NN>.pass1.html`, and only then deletes the temporary words file. PowerShell receives only a file path, so it never parses the JSON. A validation or ledger failure leaves the words file for repair or retry. Do not rewrite either file through a PowerShell read/modify/write loop. Pass 2 reads only the renamed file. Report the title and target concepts.
