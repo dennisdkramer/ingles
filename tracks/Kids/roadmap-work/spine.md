@@ -1,6 +1,6 @@
 # KIDS — SPINE (work file, PHASE 1)
 
-One line per concept family, in teaching order. `generation/checks/roadmap-check.ps1 -Counts` counts these lines; the count is quoted in `## Decisions`.
+One line per concept family, in teaching order. Count these lines and quote the count in `## Decisions`.
 
 - sound: letters vs sounds — lessons 1–2 — PEDAGOGY.md pins lesson 1 to the "vowels have no fixed sound" overview and lesson 2 to elaborating it; opaque + core, so it is the first structural rule and it makes every later reading guess cheap.
 - cognates and their traps — lessons 1–2 — the other pinned pair; transparent + core (suffix codes) and partial + core (false friends), so the fastest wins and the biggest hidden trap arrive together.

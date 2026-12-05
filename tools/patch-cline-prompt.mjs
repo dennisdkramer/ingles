@@ -59,7 +59,7 @@ const walk = d => fs.readdirSync(d, { withFileTypes: true })
   .flatMap(e => e.isDirectory() ? walk(path.join(d, e.name)) : (/\.(js|mjs|cjs)$/.test(e.name) ? [path.join(d, e.name)] : []));
 
 /* --- the baseline ------------------------------------------------------------
-   What the prompt costs is base literal + .clinerules/GENERATE.md, and the base half is a moving target: an
+   What the prompt costs is base literal + .clinerules/Parse-Batch.md, and the base half is a moving target: an
    extension update replaces the bundle with a fresh, unpatched one. One command prints both halves and
    refuses to be quiet about a version change, so the number cannot drift unremarked. Update EXPECTED
    only after re-running the patch and confirming the new bundle still carries the four strings. */
@@ -81,13 +81,13 @@ function basePromptChars() {
 }
 
 if (process.argv.includes('--baseline')) {
-  const rulesFile = path.join(process.cwd(), '.clinerules', 'GENERATE.md');
+  const rulesFile = path.join(process.cwd(), '.clinerules', 'Parse-Batch.md');
   /* bytes, not string length: the rules carry em dashes, which are 3 bytes each in UTF-8 */
   const rules = fs.existsSync(rulesFile) ? fs.readFileSync(rulesFile).length : 0;
   const base = basePromptChars();
   console.log('extension      ' + version + '   (' + path.basename(newest) + ')');
   console.log('base prompt    ' + base + ' chars');
-  console.log('GENERATE.md    ' + rules + ' B');
+  console.log('Parse-Batch.md ' + rules + ' B');
   console.log('total          ' + (base + rules) + ' chars  ~' + Math.round((base + rules) / 4) + ' tokens');
   if (version !== EXPECTED) {
     console.log('\nFAIL version changed: the edits were authored against ' + EXPECTED + '.');

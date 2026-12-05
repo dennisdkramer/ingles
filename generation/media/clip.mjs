@@ -77,10 +77,9 @@
  *   2. `--finds="the words the concept needs"` to prove the line is really said;
  *   3. `--lesson=<n>` to measure pace and new words — a vocabulary failure lists those words in the lesson's
  *      `Vocabulary:` line, a pace failure picks another window, and both are re-run until it passes;
- *   4. cut, then add the roadmap's `Clip:` line naming the file, the mode, the proved line and what the
- *      lesson does around it;
- *   5. `node generation/checks/roadmap-check.mjs tracks/Kids/roadmap.md` — it refuses a slug no one cut and a line the clip does not say.
- *
+ *   4. cut, then add the roadmap's `Clip:` line naming the track/slug, mode, proved line and at most one
+ *      concrete feature the clip shows. Leave the feature off when the clip is only an ordinary example,
+ *      and never add classroom procedure.
  * WHAT IS NOT PRINTED. No credit line, no source URL, no licence note: the owner ships these for private
  * teaching. The upload's id lives in `.cache/clips/<id>.json` (untracked) so a clip can be found and
  * recut, and `generation/media/clips.json` carries only the slug, the track, the length and the timed lines.

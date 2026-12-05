@@ -1,12 +1,13 @@
 /**
  * roadmap-entry.mjs — the roadmap as each generation pass is allowed to see it.
  *
- * PASS 1 gets the heading and Focus lines of the prior three lessons and the full current entry without
- * its `Clip:` line. The prior entries are cross-reference context; the current entry is the only entry
- * whose fields carry instructions. Media assignment belongs to Pass 2.
+ * PASS 1 gets the Focus lines of the prior three lessons (but not their headings) and the full current
+ * entry without its `Clip:` line. The prior entries are cross-reference context; the current entry is the
+ * only entry whose fields carry instructions. Media assignment belongs to Pass 2.
  *
- * PASS 2 gets the current lesson's `Vocabulary:`, `Examples:`, and `Clip:` lines only. Its teaching
- * context comes from the promoted Pass-1 fragment and its vocabulary history from track_ledger.json.
+ * PASS 2 gets the current lesson's `Vocabulary:`, `Examples:`, and `Clip:` lines only, with no roadmap
+ * heading. Its teaching context comes from the Pass-1 fragment (which carries the focus line) and its
+ * vocabulary history from track_ledger.json.
  *
  *   node generation/roadmap-entry.mjs tracks/Kids 8 --pass=1
  *   node generation/roadmap-entry.mjs tracks/Kids 8 --pass=2
@@ -103,7 +104,6 @@ if (pass === 1) {
   const prior = entries.slice(Math.max(0, at - 3), at);
   console.log(`== ${file} — pass 1 context`);
   for (const e of prior) {
-    console.log(e.head);
     const focus = e.body.find(line => /^\s*-\s*Focus:/.test(line));
     if (focus) console.log(focus);
   }
@@ -121,7 +121,6 @@ if (pass === 1) {
   const wantedFields = new Set(['Vocabulary', 'Examples', 'Clip']);
   let keep = false;
   console.log(`== ${file} — pass 2 fields`);
-  console.log(entry.head);
   for (const line of entry.body) {
     const field = line.match(/^\s*-\s*([^:]+):/);
     if (field) keep = wantedFields.has(field[1]);

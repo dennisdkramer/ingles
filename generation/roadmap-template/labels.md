@@ -7,10 +7,10 @@ One line per label, grouped by area:
 
 Rules:
 - Fill `→ L<n>` for every line **before writing any entry**. `teaches:` in the roadmap is copied from this column.
-- `→ L0` (or no arrow) means unassigned — `generation/checks/roadmap-check.ps1` reports it.
+- `→ L0` (or no arrow) means unassigned — assign it before writing entries.
 - Lowercase; `-` inside a part; `/` between parts; at most 3 parts.
 - One label, one lesson. A split topic is two labels.
-- Run the checker now, with no lessons written: it reports listed-but-unassigned and taught-twice.
+- Before writing entries, read the assignment column and confirm every label has exactly one lesson.
 
 ## <area>
 

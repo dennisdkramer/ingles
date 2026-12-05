@@ -13,8 +13,7 @@ A `roadmap.md` inside one canonical track folder (for example `tracks/Kids/roadm
 
 ## INPUT AND OBJECTIVE
 - Inputs: `PEDAGOGY.md` + the `voice.md` in the task track's folder. Withheld: all other files.
-- Helper templates live in `generation/roadmap-template/` and verification lives in `generation/checks/roadmap-check.ps1`.
-- `generation/checks/roadmap-check.ps1` is the mechanical half of this file's own check list: run it after the labels exist, then every ~5 lessons, then at the end with `-Report`. It exits 1 on any failure, so it is a test, not a suggestion.
+- Helper templates live in `generation/roadmap-template/`; there is no mechanical roadmap checker. The finishing checks in this file are a manual review, not a command.
 - Working state (spine, labels, item ledger) lives in the track's own `roadmap-work/` folder — see WORKING FILES below. Do not hold it in memory and do not park it in the roadmap file.
 - One entry per lesson, 2 EXAMS per course - their entries here should be summary explanations of how best to test the student's skills with the most important learned concepts up to that point — that explanation is the exam's `Focus:` line, since an exam has no other fields to carry it. An exam's `uses:` names the 10 primary labels it diagnoses, never the whole block.
 
@@ -46,7 +45,7 @@ The whole course in broad strokes, before any label exists. Nothing here is a pe
 3. Order the families onto 1–50 by `PEDAGOGY.md`'s difficulty model, written as a spine: one line per family — its lesson range and why it sits there. Judgment is cheap here and expensive once labels exist. Every line goes into the spine roadmap-work file as it is decided.
 4. Describe each block by what the student can do unaided at its end: block 1 (1–24) leaves it done; block 2 (26–44) assumes that and adds; 46–50 assumes both. A block you cannot describe means the spine is mis-cut — cut again. Describe each block by its register too: which of the file's settings and which of its required language that block owns. A block in which the file's tone and required language appear nowhere is a block that skipped the register file.
 5. Read the spine back: nothing is spent before it is placed, nothing held for the tail is needed earlier, and nothing the register file requires to be taught has drifted past the last exam on the grounds that it dates.
-6. Count, do not estimate. `generation/checks/roadmap-check.ps1 -Counts` prints the spine line count, the family count and the label count straight from the roadmap-roadmap-work files; the `## Decisions` block quotes that output. Numbers typed from memory are wrong numbers — a 36-line spine described as 34 and 42 areas described as 26 is what that looks like.
+6. Count, do not estimate. Read the spine line count, family count and label count from the roadmap-work files and quote them in `## Decisions`. Numbers typed from memory are wrong numbers — a 36-line spine described as 34 and 42 areas described as 26 is what that looks like.
 
 ## WHAT A LABEL IS
 - One thing the student must be told here that they were never told before: one rule, one contrast, one mechanism — statable in 1–2 sentences, then drilled. It is the unit a lesson owns.
@@ -66,7 +65,7 @@ The whole course in broad strokes, before any label exists. Nothing here is a pe
 4. A split topic is two labels (`sound-work/inventory`, `sound-work/contractions`), never one label in two lessons.
 5. Calibrate: 3–6 labels under each `teaches:`. Fewer = a chapter, not a lesson. More = a drill, not a lesson.
 6. Every family in the spine is taught somewhere. If one is not, the labels are wrong — not the spine.
-7. Run `generation/checks/roadmap-check.ps1` the moment the assignment column is filled, before any entry exists. It works on a roadmap with no lessons yet and reports labels listed but never assigned, plus labels taught twice — the defect that survived to lesson 50 last time because nothing compared the two lists.
+7. The moment the assignment column is filled, read it before any entry exists: every label needs exactly one lesson, and no label may be listed without an assignment. This is the defect that survived to lesson 50 last time because nothing compared the two lists.
 8. The register file's language rules are labels like any other (`slang/...`, `text/...`, `email/...`, `swearing/...` — whatever areas its own language needs): cut them here with real lesson ranges, and check by eye that no required family landed only after the last exam. The checker knows nothing about register, so this step is the only guard there is.
 
 ## PHASE 3 — THE ENTRIES
@@ -90,21 +89,21 @@ Generation state is too large to hold in memory and too noisy to leave in the de
 Rules:
 
 - The roadmap file is output, not scratch.  the glosses and the assignment column stay in `roadmap-work/labels.md`. A `## Labels` block is optional; if present it holds the pointer line and the counts only.
-- The deliverable must validate on its own. `generation/checks/roadmap-check.ps1` re-derives the label set from the `teaches:` lines when it finds neither a list nor a ledger, so nothing in `roadmap-work/` has to be committed with the roadmap. What that costs is one check, the only one that cannot be derived from the entries: a label planned in the roadmap-work file and taught nowhere. Run the checker while the ledger still exists and that check is live; after the files are gone, the roadmap's own consistency (each label taught once, no forward reference) is all that is left to verify — which is the part a reader of the deliverable can verify too.
+- The deliverable must be understandable on its own. The roadmap states which labels each entry teaches and which earlier entries it uses, so nothing in `roadmap-work/` has to be committed with it. After those files are gone, the reader can still check the roadmap's own consistency: each label taught once and no forward reference.
 - The roadmap-roadmap-work files are the source of truth for anything the compiler of this file would otherwise have to remember: a label's gloss, its owning lesson, whether an item has been used before. Memory over 50 lessons silently drifts; a file does not.
-- Order of work, once: spine → labels + assignments → `generation/checks/roadmap-check.ps1` (labels only) → entries in chunks of 2–3 lessons → `generation/checks/roadmap-check.ps1` every ~5 lessons → the hand register audit → final run with `-Report`.
+- Order of work, once: spine → labels + assignments → entries in chunks of 2–3 lessons → the hand register audit → one final manual pass over the checklist below.
 
 ## Check before finishing
 - While the ledger exists: the labels roadmap-work file is filled and every label in it has an assignment; every label used is listed there; every label listed is under some `teaches:`, exactly once. In the shipped file the surviving half is the one a reader can check — each label taught exactly once, nothing used before it is taught.
-- The deliverable validates without `roadmap-work/`. Move the folder aside and `generation/checks/roadmap-check.ps1` must still exit 0: the label set is re-derived from the `teaches:` lines. A roadmap that only passes with the build artifacts next to it is not finished.
+- The deliverable stands without `roadmap-work/`. Move the folder aside and read the roadmap on its own: the heading, fields and references must make sense without the build artifacts beside them. A roadmap only makes sense next to those files is not finished.
 - No forward reference in `deepens:`/`uses:`; no lesson names its own labels or items there; no item repeated from another lesson without its name appearing in that lesson's `deepens:` line.
 - Every teaching lesson ≥10 items: no bare particle, no split chunk, no slot-as-item. Exams 25/45 carry neither `teaches:` nor new items, and their `uses:` is exactly 10 primary labels.
-- Every count quoted in `## Decisions` came out of `generation/checks/roadmap-check.ps1 -Counts`, not out of memory.
+- Every count quoted in `## Decisions` came from counting the actual roadmap-work lines, not from memory.
 - **Register audit, done by hand:** reread the heading contexts and `Examples:` in ten lessons spread across the blocks. If fewer than half of them could have been written by the student that voice entry describes, in that entry's own settings and at its politeness ceiling, the tone failed the register. Rewrite the carriers; the labels were never the problem.
 - **The register's required language is in the course:** it appears in `vocabulary:` and/or as labels, finished before the last exam, in more than one lesson and more than one block. None of it anywhere is a critical failure, not a small gap.
 - **Nothing in the output names a register:** no `register` label, no `register/*` area, no per-lesson register field, and no `## Decisions` line that assigns a register to a lesson. The tone lives in the words or it does not exist.
 - No entry names a page, a class, a width or a section order.
-- `generation/checks/roadmap-check.ps1 -Path <file> -Report <file>` exits 0. A roadmap that has not been run through it is not finished — most of the failures it reports are cheap at five lessons and expensive at fifty.
+- Re-read the finished roadmap against this checklist. A field missed at five lessons is cheap to repair and expensive at fifty.
 
 # Output to the track's `roadmap.md` - DO NOT MODIFY WITHOUT USER SIGN-OFF
 

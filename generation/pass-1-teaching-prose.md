@@ -10,7 +10,7 @@ Read only:
 
 - this file and `generation/language-rules.md`;
 - the `voice.md` in the task's track folder;
-- the roadmap context for the track and lesson named in the task, read with `node generation/roadmap-entry.mjs --pass=1` using the task's canonical track and lesson number: the full current entry without its `Clip:` line, plus the heading and `Focus:` lines of the prior three lessons;
+- the roadmap context for the track and lesson named in the task, read with `node generation/roadmap-entry.mjs --pass=1` using the task's canonical track and lesson number: the full current entry without its `Clip:` line, plus only the `Focus:` lines of the prior three lessons (no prior headings);
 - the prior-lesson vocabulary in that track's `track_ledger.json` `lessons` map (not `unlocked_lemmas`);
 - `generation/pronunciation-rules.md` when a sound needs a key.
 

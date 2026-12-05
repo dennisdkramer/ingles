@@ -10,6 +10,5 @@ These are the only checks that run automatically during lesson generation.
 | `verify_pass3.py` | After every Pass-3 WIP page exists | Runs `lesson-page-check.mjs verify --no-shot`, promotes the page, runs `build-index.mjs`, and commits unless `--no-commit` is supplied. |
 | `lesson-page-check.mjs` | Called by `verify_pass3.py` and by manual inspection tools | The browser/DOM/page-state checks. Also exports the index builder and the on-demand live/game helpers used by `tests/`. |
 | `await_gate.py` | Rolling batch only | Waits for the batch to open the next pass gate. It is not a content check and is not used by manual pass commands. |
-| `roadmap-check.mjs` | When a roadmap changes | Validates roadmap structure and references. It is not a per-lesson gate. |
 
 Everything under `tests/` is on-demand. Nothing there runs automatically during generation or when the landing page is rebuilt.

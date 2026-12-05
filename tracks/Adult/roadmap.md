@@ -98,7 +98,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Uses: [3]
    - Vocabulary: bar, corner, block, neighborhood, store, apartment, upstairs, downstairs, spot, "hole-in-the-wall"
    - Examples: "There's a bar on the corner, a block from my apartment." / "The store downstairs closes at ten." / "This spot is a hole-in-the-wall."
-   - Clip: adult/hes-in-the-other-room · subs · "He's in the other room." · the other room is one already known and another room is a new one
+   - Clip: adult/hes-in-the-other-room · subs · "He's in the other room." · the other room treats the room as already identifiable; another room would introduce a new one
    - Also carries: there is against there are, and the article that changes when the thing becomes known
 
 ## [6] - Countable, Uncountable, and How Much There Is - Money, food and time, and how much of each
@@ -108,7 +108,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Uses: [5]
    - Vocabulary: beer, ice, cash, liquor, weed, stash, plenty, tons, bunch, "a couple", enough, "a few", "a lot", "plenty of", "a bit of", "tons of"
    - Examples: "There's plenty of beer but no ice." / "I've got a bunch of cash." / "We've got enough — tons."
-   - Clip: adult/some-turpentine · subs · "I got some turpentine, some wax, and some high gloss boat paint. This shit is really expensive." · some before a mass noun that takes no plural, and a thing you buy by the can, not by the count
+   - Clip: adult/some-turpentine · subs · "I got some turpentine, some wax, and some high gloss boat paint. This shit is really expensive." · some works before uncountable nouns such as turpentine, wax and paint
    - Also carries: partitives (a couple of, a bunch of, a ton of), and a mass noun that keeps a singular verb
 
 ## [7] - The Simple Present: Fact, Habit, Routine - A week that repeats, and the -s for he, she and it
@@ -118,7 +118,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Uses: [6]
    - Vocabulary: commute, "sleep in", "pass out", "eat out", routine, shift, roommate, chores, laundry, bills
    - Examples: "She sleeps in on Sunday and commutes at six on Monday." / "My roommate does the laundry, I do the dishes." / "The shift starts at seven."
-   - Clip: adult/it-runs-all-the-time · subs · "It runs all the time. It's not a good one. We piss in cans, Charlie. You always go number two down the hall." · the -s on runs and the -s that only appears when he, she or it is the subject
+   - Clip: adult/it-runs-all-the-time · subs · "It runs all the time. It's not a good one. We piss in cans, Charlie. You always go number two down the hall." · runs agrees with it, while I and we take run
    - Also carries: the frequency slot (always, never, usually), and the Portuguese habit of using this form for right now
 
 ## [8] - be + -ing: Now, Only for Now, Changing, Already Planned - What is happening now, what is temporary, what is planned
@@ -138,7 +138,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Uses: [3], [8]
    - Vocabulary: "who's that", "you good", "what's up", "how's it going", "what's wrong", "how come", "what for", "where you at", "what happened", "you okay"
    - Examples: "Who's that with you?" / "You good? What's wrong?" / "How come you're here?"
-   - Clip: adult/how-are-you · subs · "How are you? Isn't that something?" · be in front of the subject for the question, and the tag that flips the same be
+   - Clip: adult/how-are-you · subs · "How are you? Isn't that something?" · be, not do, fronts both the question and the negative tag
    - Also carries: tags with be (it's cold, isn't it?), and the dropped words of a spoken question
 
 ## [10] - do and does: No, Question, Short Answer, Tag - A question that gets a real answer
@@ -148,7 +148,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Uses: [7], [9]
    - Vocabulary: care, bother, "give a damn", "at all", "how often", "how much", "what the hell", even, "no way", brag, "hang out", gym, "be kidding", "for sure", definitely, probably, maybe, fine
    - Examples: "Do you even care?" / "I don't give a damn, no way." / "How often do you work out?"
-   - Clip: adult/dont-you-agree · subs · "I mean, don't you agree? Yes." · do carrying the question while agree stays in base, and the one-word answer that repeats it
+   - Clip: adult/dont-you-agree · subs · "I mean, don't you agree? Yes." · do carries the question while agree stays in base; yes answers without repeating do
    - Also carries: tags with do (you work here, don't you?), and the short answer that ends the topic
 
 ## [11] - have, do, make and go - A normal day, in four verbs
@@ -188,7 +188,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Uses: [13]
    - Vocabulary: "last night", yesterday, "the other day", "back then", "run into", "meet up", "break up", "end up", "come across", "make out"
    - Examples: "Last night I ran into my ex." / "We broke up back then, then we met up again." / "Did you end up going?"
-   - Clip: adult/coolest-girl-in-school · subs · "Remember how she was the coolest girl in school?" · was for the one person the memory is about, and the same was answering for a whole class
+   - Clip: adult/coolest-girl-in-school · subs · "Remember how she was the coolest girl in school?" · was places the memory in the past with singular she
    - Also carries: the three sounds of -ed, and did taking the tense so the verb returns to base
 
 ## [15] - The Past Continuous: What Was Happening, What Interrupted It, What Kept Happening - A night that got out of hand
@@ -198,7 +198,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Uses: [8], [14]
    - Vocabulary: "was about to", "right then", "at that point", "keep doing", "blow up", "freak out", "lose it", "black out", "go off", "stand by"
    - Examples: "I was about to leave when he blew up." / "She kept doing it, right then, at that point." / "I lost it and he freaked out."
-   - Clip: adult/i-was-working · subs · "But Charlie was in the bathroom cleaning it out. I was working, I'm like, dude, take it out to the alley." · was + -ing setting the scene, and the event that lands on top of it
+   - Clip: adult/i-was-working · subs · "But Charlie was in the bathroom cleaning it out. I was working, I'm like, dude, take it out to the alley." · was + -ing sets the background; the reaction lands in direct speech
    - Also carries: when against while, and the scene that has to exist before the event lands
 
 ## [16] - The Present Perfect: Result, Experience, Duration, Time Not Finished - How long you have had it, and whether you have ever done it
@@ -208,7 +208,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Uses: [13], [14]
    - Vocabulary: lately, ever, never, already, yet, just, "so far", "up to now", "for a while", "since day one", "been", "gone", "all day", "all week", "these days", "for ages", "at it", grind, hustle
    - Examples: "I've been here for a while — since day one." / "Have you ever been to that place?" / "He's gone, and I've just noticed."
-   - Clip: adult/weve-already-been-fired · subs · "'Cause we've already been fired. We've lost our jobs?" · have + participle for a result that is already true now, with already marking it and the past simple fenced off
+   - Clip: adult/weve-already-been-fired · subs · "'Cause we've already been fired. We've lost our jobs?" · already marks a result as true now: have/has + participle, not the past simple
    - Also carries: have been against have gone, the how-long question, and tags with have
 
 ## [17] - The Future: going to, will, be + -ing, the Simple Present - A plan already made, a decision made on the spot
@@ -318,7 +318,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Uses: [8], [26]
    - Vocabulary: "get back", "get out", "get on", "get over", "get along", "get used to", "get rid of", "get together", "get lost", "get it", "get away", "sort out", "figure out", "make it", fix, "bring up", "go through", "fill in", "turn up", "turn down", "turn into", "put off", "put up with", "give up", "give back", "come over", "come up", "go ahead", "hold on", "show up", "run out of", "break down", "call off", "call back", "check out", "drop off", "let down", "look after", "move on", "pay back", "pick up", "point out", "stand up", "take off", "take out", "throw away", "write down"
    - Examples: "I want to get out of here." / "I can't get used to this city." / "We get along, so let's get together."
-   - Clip: adult/get-out-of-here · subs · "Look, the two of you get out of here. I need the office. Get out." · get plus a particle is a new verb, and the particle alone carries the command in the short form
+   - Clip: adult/get-out-of-here · subs · "Look, the two of you get out of here. I need the office. Get out." · out carries the direction of leaving in get out
    - Also carries: get used to against used to, and the pronoun inside the verb (get it out)
 
 ## [28] - Two Verbs in a Row: -ing or to - want to go, enjoy going, stop doing
@@ -338,7 +338,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Uses: [14], [15]
    - Vocabulary: first, then, "after that", later, suddenly, "in the end", so, because, "all of a sudden", "long story short", anyway, "long time no see", "catch up"
    - Examples: "First we were at the bar, then all of a sudden it kicked off." / "I left because it was dead." / "Long story short, we ended up at mine."
-   - Clip: adult/long-story-short · subs · "A long time ago, I met Bruce, and we had this little affair, or whatever you want to call it. Long story short, he got me pregnant and I had to make a decision." · long story short opens the short version, the facts sit in past simple, and the clip closes on end of story
+   - Clip: adult/long-story-short · subs · "A long time ago, I met Bruce, and we had this little affair, or whatever you want to call it. Long story short, he got me pregnant and I had to make a decision." · long story short introduces a compressed version; the events stay in the past simple
    - Also carries: the closing move of a story, and the linker that has to be first in its clause
 
 ## [30] - Saying Which One You Mean: who, that, which, where - A person, a thing or a place, in one sentence
@@ -358,7 +358,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Uses: [17]
    - Vocabulary: "in case", unless, "as long as", "either way", "no matter", "comes down to", "play it safe", "on the safe side", "screw it"
    - Examples: "If it rains, we're staying in." / "Unless he calls, we go without him." / "Take an umbrella in case."
-   - Clip: adult/what-if-he-dies · subs · "If he's not admitted to the hospital, it would prove that I'm innocent. — OK. What if he dies? — Win, win either way." · the if-half takes the present and never will, the result carries the plan, and either way closes both outcomes at once
+   - Clip: adult/what-if-he-dies · subs · "If he's not admitted to the hospital, it would prove that I'm innocent. — OK. What if he dies? — Win, win either way." · the if-half takes the present; either way covers both outcomes
    - Also carries: the zero conditional for a rule that is always true, and the difference between if and when
 
 ## [32] - If It Were True: the Unreal Conditional and wish - What you would do, and what you wish were different

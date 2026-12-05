@@ -88,7 +88,7 @@ passive.
    - Uses: [2]
    - Vocabulary: report, manage, handle, team, process, policy, standard, weekly, daily, quality, request
    - Examples: "The team handles the process weekly." / "Our policy says no." / "She reports to the manager."
-   - Clip: business/a-couple-of-times-a-week · subs · "I like to go on walks a couple of times a week, maybe more, after work." · the present simple as habit, with its frequency
+   - Clip: business/a-couple-of-times-a-week · subs · "I like to go on walks a couple of times a week, maybe more, after work." · like states a habit, and a couple of times a week says how often
    - Also carries: the three sounds of the -s, and the state verbs that refuse the continuous
 
 ## [6] - do-support: Negative, Question, Short Answer, Tag - Asking a colleague and getting an answer
@@ -98,7 +98,7 @@ passive.
    - Uses: [2], [5]
    - Vocabulary: need, want, know, mean, think, agree, check, confirm, send, ask, actually, do, "don't", "doesn't", drink, what, where, who, why, how, which, "right?", alright
    - Examples: "Do you need the file today?" / "I don't agree — do you?" / "Does she confirm by email?"
-   - Clip: business/in-bulk-wholesale · subs · "Now, how do we do that?" · a wh-question built with do
+   - Clip: business/in-bulk-wholesale · subs · "Now, how do we do that?" · how fronts the wh-question; the first do is the helper and do is the main verb in do that
    - Also carries: tags with do, short answers, and the wh-word pushed in front of the helper
 
 ## [7] - be + -ing: Now, For a Time, Changing, Already Arranged - A call, and what is in progress this week
@@ -118,7 +118,7 @@ passive.
    - Uses: [4]
    - Vocabulary: decision, mistake, progress, business, call, plan, appointment, trip, lunch, responsibility
    - Examples: "We made a decision and we have a plan." / "I'm doing a presentation after lunch." / "She's on a business trip."
-   - Clip: business/make-some-cash · subs · "You want to make some cash for your people before you check out." · make carrying a workday noun
+   - Clip: business/make-some-cash · subs · "You want to make some cash for your people before you check out." · make some cash is a fixed make collocation, not do
    - Also carries: the do/make split against Portuguese fazer, and have + noun where Portuguese uses estar com
 
 ## [9] - Prepositions: in, on, at, to, for - Where a person, a room and a document are
@@ -128,7 +128,7 @@ passive.
    - Uses: [2], [7]
    - Vocabulary: "meeting room", corner, street, entrance, lift, "car park", station, airport, morning, night, front, back, in, on, at, to, bus, get, across from, "next to", "on the corner", "at the end of", "take a left", "your first right", "go straight", "past the", block, "walk back", "it's on your left", "can't miss it", "look after", "go out", "wake up", "get on"
    - Examples: "The meeting is at nine, in the room on the second floor." / "I'm at my desk, near the entrance." / "This is for the client, and that goes to the branch."
-   - Clip: business/out-on-some-indian-land · subs · "Found it out on some Indian land about 40 miles from here." · on a surface, in a container, at a point
+   - Clip: business/out-on-some-indian-land · subs · "Found it out on some Indian land about 40 miles from here." · on marks contact with or extent over an area of land
    - Also carries: Portuguese para splitting into to and for, and the same three prepositions read in time
 
 ## [10] - Numbers, Dates, Money and Figures - A figure, a date and a price
@@ -158,7 +158,7 @@ passive.
    - Uses: [10], [11]
    - Vocabulary: met, sent, called, bought, spoke, began, took, gave, found, brought, yesterday, "last week", sell, come, buy, watch, play, "a year ago", rain, weather
    - Examples: "I sent it yesterday and she called last week." / "Did you meet the client?" / "We were there and there was a problem."
-   - Clip: business/how-did-you-know · subs · "How did you know?" · did carrying the past, and the verb back in base
+   - Clip: business/how-did-you-know · subs · "How did you know?" · did carries the past and know returns to base
    - Also carries: the three sounds of -ed, and did taking the tense so the verb returns to base
 
 ## [13] - The Past Continuous: What Was Happening, What Interrupted It - What was going on when something broke
@@ -178,7 +178,7 @@ passive.
    - Uses: [11], [12]
    - Vocabulary: tomorrow, soon, later, next, intend, expect, arrange, book, upcoming, prior, tonight, "this weekend", "next week", "by Friday", move, gonna, wanna
    - Examples: "We're meeting the client tomorrow at ten." / "I'll send it right after the call." / "The train leaves at seven."
-   - Clip: business/another-pound-next-week · subs · "Let's say you bring me another pound next week." · the present after a time word that points forward
+   - Clip: business/another-pound-next-week · subs · "Let's say you bring me another pound next week." · bring is present simple after next week for a scheduled future
    - Also carries: gonna in speech, and the difference between a plan and a promise made out loud
 
 ## [15] - The Present Perfect: Result, Experience, Duration, Time Not Finished - "How long" and "have you ever" in an interview
@@ -218,7 +218,7 @@ passive.
    - Uses: [15], [17]
    - Vocabulary: certain, likely, unlikely, perhaps, probably, definitely, fairly, "no doubt", assume, seem, appear, "I guess", "it seems", maybe, "sort of", "to be honest", "these days", "must have", "might be", "can't be", "at all", "honestly", "I'd say", pretty, arguably, "to be fair", "hands down"
    - Examples: "It must be a mistake." / "It might be the wrong version." / "That can't be the final figure."
-   - Clip: business/maybe-its-skyler · subs · "Maybe it's Skyler and she's in trouble or something." · maybe placing the claim on the scale
+   - Clip: business/maybe-its-skyler · subs · "Maybe it's Skyler and she's in trouble or something." · maybe marks a claim as possible rather than certain
    - Also carries: intonation as the last degree of certainty, and the same adverbs in an email
 
 ## [19] - Comparing Two Options, and Saying Which One and Why - Two suppliers
@@ -228,7 +228,7 @@ passive.
    - Uses: [4]
    - Vocabulary: better, worse, cheaper, faster, slower, reliable, efficient, expensive, option, alternative, advantage, drawback, cheap, taller, older, hotter, colder, "the same", difference
    - Examples: "This option is cheaper but less reliable." / "It's the most efficient of the three." / "It's not as fast as the other one."
-   - Clip: business/your-colors-better · subs · "Your color's better." · -er and than, with the gap left open
+   - Clip: business/your-colors-better · subs · "Your color's better." · better is the irregular comparative of good; the than-phrase is implicit
    - Also carries: less and fewer, and the difference between a comparison and a ranking
 
 ## [20] - Verb + Preposition: the Pair You Learn Together - The preposition a verb keeps
@@ -238,7 +238,7 @@ passive.
    - Uses: [6], [9]
    - Vocabulary: "depend on", "listen to", "wait for", "talk about", "look for", "complain about", "deal with", "work on", "apply for", "refer to", "agree on", "rely on", "hang out"
    - Examples: "It depends on the budget." / "I'm waiting for the confirmation." / "We need to deal with it."
-   - Clip: business/know-jack-about · subs · "you don't know jack about slinging dope" · the preposition the verb keeps
+   - Clip: business/know-jack-about · subs · "you don't know jack about slinging dope" · about is the preposition this use of know keeps
    - Also carries: the object that stays after the preposition, and the same verb with a different preposition
 
 ## [21] - Phrasal Verbs: the Word After the Verb - Moving a date, changing a plan
@@ -248,7 +248,7 @@ passive.
    - Uses: [5], [11], [20]
    - Vocabulary: "set up", "put off", "go over", "get back to", "sort out", "follow up", "turn off", "pick up", "run out of", "work out", "bring up", "fill in", "put up with", "carry out", "call off", "call back", "check in", "check out", "cut off", "turn down", "turn into", "take over", "take up", "take back", "step down", "sign off", "hand in", "hand over", "write up", "wrap up", "catch up", "back up", "break down", "come up", "go ahead", "go through", "point out", "sort through", "draw up", "move on", "opt out", "run into", "set out", "spell out", "close down", "phase out"
    - Examples: "Let's go over it tomorrow." / "I'll get back to you by Friday." / "We've run out of time."
-   - Clip: business/break-out-the-ice · subs · "Break out the ice." · the particle carrying the meaning
+   - Clip: business/break-out-the-ice · subs · "Break out the ice." · break out means bring out into the open; out is its particle
    - Also carries: the pronoun dropped between verb and particle (sort it out), and the formal twin of each pair
 
 ## [22] - Politeness: Direct, Soft, Very Soft - A no that does not damage the relationship
@@ -258,7 +258,7 @@ passive.
    - Uses: [16], [20]
    - Vocabulary: "I think", "a bit", "kind of", "would like", "if possible", "quick", "sorry", "appreciate", "slight", "concern", "issue"
    - Examples: "Could you just check it when you have a minute?" / "I'd like to raise a slight concern." / "I appreciate it."
-   - Clip: business/do-you-mind-if-i-look · subs · "Do you mind if I take a look at your storeroom?" · the question form as the softener
+   - Clip: business/do-you-mind-if-i-look · subs · "Do you mind if I take a look at your storeroom?" · Do you mind if ...? turns the action into a permission question
    - Also carries: would like against want, and the soft no (I'm not sure that works)
 
 ## [23] - Indirect Questions: could you tell me, do you know - A question for someone senior
@@ -268,7 +268,7 @@ passive.
    - Uses: [6], [22]
    - Vocabulary: "could you tell me", "do you know", "I was wondering", "can I ask", "just to check", "quick question", "if you don't mind", "one more thing", "let me know", "how come", "which one", "when exactly", "the what?", "right then", "who said that"
    - Examples: "Could you tell me when it starts?" / "Do you know where the file is?" / "Let me know if you need anything."
-   - Clip: business/how-that-came-from-here · subs · "I don't understand how that came from here." · the indirect question, uninverted
+   - Clip: business/how-that-came-from-here · subs · "I don't understand how that came from here." · how that came keeps statement order after understand; a direct question would invert
    - Also carries: the do-support that survives inside a reported question, and the frames that open an email
 
 ## [24] - Joining Two Ideas: Reason, Result, Contrast - A decision and its reason, in one sentence
@@ -338,7 +338,7 @@ passive.
    - Uses: [15]
    - Vocabulary: decide, promise, offer, hope, avoid, enjoy, suggest, attempt, refuse, consider, keep, risk, try, stop, forget
    - Examples: "We decided to postpone." / "I don't mind waiting." / "He suggested moving the call."
-   - Clip: business/start-reading · subs · "why don't you start reading on your own" · the first verb fixing the second's shape
+   - Clip: business/start-reading · subs · "why don't you start reading on your own" · start takes -ing; want would take the to-infinitive
    - Also carries: -ing after a preposition, and the meaning split of stop and remember
 
 ## [31] - If It Happens: the Real Conditional - Committing to a plan that depends on something else
@@ -348,7 +348,7 @@ passive.
    - Uses: [5], [14]
    - Vocabulary: if, unless, when, "as soon as", "in case", "as long as", "even if", otherwise, traffic, cancel
    - Examples: "If it rains, we'll move it inside." / "Unless the client agrees, we cancel." / "As soon as I have it, I'll send it."
-   - Clip: business/if-you-have-any-questions · subs · "If you have any questions, I'll be right out here." · a real condition: present in the if-half, will in the result
+   - Clip: business/if-you-have-any-questions · subs · "If you have any questions, I'll be right out here." · if takes present have, and will appears only in the result
    - Also carries: the zero conditional for a policy that is always true, and in case against if
 
 ## [32] - Narrative Tenses: the Story of a Project - A project review, in order
@@ -358,7 +358,7 @@ passive.
    - Uses: [24]
    - Vocabulary: originally, eventually, "in the end", "before that", "at first", "right after", "by the time", "at the same time", "back then", meanwhile, suddenly, "in the meantime"
    - Examples: "By the time we launched, the budget had doubled." / "At first we thought it was a small fix." / "Eventually it shipped."
-   - Clip: business/went-missing · subs · "Went missing a while back." · the story told in the order it happened
+   - Clip: business/went-missing · subs · "Went missing a while back."
    - Also carries: already and never inside the past perfect, and the flashback that has to be marked or the order is lost
 
 ## [33] - If It Were True: the Unreal Conditional - Why a decision would have been different
@@ -378,7 +378,7 @@ passive.
    - Uses: [23], [32]
    - Vocabulary: said, told, asked, mentioned, explained, admitted, announced, "according to", apparently, claim, whether, say, tell, add, admit, "in fact", "asked me to", "wanted to know", warn, insist, clarify, "pass on", "check with", "update you", "in person"
    - Examples: "She said the launch was delayed." / "He asked me to send it." / "According to the email, it's confirmed."
-   - Clip: business/told-you-he-would · subs · "See, I told you Tuco would hook you up." · reporting a promise with the tense stepped back
+   - Clip: business/told-you-he-would · subs · "See, I told you Tuco would hook you up." · direct will hook up steps back to would hook up after told
    - Also carries: asked and told + to for a reported request, and the pronoun that has to change with the speaker
 
 ## [35] - Describing a Chart That Goes Up and Down - A figure a manager can act on
@@ -408,7 +408,7 @@ passive.
    - Uses: [21], [24]
    - Vocabulary: "cut corners", "on the same page", "in the loop", "touch base", "bite the bullet", "under the radar", "back to square one", "low-hanging fruit", "circle back", "dropped the ball", "on a roll", "the ball's in your court", "a level playing field", "out of left field", "step up", score, beat, tie, "win by", "call it", "the final whistle", "swing by", "drop the ball"
    - Examples: "Let's make sure we're on the same page." / "We dropped the ball on that one." / "The ball's in your court."
-   - Clip: business/dont-sweat-it · subs · "It's all right, don't sweat it. It's all good." · an idiom safe between colleagues
+   - Clip: business/dont-sweat-it · subs · "It's all right, don't sweat it. It's all good." · don't sweat it means don't worry and is informal register
    - Also carries: the idiom that is only spoken, and the plain phrase it replaces in writing
 
 ## [38] - Fast Speech, Weak Forms and Sentence Stress - A call where three people talk at once
@@ -418,7 +418,7 @@ passive.
    - Uses: [15]
    - Vocabulary: "weak form", stress, rhythm, linking, "sentence stress", intonation, pause, clear, "say again", "slow down", "sounds like", "native speed", "whatcha doin'", "you know", "I mean", "look", "come on", "no way", "whatever", "my bad", kinda
    - Examples: "Sorry, could you slow down?" / "It sounds like 'gonna'." / "Say that again?"
-   - Clip: business/whats-up-mister-w · subs · "Yo, what's up, Mr. W?" · fast speech flattening the small words
+   - Clip: business/whats-up-mister-w · subs · "Yo, what's up, Mr. W?" · what's up compresses what is up in a greeting
    - Also carries: the one question that fixes a call (could you repeat that?), and the rise that turns a statement into a check
 
 ## [39] - Opening, Keeping and Closing a Conversation - The two minutes before a meeting starts
@@ -428,7 +428,7 @@ passive.
    - Uses: [6], [23]
    - Vocabulary: "how's it going", "what have you been up to", "any plans", "how was the traffic", "same here", "speaking of", "I should get going", "let's catch up", "say hi to", "good to see you", "any plans for the weekend", "crazy weather"
    - Examples: "How's it going — any plans for the weekend?" / "Speaking of that, how was the trip?" / "Anyway, I should get going."
-   - Clip: business/knock-knock · subs · "Are you up for having a visitor?" · the opening move and the follow-up that returns the turn
+   - Clip: business/knock-knock · subs · "Are you up for having a visitor?" · be up for + -ing asks whether someone welcomes an activity
    - Also carries: back-channels (right, sure, mm-hm), and the follow-up question that keeps the other person talking
 
 ## [40] - Disagreeing and Staying Polite - No to your manager's plan
