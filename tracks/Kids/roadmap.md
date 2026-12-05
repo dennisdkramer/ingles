@@ -49,7 +49,7 @@ lesson that needs them.
    - Uses: none
    - Vocabulary: video, live, clip, stream, player, game, action, invention, famous, natural, possible, distance
    - Examples: "This clip is live." / "It's a famous invention." / "The player left the game."
-   - Clip: kids/letters-not-sounds · subs · "Is... Is that even possible?" · the -ible ending read out loud
+   - Clip: kids/letters-not-sounds · subs · "Is... Is that even possible?"
    - Also carries: the -tion, -sion, -able and -al endings read out loud; English stress landing later than in the Portuguese cognate
 
 ## [2] - The Silent e, Two Vowels That Make One Sound, Six False Cognates - Words you already know
@@ -59,7 +59,7 @@ lesson that needs them.
    - Uses: [1]
    - Vocabulary: parents, actually, library, college, bookstore, pretend, push, pull, meet, mean, sheesh, slay, relatives, currently, school, restaurant, problem, important, different, conference
    - Examples: "My parents actually met at college." / "It's a pull door, not push — sheesh." / "You slay in that clip."
-   - Clip: kids/your-name · subs · "My name is Tagah." · the silent e in *name*
+   - Clip: kids/your-name · subs · "My name is Tagah."
    - Also carries: the false friends library, college, actually and pretend
 
 ## [3] - be: Who Someone Is, What They Are Like, Where They Are, How Old, the Weather - Descriptions, and how a day is going
@@ -69,7 +69,7 @@ lesson that needs them.
    - Uses: [1], [2]
    - Vocabulary: ready, late, sick, free, battery, cooked, "locked in", hungry, bored, tired, dead
    - Examples: "I'm ready — are you?" / "She isn't here, she's sick." / "It's cold today, isn't it?"
-   - Clip: kids/isnt-it · subs · "It's amazing, isn't it?" · the tag flipping be
+   - Clip: kids/isnt-it · subs · "It's amazing, isn't it?"
    - Also carries: tags with be, short answers with be, contracted negatives, be for age against Portuguese ter
 
 ## [4] - Pronouns: I, me, my - Handing something over, saying whose it is
@@ -79,7 +79,7 @@ lesson that needs them.
    - Uses: [3]
    - Vocabulary: name, I, you, he, she, it, we, they, my, your, his, her, our, their, its, me, him, us, them
    - Examples: "My name is Bia and this is my seat." / "Give it to him, not me." / "They're late, but we're ready."
-   - Clip: kids/who-are-you · subs · "Who are you? Why are you doing this?" · the doer (the subject) and the receiver (the object)
+   - Clip: kids/who-are-you · subs · "Who are you? Why are you doing this?"
    - Also carries: the subject English never drops, and contractions built on a pronoun (I'm, you're, they're)
 
 ## [5] - a, the, and there is - Places around the neighbourhood, things in a room
@@ -89,7 +89,7 @@ lesson that needs them.
    - Uses: [3]
    - Vocabulary: mall, cinema, gym, field, court, "bus stop", park, snack, "at home", baddie, side, nothing
    - Examples: "There's a new cinema at the mall." / "The gym is next to the bus stop." / "This snack is the best one here."
-   - Clip: kids/theres-an-island · subs · "There's an island." · there is and a thing not yet known
+   - Clip: kids/theres-an-island · subs · "There's an island."
    - Also carries: there is against there are, and the plural of a countable noun
 
 ## [6] - have, do, make and go - Chores, schoolwork and pocket money at home
@@ -109,7 +109,7 @@ lesson that needs them.
    - Uses: [6]
    - Vocabulary: walk, run, eat, watch, study, sleep, play, like, want, ghost, yap, cat, dog, spider, snake, bite, sting, hate, slaps, "hits different", taste, sound, smell, opinion, truth, joke, secret, bussin, "the ick", "understand the assignment", world, moment, time, return, eternal, wind
    - Examples: "She walks to school and I run." / "The game starts at seven." / "He ghosts me and then yaps all day."
-   - Clip: kids/we-walk-the-world · subs · "We walk the world for a moment in time," · the simple present as a fact
+   - Clip: kids/we-walk-the-world · subs · "We walk the world for a moment in time,"
    - Also carries: the three sounds of the -s, and the fact that feeling verbs do not take the -ing form
 
 ## [8] - do-support: No, Question, Short Answer - Joining a lobby, swapping handles, finding the score
@@ -119,7 +119,7 @@ lesson that needs them.
    - Uses: [3], [7]
    - Vocabulary: know, need, speak, care, mind, worry, bother, "no way", "not really", "sleep on", password, username, nickname, team, phone, favorite, rizz, "main character", "don't worry", "right?", seriously, "for real", based, totally, "I guess", "me neither", "me too", "same here", "or nah", "you feel me"
    - Examples: "Do you know my username?" / "I don't care — no way." / "You speak English, don't you?"
-   - Clip: kids/how-did-you-get-it · dialog · "how did you get it" · did carries the past in a wh-question while get stays in base; How'd you do it says the same question in reduced form
+   - Clip: kids/how-did-you-get-it · dialog · "how did you get it" · the same question appears in full and reduced speech: How did you get it? and How'd you do it?
 
    - Also carries: tags with do, short answers, and the wh-word pushed in front of the helper
 
@@ -130,7 +130,7 @@ lesson that needs them.
    - Uses: [4], [5], [7]
    - Vocabulary: cousin, neighbor, uncle, aunt, twin, brother, sister, "my bad", "your loss", mine, yours, hers, ours, theirs, mom, dad, group, rumor
    - Examples: "That's my cousin, she's a twin." / "The charger is mine, not yours." / "Give it to him — my bad."
-   - Clip: kids/it-belongs-to-us · subs · "It belongs to us." · belongs to us is the long form of ours
+   - Clip: kids/it-belongs-to-us · subs · "It belongs to us." · belongs to us and ours are two ways to name the same owner
    - Also carries: the 's owner against the of phrase, and the reflexive pronoun referring back to the subject
 
 ## [10] - Frequency Words, Routine, and Where the Adverb Goes - A school day, from the alarm to bedtime
@@ -140,7 +140,7 @@ lesson that needs them.
    - Uses: [7]
    - Vocabulary: alarm, "hit snooze", breakfast, shower, uniform, weekday, weekend, "on time", doomscroll, lowkey, lunch, dinner, always
    - Examples: "I always hit snooze, so I'm never on time." / "On weekdays I'm lowkey doomscrolling by seven." / "She's still in the shower."
-   - Clip: kids/always-been-my-fault · subs · "It's always been my fault." · always follows is and precedes been
+   - Clip: kids/always-been-my-fault · subs · "It's always been my fault." · always carries the fault from the past into the present; the next line, ever since, gives the starting point
    - Also carries: the mid-sentence slot for always, never, usually and still; discourse markers in speech (lowkey, anyway)
 
 ## [11] - Numbers, the Clock, Dates and Prices - A ticket, a score, a birthday
@@ -160,7 +160,7 @@ lesson that needs them.
    - Uses: [3], [7], [8]
    - Vocabulary: charger, headphones, noise, volume, screen, sofa, fridge, "living room", blanket, curtain, tweaking, "crash out", search, scroll, type, click, charge, "log in", chat, lol, wtf, falling, behind, losing, sight
    - Examples: "I'm charging my phone, the screen is dying." / "He's crashing out over the noise." / "I'm living with my aunt this month."
-   - Clip: kids/we-are-falling-behind · subs · "I'm losing sight of them! We have to go back!" · are falling places the change in progress now
+   - Clip: kids/we-are-falling-behind · subs · "I'm losing sight of them! We have to go back!"
    - Also carries: the -ing spelling rules (doubled consonant, dropped e), and the stative verbs that stay simple
 
 ## [13] - in, on, at, to, for - Where things are in a room, when they happen in a week
@@ -170,7 +170,7 @@ lesson that needs them.
    - Uses: [11]
    - Vocabulary: box, drawer, pocket, wall, shelf, corner, floor, roof, gate, door, "on god", "in my feels", "wait for", "depend on", "listen to", "agree with", "belong to", "worry about", "ask for", "pay for", "laugh at", "think about", gift, card, favor, prize, ride, winner, coin, tip, balloon, "for the plot", "no cap"
    - Examples: "It's in the drawer, on the shelf, at the corner." / "I'm in my feels — on god." / "This card is for you, and that box goes to the gate."
-   - Clip: kids/bird-on-your-head · subs · "Master Toph, there's a bird on your head." · on as contact with a surface
+   - Clip: kids/bird-on-your-head · subs · "Master Toph, there's a bird on your head."
    - Also carries: Portuguese para splitting into to and for, and the same three prepositions in time
 
 ## [14] - get and look: the Word After the Verb - Getting up, finding a charger, getting along with people
@@ -180,7 +180,7 @@ lesson that needs them.
    - Uses: [6], [12], [13]
    - Vocabulary: "get up", "get on", "get off", "get over", "get along", "get together", "look at", "look for", "look up", "look after", "look out", "look forward to", "skill issue", "get back", "get in", "get out", "get away", "get mogged", "get gassed", "look over", "look around", "look into", "look away", looksmaxxing, "hit me up", "hop off", "turn on", "turn off", "put on", "put away", "take off", "take out", "give up", "come back", "go back", "run out of", "pick up", "find out", "hang out", "wake up", "throw away", "try on", "watch out", "work out", "write down", "break down", "show up", "stay up", "log out"
    - Examples: "Get up, the bus is coming." / "I'm looking for my charger — look it up." / "We get along, so it's not a skill issue."
-   - Clip: kids/get-away-from-her · subs · "Get away from her!" · away carries the idea of separation in get away from
+   - Clip: kids/get-away-from-her · subs · "Get away from her!"
    - Also carries: the pronoun dropped between verb and particle, and to at the end of look forward to
 
 ## [15] - can and could: Ability, Permission, Request, Possibility - What you can do, what you are allowed to do
@@ -190,7 +190,7 @@ lesson that needs them.
    - Uses: [8], [12]
    - Vocabulary: skate, guitar, trick, match, coach, level, clutch, carry, goal, "ride a bike"
    - Examples: "Can you skate? I can, but not that trick." / "Could you carry this?" / "He's clutch, he can win the match."
-   - Clip: kids/power-i-can-pass-on · subs · "And that's a power I can pass on to others." · can marks ability; pass on means transfer something to another person
+   - Clip: kids/power-i-can-pass-on · subs · "And that's a power I can pass on to others." · pass on here means transfer an ability to someone else, not die or decline an offer
    - Also carries: be able to for the other tenses, tags with can, and permission answered with a short answer
 
 ## [16] - Countable, Uncountable and How Much - The fridge, the school canteen and the bill
@@ -200,7 +200,7 @@ lesson that needs them.
    - Uses: [11]
    - Vocabulary: soda, juice, bread, rice, sugar, meat, fruit, bottle, packet, aura, copium, brainrot
    - Examples: "How much sugar? How many packets?" / "There's some juice but there isn't any bread." / "That's copium — the brainrot is real."
-   - Clip: kids/so-much-to-learn · subs · "There's so much I can learn from him." · much with a mass idea
+   - Clip: kids/so-much-to-learn · subs · "There's so much I can learn from him."
    - Also carries: partitives (a bottle of, a packet of), and a mass noun keeping its singular verb
 
 ## [17] - Comparing Two, and Ranking All of Them - Phones, teams and prices in a school corridor
@@ -210,7 +210,7 @@ lesson that needs them.
    - Uses: [16]
    - Vocabulary: fast, slow, big, small, easy, hard, cheap, expensive, funny, loud, best, "built different", fire, champion, record, medal, trophy, legend, ranking, scoreboard, rival, season, goated, mid, goat
    - Examples: "This phone is cheaper and faster than mine." / "He's the funniest, built different." / "It's too loud, it isn't good enough."
-   - Clip: kids/more-popular-than · subs · "I was more popular than him." · more … than
+   - Clip: kids/more-popular-than · subs · "I was more popular than him."
    - Also carries: much, way and a bit placed before a comparative
 
 ## [18] - Commands, let's, and the Polite Version - App tutorials, game controls, asking someone to move
@@ -220,7 +220,7 @@ lesson that needs them.
    - Uses: [11], [15]
    - Vocabulary: press, hold, tap, swipe, drag, skip, pause, mute, restart, chill, dip
    - Examples: "Tap it twice, don't hold it." / "Let's dip — chill." / "Could you pause it for a sec?"
-   - Clip: kids/lets-get-him · subs · "Let's get him!" · let's + bare verb includes the speaker in the proposed action
+   - Clip: kids/lets-get-him · subs · "Let's get him!"
    - Also carries: softeners (just, a sec, please) and the verb set of app instructions
 
 ## [19] - EXAM: the First Block in One Conversation - Meeting a new group, joining a lobby and explaining a day
@@ -240,7 +240,7 @@ lesson that needs them.
    - Uses: [10], [11]
    - Vocabulary: visit, start, finish, stop, call, help, move, order, arrive, answer, fumbled, washed, take, keep, leave, find, buy, bring, catch, throw, break, fall, "took an L", "caught a W", weather, party, trip, crowd, line, beach, hill, farm, hotel, beef, gucci, stopped, hid, staff
    - Examples: "I visited my aunt, then I fumbled the answer." / "Did you call? I didn't." / "We were there and there was a line."
-   - Clip: kids/i-stopped-him · subs · "I hid the staff." · hid is the irregular past of hide, without did
+   - Clip: kids/i-stopped-him · subs · "I hid the staff."
    - Also carries: the three sounds of -ed, and did taking the tense so the verb returns to base
 
 ## [21] - The Past Continuous: What Was Happening, What Interrupted It - A power cut in the middle of something
@@ -250,7 +250,7 @@ lesson that needs them.
    - Uses: [12], [20]
    - Vocabulary: hallway, footsteps, streetlight, background, "all of a sudden", meanwhile, flashlight, "power cut", siren, silence, "go off", side-eye
    - Examples: "I was doing homework when the power cut hit." / "Meanwhile the siren was going off." / "She gave me side-eye and left."
-   - Clip: kids/while-i-was-gone · subs · "And while I was gone, the Fire Nation attacked." · the scene and the interruption
+   - Clip: kids/while-i-was-gone · subs · "And while I was gone, the Fire Nation attacked." · while I was gone means during my absence; it sets the time frame for the completed attack
    - Also carries: when against while, and the background scene built before the event lands
 
 ## [22] - Telling It in Order: the Words That Join a Story - A match, a stream, a school fight
@@ -260,7 +260,7 @@ lesson that needs them.
    - Uses: [20], [21]
    - Vocabulary: then, "at first", "in the end", suddenly, later, finally, luckily, anyway, immediately, afterwards, "plot twist", "out of pocket", won, yay
    - Examples: "At first we were losing, then suddenly we scored." / "Luckily it stopped — anyway, plot twist." / "Afterwards he was out of pocket."
-   - Clip: kids/we-finally-won · subs · "We finally won!" · the closing move of a story
+   - Clip: kids/we-finally-won · subs · "We finally won!" · finally expresses relief that the win has come at last, after the fear of losing
    - Also carries: so and because as the cause-and-result pair, and the closing move of a story
 
 ## [23] - The Future: going to, will, be + -ing, the Simple Present - Weekend plans in a group chat, a promise
@@ -270,7 +270,7 @@ lesson that needs them.
    - Uses: [10], [11], [12]
    - Vocabulary: tomorrow, tonight, "next week", "in a minute", "the day after", midday, deadline, tournament, practice, invite, promise, finna, bet, "say less", reminder, "group chat", selfie, movie, concert, camping, barbecue, "fit check", deal, "of course", "no worries", "next time", "link up", "pull up"
    - Examples: "We're gonna link up at midday — bet." / "I'll do it in a minute, I promise." / "The tournament starts Friday at nine."
-   - Clip: kids/ill-fix-it · subs · "but I promise you I'll fix it." · will for a promise made out loud
+   - Clip: kids/ill-fix-it · subs · "but I promise you I'll fix it." · I'll takes responsibility for the repair; We'll turns it into a commitment made together
    - Also carries: gonna as the spoken form of going to, and invitations with let's and do you want to
 
 ## [24] - Obligation, Advice and the Two Negatives - Curfew, screen time and permission at home
@@ -280,7 +280,7 @@ lesson that needs them.
    - Uses: [18], [23]
    - Vocabulary: rule, curfew, allowance, permission, punishment, warning, helmet, seatbelt, bedtime, excuse, "you better not", "must be nice"
    - Examples: "You have to wear a helmet — you mustn't ride without one." / "You don't have to come, but you should." / "You better not be late, must be nice."
-   - Clip: kids/you-have-to-tell-me · subs · "you have to tell me where it is." · have to as pressure from outside
+   - Clip: kids/you-have-to-tell-me · subs · "you have to tell me where it is." · please and have to together make an urgent plea, not a report of an outside rule
    - Also carries: had to as the past of both must and have to
 
 ## [25] - might, may, probably, must be - A friend who is not answering
@@ -290,7 +290,7 @@ lesson that needs them.
    - Uses: [15], [24]
    - Vocabulary: maybe, probably, definitely, sure, certain, "no doubt", seem, appear, guess, obviously, "you never know"
    - Examples: "He might be late, he's probably still asleep." / "That can't be true, for real." / "You never know — he seems fine."
-   - Clip: kids/gotta-be-tagah · subs · "That's gotta be Tagah." · must be said as gotta be
+   - Clip: kids/gotta-be-tagah · subs · "That's gotta be Tagah." · the strange events are the evidence for a confident deduction: That's gotta be Tagah
    - Also carries: must be and can't be as deduction, and intonation carrying the doubt
 
 ## [26] - If This Happens, That Follows: the First Conditional - Weather, plans and warnings before a match or a trip
@@ -300,7 +300,7 @@ lesson that needs them.
    - Uses: [7], [23]
    - Vocabulary: forecast, rain, storm, thunder, lightning, sunshine, umbrella, muddy, freezing, humid, "if you know you know", "mess around and find out"
    - Examples: "If it rains, we're staying in." / "Unless the forecast changes, bring an umbrella." / "Mess around and find out — if you know you know."
-   - Clip: kids/if-the-denied-are-close · subs · "If the Denied are close behind, we need to be ready." · if + present with a present result states a real warning; will stays out of the if-half
+   - Clip: kids/if-the-denied-are-close · subs · "If the Denied are close behind, we need to be ready." · if treats the danger as a real possibility; need states the response required in that case
    - Also carries: the zero conditional for a rule that is always true
 
 ## [27] - The Present Perfect: Result, Experience, Duration, Time Not Finished - Gossip, trips, how long you have had something
@@ -310,7 +310,7 @@ lesson that needs them.
    - Uses: [10], [20], [25]
    - Vocabulary: ever, never, just, already, yet, since, "so far", lately, recently, "for ages", "all day", abroad, waterfall, hike, write, win, lose, hear, feel, send, spend, sell, tell, glazing, "beating the allegations", "all week", "a long time", "these days", still, "since forever", "down bad", try, mountain, cave, island, jungle, snowboard, surf, "never have I ever", "touch grass", age, childhood, "high school", "first time", "last time", month, year, decade, anniversary, "day one", "ride or die"
    - Examples: "I've just finished and I haven't eaten yet." / "Have you ever been abroad?" / "I've had this phone for ages, since 2021."
-   - Clip: kids/hes-been-in-there · subs · "He's been in there a long time." · how long with have been
+   - Clip: kids/hes-been-in-there · subs · "He's been in there a long time."
    - Also carries: ever, never, just, already and yet; been against gone; tags with have
 
 ## [28] - Fast Speech: wanna, gotta, kinda - A stream, a rap verse, a group voice note
@@ -320,7 +320,7 @@ lesson that needs them.
    - Uses: [27]
    - Vocabulary: wanna, gotta, kinda, sorta, dunno, lemme, gimme, yeah, nope, yep, "ain't", tryna, emoji, meme, vibe, flex, brb, idk, tbh, ngl, dm, cheugy, yeet, skibidi, kind, middle
    - Examples: "I wanna go, but I gotta study." / "Lemme see — I dunno, kinda." / "Yep, ain't nobody home."
-   - Clip: kids/kind-of-in-the-middle · subs · "I'm kind of in the middle of something." · kind of reduces to kinda in fast speech
+   - Clip: kids/kind-of-in-the-middle · subs · "I'm kind of in the middle of something." · in the middle of something means busy right now; kind of makes the refusal less abrupt
    - Also carries: hearing a chorus line as one sound, and chat abbreviations (brb, idk, tbh) as the written twin of the same reduction
 
 ## [29] - Saying Which One You Mean: who, that, which, where - A creator, a clip, a comment
@@ -330,7 +330,7 @@ lesson that needs them.
    - Uses: [9], [14]
    - Vocabulary: guy, gamer, sigma, teammate, creator, fan, hater, channel, comment, post, ratio, NPC
    - Examples: "That's the guy who carried the match." / "It's the channel where he posts clips." / "The comment I read was ratio'd."
-   - Clip: kids/this-is-where · subs · "This is where Sonam came to learn their ways." · where introduces the place clause after this is
+   - Clip: kids/this-is-where · subs · "This is where Sonam came to learn their ways."
    - Also carries: the contact clause (the comment I read), and the comma that makes a clause extra information
 
 ## [30] - Two Verbs in a Row: -ing or to - Cosplay, anime, skateboarding, speedruns
@@ -340,7 +340,7 @@ lesson that needs them.
    - Uses: [27]
    - Vocabulary: hobby, cosplay, manga, anime, band, drum, sing, swim, skateboard, speedrun, grind, "flow state", karaoke
    - Examples: "I enjoy cosplaying and I want to speedrun this." / "He stopped playing and stopped to talk." / "I'm grinding, that's the flow state."
-   - Clip: kids/want-to-live-in-a-world · subs · "I want to live in a world where we can all be together." · want + to
+   - Clip: kids/want-to-live-in-a-world · subs · "I want to live in a world where we can all be together."
    - Also carries: -ing after a preposition, and the meaning split of stop, remember and try
 
 ## [31] - used to, would, and What Is No Longer True - How things were when you were small
@@ -350,7 +350,7 @@ lesson that needs them.
    - Uses: [22]
    - Vocabulary: remember, village, "roller skates", treehouse, marbles, toy, playground, "photo album", "way back", "back then", OG, peak
    - Examples: "I used to play marbles way back." / "We would go to the playground every day." / "That photo album is peak OG."
-   - Clip: kids/like-it-used-to · subs · "My body doesn't move like it used to." · used to for what is gone
+   - Clip: kids/like-it-used-to · subs · "My body doesn't move like it used to."
    - Also carries: be used to + -ing as the false twin, and the simple past for a single finished event
 
 ## [32] - The Past Perfect: the Earlier Event - A beach trip told out of order
@@ -360,7 +360,7 @@ lesson that needs them.
    - Uses: [22], [27]
    - Vocabulary: sunscreen, sunburn, sandcastle, tide, seashell, cooler, towel, horizon, sunset, souvenir, "had me dead", "villain arc"
    - Examples: "By the time we got there, the tide had taken the sandcastle." / "I'd forgotten the sunscreen — sunburn." / "The sunset had me dead."
-   - Clip: kids/had-just-found-out · subs · "I had just found out I was the Avatar." · had found out marks the earlier event; just places it shortly before
+   - Clip: kids/had-just-found-out · subs · "I had just found out I was the Avatar."
    - Also carries: already and never inside the past perfect, and the two-event sentence read in the right order
 
 ## [33] - Passing On What Someone Said - Carrying a message between two friends
@@ -370,7 +370,7 @@ lesson that needs them.
    - Uses: [29], [32]
    - Vocabulary: "told me", rumour, whisper, shout, reply, argument, apology, gossip, "last night", "spill the tea", "throw shade"
    - Examples: "He told me he was coming." / "She said she'd already left." / "Spill the tea — who threw shade?"
-   - Clip: kids/you-told-us · subs · "You could have told us we were flying into the Immortal Storm." · direct we are flying steps back to we were flying in the report
+   - Clip: kids/you-told-us · subs · "You could have told us we were flying into the Immortal Storm."
    - Also carries: asked and told + to for a reported command, and the answer that returns the turn in a reported exchange
 
 ## [34] - The Passive: When the Doer Does Not Matter - Release dates, blocked accounts, "made in" labels
@@ -380,7 +380,7 @@ lesson that needs them.
    - Uses: [33]
    - Vocabulary: invented, discovered, released, updated, uploaded, blocked, translated, designed, hosted, downloaded, nerfed, leaked
    - Examples: "The update was released last night." / "He was blocked by everyone." / "It was designed in 1998 and it's still hosted."
-   - Clip: kids/have-been-given · subs · "The Air Nomads, they've been wiped out." · the passive with have been and no doer named
+   - Clip: kids/have-been-given · subs · "The Air Nomads, they've been wiped out."
    - Also carries: get + participle (got blocked, got nerfed) as the spoken passive
 
 ## [35] - If It Were True: the Second Conditional - A million, a superpower and a time machine
@@ -390,7 +390,7 @@ lesson that needs them.
    - Uses: [31]
    - Vocabulary: lottery, millionaire, superpower, "time machine", rocket, desert, castle, dragon, spaceship, wish, "Roman Empire", "rent free"
    - Examples: "If I had a time machine, I'd skip today." / "If I were a millionaire, I'd buy a rocket." / "I wish I had a superpower."
-   - Clip: kids/if-id-been-there · subs · "If I'd just been there." · if + had been imagines a past that did not happen
+   - Clip: kids/if-id-been-there · subs · "If I'd just been there." · the if-clause stands alone as regret; the result is already understood and needs no words
    - Also carries: I wish + past for regret, and if I were you as advice
 
 ## [36] - EXAM: the Second Block in One Story and One Plan - A group where one person tells what happened and another checks it

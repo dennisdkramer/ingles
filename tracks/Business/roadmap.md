@@ -48,7 +48,7 @@ passive.
    - Uses: none
    - Vocabulary: document, project, contract, budget, client, meeting, schedule, office, email, agenda, invoice, presentation, example, rapid, chemical, reaction
    - Examples: "The budget is in the document." / "The client sent the contract." / "The meeting is on the schedule."
-   - Clip: business/explosions-and-reactions · subs · "Explosions are the result of chemical reactions happening almost instantaneously." · the -tion ending and where its stress lands
+   - Clip: business/explosions-and-reactions · subs · "Explosions are the result of chemical reactions happening almost instantaneously."
    - Also carries: the -tion, -sion, -ment and -al endings, and stress moving back from the Portuguese cognate
 
 ## [2] - Word Order, be, Pronouns, and the Subject English Always Needs - Introducing yourself at a new desk
@@ -58,7 +58,7 @@ passive.
    - Uses: [1]
    - Vocabulary: colleague, manager, desk, floor, branch, department, printer, system, problem, ready, busy, new, name, day, work, home, water, food, friend, good, like, go, have, job, this, that, here, there, time, money, idea, cold, hot, tired, hungry, live, eat, sleep, start, finish, always, usually, bread, coffee, music, late, message
    - Examples: "This is my colleague." / "It's cold in here." / "There is a problem with the printer."
-   - Clip: business/who-is-this · subs · "Who is this? I was dialing Jesse Pinkman." · the subject English always needs, and be in the question
+   - Clip: business/who-is-this · subs · "Who is this? I was dialing Jesse Pinkman."
    - Also carries: the subject Portuguese drops, and contractions in speech (I'm, it's, there's)
 
 ## [3] - Pronouns: the Person Doing, the Person Receiving, the Owner - Handing work to a person, saying whose it is
@@ -68,7 +68,7 @@ passive.
    - Uses: [2]
    - Vocabulary: I, you, he, she, it, we, they, me, him, her, us, them, my, your, our, their, its
    - Examples: "This is my desk, and the printer next to me is ours." / "Send it to her, not to me." / "I'm not ready, but they are."
-   - Clip: business/ill-give-you-your-money · subs · "I'll give you your money." · the receiver after the verb, the owner before the noun
+   - Clip: business/ill-give-you-your-money · subs · "I'll give you your money." · I'll give you that concedes a point; it is not the same give as handing over the money
    - Also carries: isn't and aren't against don't, and the receiver standing after the verb instead of before it
 
 ## [4] - Nouns: a, the, No Article, and How Much There Is - Information, advice and equipment
@@ -78,7 +78,7 @@ passive.
    - Uses: [2]
    - Vocabulary: information, advice, feedback, news, equipment, software, furniture, staff, research, training
    - Examples: "I need some information about the training." / "There isn't any feedback on the software." / "We don't have much equipment."
-   - Clip: business/some-questions · subs · "Well, I had some questions I wanted to run by you, work-related." · some with a plural you can count
+   - Clip: business/some-questions · subs · "Well, I had some questions I wanted to run by you, work-related."
    - Also carries: mass nouns that keep a singular verb, and partitives (a piece of advice, a member of staff)
 
 ## [5] - The Present Simple: Fact, Habit, Routine, Timetable - A process and a working week
@@ -88,7 +88,7 @@ passive.
    - Uses: [2]
    - Vocabulary: report, manage, handle, team, process, policy, standard, weekly, daily, quality, request
    - Examples: "The team handles the process weekly." / "Our policy says no." / "She reports to the manager."
-   - Clip: business/a-couple-of-times-a-week · subs · "I like to go on walks a couple of times a week, maybe more, after work." · like states a habit, and a couple of times a week says how often
+   - Clip: business/a-couple-of-times-a-week · subs · "I like to go on walks a couple of times a week, maybe more, after work."
    - Also carries: the three sounds of the -s, and the state verbs that refuse the continuous
 
 ## [6] - do-support: Negative, Question, Short Answer, Tag - Asking a colleague and getting an answer
@@ -98,7 +98,7 @@ passive.
    - Uses: [2], [5]
    - Vocabulary: need, want, know, mean, think, agree, check, confirm, send, ask, actually, do, "don't", "doesn't", drink, what, where, who, why, how, which, "right?", alright
    - Examples: "Do you need the file today?" / "I don't agree — do you?" / "Does she confirm by email?"
-   - Clip: business/in-bulk-wholesale · subs · "Now, how do we do that?" · how fronts the wh-question; the first do is the helper and do is the main verb in do that
+   - Clip: business/in-bulk-wholesale · subs · "Now, how do we do that?"
    - Also carries: tags with do, short answers, and the wh-word pushed in front of the helper
 
 ## [7] - be + -ing: Now, For a Time, Changing, Already Arranged - A call, and what is in progress this week
@@ -108,7 +108,7 @@ passive.
    - Uses: [2], [5]
    - Vocabulary: currently, temporary, improve, grow, wait, hold, review, prepare, replace, still, steady
    - Examples: "I'm reviewing the contract now." / "Sales are growing this quarter." / "We're using a temporary office."
-   - Clip: business/starting-to-lose-weight · subs · "He's starting to lose weight, which is tough, to see that." · be + -ing for what is changing
+   - Clip: business/starting-to-lose-weight · subs · "He's starting to lose weight, which is tough, to see that."
    - Also carries: state verbs that stay simple (know, need, want), and the -ing spelling rules
 
 ## [8] - have, do, make and go - The verb most workday nouns take
@@ -118,7 +118,7 @@ passive.
    - Uses: [4]
    - Vocabulary: decision, mistake, progress, business, call, plan, appointment, trip, lunch, responsibility
    - Examples: "We made a decision and we have a plan." / "I'm doing a presentation after lunch." / "She's on a business trip."
-   - Clip: business/make-some-cash · subs · "You want to make some cash for your people before you check out." · make some cash is a fixed make collocation, not do
+   - Clip: business/make-some-cash · subs · "You want to make some cash for your people before you check out." · make cash means earn money; check out here means die, not leave a hotel
    - Also carries: the do/make split against Portuguese fazer, and have + noun where Portuguese uses estar com
 
 ## [9] - Prepositions: in, on, at, to, for - Where a person, a room and a document are
@@ -128,7 +128,7 @@ passive.
    - Uses: [2], [7]
    - Vocabulary: "meeting room", corner, street, entrance, lift, "car park", station, airport, morning, night, front, back, in, on, at, to, bus, get, across from, "next to", "on the corner", "at the end of", "take a left", "your first right", "go straight", "past the", block, "walk back", "it's on your left", "can't miss it", "look after", "go out", "wake up", "get on"
    - Examples: "The meeting is at nine, in the room on the second floor." / "I'm at my desk, near the entrance." / "This is for the client, and that goes to the branch."
-   - Clip: business/out-on-some-indian-land · subs · "Found it out on some Indian land about 40 miles from here." · on marks contact with or extent over an area of land
+   - Clip: business/out-on-some-indian-land · subs · "Found it out on some Indian land about 40 miles from here."
    - Also carries: Portuguese para splitting into to and for, and the same three prepositions read in time
 
 ## [10] - Numbers, Dates, Money and Figures - A figure, a date and a price
@@ -138,7 +138,7 @@ passive.
    - Uses: [9]
    - Vocabulary: hundred, thousand, million, quarter, half, percent, total, price, cost, figure, estimate, hour, minute, week, month, year
    - Examples: "The total is two hundred and fifty thousand." / "The meeting is on the third of March at half past two." / "It costs fifteen fifty."
-   - Clip: business/twenty-six-big-ones · subs · "No, that's 2600, and your share is 13," · a figure read out in parts
+   - Clip: business/twenty-six-big-ones · subs · "No, that's 2600, and your share is 13," · twenty-six hundred is 2,600 here; thirteen hundred is the share, not thirteen dollars
    - Also carries: ordinals for dates, and o'clock, half past and quarter to
 
 ## [11] - Deadlines: by, until, within, ago, in - When something is due, and how late you are
@@ -148,7 +148,7 @@ passive.
    - Uses: [10]
    - Vocabulary: deadline, delay, due, ahead, behind, rush, window, extension, overdue, remind, postpone, until, "by then", ago, during, within, "for a week", "in an hour", "two days ago", "at the latest", "the weekend"
    - Examples: "It's due by Friday." / "I need it within two days." / "We're two weeks behind, so we postponed the launch."
-   - Clip: business/not-until-monday · subs · "Could you not deposit this until Monday?" · until as the point a thing runs to
+   - Clip: business/not-until-monday · subs · "Could you not deposit this until Monday?" · not until Monday makes Monday the earliest allowed deposit day, not the deadline to finish it
    - Also carries: on time against in time, and the email phrase by end of day
 
 ## [12] - The Past Simple: the Finished Event - A meeting that is over
@@ -158,7 +158,7 @@ passive.
    - Uses: [10], [11]
    - Vocabulary: met, sent, called, bought, spoke, began, took, gave, found, brought, yesterday, "last week", sell, come, buy, watch, play, "a year ago", rain, weather
    - Examples: "I sent it yesterday and she called last week." / "Did you meet the client?" / "We were there and there was a problem."
-   - Clip: business/how-did-you-know · subs · "How did you know?" · did carries the past and know returns to base
+   - Clip: business/how-did-you-know · subs · "How did you know?"
    - Also carries: the three sounds of -ed, and did taking the tense so the verb returns to base
 
 ## [13] - The Past Continuous: What Was Happening, What Interrupted It - What was going on when something broke
@@ -168,7 +168,7 @@ passive.
    - Uses: [7], [12]
    - Vocabulary: while, background, sudden, interrupt, ongoing, distract, ring, buzz, outage, meantime
    - Examples: "I was preparing the slides when the call came in." / "While we were talking, the system went down." / "In the meantime, the team kept working."
-   - Clip: business/were-talking-about-tuco · subs · "So you know that guy we were talking about, Tuco?" · was or were + -ing as the scene already running
+   - Clip: business/were-talking-about-tuco · subs · "So you know that guy we were talking about, Tuco?"
    - Also carries: when against while, and the background that has to exist before the event lands
 
 ## [14] - The Future: going to, will, be + -ing, the Simple Present - Committing to something in a meeting
@@ -178,7 +178,7 @@ passive.
    - Uses: [11], [12]
    - Vocabulary: tomorrow, soon, later, next, intend, expect, arrange, book, upcoming, prior, tonight, "this weekend", "next week", "by Friday", move, gonna, wanna
    - Examples: "We're meeting the client tomorrow at ten." / "I'll send it right after the call." / "The train leaves at seven."
-   - Clip: business/another-pound-next-week · subs · "Let's say you bring me another pound next week." · bring is present simple after next week for a scheduled future
+   - Clip: business/another-pound-next-week · subs · "Let's say you bring me another pound next week." · Let's say + present proposes a term for negotiation; it is not a timetable statement
    - Also carries: gonna in speech, and the difference between a plan and a promise made out loud
 
 ## [15] - The Present Perfect: Result, Experience, Duration, Time Not Finished - "How long" and "have you ever" in an interview
@@ -188,7 +188,7 @@ passive.
    - Uses: [11], [12]
    - Vocabulary: since, for, ever, already, yet, just, recently, lately, experience, join, stay, expand, change, "how long", "for five years", "since 2019", "up to now", "this year", never, "last year", "five minutes ago", "have you ever", twice, once, "so far"
    - Examples: "I've worked here for five years, since 2019." / "We've already sent the invoice." / "She's been managing the team since March."
-   - Clip: business/i-havent-seen-a-check · subs · "Because I haven't seen a check from him." · the present perfect for what is still true now
+   - Clip: business/i-havent-seen-a-check · subs · "Because I haven't seen a check from him." · haven't seen means no check has arrived up to now; came last week switches to a finished past time
    - Also carries: how long questions, been against gone, and tags with have
 
 ## [16] - can, could, would: Ability, Permission, Request - Asking a colleague without giving an order
@@ -198,7 +198,7 @@ passive.
    - Uses: [6]
    - Vocabulary: able, allow, permission, borrow, lend, favour, possible, mind, help, available, spare, "could you", "would you mind", "of course", sure, "no problem", "let me", "help with", "send me", "can I"
    - Examples: "Could you send me the file?" / "Would you mind checking it?" / "I'm not able to join today."
-   - Clip: business/would-you-be-interested · subs · "would you be interested in a felony quantity of methamphetamine?" · the softest ask, built as a question
+   - Clip: business/would-you-be-interested · subs · "would you be interested in a felony quantity of methamphetamine?" · would you be interested in + noun makes a tentative offer that is easy to refuse
    - Also carries: short answers to a request, and could you versus would you in writing
 
 ## [17] - Obligation, Advice, and the Two Negatives: must not and don't have to - A rule, and what nobody has to do
@@ -208,7 +208,7 @@ passive.
    - Uses: [5], [16]
    - Vocabulary: requirement, mandatory, optional, procedure, advise, recommend, forbid, permitted, necessary, required, safe, "have to", "need to", must, "mustn't", should, "can't", "make sure", "be careful", rule, early, "on time"
    - Examples: "You have to sign it — it's mandatory." / "You don't have to come, but you should." / "You mustn't share it outside the team."
-   - Clip: business/you-gotta-keep-watch · subs · "You gotta keep better watch over your turf." · have to as an obligation from outside
+   - Clip: business/you-gotta-keep-watch · subs · "You gotta keep better watch over your turf."
    - Also carries: had to as the past of both must and have to, and the passive with the same modals
 
 ## [18] - must be, might be, can't be - Saying what you think happened without claiming to know
@@ -218,7 +218,7 @@ passive.
    - Uses: [15], [17]
    - Vocabulary: certain, likely, unlikely, perhaps, probably, definitely, fairly, "no doubt", assume, seem, appear, "I guess", "it seems", maybe, "sort of", "to be honest", "these days", "must have", "might be", "can't be", "at all", "honestly", "I'd say", pretty, arguably, "to be fair", "hands down"
    - Examples: "It must be a mistake." / "It might be the wrong version." / "That can't be the final figure."
-   - Clip: business/maybe-its-skyler · subs · "Maybe it's Skyler and she's in trouble or something." · maybe marks a claim as possible rather than certain
+   - Clip: business/maybe-its-skyler · subs · "Maybe it's Skyler and she's in trouble or something."
    - Also carries: intonation as the last degree of certainty, and the same adverbs in an email
 
 ## [19] - Comparing Two Options, and Saying Which One and Why - Two suppliers
@@ -228,7 +228,7 @@ passive.
    - Uses: [4]
    - Vocabulary: better, worse, cheaper, faster, slower, reliable, efficient, expensive, option, alternative, advantage, drawback, cheap, taller, older, hotter, colder, "the same", difference
    - Examples: "This option is cheaper but less reliable." / "It's the most efficient of the three." / "It's not as fast as the other one."
-   - Clip: business/your-colors-better · subs · "Your color's better." · better is the irregular comparative of good; the than-phrase is implicit
+   - Clip: business/your-colors-better · subs · "Your color's better." · better compares his color now with before, so no than phrase is needed
    - Also carries: less and fewer, and the difference between a comparison and a ranking
 
 ## [20] - Verb + Preposition: the Pair You Learn Together - The preposition a verb keeps
@@ -238,7 +238,7 @@ passive.
    - Uses: [6], [9]
    - Vocabulary: "depend on", "listen to", "wait for", "talk about", "look for", "complain about", "deal with", "work on", "apply for", "refer to", "agree on", "rely on", "hang out"
    - Examples: "It depends on the budget." / "I'm waiting for the confirmation." / "We need to deal with it."
-   - Clip: business/know-jack-about · subs · "you don't know jack about slinging dope" · about is the preposition this use of know keeps
+   - Clip: business/know-jack-about · subs · "you don't know jack about slinging dope" · know jack about means know nothing about; the chemistry contrast sharpens the insult
    - Also carries: the object that stays after the preposition, and the same verb with a different preposition
 
 ## [21] - Phrasal Verbs: the Word After the Verb - Moving a date, changing a plan
@@ -248,7 +248,7 @@ passive.
    - Uses: [5], [11], [20]
    - Vocabulary: "set up", "put off", "go over", "get back to", "sort out", "follow up", "turn off", "pick up", "run out of", "work out", "bring up", "fill in", "put up with", "carry out", "call off", "call back", "check in", "check out", "cut off", "turn down", "turn into", "take over", "take up", "take back", "step down", "sign off", "hand in", "hand over", "write up", "wrap up", "catch up", "back up", "break down", "come up", "go ahead", "go through", "point out", "sort through", "draw up", "move on", "opt out", "run into", "set out", "spell out", "close down", "phase out"
    - Examples: "Let's go over it tomorrow." / "I'll get back to you by Friday." / "We've run out of time."
-   - Clip: business/break-out-the-ice · subs · "Break out the ice." · break out means bring out into the open; out is its particle
+   - Clip: business/break-out-the-ice · subs · "Break out the ice." · break out means take out for use; ice is slang for methamphetamine, not frozen water
    - Also carries: the pronoun dropped between verb and particle (sort it out), and the formal twin of each pair
 
 ## [22] - Politeness: Direct, Soft, Very Soft - A no that does not damage the relationship
@@ -258,7 +258,7 @@ passive.
    - Uses: [16], [20]
    - Vocabulary: "I think", "a bit", "kind of", "would like", "if possible", "quick", "sorry", "appreciate", "slight", "concern", "issue"
    - Examples: "Could you just check it when you have a minute?" / "I'd like to raise a slight concern." / "I appreciate it."
-   - Clip: business/do-you-mind-if-i-look · subs · "Do you mind if I take a look at your storeroom?" · Do you mind if ...? turns the action into a permission question
+   - Clip: business/do-you-mind-if-i-look · subs · "Do you mind if I take a look at your storeroom?" · Do you mind if ...? asks permission; Not at all grants it by saying there is no objection
    - Also carries: would like against want, and the soft no (I'm not sure that works)
 
 ## [23] - Indirect Questions: could you tell me, do you know - A question for someone senior
@@ -268,7 +268,7 @@ passive.
    - Uses: [6], [22]
    - Vocabulary: "could you tell me", "do you know", "I was wondering", "can I ask", "just to check", "quick question", "if you don't mind", "one more thing", "let me know", "how come", "which one", "when exactly", "the what?", "right then", "who said that"
    - Examples: "Could you tell me when it starts?" / "Do you know where the file is?" / "Let me know if you need anything."
-   - Clip: business/how-that-came-from-here · subs · "I don't understand how that came from here." · how that came keeps statement order after understand; a direct question would invert
+   - Clip: business/how-that-came-from-here · subs · "I don't understand how that came from here."
    - Also carries: the do-support that survives inside a reported question, and the frames that open an email
 
 ## [24] - Joining Two Ideas: Reason, Result, Contrast - A decision and its reason, in one sentence
@@ -278,7 +278,7 @@ passive.
    - Uses: [5], [12]
    - Vocabulary: because, so, but, although, however, therefore, whereas, despite, though, besides, also, then, finally, "that's why", anyway
    - Examples: "We delayed it because the client asked." / "It's cheap, although it isn't fast." / "However, the deadline stands."
-   - Clip: business/not-his-first-rap · subs · "Probably spend a couple months in county, because it's not his first rap." · because holding the reason to its result
+   - Clip: business/not-his-first-rap · subs · "Probably spend a couple months in county, because it's not his first rap." · rap means a criminal charge or record; because links the earlier record to the expected sentence
    - Also carries: punctuation of however, and the comma that separates a fronted clause
 
 ## [25] - Describing Your Job in One Sentence - A role a stranger can understand
@@ -288,7 +288,7 @@ passive.
    - Uses: [2], [20]
    - Vocabulary: "in charge of", "part of", "responsible for", "the one who", "I work in", "on the team", "I look after", "I run", "what do you do", boss
    - Examples: "I'm in charge of the schedule." / "I'm responsible for two clients." / "I'm the one who signs off."
-   - Clip: business/in-charge-of-the-cooking · subs · "I am in charge of the cooking." · a role as a noun phrase with its preposition
+   - Clip: business/in-charge-of-the-cooking · subs · "I am in charge of the cooking."
    - Also carries: the preposition each role phrase fixes, and the short answer to what do you do
 
 ## [26] - Replacing What Was Already Said: it, that, one, so - A fast exchange
@@ -298,7 +298,7 @@ passive.
    - Uses: [6], [16]
    - Vocabulary: "that one", "the other one", "so do I", "neither did I", "I thought so", "the same thing", "what do you mean", "back to that", "long story", mine, yours, ours, theirs, his, hers
    - Examples: "The blue one, not the other one." / "So do I." / "Sorry, the what?"
-   - Clip: business/its-not-that · subs · "It's not that, man." · that standing in for what was just said
+   - Clip: business/its-not-that · subs · "It's not that, man." · that refers back to the suspected lack of trust and rejects it before the real reason
    - Also carries: the echo question, and so do I against me too in a meeting
 
 ## [27] - EXAM: the First Block in One Workday - Introducing, asking, scheduling and reporting a finished task
@@ -318,7 +318,7 @@ passive.
    - Uses: [15], [21]
    - Vocabulary: submitted, delivered, completed, handled, fixed, checked, booked, printed, signed, approved, installed, cancelled, submit, clean, cook, "have it fixed", "get it sorted", "have someone look at it"
    - Examples: "The report was submitted on time." / "I had it checked before sending." / "The invoice hasn't been approved yet."
-   - Clip: business/got-messed-up · subs · "Got messed up pretty good." · get + participle as the spoken passive
+   - Clip: business/got-messed-up · subs · "Got messed up pretty good." · got messed up means was injured, not arranged; pretty good intensifies how badly
    - Also carries: the by-phrase used only when the doer matters, and get + participle in speech
 
 ## [29] - Saying Which One You Mean: who, that, which, where - A person or a document, without repeating the noun
@@ -328,7 +328,7 @@ passive.
    - Uses: [20], [25]
    - Vocabulary: supplier, customer, contact, person, someone, everything, nothing, anyone, "such as", "the one", "the only", "something", "the person in charge"
    - Examples: "That's the supplier who missed the deadline." / "It's the document I mentioned." / "The person in charge is on leave."
-   - Clip: business/the-guy-that-was-stealing · subs · "We figured he was the guy that was stealing your school's chemistry gear." · that naming which one, not what one is
+   - Clip: business/the-guy-that-was-stealing · subs · "We figured he was the guy that was stealing your school's chemistry gear."
    - Also carries: the contact clause (the document I mentioned), and the comma that adds information instead of identifying
 
 ## [30] - Two Verbs in a Row: -ing or to - What was agreed, said back correctly
@@ -338,7 +338,7 @@ passive.
    - Uses: [15]
    - Vocabulary: decide, promise, offer, hope, avoid, enjoy, suggest, attempt, refuse, consider, keep, risk, try, stop, forget
    - Examples: "We decided to postpone." / "I don't mind waiting." / "He suggested moving the call."
-   - Clip: business/start-reading · subs · "why don't you start reading on your own" · start takes -ing; want would take the to-infinitive
+   - Clip: business/start-reading · subs · "why don't you start reading on your own" · Why don't you ...? gives a softened instruction, not a request for the student's reasons
    - Also carries: -ing after a preposition, and the meaning split of stop and remember
 
 ## [31] - If It Happens: the Real Conditional - Committing to a plan that depends on something else
@@ -348,7 +348,7 @@ passive.
    - Uses: [5], [14]
    - Vocabulary: if, unless, when, "as soon as", "in case", "as long as", "even if", otherwise, traffic, cancel
    - Examples: "If it rains, we'll move it inside." / "Unless the client agrees, we cancel." / "As soon as I have it, I'll send it."
-   - Clip: business/if-you-have-any-questions · subs · "If you have any questions, I'll be right out here." · if takes present have, and will appears only in the result
+   - Clip: business/if-you-have-any-questions · subs · "If you have any questions, I'll be right out here."
    - Also carries: the zero conditional for a policy that is always true, and in case against if
 
 ## [32] - Narrative Tenses: the Story of a Project - A project review, in order
@@ -358,7 +358,7 @@ passive.
    - Uses: [24]
    - Vocabulary: originally, eventually, "in the end", "before that", "at first", "right after", "by the time", "at the same time", "back then", meanwhile, suddenly, "in the meantime"
    - Examples: "By the time we launched, the budget had doubled." / "At first we thought it was a small fix." / "Eventually it shipped."
-   - Clip: business/went-missing · subs · "Went missing a while back."
+   - Clip: business/went-missing · subs · "Went missing a while back." · went missing means disappeared; the omitted subject is clear from the informant just named
    - Also carries: already and never inside the past perfect, and the flashback that has to be marked or the order is lost
 
 ## [33] - If It Were True: the Unreal Conditional - Why a decision would have been different
@@ -368,7 +368,7 @@ passive.
    - Uses: [32]
    - Vocabulary: imagine, suppose, hypothetical, regret, hindsight, "looking back", "at the time", "if only", "would rather", worth, "if I had", "I would", chance, holiday, rent, "in that case", wish, "I'd prefer", "supposed to", ideally, "it's a shame", "too bad", "make up for", "in a perfect world", "settle for", "if we had", "would have", "should have", "could have", "in hindsight", missed, unfortunately, "learn from", "I'm afraid", "a slight delay", "it slipped", "two weeks behind", "keep you posted"
    - Examples: "If we had known, we would have waited." / "If I had the budget, I'd hire two more." / "I wish we had started earlier."
-   - Clip: business/if-he-was-close-enough · subs · "you wouldn't know a criminal if he was close enough to check you for a hernia." · if + past, would + base, for what is not true
+   - Clip: business/if-he-was-close-enough · subs · "you wouldn't know a criminal if he was close enough to check you for a hernia." · the impossible closeness makes the insult vivid: even overwhelming evidence would not help him recognize a criminal
    - Also carries: I were for every subject, and the mixed case that keeps the past in the if-half
 
 ## [34] - Reported Speech: What Was Said, Asked and Told - A decision passed to someone who was not there
@@ -378,7 +378,7 @@ passive.
    - Uses: [23], [32]
    - Vocabulary: said, told, asked, mentioned, explained, admitted, announced, "according to", apparently, claim, whether, say, tell, add, admit, "in fact", "asked me to", "wanted to know", warn, insist, clarify, "pass on", "check with", "update you", "in person"
    - Examples: "She said the launch was delayed." / "He asked me to send it." / "According to the email, it's confirmed."
-   - Clip: business/told-you-he-would · subs · "See, I told you Tuco would hook you up." · direct will hook up steps back to would hook up after told
+   - Clip: business/told-you-he-would · subs · "See, I told you Tuco would hook you up." · I told you presents an earlier prediction as confirmed; would looks forward from that past moment
    - Also carries: asked and told + to for a reported request, and the pronoun that has to change with the speaker
 
 ## [35] - Describing a Chart That Goes Up and Down - A figure a manager can act on
@@ -388,7 +388,7 @@ passive.
    - Uses: [10], [15]
    - Vocabulary: increase, decrease, rise, drop, double, remain, peak, slightly, sharply, roughly, trend, forecast, average, target, share, "at most", "ballpark figure", "too early to say"
    - Examples: "Sales rose sharply in March." / "Costs have dropped slightly since then." / "It doubled and then peaked."
-   - Clip: business/how-you-figure-that · subs · "Thirty-five for the pound of meth you stole," · a figure broken into the parts that make it
+   - Clip: business/how-you-figure-that · subs · "Thirty-five for the pound of meth you stole," · How you figure that? challenges the reasoning behind the demand; the two amounts make fifty thousand
    - Also carries: the perfect for a change with a present result, and roughly against sharply
 
 ## [36] - The Same Message at Three Levels - One request to a colleague, a client and a manager
@@ -398,7 +398,7 @@ passive.
    - Uses: [22], [23]
    - Vocabulary: "in writing", casual, formal, tone, "too formal", "no worries", "whatever works", "per my last email", "quick call", "just following up", "face to face", "too much", "appreciate it", confirmation, approval, "oh great", yeah right", "I'm dead", literally, "as if", "not even", lowkey
    - Examples: "Just following up on my last email." / "Can we have a quick call?" / "I'll confirm in writing."
-   - Clip: business/its-your-meeting · subs · "It's your meeting. Why don't you start talking and tell me what you want?" · the meeting frame that opens a turn
+   - Clip: business/its-your-meeting · subs · "It's your meeting. Why don't you start talking and tell me what you want?" · Why don't you start talking hands the floor to the visitor and asks for their purpose, not their reasons
    - Also carries: the chat abbreviations used between colleagues, and the tone markers that make a sentence read as annoyed
 
 ## [37] - Idioms: Fixed, Flexible, and Where They Are Safe - The idioms that work in a meeting
@@ -408,7 +408,7 @@ passive.
    - Uses: [21], [24]
    - Vocabulary: "cut corners", "on the same page", "in the loop", "touch base", "bite the bullet", "under the radar", "back to square one", "low-hanging fruit", "circle back", "dropped the ball", "on a roll", "the ball's in your court", "a level playing field", "out of left field", "step up", score, beat, tie, "win by", "call it", "the final whistle", "swing by", "drop the ball"
    - Examples: "Let's make sure we're on the same page." / "We dropped the ball on that one." / "The ball's in your court."
-   - Clip: business/dont-sweat-it · subs · "It's all right, don't sweat it. It's all good." · don't sweat it means don't worry and is informal register
+   - Clip: business/dont-sweat-it · subs · "It's all right, don't sweat it. It's all good." · don't sweat it reassures someone about the shortfall; It's all good repeats the reassurance
    - Also carries: the idiom that is only spoken, and the plain phrase it replaces in writing
 
 ## [38] - Fast Speech, Weak Forms and Sentence Stress - A call where three people talk at once
@@ -418,7 +418,7 @@ passive.
    - Uses: [15]
    - Vocabulary: "weak form", stress, rhythm, linking, "sentence stress", intonation, pause, clear, "say again", "slow down", "sounds like", "native speed", "whatcha doin'", "you know", "I mean", "look", "come on", "no way", "whatever", "my bad", kinda
    - Examples: "Sorry, could you slow down?" / "It sounds like 'gonna'." / "Say that again?"
-   - Clip: business/whats-up-mister-w · subs · "Yo, what's up, Mr. W?" · what's up compresses what is up in a greeting
+   - Clip: business/whats-up-mister-w · subs · "Yo, what's up, Mr. W?"
    - Also carries: the one question that fixes a call (could you repeat that?), and the rise that turns a statement into a check
 
 ## [39] - Opening, Keeping and Closing a Conversation - The two minutes before a meeting starts
@@ -428,7 +428,7 @@ passive.
    - Uses: [6], [23]
    - Vocabulary: "how's it going", "what have you been up to", "any plans", "how was the traffic", "same here", "speaking of", "I should get going", "let's catch up", "say hi to", "good to see you", "any plans for the weekend", "crazy weather"
    - Examples: "How's it going — any plans for the weekend?" / "Speaking of that, how was the trip?" / "Anyway, I should get going."
-   - Clip: business/knock-knock · subs · "Are you up for having a visitor?" · be up for + -ing asks whether someone welcomes an activity
+   - Clip: business/knock-knock · subs · "Are you up for having a visitor?" · Are you up for ...? checks the patient's willingness before letting the visitor in
    - Also carries: back-channels (right, sure, mm-hm), and the follow-up question that keeps the other person talking
 
 ## [40] - Disagreeing and Staying Polite - No to your manager's plan
@@ -438,7 +438,7 @@ passive.
    - Uses: [22], [24]
    - Vocabulary: "I hear you", "even though", "the catch is", "on the other hand", "trade-off", "what if", "either way", "meet halfway", "that's a fair point", "can I jump in", "not sure that works", "so what you're saying is", "fair enough", deal
    - Examples: "I hear you, but the catch is the timing." / "That's a fair point — what if we split it?" / "Either way, we need a decision."
-   - Clip: business/you-got-one-part-wrong · subs · "You got one part of that wrong." · a concession before the objection
+   - Clip: business/you-got-one-part-wrong · subs · "You got one part of that wrong." · one part limits the objection to a single flaw; the rest of the plan is left standing
    - Also carries: the interruption frame (can I jump in), and the concession that has to come first
 
 ## [41] - EXAM: the Second Block in One Project - Reporting, comparing, refusing, explaining why

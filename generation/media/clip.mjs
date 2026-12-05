@@ -78,8 +78,9 @@
  *   3. `--lesson=<n>` to measure pace and new words — a vocabulary failure lists those words in the lesson's
  *      `Vocabulary:` line, a pace failure picks another window, and both are re-run until it passes;
  *   4. cut, then add the roadmap's `Clip:` line naming the track/slug, mode, proved line and at most one
- *      concrete feature the clip shows. Leave the feature off when the clip is only an ordinary example,
- *      and never add classroom procedure.
+ *      concrete feature the clip shows. Keep it only for a contrast, a distinct meaning, pragmatic force,
+ *      register, or discourse role that the clip makes visible; never merely label the form or its position
+ *      in a story. Leave the feature off an ordinary example, and never add classroom procedure.
  * WHAT IS NOT PRINTED. No credit line, no source URL, no licence note: the owner ships these for private
  * teaching. The upload's id lives in `.cache/clips/<id>.json` (untracked) so a clip can be found and
  * recut, and `generation/media/clips.json` carries only the slug, the track, the length and the timed lines.

@@ -58,7 +58,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Uses: none
    - Vocabulary: rip-off, scam, dude, bro, weird, grab, cheap, deal, fake, legit, brand, privilege, revolution
    - Examples: "This place is a rip-off, bro." / "It's legit, not a scam." / "Grab that deal before it's gone."
-   - Clip: adult/get-a-fingerprint · subs · "He was like, dude, get a fingerprint. And I hear, get a fingertip." · the two words part in sound, not in meaning — print is not tip, and the ear has to carry the difference
+   - Clip: adult/get-a-fingerprint · subs · "He was like, dude, get a fingerprint. And I hear, get a fingertip." · fingerprint is misheard as fingertip; the story turns on hearing the final-syllable difference
    - Also carries: the -tion, -sion, -able and -al endings, and stress moving back from the Portuguese cognate
 
 ## [2] - Vowel Pairs, Six False Cognates - Some words you already know
@@ -68,7 +68,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Uses: [1]
    - Vocabulary: push, pull, college, library, actually, parents, pretend, meet, mean, ship, sheep, pool, beach, restaurant, problem, important, different, music, possible, conference
    - Examples: "Don't push — it's a pull door." / "My parents actually went to college." / "I said sheep, not ship."
-   - Clip: adult/i-actually-find-your-mom · subs · "No, no, I actually find your mom very off-putting." · actually means "in fact", not "atualmente" — the false cognate
+   - Clip: adult/i-actually-find-your-mom · subs · "No, no, I actually find your mom very off-putting." · actually means in fact here, not atualmente; it frames the speaker's real judgment
    - Also carries: the false friends library, college, actually and pretend, and the ship/sheep pair as the test case
 
 ## [3] - Word Order, be, and the Subject English Always Needs - Who you are, where you are, how you are
@@ -78,7 +78,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Uses: [1]
    - Vocabulary: broke, drunk, tired, hungry, wasted, stoked, hungover, chill, done, annoyed, pumped
    - Examples: "I'm broke, but I'm chill." / "He's wasted and she's hungover." / "It's cold — there's no heat in here."
-   - Clip: adult/theres-this-guy-bruce · subs · "There's this guy Bruce who contacted Dee on Myspace." · there's puts a thing on the scene before anyone has named it, and the subject still stands in front of the verb
+   - Clip: adult/theres-this-guy-bruce · subs · "There's this guy Bruce who contacted Dee on Myspace."
    - Also carries: the subject Portuguese drops, and contractions as the spoken form (I'm, he's, there's)
 
 ## [4] - Pronouns: I, me, my - Who does it, who it happens to, whose it is
@@ -88,7 +88,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Uses: [3]
    - Vocabulary: name, I, you, he, she, it, we, they, me, him, her, us, them, my, your, our, their
    - Examples: "That's my seat, and the coat is theirs." / "Give it to them, not to me." / "I'm not from here, but she is."
-   - Clip: adult/use-our-privilege · subs · "We need to use our privilege as much as we possibly can to protect people." · we is the doer and our stands in front of the thing owned — one person in two shapes, and neither is the Portuguese form
+   - Clip: adult/use-our-privilege · subs · "We need to use our privilege as much as we possibly can to protect people."
    - Also carries: isn't and aren't for a state, and the subject a Brazilian sentence tends to hide
 
 ## [5] - a, the, No Article, and there is - A new thing, a known thing, a thing that exists
@@ -98,7 +98,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Uses: [3]
    - Vocabulary: bar, corner, block, neighborhood, store, apartment, upstairs, downstairs, spot, "hole-in-the-wall"
    - Examples: "There's a bar on the corner, a block from my apartment." / "The store downstairs closes at ten." / "This spot is a hole-in-the-wall."
-   - Clip: adult/hes-in-the-other-room · subs · "He's in the other room." · the other room treats the room as already identifiable; another room would introduce a new one
+   - Clip: adult/hes-in-the-other-room · subs · "He's in the other room." · the other room means a room the listener can identify; another room introduces an additional room they did not know about
    - Also carries: there is against there are, and the article that changes when the thing becomes known
 
 ## [6] - Countable, Uncountable, and How Much There Is - Money, food and time, and how much of each
@@ -108,7 +108,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Uses: [5]
    - Vocabulary: beer, ice, cash, liquor, weed, stash, plenty, tons, bunch, "a couple", enough, "a few", "a lot", "plenty of", "a bit of", "tons of"
    - Examples: "There's plenty of beer but no ice." / "I've got a bunch of cash." / "We've got enough — tons."
-   - Clip: adult/some-turpentine · subs · "I got some turpentine, some wax, and some high gloss boat paint. This shit is really expensive." · some works before uncountable nouns such as turpentine, wax and paint
+   - Clip: adult/some-turpentine · subs · "I got some turpentine, some wax, and some high gloss boat paint. This shit is really expensive."
    - Also carries: partitives (a couple of, a bunch of, a ton of), and a mass noun that keeps a singular verb
 
 ## [7] - The Simple Present: Fact, Habit, Routine - A week that repeats, and the -s for he, she and it
@@ -118,7 +118,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Uses: [6]
    - Vocabulary: commute, "sleep in", "pass out", "eat out", routine, shift, roommate, chores, laundry, bills
    - Examples: "She sleeps in on Sunday and commutes at six on Monday." / "My roommate does the laundry, I do the dishes." / "The shift starts at seven."
-   - Clip: adult/it-runs-all-the-time · subs · "It runs all the time. It's not a good one. We piss in cans, Charlie. You always go number two down the hall." · runs agrees with it, while I and we take run
+   - Clip: adult/it-runs-all-the-time · subs · "It runs all the time. It's not a good one. We piss in cans, Charlie. You always go number two down the hall."
    - Also carries: the frequency slot (always, never, usually), and the Portuguese habit of using this form for right now
 
 ## [8] - be + -ing: Now, Only for Now, Changing, Already Planned - What is happening now, what is temporary, what is planned
@@ -128,7 +128,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Uses: [3], [7]
    - Vocabulary: "right now", "at the moment", currently, "hang on", "kick back", "pig out", "mess around", "work out", kidding, still
    - Examples: "I'm charging my phone — hang on." / "He's pigging out and kicking back." / "I'm staying at my brother's at the moment."
-   - Clip: adult/trying-to-understand · subs · "I'm just trying to understand what the hell you're talking about." · trying takes -ing because it is happening now, and understand never does, even though both happen at the same moment
+   - Clip: adult/trying-to-understand · subs · "I'm just trying to understand what the hell you're talking about." · trying is an activity in progress; understand is a mental state, so it stays simple in the same moment
    - Also carries: the hard line against the simple present, and the stative verbs that never take -ing
 
 ## [9] - Questions, Short Answers and Tags with be - The three questions that open a conversation
@@ -138,7 +138,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Uses: [3], [8]
    - Vocabulary: "who's that", "you good", "what's up", "how's it going", "what's wrong", "how come", "what for", "where you at", "what happened", "you okay"
    - Examples: "Who's that with you?" / "You good? What's wrong?" / "How come you're here?"
-   - Clip: adult/how-are-you · subs · "How are you? Isn't that something?" · be, not do, fronts both the question and the negative tag
+   - Clip: adult/how-are-you · subs · "How are you? Isn't that something?"
    - Also carries: tags with be (it's cold, isn't it?), and the dropped words of a spoken question
 
 ## [10] - do and does: No, Question, Short Answer, Tag - A question that gets a real answer
@@ -148,7 +148,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Uses: [7], [9]
    - Vocabulary: care, bother, "give a damn", "at all", "how often", "how much", "what the hell", even, "no way", brag, "hang out", gym, "be kidding", "for sure", definitely, probably, maybe, fine
    - Examples: "Do you even care?" / "I don't give a damn, no way." / "How often do you work out?"
-   - Clip: adult/dont-you-agree · subs · "I mean, don't you agree? Yes." · do carries the question while agree stays in base; yes answers without repeating do
+   - Clip: adult/dont-you-agree · subs · "I mean, don't you agree? Yes." · don't you agree? presses for agreement; the answer starts with yes, then turns to an objection with but
    - Also carries: tags with do (you work here, don't you?), and the short answer that ends the topic
 
 ## [11] - have, do, make and go - A normal day, in four verbs
@@ -158,7 +158,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Uses: [5], [9]
    - Vocabulary: errand, favour, appointment, chore, mess, groceries, "do the dishes", "make a decision", "have a look", "go out", "on the way", "your turn"
    - Examples: "I have an appointment, so I do the errands early." / "Make a decision and I'll go with you." / "I did the dishes — your turn."
-   - Clip: adult/do-the-dishes · subs · "Fine, I'll do the dishes! You're just going to make me do them anyway!" · do for the activity and make for the person, in two consecutive breaths
+   - Clip: adult/do-the-dishes · subs · "Fine, I'll do the dishes! You're just going to make me do them anyway!" · make me do them means force me to do the chore, not produce it; the next turn challenges that assumption
    - Also carries: do and make against Portuguese fazer, and go home with no to
 
 ## [12] - Commands, don't, and let's - Telling someone to do something, to stop, or to do it with you
@@ -168,7 +168,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Uses: [10]
    - Vocabulary: "hold up", "knock it off", "cut it out", "give me a sec", "step back", "back off", "leave it", "drop it", "calm down", "let's", "would you mind", "could you", "turn on"
    - Examples: "Hold up — knock it off." / "Back off, give me a sec." / "Let's drop it."
-   - Clip: adult/just-drop-it · subs · "You know what? Just drop it. Let's drop it. Just buy your shit, and let's get outta here." · the bare verb that orders, let's that includes the speaker, and just that keeps it from becoming a fight
+   - Clip: adult/just-drop-it · subs · "You know what? Just drop it. Let's drop it. Just buy your shit, and let's get outta here." · drop it means stop pursuing the topic; just makes the command more final, and let's get outta here redirects both people
    - Also carries: the softener that keeps a command from becoming a fight (just, come on), and the imperative that is polite by tone alone
 
 ## [13] - Numbers, Prices, Change and the Plural - A bill, a tip, and the change
@@ -178,7 +178,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Uses: [6]
    - Vocabulary: bucks, change, tip, tax, receipt, "half price", "for free", "on sale", "a fortune", overpriced, "worth it"
    - Examples: "It's twenty bucks, tip included." / "Keep the change." / "Fifteen fifty for that? Overpriced, not worth it."
-   - Clip: adult/some-cash-out-of-these-men · subs · "I could've gotten some cash out of these men. I could have gotten a free pair of shoes." · cash stays singular and uncountable, a free pair of shoes is counted, and these men is the plural that changes its vowel
+   - Clip: adult/some-cash-out-of-these-men · subs · "I could've gotten some cash out of these men. I could have gotten a free pair of shoes."
    - Also carries: hundred against hundreds, and the plural that changes the vowel (man/men, foot/feet)
 
 ## [14] - The Past Simple: the Finished Event - Last night, one finished action after another
@@ -188,7 +188,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Uses: [13]
    - Vocabulary: "last night", yesterday, "the other day", "back then", "run into", "meet up", "break up", "end up", "come across", "make out"
    - Examples: "Last night I ran into my ex." / "We broke up back then, then we met up again." / "Did you end up going?"
-   - Clip: adult/coolest-girl-in-school · subs · "Remember how she was the coolest girl in school?" · was places the memory in the past with singular she
+   - Clip: adult/coolest-girl-in-school · subs · "Remember how she was the coolest girl in school?"
    - Also carries: the three sounds of -ed, and did taking the tense so the verb returns to base
 
 ## [15] - The Past Continuous: What Was Happening, What Interrupted It, What Kept Happening - A night that got out of hand
@@ -198,7 +198,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Uses: [8], [14]
    - Vocabulary: "was about to", "right then", "at that point", "keep doing", "blow up", "freak out", "lose it", "black out", "go off", "stand by"
    - Examples: "I was about to leave when he blew up." / "She kept doing it, right then, at that point." / "I lost it and he freaked out."
-   - Clip: adult/i-was-working · subs · "But Charlie was in the bathroom cleaning it out. I was working, I'm like, dude, take it out to the alley." · was + -ing sets the background; the reaction lands in direct speech
+   - Clip: adult/i-was-working · subs · "But Charlie was in the bathroom cleaning it out. I was working, I'm like, dude, take it out to the alley." · I'm like introduces the speaker's remembered reaction in a past story; the surrounding scene stays in past forms
    - Also carries: when against while, and the scene that has to exist before the event lands
 
 ## [16] - The Present Perfect: Result, Experience, Duration, Time Not Finished - How long you have had it, and whether you have ever done it
@@ -208,7 +208,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Uses: [13], [14]
    - Vocabulary: lately, ever, never, already, yet, just, "so far", "up to now", "for a while", "since day one", "been", "gone", "all day", "all week", "these days", "for ages", "at it", grind, hustle
    - Examples: "I've been here for a while — since day one." / "Have you ever been to that place?" / "He's gone, and I've just noticed."
-   - Clip: adult/weve-already-been-fired · subs · "'Cause we've already been fired. We've lost our jobs?" · already marks a result as true now: have/has + participle, not the past simple
+   - Clip: adult/weve-already-been-fired · subs · "'Cause we've already been fired. We've lost our jobs?" · already says the feared future firing has happened early; We've lost our jobs? checks the present result
    - Also carries: have been against have gone, the how-long question, and tags with have
 
 ## [17] - The Future: going to, will, be + -ing, the Simple Present - A plan already made, a decision made on the spot
@@ -218,7 +218,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Uses: [8], [16]
    - Vocabulary: gonna, party, crash, bail, "hit the gym", "call it a night", "hook up", "show off", "in a bit", "later on"
    - Examples: "We're gonna party, then crash at mine." / "I'll call it a night in a bit." / "Don't bail on me."
-   - Clip: adult/going-to-see-her · subs · "I'm going to see her. She's going to see me." · going to for a plan that is already decided, said with the subject in front of it
+   - Clip: adult/going-to-see-her · subs · "I'm going to see her. She's going to see me."
    - Also carries: gonna as the spoken form of going to, and the difference between a plan and a decision made on the spot
 
 ## [18] - can, could, would: Ability, Permission, Requests - A favour asked, and an answer that is really a no
@@ -228,7 +228,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Uses: [10], [12]
    - Vocabulary: "be able to", "manage to", "get away with", let, allow, "go for it", "feel like", "up for", "down for", "no problem", "of course"
    - Examples: "Can you manage tonight? — No problem." / "Would you mind grabbing a few beers?" / "I'm not able to, sorry."
-   - Clip: adult/can-i-kiss-sam · subs · "Can I kiss Sam? That's something that happens later." · can for permission asked, and the answer that refuses without saying no
+   - Clip: adult/can-i-kiss-sam · subs · "Can I kiss Sam? That's something that happens later." · That's something that happens later postpones the request instead of answering yes or no
    - Also carries: short answers to a request, and the tone that decides whether a can sounds like an order
 
 ## [19] - Obligation, Advice, and the Two Negatives: must not and don't have to - What you have to do, what you should do, and what you may not do
@@ -238,7 +238,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Uses: [18]
    - Vocabulary: "have to", gotta, oughta, "supposed to", "better off", "no choice", "my hands are tied", "have got to", gotcha, "in charge of", "or else"
    - Examples: "I gotta go, I have to — no choice." / "You don't have to come, but you should." / "I'm supposed to, but my hands are tied."
-   - Clip: adult/you-got-to-promise-me · subs · "But you got to promise me something. You got to say, yes, Chef, no, Chef," · got to as the spoken have to, obliging from outside the speaker, repeated until it is a rule
+   - Clip: adult/you-got-to-promise-me · subs · "But you got to promise me something. You got to say, yes, Chef, no, Chef," · you got to lays down the speaker's conditions for helping; repeating it makes them non-negotiable
    - Also carries: had to as the past of both must and have to, and gotta as the spoken have got to
 
 ## [20] - must have, might have, can't have - Saying what you think happened without saying you know
@@ -248,7 +248,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Uses: [16], [19]
    - Vocabulary: "must have", "might have", "can't have", "a bit", "slightly", honestly, "I'd say", "no doubt", arguably, "hands down", "to be fair", "kind of", "pretty"
    - Examples: "He must have left already." / "It might have been the wrong number." / "Honestly, it's pretty obvious — no doubt."
-   - Clip: adult/might-have-hugged-him · subs · "It's just I think I might have hugged him a little too hard, just kind of smothered him a bit." · might have for the claim the speaker will not fully own, hedged twice more with kind of and a bit
+   - Clip: adult/might-have-hugged-him · subs · "It's just I think I might have hugged him a little too hard, just kind of smothered him a bit." · might have distances the speaker from the admission; just, kind of and a bit soften it further
    - Also carries: the same adverbs as hedges in an argument, and intonation as the last degree of certainty
 
 ## [21] - used to, would, and What Is Not True Any More - How things were before
@@ -258,7 +258,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Uses: [14], [15]
    - Vocabulary: "back in the day", "way back", "grow up", "move out", "settle down", "drop out", "keep up", "fall behind", "stay out", "get by"
    - Examples: "Back in the day I used to stay out every weekend." / "We would get by on nothing." / "I grew up there, then I moved out."
-   - Clip: adult/i-used-to-hang-with-an-art-crowd · subs · "I used to hang with an art crowd in the 70's." · used to for the habit that is gone, with the time it is gone from named in the same sentence
+   - Clip: adult/i-used-to-hang-with-an-art-crowd · subs · "I used to hang with an art crowd in the 70's."
    - Also carries: be used to + -ing as the false twin, and the simple past for the single finished event
 
 ## [22] - mine, yours, theirs - Whose it is, without saying the thing
@@ -268,7 +268,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Uses: [4], [14]
    - Vocabulary: "my bad", "your call", "my ex", "my people", "a friend of mine", mine, yours, hers, ours, "their place", "his fault", his, theirs, its
    - Examples: "That's my charger, not yours." / "It's their place, not ours." / "My bad — that's your call."
-   - Clip: adult/i-grabbed-mine-already · subs · "And I'm not seeing yours." / "I grabbed mine already. It's in my pocket." / "We got myself right there." · mine and yours stand alone for the owner, and myself points back at the speaker
+   - Clip: adult/i-grabbed-mine-already · subs · "And I'm not seeing yours." / "I grabbed mine already. It's in my pocket." / "We got myself right there."
    - Also carries: the 's owner against the of phrase, and the reflexive that points back at the subject
 
 ## [23] - Adjectives: Where They Go, Their Order, and How Strong They Are - One word that says how good or how bad something is
@@ -278,7 +278,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Uses: [3], [22]
    - Vocabulary: dead, mad, hella, super, totally, such, really, absolutely, insane, ridiculous, "a lot more"
    - Examples: "That was a hella good night." / "I'm dead serious, it was insane." / "She's absolutely ridiculous — super funny though."
-   - Clip: adult/super-one-note · subs · "Tough on the eyes." / "Like, super one-note." · the adjective landing as a judgement, and super setting how hard it lands
+   - Clip: adult/super-one-note · subs · "Tough on the eyes." / "Like, super one-note." · one-note means limited or boring; the reply about having lots of notes plays on the musical sense
    - Also carries: the adjective after a linking verb, and the intensifier that cannot go with a strong adjective
 
 ## [24] - Comparatives and Superlatives - Which bar, which phone, which one is better
@@ -288,7 +288,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Uses: [23]
    - Vocabulary: "way better", "way worse", "way too", "just as", "not as", "the best", "the worst", suck, "blow away", "next level"
    - Examples: "This bar is way better — that one sucks." / "It's not as loud as the other one." / "That set was next level, it blew me away."
-   - Clip: adult/that-went-better-than-i-thought · subs · "That went better than I thought." · the comparison with than, carried by the irregular better
+   - Clip: adult/that-went-better-than-i-thought · subs · "That went better than I thought." · better than I thought compares the outcome with an earlier expectation and expresses pleasant surprise
    - Also carries: less and fewer, and the difference between a comparison and a ranking
 
 ## [25] - EXAM: The First Block in One Night Out - Meeting someone, ordering, paying, saying what you did last week
@@ -308,7 +308,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Uses: [5], [10]
    - Vocabulary: "depend on", "wait for", "talk to", "listen to", "look at", "go to", "belong to", "afraid of", "good at", "interested in", "on the corner", "next to", "across from", "in the middle of"
    - Examples: "I've been waiting for you for an hour." / "It depends on the day." / "That belongs to him, not me."
-   - Clip: adult/the-middle-of-nowhere · subs · "She's out in the middle of nowhere with some dude she barely knows." · in the middle of keeps in because it is a container, and out and with each carry their own meaning, none of them the Portuguese para
+   - Clip: adult/the-middle-of-nowhere · subs · "She's out in the middle of nowhere with some dude she barely knows." · in the middle of nowhere means far from other people or services; nothing but open ocean makes that remoteness explicit
    - Also carries: Portuguese para splitting into to and for, and the verb whose preposition changes its meaning
 
 ## [27] - get and look, and the Word After Them - get up, get over it, get along with someone
@@ -318,7 +318,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Uses: [8], [26]
    - Vocabulary: "get back", "get out", "get on", "get over", "get along", "get used to", "get rid of", "get together", "get lost", "get it", "get away", "sort out", "figure out", "make it", fix, "bring up", "go through", "fill in", "turn up", "turn down", "turn into", "put off", "put up with", "give up", "give back", "come over", "come up", "go ahead", "hold on", "show up", "run out of", "break down", "call off", "call back", "check out", "drop off", "let down", "look after", "move on", "pay back", "pick up", "point out", "stand up", "take off", "take out", "throw away", "write down"
    - Examples: "I want to get out of here." / "I can't get used to this city." / "We get along, so let's get together."
-   - Clip: adult/get-out-of-here · subs · "Look, the two of you get out of here. I need the office. Get out." · out carries the direction of leaving in get out
+   - Clip: adult/get-out-of-here · subs · "Look, the two of you get out of here. I need the office. Get out."
    - Also carries: get used to against used to, and the pronoun inside the verb (get it out)
 
 ## [28] - Two Verbs in a Row: -ing or to - want to go, enjoy going, stop doing
@@ -328,7 +328,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Uses: [16], [27]
    - Vocabulary: "want to", "need to", like, enjoy, hate, stop, try, remember, forget, finish, avoid
    - Examples: "I want to get out, but I need to finish this." / "He stopped drinking and stopped to talk." / "I remember locking it."
-   - Clip: adult/trying-to-talk-to-you · subs · "Nothing, Frank. I'm trying to talk to you about business." · try takes to before the second verb, and the -ing form after it would mean testing something instead
+   - Clip: adult/trying-to-talk-to-you · subs · "Nothing, Frank. I'm trying to talk to you about business." · trying to talk means attempting to have the conversation; try talking would instead suggest an experiment
    - Also carries: -ing after a preposition, and the two meanings that turn on one letter
 
 ## [29] - Telling It in Order: the Words That Join a Story - first, then, because, but, suddenly
@@ -338,7 +338,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Uses: [14], [15]
    - Vocabulary: first, then, "after that", later, suddenly, "in the end", so, because, "all of a sudden", "long story short", anyway, "long time no see", "catch up"
    - Examples: "First we were at the bar, then all of a sudden it kicked off." / "I left because it was dead." / "Long story short, we ended up at mine."
-   - Clip: adult/long-story-short · subs · "A long time ago, I met Bruce, and we had this little affair, or whatever you want to call it. Long story short, he got me pregnant and I had to make a decision." · long story short introduces a compressed version; the events stay in the past simple
+   - Clip: adult/long-story-short · subs · "A long time ago, I met Bruce, and we had this little affair, or whatever you want to call it. Long story short, he got me pregnant and I had to make a decision." · long story short skips the intervening details and moves straight to the consequence the listener needs
    - Also carries: the closing move of a story, and the linker that has to be first in its clause
 
 ## [30] - Saying Which One You Mean: who, that, which, where - A person, a thing or a place, in one sentence
@@ -348,7 +348,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Uses: [22], [26]
    - Vocabulary: "the one who", "the thing that", "the place where", "somebody who", "something that", "the reason why", "the kind of", whatever, whoever, "such as"
    - Examples: "That's the guy who never pays." / "It's the place where we met." / "The thing I hate is the waiting."
-   - Clip: adult/the-guy-who-tipped-me-off · subs · "Barney, he's the guy who tipped me off to Pepe Sylvia." · who names a person inside the clause, and the clause is what identifies which guy
+   - Clip: adult/the-guy-who-tipped-me-off · subs · "Barney, he's the guy who tipped me off to Pepe Sylvia."
    - Also carries: the contact clause (the thing I hate), and the clause that adds rather than identifies
 
 ## [31] - If It Happens: the Real Conditional - A plan that depends on something else
@@ -358,7 +358,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Uses: [17]
    - Vocabulary: "in case", unless, "as long as", "either way", "no matter", "comes down to", "play it safe", "on the safe side", "screw it"
    - Examples: "If it rains, we're staying in." / "Unless he calls, we go without him." / "Take an umbrella in case."
-   - Clip: adult/what-if-he-dies · subs · "If he's not admitted to the hospital, it would prove that I'm innocent. — OK. What if he dies? — Win, win either way." · the if-half takes the present; either way covers both outcomes
+   - Clip: adult/what-if-he-dies · subs · "If he's not admitted to the hospital, it would prove that I'm innocent. — OK. What if he dies? — Win, win either way." · What if + present raises a new real possibility for the plan; either way says both outcomes are acceptable
    - Also carries: the zero conditional for a rule that is always true, and the difference between if and when
 
 ## [32] - If It Were True: the Unreal Conditional and wish - What you would do, and what you wish were different
@@ -368,7 +368,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Uses: [31]
    - Vocabulary: "would've", "could've", "if only", "I wish", "would rather", "what if", "in hindsight", otherwise, regret, "had I known", "be made"
    - Examples: "If I had the money, I'd be out of here tomorrow." / "If I'd known, I would've said something." / "I wish I hadn't."
-   - Clip: adult/could-have-gone-to-penn · subs · "And now, I have no excuse. I could have gone to Penn. I have a Ferrari brain that's stuck in first gear." · could have names the past that did not happen, and the past form carries no past time inside the modal
+   - Clip: adult/could-have-gone-to-penn · subs · "And now, I have no excuse. I could have gone to Penn. I have a Ferrari brain that's stuck in first gear." · could have gone names an unrealized past opportunity; I have no excuse turns it into self-reproach
    - Also carries: I were for every subject, and the mixed conditional that keeps the past in the if-half
 
 ## [33] - Reported Speech: What Someone Said, Asked and Told - A message for someone who was not there
@@ -378,7 +378,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Uses: [9], [10]
    - Vocabulary: say, tell, ask, wonder, mention, claim, admit, deny, "touch on", "spill the beans", "come clean"
    - Examples: "He said he was coming — he told me that." / "She asked whether I was going." / "He admitted he'd forgotten."
-   - Clip: adult/you-never-told-me · subs · "You mean to tell me we've been living here all this time and you never told me we had a bathroom?" · tell takes the listener straight after it while say never names one, and the verb inside the report steps back a tense
+   - Clip: adult/you-never-told-me · subs · "You mean to tell me we've been living here all this time and you never told me we had a bathroom?" · You mean to tell me ...? expresses disbelief and demands an explanation, not a neutral request for information
    - Also carries: asked and told + to for a reported request, and the pronoun that has to move with the speaker
 
 ## [34] - The Passive: When the Doer Does Not Matter - What was done, and who it happened to
@@ -388,7 +388,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Uses: [16], [27]
    - Vocabulary: "get done", "get paid", "be done", "get fired", "get dumped", "get caught", "be told", "be born", "get arrested"
    - Examples: "The shi- got handled." / "Nothing gets done here." / "He got fired, then he got dumped."
-   - Clip: adult/got-stabbed · subs · "He got stabbed a bunch around the abdomen and kind of bled out and sort of died." · get plus participle says what happened to him with the doer left out, which is how a death nobody witnessed is told
+   - Clip: adult/got-stabbed · subs · "He got stabbed a bunch around the abdomen and kind of bled out and sort of died."
    - Also carries: be + participle against get + participle, and the by-phrase used only when the doer matters
 
 ## [35] - Telling a Story with Three Past Tenses - A beginning, a middle and an end
@@ -398,7 +398,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Uses: [29]
    - Vocabulary: "at the same time", meanwhile, "by the time", "before that", "at first", "right after", eventually, "plot twist", "in the meantime"
    - Examples: "We were already inside by the time he showed up." / "Meanwhile, his ex had arrived." / "Plot twist: he paid."
-   - Clip: adult/after-i-had-already-invented · subs · "She actually came up with that after I had already invented this. You invented that? Yeah. I invented this first and then she copied me." · had already + participle marks what came first, and first and then says the order again in plain words
+   - Clip: adult/after-i-had-already-invented · subs · "She actually came up with that after I had already invented this. You invented that? Yeah. I invented this first and then she copied me." · had already invented establishes priority before the other person's later claim; first and then restates the same order
    - Also carries: the flashback that has to be marked or the order is lost, and the punchline that rewards the listener
 
 ## [36] - Keeping a Conversation Going: mm-hmm, the Follow-Up, the Tag - What you say while the other person talks
@@ -408,7 +408,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Uses: [9], [10]
    - Vocabulary: "for real", "no shi-", "you know", seriously, "come on", "tell me", "fair enough", "right?", "I guess", "no idea", bet, word, facts
    - Examples: "For real? No shi- — tell me everything." / "You were there, right?" / "Fair enough, I guess."
-   - Clip: adult/shes-a-nightmare · subs · "She's a nightmare, dude, just, like-- Awful. You're not going to try to put a laugh in, or a-- I don't know. There's nowhere to put it." · awful is the listener's half, holding the floor open without taking it
+   - Clip: adult/shes-a-nightmare · subs · "She's a nightmare, dude, just, like-- Awful. You're not going to try to put a laugh in, or a-- I don't know. There's nowhere to put it." · Awful is a one-word assessment that aligns with the speaker without taking over the story
    - Also carries: tags built from whatever auxiliary the sentence already has, and the back-channel that means keep going
 
 ## [37] - Fast Speech: Linking, Elision, Weak Forms - Why fast English is hard to understand
@@ -418,7 +418,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Uses: [20]
    - Vocabulary: lemme, betcha, coulda, shoulda, woulda, "c'mon", whatcha, dunno, gimme, "ain't", kinda, sorta
    - Examples: "Whaddaya want? Gimme a sec, lemme see." / "Coulda told me earlier." / "I dunno, kinda."
-   - Clip: adult/whats-poppin · subs · "What's good, baby? What's poppin'? What's with the dreadlocks and the voice you're doing?" · what's has swallowed the is and poppin' has dropped its g, and the three questions run together at the speed nobody slows down for a learner
+   - Clip: adult/whats-poppin · subs · "What's good, baby? What's poppin'? What's with the dreadlocks and the voice you're doing?" · What's good? and What's poppin'? are casual greetings, not literal questions; poppin' drops its final g
    - Also carries: the reduced form of the hedges from [18], and the one question that stops the guessing (say that again?)
 
 ## [38] - Chat and Text: How Typing Carries the Tone - A group chat with no voice to carry it
@@ -438,7 +438,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Uses: [16], [17]
    - Vocabulary: "y'all", finna, tryna, steady, "trippin'", salty, "big time", "on point", deadass, period, "say less", "on me"
    - Examples: "He be working late; she be trippin'." / "We been knew, deadass." / "That's on me, big time."
-   - Clip: adult/which-makes-you-rootable · subs · "I ain't wearing no lipstick." · ain't with a second negative is negative concord, which is a rule of the grammar and not a mistake
+   - Clip: adult/which-makes-you-rootable · subs · "I ain't wearing no lipstick."
    - Also carries: who speaks it and who is borrowing it, and the difference between quoting a line and putting on a voice
 
 ## [40] - Taboo: How Strong a Word Is, and Who You Cannot Say It To - Swearing, and the words you only need to recognise
@@ -448,7 +448,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Uses: [38]
    - Vocabulary: "crap", "damn", "f---", "shi-", "bullshi-", "the n-word", "the f-slur", "c---", "watch your mouth", "out of line", "off limits", "cross the line", "no-go", taboo, offensive, insult, respect
    - Examples: "That party was lit — no bullshi-." / "Don't ever call her that — it's the n-word." / "Watch your mouth, that's out of line."
-   - Clip: adult/youre-all-fired · subs · "I stripped the company, sold it to the [MUTED], and they shut it down. In a sense, you're all fired." · the caption masks the word exactly where the broadcast would, and the sentence lands without it
+   - Clip: adult/youre-all-fired · subs · "I stripped the company, sold it to the [MUTED], and they shut it down. In a sense, you're all fired."
    - Also carries: the masked forms used in text, and the rule that a word normal inside your group can end you outside it
 
 ## [41] - Tone: Sarcasm, Exaggeration, and an Insult Said as a Joke - When the words are the opposite of the meaning
@@ -458,7 +458,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Uses: [23], [36]
    - Vocabulary: "yeah right", sure, "as if", literally, obviously, "not even", "oh great", "I'm dead", "shut up", "wait what", "make me", "just kidding", "just messing", storytime, "no but seriously", "on a serious note", "tell it like it is", "mean it", "straight up", "no filter", "heart to heart", "real talk", "to be honest", "you had to be there", basic, extra, sick, dope, bogus, hype
    - Examples: "Oh great, another meeting — sure, yeah right." / "I'm dead, that was too much." / "Shut up — wait what?"
-   - Clip: adult/i-love-this-company · subs · "I love this company. I love it more than life. I built this company with these hands, built it from the ground up." · more than life is the exaggeration, and the repetition is what marks the speech as performance rather than feeling
+   - Clip: adult/i-love-this-company · subs · "I love this company. I love it more than life. I built this company with these hands, built it from the ground up."
    - Also carries: the flat tone that signals sarcasm, and the self-deprecating joke that keeps a roast safe
 
 ## [42] - Sex, Dating and Consent - Flirting, asking, and stopping
@@ -468,7 +468,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Uses: [27], [28]
    - Vocabulary: "ask out", "hit on", "make a move", "one-night stand", "friends with benefits", "break it off", "kiss and tell", consent, boundary
    - Examples: "He hit on her and asked her out." / "They hooked up — a one-night stand, nothing more." / "Ask first — consent is not a mood."
-   - Clip: adult/the-universal-head-move · subs · "I think she's got to say it, right? No. She said it. She indicated. She went, mm-hmm. That's the universal head move for yes." · a yes that was never said out loud is the whole question, and the group arguing about it is the lesson
+   - Clip: adult/the-universal-head-move · subs · "I think she's got to say it, right? No. She said it. She indicated. She went, mm-hmm. That's the universal head move for yes." · the exchange sets an explicit yes against mm-hmm treated as yes, exposing the gap between an ambiguous sound and clear consent
    - Also carries: the register gap between the plain word and the slang word, and the phrase that ends something without a scene
 
 ## [43] - Arguing: How It Gets Worse, How It Stops, and How to Say It Is Too Much - Two people talking and not listening
@@ -478,7 +478,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Uses: [12], [19]
    - Vocabulary: "pipe down", "calm the f--- down", "chill the f--- out", "walk away", "de-escalate", "drop the attitude", "watch it", "cut the crap", "full of it", "the f---"
    - Examples: "You're full of it — cut the crap." / "Calm the f--- down, I'm talking." / "I'm walking away, we're done here."
-   - Clip: adult/youre-implying · subs · "But I thought you were saying I did have the power. Are you twisting my words?" · the escalation is in the accusation about the words themselves rather than in the volume
+   - Clip: adult/youre-implying · subs · "But I thought you were saying I did have the power. Are you twisting my words?" · Are you twisting my words? shifts the argument from the issue to an accusation of bad faith
    - Also carries: the swear used as punctuation against the swear used as an attack, and the line that ends the exchange
 
 ## [44] - Who You Are Talking To: Friend, Stranger, Boss - The same sentence said three ways
@@ -488,7 +488,7 @@ vocabulary. Two rules keep that honest rather than decorative:
    - Uses: [38], [41]
    - Vocabulary: "circle back", "touch base", "take it offline", "reach out", "follow up", "loop in", "heads-up", "recap", "bandwidth", "per my last email"
    - Examples: "Per my last email, just following up." / "Let's take it offline." / "I'll loop you in — heads-up first."
-   - Clip: adult/what-it-is-man · subs · "You know, just having, like, a white guy talking, like, you know, what it is, man? Well, don't you do it. I'm just doing Cricket. We're not supposed to do it." · the same phrase belongs to one group and is borrowed by another, and the borrowing is the register error, not the grammar
+   - Clip: adult/what-it-is-man · subs · "You know, just having, like, a white guy talking, like, you know, what it is, man? Well, don't you do it. I'm just doing Cricket. We're not supposed to do it." · the phrase works as an in-group marker; the objection is to an outsider borrowing it, not to its grammar
    - Also carries: the soft disagreement that survives being forwarded, and the message that reads as annoyed when you did not mean it
 
 ## [45] - EXAM: The Second Block in One Adult Day - Reporting, obliging, telling last night, saying no
