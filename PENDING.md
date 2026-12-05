@@ -7,6 +7,11 @@ A batch and its steps must be removed from this file when all of the batch steps
 
 # [CURRENT]
 
+## [B9] - Explore a content-balanced Pass-3 layout tree "Pass 3 balances rough content mass and emits a compact layout topology for each section; a deterministic renderer would write the exact three-level .rows markup the solver expects, instead of making the author hand-nest divs." `generation/pass-3-layout-and-verification.md` `generation/checks/lesson-page-check.mjs`
+	- [S1] - Pending - Define a small per-section tree vocabulary for side-by-side and stacked named blocks (for example `[A | [B / C]]`), including how a section declares rough mass/stacking intent without pixel estimates.
+	- [S2] - Pending - Prototype a deterministic tree-to-rows renderer for the existing three-level `.rows`/cell classes, keeping the current solver and final HTML contract; decide whether already-authored pages need a fallback or migration path.
+	- [S3] - Pending - Evaluate the prototype on a heavy-block/light-stack section and a deep two-column section, comparing emitted structure, nesting reliability, and solver behavior against hand-written wrappers before adopting it.
+
 ## [B4] - Recover included vocabulary that Pass 1 never taught "After Pass 2 inclusions and integration, check the lesson's vocabulary-list words for appearances whose meaning is not taught; only clear cases get a translated chart near the first section, and uncertain cases are skipped without deliberation." `generation/pass-2-media-and-activities.md`
 	- [S1] - Pending - Work out the chart's exact contents, placement, and translation source with the owner before editing the pass; this is a final reading judgment, not a new automatic gate.
 

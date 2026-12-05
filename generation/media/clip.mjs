@@ -90,7 +90,6 @@ import path from 'path';
 import os from 'os';
 import { execFile } from 'child_process';
 import { promisify } from 'util';
-import { readLanguageProfile } from '../language_profile.mjs';
 
 const run = promisify(execFile);
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')), '..', '..');
@@ -160,15 +159,31 @@ const COOKIES = (argv.find(a => a.startsWith('--cookies=')) || '').slice('--cook
 
 /* Existing commands without --track keep their historical English defaults. A track is what makes
    acquisition reproduce the media language its lesson will teach. */
-const DEFAULT_MEDIA_LANGUAGE = {
-  targetLanguage: 'American English',
-  targetLocale: 'en-US',
-  audioTags: ['eng', 'en'],
+/* Caption platforms and ffmpeg use their own language codes. Keep those aliases here, at the media
+   boundary; the track profile carries only the canonical target locale. */
+const AUDIO_TAGS = {
+  en: ['eng', 'en'],
+  pt: ['por', 'pt'],
+  es: ['spa', 'es'],
+  fr: ['fra', 'fre', 'fr'],
+  de: ['deu', 'ger', 'de'],
+  it: ['ita', 'it'],
+  nl: ['nld', 'dut', 'nl'],
+  ja: ['jpn', 'ja'],
+  ko: ['kor', 'ko'],
+  zh: ['zho', 'chi', 'zh'],
+  ru: ['rus', 'ru'],
+  ar: ['ara', 'ar'],
+  hi: ['hin', 'hi'],
 };
+const DEFAULT_MEDIA_LANGUAGE = { targetLocale: 'en-US', audioTags: ['eng', 'en'] };
 function mediaLanguage() {
-  const raw = arg('track');
-  if (!raw || raw === 'shared') return DEFAULT_MEDIA_LANGUAGE;
-  return readLanguageProfile(canonicalTrack(raw));
+  const targetLocale = String(arg('target-locale', 'en-US')).trim() || 'en-US';
+  if (!/^[a-z]{2,3}(?:-[a-z0-9]{2,8})*$/i.test(targetLocale)) {
+    throw new Error('--target-locale must be a language tag, for example en-US');
+  }
+  const base = targetLocale.toLowerCase().split('-')[0];
+  return { targetLocale, audioTags: AUDIO_TAGS[base] || [base] };
 }
 function targetCaptionKeys(language) {
   const base = String(language.targetLocale || 'en-US').toLowerCase().split('-')[0];
@@ -436,7 +451,7 @@ async function findSource(query, language = DEFAULT_MEDIA_LANGUAGE) {
   const list = (table.entries || []).filter(Boolean);
   if (!list.length) die('no usable result for "' + query + '" — every hit is unavailable or empty');
 
-  console.log('candidates for "' + query + '" (' + language.targetLanguage + '):');
+  console.log('candidates for "' + query + '" (' + language.targetLocale + '):');
   for (const v of list) {
     const human = Object.keys(v.subtitles || {}).filter(k => captionMatches(k, language));
     const auto = Object.keys(v.automatic_captions || {}).filter(k => captionMatches(k, language));
@@ -516,7 +531,7 @@ async function loadSource(idOrUrl, language = DEFAULT_MEDIA_LANGUAGE) {
         (saved.human ? 'human captions (' + saved.lang + ')' : 'auto captions (' + saved.lang + ')'));
       return saved;
     } else {
-      console.log('index: cached ' + saved.lang + ' captions are not ' + language.targetLanguage + ' — rebuilding');
+      console.log('index: cached ' + saved.lang + ' captions are not ' + language.targetLocale + ' — rebuilding');
     }
   }
 
@@ -531,7 +546,7 @@ async function loadSource(idOrUrl, language = DEFAULT_MEDIA_LANGUAGE) {
   const human = pick(meta.subtitles);
   const auto = pick(meta.automatic_captions);
   const chosen = human || auto;
-  if (!chosen) die('this upload has no ' + language.targetLanguage + ' captions — pick another source');
+  if (!chosen) die('this upload has no ' + language.targetLocale + ' captions — pick another source');
 
   const track = chosen.tracks.find(t => t.ext === 'vtt') || chosen.tracks[0];
   const res = await fetch(track.url);
@@ -922,7 +937,7 @@ async function pickAudio(file, requested, language = DEFAULT_MEDIA_LANGUAGE) {
   const wanted = (language.audioTags || []).map(t => String(t).toLowerCase());
   const hit = tracks.findIndex(t => wanted.includes(t.lang));
   if (hit < 0) {
-    die('no ' + language.targetLanguage + ' audio in ' + path.basename(file) + ' (has ' +
+    die('no ' + language.targetLocale + ' audio in ' + path.basename(file) + ' (has ' +
       tracks.map(t => t.lang || '?').join(', ') + ') — pick one with --audio=<n>');
   }
   console.log('audio: stream #0:' + tracks[hit].stream + ' (' + tracks[hit].lang + ') of ' +
@@ -1009,7 +1024,7 @@ async function reencode(abs, height, audio, slug) {
  * span is cut again with the encoder the tool ships today. `--recut=<slug>` does one, `--recut=all` with
  * `--track=` walks the folder. A local source is re-read from `--file=<that movie>`.
  */
-async function recut(what) {
+async function recut(what, language = DEFAULT_MEDIA_LANGUAGE) {
   const track = canonicalTrack(arg('track'));
   if (!track) die('--recut needs --track=tracks/Kids|tracks/Business|tracks/Adult|shared');
   if (track !== 'shared' && !fs.existsSync(path.join(ROOT, track))) {
@@ -1023,7 +1038,6 @@ async function recut(what) {
   const height = +arg('height', 240);
   const audio = arg('audio');
   const film = arg('file') ? path.resolve(ROOT, arg('file')) : '';
-  const language = track === 'shared' ? DEFAULT_MEDIA_LANGUAGE : readLanguageProfile(track);
   const ok = [], bad = [];
 
   for (const f of files) {
@@ -1088,7 +1102,7 @@ async function recut(what) {
       /* THE VOICE MUST BE THE LANGUAGE THE CAPTIONS WERE READ IN. A clip carrying the wrong dub under the
          transcript is a fault no length, bitrate or keyframe check finds. */
       if (after.audio.lang && !(language.audioTags || []).includes(after.audio.lang) && src.file)
-        fails.push('voice is ' + after.audio.lang + ', not ' + language.targetLanguage);
+        fails.push('voice is ' + after.audio.lang + ', not ' + language.targetLocale);
     }
     if (gap > 1.5) fails.push('keyframes ' + gap.toFixed(2) + ' s apart');
     if (before.duration && Math.abs(after.duration - before.duration) > 0.15)
@@ -1118,6 +1132,7 @@ const USAGE = [
   '      pools: generation/media/clip-pools.json      one list of long captioned uploads per show',
   '      patterns: generation/media/clip-patterns.json   one query per roadmap concept slug',
   'node generation/media/clip.mjs --source=<id> --index                        fetch and cache the captions',
+  '      --target-locale=en-US                                        caption/audio language for acquisition or recut (default en-US)',
   'node generation/media/clip.mjs --subs=<file.srt> --list --from=1 --to=40     read a subtitle track out of a local file',
   'node generation/media/clip.mjs --subs=<file.srt> --concept=<slug>            scan that track for a roadmap concept',
   'node generation/media/clip.mjs --subs=<file.srt> --file=<movie.mkv> --finds="<words>" --track=tracks/Kids --out=<slug>',
@@ -1142,7 +1157,7 @@ const USAGE = [
   if (arg('find-source')) { await findSource(arg('find-source'), language); return; }
 
   /* A SHIPPED CLIP IS REBUILT FROM ITSELF. The window stays; only the encoder changes. */
-  if (arg('recut')) { await recut(arg('recut')); return; }
+  if (arg('recut')) { await recut(arg('recut'), language); return; }
 
   /* SELECTION IS A SEARCH. --pool names the show's indexed sources, --concept names the roadmap slug whose
      pattern lives in generation/media/clip-patterns.json, and every candidate printed here comes out of captions. */

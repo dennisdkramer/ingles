@@ -14,8 +14,8 @@ Read only:
 - the current lesson's `Vocabulary:`, `Examples:`, and `Clip:` lines only, read with `node generation/roadmap-entry.mjs --pass=2` using the task's canonical track and lesson number (its focus comes from the Pass-1 checkpoint, not a repeated roadmap heading);
 - the track's `track_ledger.json` `lessons` map, including the current lesson's Pass-1 vocabulary (not `unlocked_lemmas`);
 - `generation/media/clips.json`, and `generation/media/clip-pools.json` / `generation/media/clip-patterns.json` when searching for a clip;
-- the resolved language profile: call `node generation/language_profile.mjs <track>` and use its target/native names and locales. Follow `pronunciationPath` only when it is non-null; the current en-US/pt-BR pair resolves to `generation/pronunciation-rules.md`, and a missing pair profile means no pronunciation markup;
-- `generation/media/clip.mjs`, `generation/media/audio.mjs`, and `generation/media/AUDIO.md` when acquiring or registering media, passing the canonical `--track=<track>` so captions, audio, and transcript matching use the same profile;
+- the language tokens in the track's `voice.md`: use `[TARGET LANGUAGE]`, `[TARGET LOCALE]`, `[NATIVE LANGUAGE]`, and `[NATIVE LOCALE]` directly. Follow the `## [TARGET LANGUAGE] - [NATIVE LANGUAGE]` section of `generation/pronunciation-rules.md` (for example, `## [American English - Brazilian Portuguese]`); if no matching section exists, write no pronunciation markup;
+- `generation/media/clip.mjs`, `generation/media/audio.mjs`, and `generation/media/AUDIO.md` when acquiring or registering media. Pass `clip.mjs` the canonical `--track=<track>` for asset identity and `--target-locale=<[TARGET LOCALE]>` so captions, audio, and transcript matching use the track's language; `audio.mjs` needs no language flag;
 - `generation/activity-templates.md` for the seeded activity-item conventions. It is a working seed, not a complete Capability Map extraction.
 
 Write:
@@ -36,7 +36,7 @@ Every sentence added or changed follows `generation/language-rules.md` and the t
 An element is optional. Add one only when it does teaching work that the prose alone cannot do as well. There is no quota and no required mix.
 
 - **Clips.** Search the library first by concept, transcript words, level, pace, register, and duration. If nothing fits, use `generation/media/clip.mjs` to find, cut, measure, and register a new clip before using it. Quote its transcript exactly from the manifest. Choose `subs`, `dialog`, or `none` for a teaching reason: introductory lessons print the words; `none` belongs to a lesson about sound or delivery.
-- **Songs.** Use a real song and artist whose actual words carry the point. Name what to hear before the player, then work on the line after it. Run reduced or linked lyric words through the resolved `pronunciationPath` when one exists. If no usable recording exists, ship the link and untimed lyrics with a source note; never invent a recording.
+- **Songs.** Use a real song and artist whose actual words carry the point. Name what to hear before the player, then work on the line after it. Run reduced or linked lyric words through the matching pair section of `generation/pronunciation-rules.md` when it exists. If no usable recording exists, ship the link and untimed lyrics with a source note; never invent a recording.
 - **Dialog.** A dialog is one presentation style among many, not an obligation. Set it up, use its lines, and return to it. A `dialoggap` built from the same conversation would print its answers above it; reuse one conversation for both only when the owner explicitly asks for that.
 - **Maps and images.** Use only a canonical asset supplied for the lesson. Do not invent map geography or an image credit. Register a newly acquired image and its credit before use.
 

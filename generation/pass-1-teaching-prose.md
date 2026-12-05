@@ -12,7 +12,7 @@ Read only:
 - the `tracks/<track>/voice.md`;
 - the roadmap context: call `node generation/roadmap-entry.mjs --pass=1` using the task's canonical track and lesson number;
 - the **known vocabulary** (from prior lessons in the track) in `tracks/<track>/track_ledger.json` `lessons` map;
-- the resolved language profile: call `node generation/language_profile.mjs <track>` and use its target/native names and locales. Follow `pronunciationPath` only when it is non-null; the current en-US/pt-BR pair resolves to `generation/pronunciation-rules.md`, and a missing pair profile means no pronunciation markup.
+- the language tokens in the track's `voice.md`: use `[TARGET LANGUAGE]`, `[TARGET LOCALE]`, `[NATIVE LANGUAGE]`, and `[NATIVE LOCALE]` directly. Follow the `## [TARGET LANGUAGE] - [NATIVE LANGUAGE]` section of `generation/pronunciation-rules.md` (for example, `## [American English - Brazilian Portuguese]`); if no matching section exists, write no pronunciation markup.
 
 Write `lesson_<NN>.pass1.wip.html` in the task's lesson folder. Do not read other lessons, existing lesson pages, engines, or search the repository for precedent.
 

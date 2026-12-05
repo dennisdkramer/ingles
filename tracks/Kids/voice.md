@@ -2,10 +2,10 @@
 
 ## Language profile
 
-- **Target language:** American English
-- **Target locale:** en-US
-- **Native language:** Brazilian Portuguese
-- **Native locale:** pt-BR
+- [TARGET LANGUAGE] = `American English`
+- [TARGET LOCALE] = `en-US`
+- [NATIVE LANGUAGE] = `Brazilian Portuguese`
+- [NATIVE LOCALE] = `pt-BR`
 
 - **Explainer Voice:** High-energy, playful, slightly cheeky older-sibling/gaming-streamer vibe. Fast-paced.
 - **[TARGET LANGUAGE] Register:** Modern youth slang, gaming/internet culture, casual schoolyard speech (*"bruh"*, *"lowkey"*, *"no cap"*, *"hang out"*).

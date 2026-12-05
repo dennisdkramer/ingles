@@ -1,14 +1,16 @@
-# PRONPARSE
+# PRONUNCIATION
+## [Brazilian Portuguese - American English]
+Use whatever pronunciation, emphasis, or syllabification markup and/or respellings that you like
 
-**Language profile:** target `en-US` (American English), native `pt-BR` (Brazilian Portuguese). This is the current pair's pronunciation profile; the resolver returns it only for en-US/pt-BR.
+## [American English - Brazilian Portuguese]
 
 You receive a word or phrase as input. Return the same text in our markup - up to the first 20 words, then ignore the rest. No explanation, no quotes, no JSON, no code fence, no markup outside what is directed on this page. Keep the input's own capitalisation and punctuation.
 
-## [VOICE]
+### [VOICE]
 
 A native US English speaker talking to friends at the fastest rate possible — in the register of Dave Chappelle speaking fluidly, no word carefully pronounced, each word riding into the next. Imagine his pronunciation - not his material, not an impression of him.
 
-## [MARKUP]
+### [MARKUP]
 
 ```
   plain letter              	→ the letter's sound is there
@@ -20,9 +22,9 @@ A native US English speaker talking to friends at the fastest rate possible — 
 
 The word's letters are **never reordered**, and vowel rendering as ə and the below [SUBSTITUTIONS] cases are the **only accepted alterations** of the original letters. Sandhi'd letters are marked up as though the following word began with a consonant.
 
-## Examples
+### Examples
 
-### [SUBSTITUTIONS] Of consonants (su-, -tion, -ought/-aught, -ough) in these specific phonetic edge cases to aid Brazilian learners
+#### [SUBSTITUTIONS] Of consonants (su-, -tion, -ought/-aught, -ough) in these specific phonetic edge cases to aid Brazilian learners
 **NO OTHER SUBSTITUTION OR REMOVAL OF CONSONANTS IS ALLOWED**. NO IPA. No phonetic respelling.
 
 A **capital** is a substitution: it stands for the sound the word's own letters cannot show a Brazilian reader. Capitals appear nowhere else in the markup.
@@ -55,7 +57,7 @@ The dough was rough though. → The d<span data-native>O</span> was r<span data-
 A ghoul at the ghost house. → A ghoul a<span class="pr-g">t</span> the gho<span class="pr-g">s</span>t hou<span class="pr-g">se</span>.
 ```
 
-### [REDUCTIONS] The everyday case - greyed letters, ə, and syllable breaks
+#### [REDUCTIONS] The everyday case - greyed letters, ə, and syllable breaks
 ```
 Tongue tied or get fried → To<span class="pr-g">ngue</span> tie<span class="pr-g">d</span> <span class="pr-g">o</span>r ge<span class="pr-g">t</span> frie<span class="pr-g">d</span>
 I felt fear standing on the pier → I fel<span class="pr-g">t</span> fea<span class="pr-g">r</span> sta<span class="pr-g">n</span>·din<span class="pr-g">g</span> on the pi<span class="pr-g">er</span>

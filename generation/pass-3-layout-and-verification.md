@@ -13,7 +13,7 @@ Read only:
 - `_shell.html`;
 - `style.css`, for the page's markup and layout contract;
 - the track's `track.json` for its display label;
-- the track's resolved language profile, read with `node generation/language_profile.mjs <track>`; use `targetLocale` for `TARGET_LOCALE` in the shell metadata, without reading or interpreting `voice.md` here;
+- the `[TARGET LOCALE]` value in the track's `voice.md`, read directly when filling the shell; use only that value for `TARGET_LOCALE`, without reading or interpreting the rest of `voice.md` here;
 - `generation/checks/lesson-page-check.mjs` and `tests/screenshot-page.mjs` as verification tools.
 
 Write `lesson_<NN>_wip.html` in the task's lesson folder. Do not modify the Pass-1 or Pass-2 checkpoints. Do not read other lessons, engines, or search the repository for precedent. If the content itself is defective, return it to Pass 2 rather than repairing prose here.
@@ -58,7 +58,7 @@ Declare the look on the block; never infer it from the block's contents.
 Pass 1 and Pass 2 produce HTML fragments. Wrap the Pass-2 fragment in `_shell.html` here:
 
 - fill `TRACK_LABEL` from the track.json label in both the title and the on-page header (no uppercased variant), `TRACK` with the repo-relative track path (for example `tracks/Kids`), `L` with the lesson number, and `LESSON_TITLE` with the Pass-1 title;
-- fill `TARGET_LOCALE` with the profile's `targetLocale`, keeping the shell's `lang` and `data-native-role` attributes intact;
+- fill `TARGET_LOCALE` from `voice.md`'s `[TARGET LOCALE]` value, keeping the shell's `lang` and `data-native-role` attributes intact;
 - keep the shared scripts and stylesheet references intact;
 - place the fragment after the shell's `<h1>` and do not duplicate it.
 
