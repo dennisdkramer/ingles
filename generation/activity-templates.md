@@ -44,10 +44,14 @@ the no-JavaScript fallback; the script enhances it with the lesson controls.
   <div class="vz-frame">
     <video class="vz-video" src="../../../assets/clips/kids/example.mp4"
            data-duration="10.00" playsinline preload="metadata"></video>
+    <div class="vz-controls"><button class="vz-btn">▶</button>
+      <span class="vz-time" data-now>0:00</span>
+      <div class="vz-bar" role="slider" tabindex="0" aria-label="seek" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="vz-fill"></span><span class="vz-knob"></span></div>
+      <span class="vz-time" data-dur>0:00</span></div>
+    <ol class="vz-sub">
+      <li data-t="0.25">The line heard at this time.</li>
+    </ol>
   </div>
-  <ol class="vz-sub">
-    <li data-t="0.25">The line heard at this time.</li>
-  </ol>
 </figure>
 ```
 
