@@ -7,6 +7,12 @@ A batch and its steps must be removed from this file when all of the batch steps
 
 # [CURRENT]
 
+## [B8] - Make generation language-pair aware "Add target/native variety tags to every track voice, resolve them through one shared profile, then refactor generation and runtime language selection without running tests or checks yet." `tracks/*/voice.md` `generation/` `engines/engine2.js`
+	- [S1] - Pending - Add the machine-readable language section and target/native name/locale tags to the Kids, Business, Adult, and Basic Portuguese `voice.md` files, using the owner's self-referential Basic Portuguese section as the model. `tracks/Basic Portuguese/voice.md`
+	- [S2] - Pending - Build one shared resolver for target/native names and locale IDs, including deterministic pronunciation-profile lookup; keep the current `generation/pronunciation-rules.md` as the en-US/pt-BR implementation and let future pair profiles be absent. `generation/`
+	- [S3] - Pending - Refactor and wire the approved language flow: Pass-1/Pass-2 contracts, media acquisition, language-aware page checks, pronunciation guidance, and engine speech metadata; skip `language-rules.md` (owner editing), `roadmap-generator.md`, and `index.html`, and exclude dictionary-related files, `pronparse`, and `pronkey.js`. Do NO tests or checks; tag every questionable or extra-care language mention and present it for owner action. `generation/` `_shell.html` `engines/engine2.js`
+	- [S4] - Pending - After the owner resolves the flagged language mentions, execute those instructions and report what remains; STILL do no testing or checks. `PENDING.md`
+
 ## [B4] - Recover included vocabulary that Pass 1 never taught "After Pass 2 inclusions and integration, check the lesson's vocabulary-list words for appearances whose meaning is not taught; only clear cases get a translated chart near the first section, and uncertain cases are skipped without deliberation." `generation/pass-2-media-and-activities.md`
 	- [S1] - Pending - Work out the chart's exact contents, placement, and translation source with the owner before editing the pass; this is a final reading judgment, not a new automatic gate.
 
