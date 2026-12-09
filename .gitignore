@@ -26,7 +26,14 @@ generation/checks/_*.txt
 **/lessons/*.pass2.html
 **/lessons/*.pass1.wip.html
 **/lessons/*.pass2.wip.html
+**/lessons/*.pass2.layout
+**/lessons/*.pass2.layout.wip
+**/lessons/*.pass2.layout.json
+**/lessons/.pass2-layout-*.json
+**/lessons/.pass2-complete-*/
 **/lessons/*_wip.html
+**/lessons/*_optimized.html
+**/lessons/*.report.json
 **/lessons/*.pass2.go
 **/lessons/*.pass3.go
 # Temporary vocabulary handoffs (deleted by completion helpers on success)

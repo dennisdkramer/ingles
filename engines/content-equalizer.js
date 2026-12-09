@@ -390,17 +390,12 @@
   }
 
   function run(selector) {
-    /* TWO LEVELS ARE SOLVED, THE THIRD IS NOT. A page is authored three rows deep (LESSON_GENERATOR
-       [1A]); level 3 exists only to put two short things side by side, and it has no spacing of
-       its own, so there is nothing there to solve — solving it would only give a cell of a
-       three-deep row a width it was never meant to have. Depth is the nesting count, so no marker
-       is needed. */
+    /* EVERY ROW LEVEL IS SOLVED, including a manually created level 3. A level-3 row is a private
+       side-by-side arrangement inside a level-2 cell, but its cells still need the same width and
+       height solve as the named levels. Depth is the nesting count, so no marker is needed. */
     var all = document.querySelectorAll(selector || ".content-area .rows:not(.markup-row)");
     Array.prototype.forEach.call(all, function (r) {
-      var d = 0;
-      for (var p = r.parentElement; p; p = p.parentElement)
-        if (p.classList && p.classList.contains("rows")) d++;
-      if (d < 2) solveFixedRow(r);
+      solveFixedRow(r);
     });
     balanceSets();
     ruleFlow();
@@ -540,10 +535,7 @@
         if (!en.isIntersecting) return;
         io.unobserve(en.target);
         Array.prototype.forEach.call(en.target.querySelectorAll(".rows"), function (r) {
-          var d = 0;
-          for (var p = r.parentElement; p; p = p.parentElement)
-            if (p.classList && p.classList.contains("rows")) d++;
-          if (d < 2) solveFixedRow(r);
+          solveFixedRow(r);
         });
         balanceSets(en.target);
         ruleFlow(en.target);

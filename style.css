@@ -27,6 +27,8 @@
 
 @layer legacy, reset, tokens, base, perf, layout, structure, control, look, state, motion, print, shell, u, rx, spacing;
 
+c-g{color:lightgrey}
+
 /* #10 TOKENS — colour, spacing, type, depth. Set a token on any element; unset falls back to :root.
      Vary: --accent-h (hue 0-360), --sp, --r1/--r2, --edge-w (length) */
 @layer tokens{
@@ -163,6 +165,7 @@
   /* New pages mark the native role directly. Legacy pages have no role marker anywhere, so keep
      their Portuguese-native styling; a Basic page's target Portuguese cannot match the legacy rule. */
   [data-native]{font-style:italic}
+  [data-hear]{color:#00008b;font-weight:700}
   html:not([data-native-role]) :lang(pt){font-style:italic}
   a{color:var(--ink);font-weight:600;text-underline-offset:.18em;
     text-decoration-thickness:.07em;text-decoration-color:var(--accent-line)}
@@ -2073,7 +2076,6 @@ p:has(>input.gap:only-child){text-align:left}
   .qnote{margin:12px 0;padding:2px 0 2px 14px;border-left:3px solid var(--accent-line);color:var(--ink-2)}
   .chart tr.note td{background:#fff8ea;color:#5c5347;border-top:0;
     padding:10px 14px}
-  .pr-g{color:grey}
   body.editing #hlLayer,body.editing #noteLayer{display:none}
   body.editing mark.nb.has-rec{background-image:none}
   body.editing .content-area{outline:2px dashed var(--blue);outline-offset:4px}

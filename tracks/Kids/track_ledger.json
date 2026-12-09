@@ -1,6 +1,6 @@
 {
   "track": "kids",
-  "current_lesson": 11,
+  "current_lesson": 12,
   "lessons": {
     "1": [
       "video",
@@ -250,6 +250,19 @@
       "weekday",
       "weekend",
       "yet"
+    ],
+    "11": [
+      "a couple of",
+      "birthday",
+      "calendar",
+      "dozen",
+      "halfway",
+      "hundred",
+      "price",
+      "score",
+      "seat",
+      "ticket",
+      "total"
     ]
   }
 }

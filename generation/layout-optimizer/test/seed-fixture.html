@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Seeded layout optimizer fixture</title>
+  <style>
+    html, body { margin: 0; padding: 0; }
+    body { font-family: Arial, sans-serif; font-size: 16px; line-height: 1.4; }
+    .content-area { width: 1000px; margin: 0 auto; }
+    .rows { display: flex; gap: 12px; align-items: stretch; margin: 0 0 12px; }
+    .rows > div { flex: 1 1 0; min-width: 0; }
+    .rows > div > .rows:last-child { margin-bottom: 0; }
+    p { margin: 0; border: 1px solid #bbb; padding: 10px; }
+    .section-shell { border: 2px solid #ddd; padding: 8px; }
+  </style>
+</head>
+<body>
+  <main class="content-area">
+    <h1>Seeded fixture</h1>
+
+    <div class="section-shell">
+      <h2>One</h2>
+      <h3>Alpha block</h3>
+      <div class="rows">
+        <div><p data-lid="n1">Alpha is a short paragraph with enough words to wrap.</p></div>
+        <div>
+          <p data-lid="n2">Beta is a second paragraph.</p>
+          <p data-lid="n3">Gamma is a third paragraph.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-shell">
+      <h2>Two</h2>
+      <h3>Delta block</h3>
+      <p data-lid="n4">Delta stands alone in the second atom-bearing section.</p>
+    </div>
+
+    <script type="application/json" id="pass3-layout-contract">
+    {
+      "search": {
+        "budgetMs": 1000,
+        "populationSize": 24,
+        "eliteCount": 8,
+        "mutationAttempts": 6,
+        "seed": 11
+      }
+    }
+    </script>
+  </main>
+</body>
+</html>

@@ -115,10 +115,10 @@ var ON = false, CA = null, drag = null, hist = [], moved = 0, line = null, chipE
     return { box: box, ref: ref, inside: false, host: host, before: before, ax: ax };
   }
 
-  /* ---- the three levels, read off the markup ----------------------------------------
-     THE PAGE IS THREE ROWS DEEP ([1A] in LESSON_GENERATOR): the section's row, the row inside one of
-     its cells, and the row inside that cell, whose only job is to let two short things stand side
-     by side. Depth is the nesting itself, so nothing is marked and nothing is counted twice. */
+  /* ---- the two named levels, plus any manual subdivision -----------------------------
+     .rows.rows1 is the section's row; .rows.rows2 is the row inside one of its cells; a level-2 cell
+     may additionally hold a `.rows` level-3 row where two short things stand side by side. Depth is
+     the nesting itself, so nothing is marked and nothing is counted twice. */
   function isRow(n) { return !!(n && n.nodeType === 1 && n.classList && n.classList.contains('rows')); }
   function isCell(n) { return !!(n && n.nodeType === 1 && n.parentElement && isRow(n.parentElement)); }
   function rowsAbove(n) {
@@ -128,6 +128,16 @@ var ON = false, CA = null, drag = null, hist = [], moved = 0, line = null, chipE
   }
   function levelOf(row) { return rowsAbove(row) + 1; }
   function cellLevel(cell) { var r = cell && cell.parentElement; return isRow(r) ? levelOf(r) : 0; }
+  /* THE TWO NAMED LEVELS ARE MARKED, a manual level-3 subdivision is not. The
+     base `.rows` class stays on every row, so the editor's depth logic and the
+     runtime solver keep working. */
+  function markRowLevel(row) {
+    if (!row || !isRow(row)) return;
+    row.classList.remove('rows1', 'rows2', 'rows3');
+    var lvl = levelOf(row);
+    if (lvl === 1) row.classList.add('rows1');
+    else if (lvl === 2) row.classList.add('rows2');
+  }
   /* THE CELL AT A NAMED LEVEL, up the chain the pointer is standing in. The chain is what makes an
      outer level reachable at all: a cell that holds a full-width `.rows` covers its own parent's
      whole body, so without this walk the row a block stands on can never be aimed at. */
@@ -1001,10 +1011,11 @@ var ON = false, CA = null, drag = null, hist = [], moved = 0, line = null, chipE
     var row = document.createElement('div');
     row.className = 'rows';
     n.parentNode.insertBefore(row, n);
-    if (wasCell) { row.appendChild(n); return row; }
+    if (wasCell) { row.appendChild(n); markRowLevel(row); return row; }
     var cell = document.createElement('div');
     row.appendChild(cell);
     cell.appendChild(n);
+    markRowLevel(row);
     return row;
   }
   /* a bare item standing in a ROW becomes a cell of its own: `.rows>*` is a flex column, so the page
@@ -1034,6 +1045,7 @@ var ON = false, CA = null, drag = null, hist = [], moved = 0, line = null, chipE
     row.appendChild(cell);
     p.insertBefore(row, n);
     cell.appendChild(n);
+    markRowLevel(row);
     return row;
   }
 
@@ -1076,6 +1088,7 @@ var ON = false, CA = null, drag = null, hist = [], moved = 0, line = null, chipE
       row.appendChild(box);
       p.insertBefore(row, item);
       box.appendChild(item);
+      markRowLevel(row);
       rec.row = row;
       return row;
     }
@@ -1084,14 +1097,14 @@ var ON = false, CA = null, drag = null, hist = [], moved = 0, line = null, chipE
 
   /* NOTHING ARRIVES WITHOUT ITS THREE LEVELS. An ITEM dropped anywhere is read from where it landed: a
      bare item in a row gets a cell, and an item standing in a cell above level 3 gets the row and the
-     cell it needs, one level at a time. Only the arrival is wrapped — a cell or a row arrives with its
-     own contents, and touching those would restructure a page the teacher did not touch. What is made
-     is recorded, so an undo takes it apart again.
+     cell it needs, one level at a time. Level 3 is a manual subdivision, so it is created in place
+     when the gesture needs it rather than being assumed to exist already. Only the arrival is wrapped —
+     a cell or a row arrives with its own contents, and touching those would restructure a page the
+     teacher did not touch. What is made is recorded, so an undo takes it apart again.
      A BLOCK IS NOT A BARE ITEM. `kindOf` calls anything inside a cell an item, and a `.block` is one —
-     but it carries its three levels already: its cell, its rows and their cells. Wrapped like a
-     paragraph it would arrive as row > cell > row > cell > row > cell > block, a frame buried two
-     levels deeper than the row it was dropped on. It arrives as the cell of the row `wrap` gives it,
-     and nothing more is made. */
+     but it carries its own level-2 rows. Wrapped like a paragraph it would arrive as an extra frame
+     around the block, deeper than the row it was dropped on. It arrives as the cell of the row `wrap`
+     gives it, and nothing more is made. */
   function ensureDeepArrival(n, rec, kind) {
     if (!n || !n.parentElement) return;
     if (kind !== 'item') return;
@@ -1112,6 +1125,7 @@ var ON = false, CA = null, drag = null, hist = [], moved = 0, line = null, chipE
       row.appendChild(box);
       cell.insertBefore(row, n);
       box.appendChild(n);
+      markRowLevel(row);
       rec.rows.push(row);
     }
   }
@@ -1217,6 +1231,7 @@ var ON = false, CA = null, drag = null, hist = [], moved = 0, line = null, chipE
         var row = mergeRow(kids[i]);
         moves.push({ item: kids[i], row: row });
         dest.insertBefore(row || kids[i], at);
+        if (row) markRowLevel(row);
       }
       back = { cell: n, moves: moves };
     } else if (t.intoL1 && d.kind === 'cell') {
@@ -1227,6 +1242,7 @@ var ON = false, CA = null, drag = null, hist = [], moved = 0, line = null, chipE
       nr.className = 'rows';
       nc.appendChild(nr); nr.appendChild(n);
       t.box.insertBefore(nc, t.ref || null);
+      markRowLevel(nr);
       back = { made: { host: null, parent: null, next: null, row: nr, cell: nc } };
     } else {
       if (t.inside) {
@@ -1245,7 +1261,7 @@ var ON = false, CA = null, drag = null, hist = [], moved = 0, line = null, chipE
         var cw = cellAround(n); if (cw) wraps.push(cw);
       }
     }
-    /* THE ARRIVAL IS WRAPPED TO ITS THREE LEVELS before anything is pruned */
+    /* THE ARRIVAL IS WRAPPED TO THE NAMED LEVELS IT NEEDS before anything is pruned */
     ensureDeepArrival(n, fill, d.kind);
     if (fill.rows.length || fill.cells.length) { back = back || {}; back.fill = fill; }
 
@@ -1373,10 +1389,9 @@ var ON = false, CA = null, drag = null, hist = [], moved = 0, line = null, chipE
      cleared. */
   /* ---- A NEW BLOCK -----------------------------------------------------------------------
      SHIFT + RIGHT CLICK ABOVE, BELOW OR BETWEEN what is already on the page, and a block arrives
-     where the click landed. It is a level-1 row with one cell in it and nothing else: a `.block`
-     holding an empty `h3`, because a page is wrapped to the depth its content needs — an empty row
-     inside an empty cell is a shape with nothing in it, and the drop that fills the block makes the
-     levels it needs. The caret goes straight into the headline, so the title is the next thing typed.
+     where the click landed. It is a level-1 row whose cell is the `.block` itself: a direct empty
+     `h3` followed by the level-2 row that will hold its content. The caret goes straight into the
+     headline, so the title is the next thing typed.
      The click reads the OUTERMOST row under the pointer, level 1 or 2 or 3 down: a block is never
      made inside a cell, only between the things that stand in the section. */
   function newBlockAt(x, y) {
@@ -1403,13 +1418,16 @@ var ON = false, CA = null, drag = null, hist = [], moved = 0, line = null, chipE
       ref = y < eb.top + eb.height / 2 ? el : (el.nextElementSibling || null);
     }
     var wrap = document.createElement('div'); wrap.className = 'rows';
-    var cell = document.createElement('div');
     var block = document.createElement('div'); block.className = 'block';
     var h3 = document.createElement('h3');
+    var row2 = document.createElement('div'); row2.className = 'rows rows2';
+    var cell2 = document.createElement('div');
+    row2.appendChild(cell2);
     block.appendChild(h3);
-    cell.appendChild(block);
-    wrap.appendChild(cell);
+    block.appendChild(row2);
+    wrap.appendChild(block);
     host.insertBefore(wrap, ref || null);
+    markRowLevel(wrap);
     hist.push({ node: wrap, from: null, added: true, gone: [], wraps: [], back: null });
     if (hist.length > 40) hist.shift();
     moved++; markPins(); markGrains(); paintChip();
@@ -1620,8 +1638,13 @@ var ON = false, CA = null, drag = null, hist = [], moved = 0, line = null, chipE
     if (what !== 'b') { n = document.createElement('p'); n.textContent = 'Write here.'; return n; }
     n = document.createElement('div'); n.className = 'block';
     var h = document.createElement('h3'); h.textContent = 'New block';
+    var row = document.createElement('div'); row.className = 'rows rows2';
+    var cell = document.createElement('div');
     var p = document.createElement('p'); p.textContent = 'Write here.';
-    n.appendChild(h); n.appendChild(p);
+    cell.appendChild(p);
+    row.appendChild(cell);
+    n.appendChild(h);
+    n.appendChild(row);
     return n;
   }
   function newBar() {
@@ -1666,8 +1689,14 @@ var ON = false, CA = null, drag = null, hist = [], moved = 0, line = null, chipE
     if (!c) return;
     var n = makeNew(what);
     var wrap = document.createElement('div'); wrap.className = 'rows';
-    var cell = document.createElement('div'); cell.appendChild(n); wrap.appendChild(cell);
+    if (n.classList && n.classList.contains('block')) {
+      wrap.appendChild(n);
+    }
+    else {
+      var cell = document.createElement('div'); cell.appendChild(n); wrap.appendChild(cell);
+    }
     c.appendChild(wrap);
+    markRowLevel(wrap);
     select(n); markGrips(); paintChip();
     beginDrag(n, e);
   }

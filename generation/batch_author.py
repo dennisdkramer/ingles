@@ -128,7 +128,7 @@ def note_batch(track: str) -> None:
         },
         "check_sha256": {
             name: digest(ROOT / "generation" / "checks" / name)
-            for name in ("lesson-page-check.mjs", "pass2_audit.py", "verify_pass3.py")
+            for name in ("finalize_pass3.py", "pass2_audit.py")
         },
     }
     try:
@@ -168,7 +168,10 @@ def checkpoint(track: str, number: int, pass_n: int) -> bool:
     if pass_n == 1:
         return paths["pass1"].exists()
     if pass_n == 2:
-        return paths["pass2"].exists()
+        if paths["final"].exists():
+            return True
+        return (paths["pass2"].exists() and paths["pass2_layout"].exists()
+                and paths["pass2_layout_json"].exists())
     return paths["final"].exists()
 
 
@@ -179,6 +182,17 @@ def remove_wip(track: str, number: int, pass_n: int) -> None:
         paths[key].unlink()
     except FileNotFoundError:
         pass
+    if pass_n == 2:
+        try:
+            paths["pass2_layout_wip"].unlink()
+        except FileNotFoundError:
+            pass
+    elif pass_n == 3:
+        for key in ("pass3_optimized", "pass3_report"):
+            try:
+                paths[key].unlink()
+            except FileNotFoundError:
+                pass
 
 
 def refresh(status: dict, track: str, number: int) -> dict:
@@ -191,7 +205,8 @@ def refresh(status: dict, track: str, number: int) -> dict:
         st["pass1"] = True
     if paths["pass2"].exists():
         st["pass1"] = True
-        st["pass2"] = True
+        st["pass2"] = (paths["pass2_layout"].exists()
+                       and paths["pass2_layout_json"].exists())
     if paths["final"].exists():
         st["pass1"] = st["pass2"] = st["pass3"] = True
     if before != (st.get("pass1"), st.get("pass2"), st.get("pass3")):
@@ -255,9 +270,9 @@ def start_task(track: str, number: int, mode: str, pass_n: int = 1, from_pass: i
             f"are complete. " + " ".join(gates)
         )
     if no_commit:
-        prompt += " When running verify_pass3.py, pass --no-commit."
+        prompt += " When running finalize_pass3.py, pass --no-commit."
     if no_index:
-        prompt += " When running verify_pass3.py, pass --no-index."
+        prompt += " When running finalize_pass3.py, pass --no-index."
     stamp = time.strftime("%H%M%S")
     suffix = f"_{tag}" if tag else ""
     RUN_LOG_DIR.mkdir(exist_ok=True)

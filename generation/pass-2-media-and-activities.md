@@ -16,22 +16,25 @@ Read only:
 - `generation/media/clips.json`, and `generation/media/clip-pools.json` / `generation/media/clip-patterns.json` when searching for a clip;
 - Only when adding more displayed pronunciation: `## [TARGET LANGUAGE] - [NATIVE LANGUAGE]` section of `generation/pronunciation-rules.md` (for example, `## [American English - Brazilian Portuguese]`); if no matching section exists, write no pronunciation markup.
 - `generation/media/clip.mjs`, `generation/media/audio.mjs`, and `generation/media/AUDIO.md` when acquiring or registering media. Pass `clip.mjs` the canonical `--track=<track>` for asset identity and `--target-locale=<[TARGET LOCALE]>` so captions, audio, and transcript matching use the track's language; `audio.mjs` needs no language flag;
-- `generation/activity-templates.md` for the seeded activity-item conventions. It is a working seed, not a complete Capability Map extraction.
+- `generation/activity-templates.md` for the element/activity decision guide, composition rules, and targeted markup pointers. Follow only the pointer for the forms you choose; do not read unused variants;
+- `tracks/extra/lesson1-The Capability Map.html`, only the `<details>` box named by a chosen `CM#...` pointer and the `#map` SVG for the map recipe. Read no other part of that page;
+- `generation/layout-topology.md` only at the topology handoff, after the fragment's content is complete.
 
 Write:
 
-- `tracks/<track>/lesson_<NN>.pass2.wip.html`, leaving the Pass-1 checkpoint untouched;
-- at handoff, `tracks/<track>/lesson_<NN>.pass2.words.json`, written with the editor (UTF-8, no BOM);
+- `tracks/<track>/lessons/lesson_<NN>.pass2.wip.html`, leaving the Pass-1 checkpoint untouched;
+- at handoff, `tracks/<track>/lessons/lesson_<NN>.pass2.layout.wip`, the topology seed for the WIP fragment;
+- at handoff, `tracks/<track>/lessons/lesson_<NN>.pass2.words.json`, written with the editor (UTF-8, no BOM);
 - new media and their manifest entries, through the media tools.
 
-Do not read other lessons, existing lesson pages, engines, or search the repository for precedent. Network access is through the named media tools, not arbitrary browsing.
+Do not read other lessons, existing lesson pages (except the targeted Capability Map boxes allowed above), engines, or search the repository for precedent. Network access is through the named media tools, not arbitrary browsing.
 
 ## Editing the Pass-1 draft
 
 Preserve what works, but do not preserve a weak draft out of sunk cost. Fix errors, split or merge sections, remove redundant headings, and rewrite where the teaching is unclear. A bad Pass-2 result can be discarded and rebuilt from the clean Pass-1 checkpoint.
 
 Every sentence added or changed follows `generation/language-rules.md` and the track voice. Expand only where the reader gains something usable: another example, an exception, a contrast, or the sentence that sets an element up and the paragraph that works on what it showed. Never pad to fill a future cell.
-- **Sections divide concepts, blocks divide for organization.** One section is the default: split only where the split earns its place in clarity. Meaning, formation and contraction are aspects of one ability, not three sections.
+- **Sections divide concepts and have `<h2>` headers, blocks divide for organization and have `<h3>` headers.** One section is the default: split only where the split earns its place in clarity. Meaning, formation and contraction may be aspects of a single concept. An entire verb tense and its uses and conjugations may be a single 'concept'/section, they earn division only when defensibly taught better independently/separately than connectedly. No lesson should have more than four sections
 
 ## Media and elements
 
@@ -79,21 +82,55 @@ Choose the activity by what the student must do:
 | `dialoggap` | supplies turns in a conversation |
 | `flip` | recalls single words or short phrases |
 
-Keep one exercise to one activity type and number its items from `1.`; a second type is a second exercise. Use the canonical item markup, not a remembered approximation. A `.qitem` holds one item; number it with `.qnum`. A gap or written field carries its accepted answer in `data-answer` (`|` between alternatives); a radio/checkbox item carries `data-a` naming the correct input's `value`. Use `--gap-w` at about 1.3× the longest accepted answer. Write no raw game DOM and never name a game.
+An exercise normally has one dominant activity type so the directions and the student's operation stay stable, but mixing is allowed when it serves one coherent purpose. For example, a substantial set of multiple-choice items may end with two open responses that consolidate the same point. Do not alternate types at random, and do not create a thin exercise in its own block just to hold one item. Number each coherent exercise from `1.`.
+
+Use the canonical item markup, not a remembered approximation. A `.qitem` holds one item; number it with `.qnum`. A gap or written field carries its accepted answer in `data-answer` (`|` between alternatives); a radio/checkbox item carries `data-a` naming the correct input's `value`. Use `--gap-w` at about 1.3× the longest accepted answer. Write no raw game DOM and never name a game.
 
 Pass 3 decides the surrounding block, rows, cells, grids, and looks. Write the activity's content and item markup, not its page layout.
 
 An item uses only language the lesson has taught. It never asks the student to copy a sentence already printed on the page; a meaning question about a printed line is valid, and so is an exercise whose purpose is to find something in the text.
 
+## Vocabulary recovery
+
+After the lesson's inclusions and integration are complete, check the roadmap's current `Vocabulary:` items against what the lesson actually teaches. When an item appears in the finished lesson but its meaning is not taught, add it to one `<table class="chart">` only if its intended meaning is clear: one row with the [target item] in `<th>` and a concise, context-correct native translation in `<td><span data-native>…</span></td>`. Put the chart near the first use of the words it contains. Add no chart when every included item is taught; skip uncertain cases without investigation rather than forcing a translation.
+
+## Topology handoff
+
+Do this after the fragment's content is stable, and before the completion command.
+
+1. Read `generation/layout-topology.md`.
+2. Leave `h1`, `h2`, and `h3` unmarked: `h1` is the title, `h2` starts a
+   section, and `h3` starts a block. Give each independently movable content
+   element an empty `data-atom` attribute. To keep several sibling elements near
+   each other while letting Pass 3 put them in different cells, leave the
+   grouping wrapper unmarked, mark each child, and express the needed proximity
+   or order in the seed. If a group must travel as one indivisible object, wrap
+   it in one element carrying the group's only `data-atom`; its internals cannot
+   then be rearranged. The helper rejects nested atom markers.
+3. Run `python generation/topology_seed.py ids <the WIP HTML>`. It replaces the
+   markers with `data-lid` and prints the ID/text crosswalk. If it reports a
+   boundary error, repair the HTML and rerun it. Existing IDs are preserved; do not
+   renumber them by hand.
+4. Write `lesson_<NN>.pass2.layout.wip` using that crosswalk and the section-order
+   and relationship notation in `generation/layout-topology.md`. A section with no
+   atoms gets no block.
+5. Run `python generation/topology_seed.py build --check --html <WIP HTML> --seed <WIP seed>`
+   to check the pair. Repair any reported reference, section, or nesting error
+   before continuing.
+
+The completion helper repeats the atom and seed checks and writes the JSON record
+as part of a successful promotion. A missing or invalid seed leaves the WIP files
+unpromoted.
+
 ## End-of-pass audit
 
-First use the editor (UTF-8, no BOM) to write `lesson_<NN>.pass2.words.json` beside the WIP fragment. It contains a JSON array of the vocabulary this pass adds (`["new", "words"]`; use `[]` when it adds none). Then run the audit through the completion helper:
+First use the editor (UTF-8, no BOM) to write `lesson_<NN>.pass2.words.json` beside the WIP fragment. It contains a JSON array of the vocabulary this pass adds and every [target item] from the vocabulary recovery section above which is not already in the current lesson's ledger entry (`["new", "words"]`; use `[]` when it adds none). Then run the audit through the completion helper:
 
 ```
 python generation/checks/complete_pass2.py tracks/Kids 01 --words-file tracks/Kids/lessons/lesson_01.pass2.words.json
 ```
 
-The helper audits `lesson_<NN>.pass2.wip.html` for answer keys, self-answering items, and shell/layout constructs. It does not re-check media: the acquisition tools validate a clip or recording when it is added, and the page verification checks that referenced local files exist. Only a passing audit appends the lesson's vocabulary to the ledger and renames the WIP file to `lesson_<NN>.pass2.html`; only then does the helper delete the temporary words file. PowerShell receives only a file path, so it never parses the JSON. A failure leaves the WIP and words file in place for repair; Pass 3 reads only the renamed file.
+The helper audits `lesson_<NN>.pass2.wip.html` for answer keys, self-answering items, and shell/layout constructs, and it compiles the WIP topology seed against the WIP atom IDs. It does not re-check media: the acquisition tools validate a clip or recording when it is added, and the page verification checks that referenced local files exist. After both checks pass, the helper attempts the vocabulary ledger update, then promotes the HTML and seed and writes `lesson_<NN>.pass2.layout.json`. It deletes the temporary words file only after that promotion. PowerShell receives only a file path, so it never parses the JSON. A failure leaves the WIP and words files in place for repair. For its Pass-2 inputs, Pass 3 reads only the promoted files.
 
 Then confirm by reading what a script cannot judge: every element is set up and used, every item uses language the lesson taught, lyric quotations match their source, and the prose matches `generation/language-rules.md` and the track voice.
 
@@ -101,4 +138,4 @@ If the draft is weak, rebuild it from the Pass-1 checkpoint rather than layering
 
 ## Handoff
 
-Write `lesson_<NN>.pass2.wip.html` beside the Pass-1 checkpoint as an HTML fragment. Report the elements added, any media registered, and any substantial prose changes. Pass 3 reads the promoted `lesson_<NN>.pass2.html`, wraps it in the shell, and produces the final page.
+Write `lesson_<NN>.pass2.wip.html` beside the Pass-1 checkpoint as an HTML fragment and write its `lesson_<NN>.pass2.layout.wip` seed at handoff. Report the elements added, any media registered, and any substantial prose changes. Pass 3 reads the promoted `lesson_<NN>.pass2.html` and `lesson_<NN>.pass2.layout.json`, wraps the fragment in the shell, and produces the final page.

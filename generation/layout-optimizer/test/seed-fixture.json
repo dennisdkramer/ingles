@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "sections": [
+    {
+      "topology": [
+        {
+          "relation": "row",
+          "members": [
+            "n2",
+            {
+              "relation": "stack",
+              "members": ["n1", "n3"]
+            }
+          ]
+        }
+      ],
+      "relations": [
+        {
+          "kind": "adjacent",
+          "mode": "all-pairs",
+          "members": ["n1", "n2", "n3"]
+        }
+      ]
+    },
+    {
+      "topology": [],
+      "relations": []
+    }
+  ]
+}

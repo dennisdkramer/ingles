@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Layout optimizer fixture</title>
+  <style>
+    html, body { margin: 0; padding: 0; }
+    body { font-family: Arial, sans-serif; font-size: 16px; line-height: 1.4; }
+    .content-area { width: 1000px; margin: 0 auto; }
+    .rows { display: flex; gap: 12px; align-items: stretch; margin: 0 0 12px; }
+    .rows > div { flex: 1 1 0; min-width: 0; }
+    .rows > div > .rows:last-child { margin-bottom: 0; }
+    .block { border: 1px solid #999; padding: 10px; margin: 4px; }
+    .block[data-look="tint"] { background: #eef5ff; }
+    .question { border: 1px solid #bbb; padding: 10px; }
+    .question label { display: block; margin: 4px 0; }
+    .note { background: #f2f2f2; padding: 10px; }
+    .figure { min-height: 120px; background: #dde8f5; padding: 10px; }
+  </style>
+</head>
+<body>
+  <main class="content-area">
+    <h1>Fixture lesson</h1>
+
+    <p>This paragraph introduces the page. It is plain, unstyled, and belongs to section 0.</p>
+    <div class="figure">A figure-like atom with intrinsic height.</div>
+
+    <h2>A framed section</h2>
+    <h3>A block heading</h3>
+    <p>A paragraph inside the block.</p>
+    <ul class="note">
+      <li>A list item that may wrap onto two lines when its cell becomes narrower.</li>
+      <li>Another item with a different natural length.</li>
+    </ul>
+
+    <h2>Questions</h2>
+    <div class="question">
+      <strong>1. Choose the best answer.</strong>
+      <label><input type="radio" name="q1"> First option</label>
+      <label><input type="radio" name="q1"> Second option</label>
+      <label><input type="radio" name="q1"> Third option</label>
+    </div>
+
+    <div class="question">
+      <strong>2. Choose another answer.</strong>
+      <label><input type="radio" name="q2"> First option</label>
+      <label><input type="radio" name="q2"> Second option</label>
+      <label><input type="radio" name="q2"> Third option</label>
+    </div>
+
+    <script type="application/json" id="pass3-layout-contract">
+    {
+      "search": {
+        "budgetMs": 1000,
+        "eliteCount": 8,
+        "mutationAttempts": 3,
+        "preserveOrder": true,
+        "seed": 7
+      }
+    }
+    </script>
+  </main>
+</body>
+</html>

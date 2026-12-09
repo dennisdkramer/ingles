@@ -55,6 +55,9 @@ def completed_sentence(stem, answer):
     if not first or ")" in first:
         return None
     body = SPEAKER.sub("", stem.split("|", 1)[0]).strip()
+    filled = body.replace("___", first) if "___" in body else first
+    line = as_sentence(filled)
+    return line if len(line.split()) >= 4 else None
 
 
 def check_answer_keys(soup):
@@ -153,9 +156,6 @@ def check_self_answers(soup):
         if len(sentence.split()) >= 4 and sentence in page_text:
             printed.append(f"line {gaps[0].sourceline}: {sentence.strip()[:90]}")
     return list(dict.fromkeys(printed))
-    filled = body.replace("___", first) if "___" in body else first
-    line = as_sentence(filled)
-    return line if len(line.split()) >= 4 else None
 
 
 def check_fragment(soup):

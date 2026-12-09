@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Post-equalizer metric fixture</title>
+  <style>
+    html, body { margin: 0; padding: 0; }
+    body { font-family: Arial, sans-serif; font-size: 16px; line-height: 1.4; }
+    .content-area { width: 1000px; margin: 0 auto; }
+    .rows { display: flex; gap: 12px; align-items: stretch; margin: 0 0 12px; }
+    .rows > div { flex: 1 1 0; min-width: 0; }
+    .rows > div > .rows:last-child { margin-bottom: 0; }
+    p { margin: 0; border: 1px solid #bbb; padding: 10px; }
+  </style>
+</head>
+<body>
+  <main class="content-area">
+    <h1>Post-equalizer metrics</h1>
+
+    <h2>Spread twenty</h2>
+    <p data-lid="n1">First cell.</p>
+    <p data-lid="n2">Second cell.</p>
+
+    <h2>Spread fifty</h2>
+    <p data-lid="n3">Third cell.</p>
+    <p data-lid="n4">Fourth cell.</p>
+
+    <script>
+      window.EqualizeRows = {
+        run() {
+          const heights = { n1: 100, n2: 120, n3: 100, n4: 150 };
+          for (const [id, height] of Object.entries(heights)) {
+            const atom = document.querySelector(`[data-lid="${id}"]`);
+            if (atom && atom.parentElement) atom.parentElement.style.height = `${height}px`;
+          }
+        },
+        clean(root) {
+          for (const cell of Array.from(root.querySelectorAll(".rows > div"))) {
+            cell.style.removeProperty("height");
+          }
+        }
+      };
+    </script>
+    <script type="application/json" id="pass3-layout-contract">
+    {
+      "search": {
+        "budgetMs": 0,
+        "populationSize": 4,
+        "eliteCount": 2,
+        "mutationAttempts": 1,
+        "seed": 3
+      }
+    }
+    </script>
+  </main>
+</body>
+</html>

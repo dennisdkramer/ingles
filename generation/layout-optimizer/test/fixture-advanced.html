@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Advanced layout optimizer fixture</title>
+  <style>
+    html, body { margin: 0; padding: 0; }
+    body { font-family: Arial, sans-serif; font-size: 16px; line-height: 1.4; }
+    .content-area { width: 1000px; margin: 0 auto; }
+    .rows { display: flex; gap: 12px; align-items: stretch; margin: 0 0 12px; }
+    .rows > div { flex: 1 1 0; min-width: 0; }
+    .rows > div > .rows:last-child { margin-bottom: 0; }
+    .block { border: 1px solid #999; padding: 10px; margin: 4px; }
+    .block[data-look="tint"] { background: #eef5ff; }
+    .block[data-look="dark"] { background: #222; color: #fff; }
+    .question { border: 1px solid #bbb; padding: 10px; }
+    .question label { display: block; margin: 4px 0; }
+    .note { background: #f2f2f2; padding: 10px; }
+    .figure { min-height: 120px; background: #dde8f5; padding: 10px; }
+  </style>
+</head>
+<body>
+  <main class="content-area">
+    <h1>Advanced fixture</h1>
+
+    <p>A plain section-0 introduction that may stand alone without a solo-row penalty.</p>
+
+    <h2>Section A</h2>
+    <div class="rows rows1">
+      <div class="block" data-look="tint">
+        <h3>Framed prose</h3>
+        <div class="rows rows2">
+          <div><p>A paragraph that belongs with the section heading.</p></div>
+          <div><p>Another paragraph that can share the block.</p></div>
+        </div>
+      </div>
+      <div>
+        <div class="rows rows2"><div><p>A paragraph outside the block.</p></div></div>
+      </div>
+    </div>
+
+    <h2>Section B</h2>
+    <div class="question">
+      <strong>1. First question.</strong>
+      <label><input type="radio" name="q1"> Option A</label>
+      <label><input type="radio" name="q1"> Option B</label>
+    </div>
+    <div class="question">
+      <strong>2. Second question.</strong>
+      <label><input type="radio" name="q2"> Option A</label>
+      <label><input type="radio" name="q2"> Option B</label>
+    </div>
+    <ul class="note">
+      <li>First note with enough text to wrap.</li>
+      <li>Second note with a different length.</li>
+      <li>Third note.</li>
+    </ul>
+
+    <h3>A media block</h3>
+    <div class="figure">A media-like atom inside an unwrapped block.</div>
+
+    <script type="application/json" id="pass3-layout-contract">
+    {
+      "search": {
+        "budgetMs": 1000,
+        "eliteCount": 6,
+        "mutationAttempts": 3,
+        "preserveOrder": true,
+        "seed": 11
+      }
+    }
+    </script>
+  </main>
+</body>
+</html>

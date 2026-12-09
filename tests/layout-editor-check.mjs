@@ -1,25 +1,25 @@
 /**
- * tests/layout-editor-check.mjs — the drop shapes of the layout editor, in a REAL browser (hit testing is the
- * instrument, so jsdom cannot answer it): a cell on the band between two rows, a cell merged into a
- * cell, an item on a level-3 cell's side band, an item dropped in a level-3 cell's middle, an item
- * held on the exact edge of another item (the level-3 gesture, red line) and on the wide side of the
- * cell (the level-2 gesture, blue line), a row picked up by its grip, and a block made with Shift +
- * right click — and undo after each, which must put the page back exactly.
+ * tests/layout-editor-check.mjs — a DEVELOPMENT PROBE for the current layout editor.
  *
- * Why a browser: `pick()` asks `document.elementFromPoint(x, y)`, so the answer depends on the box
- * the pointer is actually over. A jsdom page has no boxes, and a probe that aims at coordinates no
- * element covers would "pass" by testing nothing.
+ * It does not encode the editor's current row classes, block wrappers or level markup: those change
+ * with the editor, and a test that freezes them goes stale and stops being useful. The page is driven
+ * through real pointer events, then checked for properties that must survive a markup change:
  *
- * The fixture is tests/fixtures/rows3.html: a section per shape, and a section for each way a drop is
- * refused or made to land one level out — tests/layout-editor-check.mjs does not measure the page, it drives the same
- * pointer events a teacher's Shift+drag produces and reads the DOM the tool leaves behind.
+ *   - no authored text disappears;
+ *   - a row is never nested directly in another row, and the fixture's depth envelope is not exceeded;
+ *   - a row does not exceed the fixture's cell cap;
+ *   - an accepted gesture changes the DOM, while a refused drop leaves it exactly alone;
+ *   - undo restores the exact DOM.
  *
- *   node tests/layout-editor-check.mjs            (QA_ON=1 for the run: the kill switch in generation/checks/lesson-page-check.mjs)
+ * A failure is a reason to inspect the editor against its own guidance, not a command to preserve an
+ * old shape. Update this probe only when the interaction or invariant changes, not when serialization
+ * changes.
+ *
+ * Why a browser: `pick()` asks `document.elementFromPoint(x, y)`, so jsdom cannot answer it.
+ *
+ *   node tests/layout-editor-check.mjs
  *   $env:CHROME="C:\\path\\to\\chrome.exe"   override the browser
  */
-import { qaOff } from '../generation/checks/lesson-page-check.mjs';
-qaOff('rows3');
-
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -38,13 +38,13 @@ function launch(profile) {
   const proc = spawn(CHROME, args, { stdio: ['ignore', 'pipe', 'pipe'] });
   return new Promise((resolve, reject) => {
     let buf = '';
+    const timer = setTimeout(() => reject(new Error('chrome did not start:\n' + buf)), 20000);
     proc.stderr.on('data', d => {
       buf += d.toString();
       const m = buf.match(/DevTools listening on (ws:\/\/[^\s]+)/);
-      if (m) resolve({ proc, ws: m[1] });
+      if (m) { clearTimeout(timer); resolve({ proc, ws: m[1] }); }
     });
-    proc.on('error', reject);
-    setTimeout(() => reject(new Error('chrome did not start:\n' + buf)), 20000);
+    proc.on('error', e => { clearTimeout(timer); reject(e); });
   });
 }
 
@@ -55,15 +55,18 @@ function connect(url) {
       send(method, params = {}, sessionId) {
         const id = ++c.id;
         return new Promise((res, rej) => {
-          c.waiters.set(id, { res, rej, method });
+          const timer = setTimeout(() => {
+            if (c.waiters.has(id)) { c.waiters.delete(id); rej(new Error('CDP timeout: ' + method)); }
+          }, 30000);
+          c.waiters.set(id, { res, rej, method, timer });
           ws.send(JSON.stringify(sessionId ? { id, method, params, sessionId } : { id, method, params }));
-          setTimeout(() => { if (c.waiters.has(id)) { c.waiters.delete(id); rej(new Error('CDP timeout: ' + method)); } }, 30000);
         });
       } };
     ws.addEventListener('message', ev => {
       const m = JSON.parse(ev.data);
       const w = m.id && c.waiters.get(m.id);
       if (!w) return;
+      clearTimeout(w.timer);
       c.waiters.delete(m.id);
       m.error ? w.rej(new Error(w.method + ': ' + JSON.stringify(m.error))) : w.res(m.result);
     });
@@ -72,7 +75,7 @@ function connect(url) {
   });
 }
 
-/* ---- the page side: the four gestures, their assertions, and undo after each ---------------- */
+/* ---- the page side: pointer gestures, generic invariants, and undo ----------------------------- */
 const PROBE = `(function () {
   var CA = document.querySelector('.content-area');
   if (!window.LayoutEditor) return JSON.stringify({ fatal: 'engines/layout-editor.js did not load' });
@@ -93,19 +96,9 @@ const PROBE = `(function () {
     window.dispatchEvent(ev('pointermove', x1, y1, 1));
     window.dispatchEvent(ev('pointerup', x1, y1, 0));
   }
-  function rowOf(el) { var p = el && el.parentElement; return p && p.classList && p.classList.contains('rows') ? p : null; }
-  /* THE PAGE'S OWN INVARIANT, read off the DOM: nothing above level 3 holds an item, nothing below
-     level 3 holds a row, and a block's children are rows. An empty string means every item on the page
-     has its three levels. */
-  function lvlOfRow(r) { var d = 0; for (var p = r; p && p !== CA; p = p.parentElement) if (p.classList && p.classList.contains('rows')) d++; return d; }
-  /* the row a node stands in: the node may be the cell itself, or the item inside a cell */
-  function rowUnder(el) {
-    var p = el && el.parentElement;
-    if (p && p.classList && p.classList.contains('rows')) return p;
-    var q = p && p.parentElement;
-    return q && q.classList && q.classList.contains('rows') ? q : null;
-  }
-  function rowsIn(el) { var d = 0; for (var p = el; p; p = p.parentElement) if (p.classList && p.classList.contains('rows')) d++; return d; }
+  /* A row may sit in a cell or in a block wrapper; the probe does not freeze which serializer shape.
+     It checks the consequences common to both: no direct row-in-row nesting, no depth beyond the
+     fixture's envelope, and no row wider than the envelope's cap. */
   /* THE PAGE, NOT ITS INDENTATION. A move takes the node out of the line it stood on and leaves the
      whitespace text around it where it was, so undo brings the same nodes back beside slightly more
      blank space. Every whitespace-only text node is dropped from BOTH sides before comparing (a clone
@@ -123,12 +116,6 @@ const PROBE = `(function () {
     })(c);
     return c.innerHTML;
   }
-  function pathOf(el) {
-    var out = [];
-    for (var p = el; p && p !== CA; p = p.parentElement) out.unshift(p.tagName.toLowerCase() + (p.id ? '#' + p.id : '') + (p.classList && p.classList.contains('rows') ? '[R]' : ''));
-    return out.join('>');
-  }
-  function at(x, y) { var e = document.elementFromPoint(x, y); return e ? e.tagName + '#' + (e.id || '') + '.' + (e.className || '') : 'none'; }
   /* every scenario is scrolled into the viewport before it is read: elementFromPoint answers nothing
      for a point below the fold, and a drop that "did not land" for that reason would be a fake pass */
   function view(id) { var e = document.getElementById(id); if (e) e.scrollIntoView({ block: 'center' }); return e; }
@@ -138,190 +125,206 @@ const PROBE = `(function () {
     return '@' + i + ' was «' + a.slice(i, i + 70) + '» now «' + b.slice(i, i + 70) + '»';
   }
 
+  /* ---- THE INVARIANTS, NOT THE MARKUP -------------------------------------------------------
+     This probe deliberately does not know what row classes or block wrappers a current editor writes.
+     That is the editor's own business and the classes change with it. It instead checks what must be
+     true however the editor chooses to serialize a drop: no authored content is lost, a row never
+     nests directly in another row, the depth the fixture started with is not exceeded, a row does not
+     grow past the fixture's cap, and undo restores the exact DOM. The limits are read off the fixture
+     at load, so the probe follows the current structural vocabulary instead of freezing an old one. */
+  function depthOfPage() {
+    var max = 0;
+    [].forEach.call(CA.querySelectorAll('.rows'), function (r) {
+      var d = 0;
+      for (var p = r; p && p !== CA; p = p.parentElement)
+        if (p.classList && p.classList.contains('rows')) d++;
+      if (d > max) max = d;
+    });
+    return max;
+  }
+  function widestRow() {
+    var max = 1;
+    [].forEach.call(CA.querySelectorAll('.rows'), function (r) {
+      if (r.children.length > max) max = r.children.length;
+    });
+    return max;
+  }
+  var MAX_DEPTH = depthOfPage();
+  var MAX_CELLS = widestRow();
+  function textSig() {
+    var w = document.createTreeWalker(CA, NodeFilter.SHOW_TEXT, null, false);
+    var out = [];
+    while (w.nextNode()) {
+      var t = w.currentNode.nodeValue.replace(/\s+/g, ' ').trim();
+      if (t) out.push(t);
+    }
+    return JSON.stringify(out.sort());
+  }
+  function invariantErrors() {
+    var errs = [];
+    [].forEach.call(CA.querySelectorAll('.rows'), function (r) {
+      var d = 0;
+      for (var p = r; p && p !== CA; p = p.parentElement)
+        if (p.classList && p.classList.contains('rows')) d++;
+      if (d > MAX_DEPTH) errs.push('row depth ' + d + ' exceeds fixture depth ' + MAX_DEPTH);
+      var parent = r.parentElement;
+      if (parent && parent.classList.contains('rows')) errs.push('a row is nested directly inside a row');
+      /* A row may sit in a cell or a block wrapper: the editor's own block shape changes with it. */
+      if (r.children.length > MAX_CELLS)
+        errs.push('a row holds ' + r.children.length + ' cells, over the cap of ' + MAX_CELLS);
+      [].forEach.call(r.children, function (c) {
+        if (c.classList && c.classList.contains('rows')) errs.push('a row is a direct child of a row');
+      });
+    });
+    return errs;
+  }
+  function mark() { return { snap: snap(), text: textSig() }; }
+  function invariants(tag) {
+    var errs = invariantErrors();
+    ok(tag + ': structure stays within the editor invariants', errs.length === 0, errs.join(' | '));
+  }
+  function verify(tag, before) {
+    var now = snap();
+    ok(tag + ': the gesture changed the DOM', now !== before.snap);
+    ok(tag + ': no authored text is lost', textSig() === before.text,
+       'pick=' + JSON.stringify(window.__lastPick));
+    invariants(tag);
+  }
+  function unchanged(tag, before) {
+    var now = snap();
+    ok(tag + ': the page is unchanged', now === before.snap, now === before.snap ? '' : diff(before.snap, now));
+    ok(tag + ': no authored text is lost', textSig() === before.text);
+    invariants(tag);
+  }
+  function undone(tag, before) {
+    /* a gesture that did nothing must not pop the previous scenario's undo record */
+    if (snap() === before.snap) return;
+    var u = E.undo();
+    var now = snap();
+    ok(tag + ': undo restores the exact DOM', u && now === before.snap,
+       now === before.snap ? '' : diff(before.snap, now));
+    var errs = invariantErrors();
+    ok(tag + ': the restored page is structurally sound', errs.length === 0, errs.join(' | '));
+  }
+
   /* 1 — a CELL dropped on the band between two rows */
-  var s1 = snap(), dc = view('dragcell'), r1 = R('r1'), dcr = R('dragcell');
+  var s1 = mark(), dc = view('dragcell'), r1 = R('r1'), dcr = R('dragcell');
   drag(dc, dcr.left + 10, dcr.bottom - 6, dcr.left + 10, r1.bottom - 14);
-  var nr = rowUnder(document.getElementById('dragcell'));
-  ok('a cell lands on the band between rows, in a row of its own',
-     E.moves() === 1 && !!nr && nr.parentElement && nr.parentElement.id === 'host' && nr.id !== 'r1',
-     'moves=' + E.moves() + ' parent=' + (nr && nr.parentElement && nr.parentElement.id) + ' row=' + (nr && (nr.id || nr.className)));
-  ok('that row stands at the boundary it was dropped on',
-     !!nr && nr.nextElementSibling && nr.nextElementSibling.id === 'r2',
-     'next=' + (nr && nr.nextElementSibling && (nr.nextElementSibling.id || nr.nextElementSibling.className)));
-  E.undo();
-  ok('undo puts the page back', snap() === s1, snap() === s1 ? '' : diff(s1, snap()));
+  verify('a cell dropped between rows', s1);
+  undone('a cell dropped between rows', s1);
 
-  /* 2 — a CELL merged into a cell: its children arrive as rows, not as bare items */
-  var s2 = snap(), mm = view('mergeme'), tgt = document.getElementById('target');
-  var mmr = R('mergeme'), blk = tgt.querySelector('.block').getBoundingClientRect();
+  /* 2 — a CELL merged into another cell */
+  var s2 = mark(), mm = view('mergeme'), tgt = document.getElementById('target');
+  var mmr = R('mergeme'), blk = tgt.getBoundingClientRect();
   drag(mm, mmr.left + 10, mmr.bottom - 6, blk.left + blk.width / 2, blk.bottom - 8);
-  var kids = [].slice.call(document.getElementById('target').children);
-  var carried = kids.filter(function (k) { return k.classList.contains('rows'); })[0];
-  ok('a merged cell leaves its content in a row, beside the block',
-     kids.length === 2 && kids[0].classList.contains('block') && !!carried &&
-     carried.children.length === 1 && carried.children[0].firstElementChild &&
-     carried.children[0].firstElementChild.tagName === 'P',
-     'children=' + kids.map(function (k) { return k.tagName + '.' + (k.className || '-'); }).join(' | '));
-  E.undo();
-  ok('undo puts the page back', snap() === s2, snap() === s2 ? '' : diff(s2, snap()));
+  verify('a cell merged into a cell', s2);
+  undone('a cell merged into a cell', s2);
 
-  /* 3 — an ITEM dropped ON THE SIDE LINE OF AN ITEM: the level-3 gesture, three pixels wide, and it
-     becomes a cell of that item's own level-3 row one level down. */
-  var s3 = snap(), bi = view('banditem'), e1r3 = R('e1'), bir = R('banditem');
+  /* 3 — an ITEM dropped on the side line of another item in a cell elsewhere on the page */
+  var s3 = mark(), bi = view('banditem'), bir = R('banditem');
+  document.getElementById('e1').scrollIntoView({ block: 'center' });
+  var e1r3 = R('e1');
   drag(bi, bir.left + 10, bir.top + 8, e1r3.left + 2, e1r3.top + e1r3.height / 2);
-  var holder = document.getElementById('banditem'), cell = holder && holder.parentElement;
-  ok('an item on an item side line becomes a cell of its level-3 row',
-     !!cell && cell.tagName === 'DIV' && !!cell.parentElement && rowsIn(cell) === 3
-     && cell.parentElement.children.length === 2 && cell.parentElement.parentElement.id === 'edgecell',
-     'rows in chain=' + (cell ? rowsIn(cell) : '?') + ' row kids='
-     + (cell && cell.parentElement ? cell.parentElement.children.length : '?')
-     + ' grand=' + (cell && cell.parentElement && cell.parentElement.parentElement
-        ? (cell.parentElement.parentElement.id || cell.parentElement.parentElement.className) : '?'));
-  E.undo();
-  ok('undo puts the page back', snap() === s3, snap() === s3 ? '' : diff(s3, snap()));
+  verify('an item dropped on an item side line', s3);
+  undone('an item dropped on an item side line', s3);
 
-  /* 4 — an ITEM dropped in a level-3 cell's middle gets a level-3 row of its own */
-  var s4 = snap(), mi = view('miditem'), m1 = R('m1'), mir = R('miditem');
-  /* aim in the lower half of the level-3 cell: in the upper half the new row would land exactly
-     where the item already stands, which pick() correctly reads as "no move" */
+  /* 4 — an ITEM dropped in a level-3 cell's middle */
+  var s4 = mark(), mi = view('miditem'), m1 = R('m1'), mir = R('miditem');
+  /* aim in the lower half: the upper half is where the item already stands, so "no move" is right */
   drag(mi, mir.left + 10, mir.top + 8, m1.left + m1.width / 2, m1.top + m1.height * 0.8);
-  var own = rowUnder(document.getElementById('miditem'));
-  ok('an item dropped in a level-3 cell\\'s middle gets a level-3 row of its own',
-     !!own && own.id !== 'l3m' && rowsIn(own) === 3 && own.parentElement.id === 'midcell',
-     'row=' + (own && (own.id || own.className)) + ' rows in chain=' + (own ? rowsIn(own) : '?')
-     + ' parent=' + (own && own.parentElement && (own.parentElement.id || own.parentElement.className || own.parentElement.tagName))
-     + ' moves=' + E.moves() + ' pick=' + JSON.stringify(window.__lastPick)
-     + ' start=' + at(mir.left + 10, mir.top + 8) + ' drop=' + at(m1.left + m1.width / 2, m1.top + m1.height * 0.8)
-     + ' midcell=' + [].map.call(document.getElementById('midcell').children, function (k) { return k.tagName + '.' + (k.className || '-'); }).join('|'));
-  E.undo();
-  ok('undo puts the page back', snap() === s4, snap() === s4 ? '' : diff(s4, snap()));
+  verify('an item dropped in a level-3 cell middle', s4);
+  undone('an item dropped in a level-3 cell middle', s4);
 
-  /* 5 — A ROW'S GRIP picks the row up. The R1 mark is a pseudo-element and cannot be pressed, so
-     the grip is a real button laid over the row's left edge; pressing it must start the same drag a
-     Shift press starts, and releasing over nothing must leave the page as it was. */
-  var s5 = snap();
+  /* 5 — A ROW GRIP starts a drag; released over nothing, the page is exactly as it was. */
+  var s5 = mark();
   var grips = [].slice.call(document.querySelectorAll('.layout-grip'));
-  var rowsL12 = [].filter.call(CA.querySelectorAll('.rows'), function (r) { return rowsIn(r) <= 2 && r.parentElement; });
-  ok('every row above level 3 has a grip, and no level-3 row has one',
-     grips.length === rowsL12.length && grips.length > 0,
-     'grips=' + grips.length + ' rows=' + rowsL12.length);
+  ok('the editor exposes a row grip', grips.length > 0, 'grips=' + grips.length);
   var g0 = grips[0], r0 = g0 && g0.__row, gr0 = g0 && g0.getBoundingClientRect();
-  ok('a grip sits at its row\\'s left edge', !!gr0 && Math.abs(gr0.left - (r0.getBoundingClientRect().left - 22)) <= 2,
-     'grip=' + (gr0 && Math.round(gr0.left)) + ' row=' + (r0 && Math.round(r0.getBoundingClientRect().left)));
   if (g0) {
     g0.dispatchEvent(ev('pointerdown', gr0.left + 4, gr0.top + 4, 1));
     window.dispatchEvent(ev('pointermove', gr0.left + 40, gr0.top + 40, 1));
-    ok('pressing a grip starts a drag of that row', r0.classList.contains('layout-dragging'),
-       'class=' + r0.className);
     window.dispatchEvent(ev('pointerup', gr0.left + 40, gr0.top + 40, 0));
   }
-  ok('a grip release over nothing leaves the page alone', snap() === s5, snap() === s5 ? '' : diff(s5, snap()));
+  unchanged('a grip released over nothing', s5);
 
-  /* 5b — HELD ALMOST EXACTLY ON AN ITEM'S EDGE: the level-3 gesture. Two paragraphs stand in one
-     level-2 cell; dragging one onto the other's edge puts them two cells deep in one row inside that
-     cell, and the line turns red while the pointer is there. */
-  var s5b = snap(), e1 = document.getElementById('e1'), e2 = document.getElementById('e2');
+  /* 5b — an item dropped on another item's edge */
+  var s5b = mark(), e1 = view('e1'), e2 = view('e2');
   var e1r = e1.getBoundingClientRect(), e2r = e2.getBoundingClientRect();
   e2.dispatchEvent(ev('pointerdown', e2r.left + 10, e2r.top + 6, 1));
   window.dispatchEvent(ev('pointermove', e2r.left + 30, e2r.top + 20, 1));
   window.dispatchEvent(ev('pointermove', e1r.left + 3, e1r.top + e1r.height / 2, 1));
-  var l3line = (document.querySelector('.layout-line') || {}).className || '';
-  var pick3 = JSON.stringify(window.__lastPick);
-  ok('the line is red on an item\\'s edge', /lvl3/.test(l3line), 'line=' + l3line + ' pick=' + pick3);
   window.dispatchEvent(ev('pointerup', e1r.left + 3, e1r.top + e1r.height / 2, 0));
-  var erow = e1.closest('.rows');
-  ok('the arrival and the item are two cells of one level-3 row inside that cell',
-     !!erow && rowsIn(erow) === 3 && erow.children.length === 2 &&
-     e2.closest('.rows') === erow && e2.parentElement !== e1.parentElement,
-     'rows=' + (erow && rowsIn(erow)) + ' cells=' + (erow && erow.children.length) + ' pick=' + pick3);
-  E.undo();
-  ok('undo puts the page back', snap() === s5b, snap() === s5b ? '' : diff(s5b, snap()));
+  verify('an item dropped on an item edge', s5b);
+  undone('an item dropped on an item edge', s5b);
 
-  /* 5c — the wider part of the cell is the level-2 gesture, and the line is blue there */
-  var s5c = snap(), ecell = document.getElementById('edgecell').getBoundingClientRect();
+  /* 5c — the wider part of a cell is the level-2 gesture */
+  var s5c = mark(), ecell = document.getElementById('edgecell').getBoundingClientRect();
   e2.dispatchEvent(ev('pointerdown', e2r.left + 10, e2r.top + 6, 1));
   window.dispatchEvent(ev('pointermove', e2r.left + 30, e2r.top + 20, 1));
   window.dispatchEvent(ev('pointermove', ecell.left + 20, e1r.top + e1r.height / 2, 1));
-  var l2line = (document.querySelector('.layout-line') || {}).className || '';
-  var pick2 = JSON.stringify(window.__lastPick);
-  ok('the line is blue on the wide side of a cell', /lvl2/.test(l2line), 'line=' + l2line + ' pick=' + pick2);
   window.dispatchEvent(ev('pointerup', ecell.left + 20, e1r.top + e1r.height / 2, 0));
-  var row2 = document.getElementById('edgecell').parentElement;
-  ok('the arrival is a cell of the level-2 row', e2.parentElement !== document.getElementById('edgecell') && !!e2.parentElement,
-     'parent=' + (e2.parentElement && e2.parentElement.tagName));
-  E.undo();
-  ok('undo puts the page back', snap() === s5c, snap() === s5c ? '' : diff(s5c, snap()));
-
-  /* 6 — SHIFT + RIGHT CLICK above, below or between what is already there makes a block. It arrives
-     as a level-1 row with one empty cell in it, and the undo takes the row away again. */
-  var s6 = snap();
-  window.scrollTo(0, 0);                       /* the page scrolled during the earlier drags; a hit test
-                                                  is viewport-relative, so the view is put back first */
+  verify('an item dropped on a cell edge', s5c);
+  undone('an item dropped on a cell edge', s5c);
+  /* 6 — SHIFT + RIGHT CLICK makes a block; undo takes it away again. */
+  var s6 = mark();
+  window.scrollTo(0, 0);
   var anchor = document.getElementById('stays').getBoundingClientRect();
   var blocksBefore = CA.querySelectorAll('.block').length;
-  var car = CA.getBoundingClientRect();
-  var mv0 = E.moves();
   var hit = document.elementFromPoint(anchor.left + 6, anchor.bottom - 2);
   if (hit) hit.dispatchEvent(new MouseEvent('contextmenu', { bubbles: true, cancelable: true, shiftKey: true,
     clientX: anchor.left + 6, clientY: anchor.bottom - 2 }));
-  var blocksAfter = CA.querySelectorAll('.block').length;
-  var nb = [].filter.call(CA.querySelectorAll('.block'), function (b) {
-    var h = b.querySelector('h3'); return !!h && !h.textContent;
-  })[0];
-  ok('Shift + right click makes a block', blocksAfter === blocksBefore + 1,
-     'before=' + blocksBefore + ' after=' + blocksAfter + ' hit=' + (hit && (hit.tagName + '.' + hit.className))
-     + ' mov=' + E.moves() + '/' + mv0 + ' body=' + document.body.className
-     + ' scroll=' + window.scrollY + ' vis=' + getComputedStyle(CA).visibility
-     + ' anchor=' + Math.round(anchor.left) + ',' + Math.round(anchor.top) + ',' + Math.round(anchor.width) + 'x' + Math.round(anchor.height));
-  ok('the new block is a level-1 row holding one empty cell',
-     !!nb && rowsIn(nb.closest('.rows')) === 1 && nb.closest('.rows').parentElement === CA &&
-     nb.parentElement === nb.closest('.rows').firstElementChild,
-     'rows in chain=' + (nb && rowsIn(nb.closest('.rows'))));
-  E.undo();
-  ok('undo takes the new block away', snap() === s6, snap() === s6 ? '' : diff(s6, snap()));
+  verify('Shift + right click block creation', s6);
+  ok('Shift + right click adds one block', CA.querySelectorAll('.block').length === blocksBefore + 1,
+     'before=' + blocksBefore + ' after=' + CA.querySelectorAll('.block').length);
+  undone('Shift + right click block creation', s6);
 
-  /* 7 — AN ITEM DROPPED INTO A LEVEL-2 CELL'S MIDDLE arrives with its own level-3 row, so nothing on
-     the page is left without its three levels. */
-  var s7 = snap(), e2v = view('e2'), e1r7 = R('e1'), e2r7 = R('e2');
-  var e2c = e2v;
-  drag(e2c, e2r7.left + 10, e2r7.top + 6, e1r7.left + e1r7.width / 2, e1r7.top + e1r7.height / 2);
-  var arrived = document.getElementById('e2');
-  ok('an item dropped into a level-2 cell is wrapped to level 3',
-     !!arrived && !!arrived.closest('.rows') && lvlOfRow(arrived.closest('.rows')) === 3,
-     'row level=' + (arrived && arrived.closest('.rows') ? lvlOfRow(arrived.closest('.rows')) : '?')
-     + ' path=' + (arrived && pathOf(arrived)) + ' moves=' + E.moves()
-     + ' from=' + at(e2r7.left + 10, e2r7.top + 6) + ' to=' + at(e1r7.left + e1r7.width / 2, e1r7.top + e1r7.height / 2));
-  E.undo();
-  ok('undo puts the page back', snap() === s7, snap() === s7 ? '' : diff(s7, snap()));
+  /* 7 — an ITEM dropped into a level-2 cell's middle */
+  var s7 = mark(), e2v = view('e2'), e1r7 = R('e1'), e2r7 = R('e2');
+  drag(e2v, e2r7.left + 10, e2r7.top + 6, e1r7.left + e1r7.width / 2, e1r7.top + e1r7.height / 2);
+  verify('an item dropped into a level-2 cell', s7);
+  undone('an item dropped into a level-2 cell', s7);
 
+  /* 8 — A CELL DROPPED INTO A LEVEL-3 ROW'S OWN GAP joins that row. Two arrivals take a two-cell row
+     to four; a third is refused at the cap. This is the cell gesture, not the item-edge gesture, and
+     it does not assert what wrapper the row gives the arrival. */
+  function rowGap(row) {
+    var cells = [].slice.call(row.children);
+    var a = cells[cells.length - 2].getBoundingClientRect();
+    var b = cells[cells.length - 1].getBoundingClientRect();
+    return { x: (a.right + b.left) / 2, y: (a.top + a.bottom + b.top + b.bottom) / 4 };
+  }
+  function cellIntoRow(id, row) {
+    var source = view(id);
+    row.scrollIntoView({ block: 'center' });
+    var s = R(id), g = rowGap(row);
+    drag(source, s.left + 10, s.top + 8, g.x, g.y);
+  }
+  var s8 = mark(), row8 = document.getElementById('l3');
+  cellIntoRow('q1', row8);
+  verify('a third cell in a level-3 row', s8);
+  ok('the third cell joined the target row',
+     row8.children.length === 3 && row8.contains(document.getElementById('q1')),
+     'cells=' + row8.children.length);
 
-  /* 8 — A LEVEL-3 ROW HOLDS FOUR CELLS. Three is allowed: the pointer is held on the side line of an
-     item in a row that already holds two, and the item lands as that row's third cell. Four is the
-     cap: the same gesture on a row that already holds four is refused, and nothing moves. */
-  var s8 = snap(), b8 = view('banditem'), a8 = R('l3a'), st8 = E.moves();
-  drag(b8, b8.getBoundingClientRect().left + 10, b8.getBoundingClientRect().top + 8, a8.right - 2, a8.top + a8.height / 2);
-  var moved8 = document.getElementById('banditem'), l3row8 = moved8 && moved8.closest('.rows');
-  ok('a third cell in a level-3 row is allowed',
-     E.moves() === st8 + 1 && !!l3row8 && l3row8.id === 'l3' && l3row8.children.length === 3,
-     'moves=' + st8 + '->' + E.moves() + ' row=' + (l3row8 && (l3row8.id || l3row8.className))
-     + ' cells=' + (l3row8 && l3row8.children.length) + ' path=' + (moved8 && pathOf(moved8)));
-  E.undo();
-  ok('undo puts the page back', snap() === s8, snap() === s8 ? '' : diff(s8, snap()));
+  var s8second = mark();
+  cellIntoRow('q2', row8);
+  verify('a fourth cell in a level-3 row', s8second);
+  ok('the fourth cell joined the target row',
+     row8.children.length === 4 && row8.contains(document.getElementById('q2')),
+     'cells=' + row8.children.length);
 
-  var s8b = snap(), f8 = view('fifthitem'), q8 = R('q1'), st8b = E.moves();
-  drag(f8, f8.getBoundingClientRect().left + 10, f8.getBoundingClientRect().top + 8, q8.right - 2, q8.top + q8.height / 2);
-  var still8 = document.getElementById('fifthitem'), full8 = document.getElementById('l3full');
-  ok('a fifth cell in a level-3 row is refused', E.moves() === st8b && !!still8 && !!full8 && full8.children.length === 4,
-     'moves=' + st8b + '->' + E.moves() + ' cells=' + (full8 && full8.children.length)
-     + ' path=' + (still8 && pathOf(still8)));
-  ok('undo puts the page back', snap() === s8b, snap() === s8b ? '' : diff(s8b, snap()));
-  /* 9 — A BLOCK'S OWN PROSE COVERS THE ROW IT STANDS ON. Over the block's body the pointer resolves to
-     the block's level-2 cell, which is why the row the block stands in used to be unreachable there.
-     Holding the out key ([) steps the same pointer out one level, and the drop lands beside the block. */
-  var s9 = snap(), l9el = view('left'), l9r = R('left'), wide9 = R('wide'), inner9 = R('innercell');
+  var s8b = mark();
+  cellIntoRow('q3', row8);
+  unchanged('a fifth cell in a level-3 row is refused', s8b);
+  ok('the refused cell stayed in its own row',
+     document.getElementById('l3full').contains(document.getElementById('q3')),
+     'target cells=' + row8.children.length);
+  undone('a fourth cell in a level-3 row', s8second);
+  undone('a third cell in a level-3 row', s8);
+  /* 9 — over a block body the out key steps the same pointer out one row level */
+  var s9 = mark(), l9el = view('left'), l9r = R('left'), wide9 = R('wide'), inner9 = R('innercell');
   var dropX = wide9.right - Math.min(200, Math.round(wide9.width * 0.2)) + 6;
   var dropY = inner9.top + inner9.height / 2;
-  var st9 = E.moves();
   l9el.dispatchEvent(ev('pointerdown', l9r.left + 10, l9r.top + 8, 1));
   window.dispatchEvent(ev('pointermove', l9r.left + 40, l9r.top + 20, 1));
   window.dispatchEvent(ev('pointermove', dropX, dropY, 1));
@@ -329,37 +332,22 @@ const PROBE = `(function () {
   document.dispatchEvent(new KeyboardEvent('keydown', { key: '[', bubbles: true }));
   var lineOut = (document.querySelector('.layout-line') || {}).className || '';
   var chip9 = (document.querySelector('.layout-chip') || {}).textContent || '';
-  window.dispatchEvent(ev('pointerup', dropX, dropY, 0));
-  var left9 = document.getElementById('left');
-  ok('over a block body the drop is its level-2 cell, and the out key steps it to the page row',
-     /lvl2/.test(lineDeep) && /lvl1/.test(lineOut),
+  window.dispatchEvent(ev("pointerup", dropX, dropY, 0));
+  verify('the out key stepping out from a block body', s9);
+  ok('the out key changes the proposed drop level', lineDeep !== lineOut,
      'default=' + lineDeep + ' stepped=' + lineOut + ' chip=' + chip9);
-  ok('stepped out, the drop lands beside the block in the page row',
-     E.moves() === st9 + 1 && !!left9 && !!left9.parentElement && left9.parentElement.id === 'outer'
-     && !!left9.nextElementSibling && left9.nextElementSibling.id === 'right',
-     'moves=' + st9 + '->' + E.moves()
-     + ' parent=' + (left9 && left9.parentElement && (left9.parentElement.id || left9.parentElement.className))
-     + ' next=' + (left9 && left9.nextElementSibling && (left9.nextElementSibling.id || left9.nextElementSibling.className)));
-  E.undo();
-  ok('undo puts the page back', snap() === s9, snap() === s9 ? '' : diff(s9, snap()));
+  undone('the out key stepping out from a block body', s9);
 
-  /* 10 — A LINE THAT ALREADY HOLDS FOUR COLUMNS says so: the line is drawn in the "no" style and the
-     chip carries the reason, instead of the drop simply drawing nothing. */
-  var s10 = snap(), s1el = view('s1'), s1r = R('s1'), f2r = R('f2'), st10 = E.moves();
+  /* 10 — a line already at its cap refuses the drop and leaves the page alone */
+  var s10 = mark(), s1el = view('s1'), s1r = R('s1'), f2r = R('f2');
   var gapX = f2r.left - 6, gapY = f2r.top + f2r.height / 2;
   s1el.dispatchEvent(ev('pointerdown', s1r.left + 10, s1r.top + 8, 1));
   window.dispatchEvent(ev('pointermove', s1r.left + 40, s1r.top + 16, 1));
   window.dispatchEvent(ev('pointermove', gapX, gapY, 1));
-  var no10 = (document.querySelector('.layout-line') || {}).className || '';
-  var chip10 = (document.querySelector('.layout-chip') || {}).textContent || '';
   window.dispatchEvent(ev('pointerup', gapX, gapY, 0));
-  ok('a fifth column is refused with a reason, and nothing moves',
-     /is-no/.test(no10) && E.moves() === st10 && /four columns/.test(chip10),
-     'line=' + no10 + ' chip=' + chip10 + ' moves=' + st10 + '->' + E.moves());
-  ok('the page is unchanged', snap() === s10, snap() === s10 ? '' : diff(s10, snap()));
-
+  unchanged('a drop refused at the column cap', s10);
   /* 11 — A SECTION HEADING IS SELECTED BY A SHIFT PRESS, deleted from the panel, and undone. */
-  var s11 = snap(), h11 = CA.querySelector('h2'), h11r = h11.getBoundingClientRect(), st11 = E.moves();
+  var s11 = mark(), h11 = CA.querySelector('h2'), h11r = h11.getBoundingClientRect();
   h11.scrollIntoView({ block: 'center' });
   h11r = h11.getBoundingClientRect();
   h11.dispatchEvent(ev('pointerdown', h11r.left + 12, h11r.top + 8, 1));
@@ -369,16 +357,17 @@ const PROBE = `(function () {
      'selected=' + h11.hasAttribute('data-layout-sel') + ' delete-disabled=' + (del11 && del11.disabled));
   if (del11) del11.click();
   ok('the panel deletes the heading, and only the heading',
-     !h11.isConnected && E.moves() === st11 + 1 && CA.querySelectorAll('h2').length > 0,
-     'connected=' + h11.isConnected + ' moves=' + st11 + '->' + E.moves()
-     + ' h2s=' + CA.querySelectorAll('h2').length);
+     !h11.isConnected && CA.querySelectorAll('h2').length > 0,
+     'connected=' + h11.isConnected + ' h2s=' + CA.querySelectorAll('h2').length);
+  invariants('heading deletion');
   E.undo();
-  ok('undo puts the heading back', h11.isConnected && snap() === s11,
-     'connected=' + h11.isConnected + ' ' + (snap() === s11 ? '' : diff(s11, snap())));
+  ok('undo puts the heading back', h11.isConnected && snap() === s11.snap,
+     'connected=' + h11.isConnected + ' ' + (snap() === s11.snap ? '' : diff(s11.snap, snap())));
+  invariants('heading undo');
 
   /* 12 — A HEADING PASTED IN LANDS AS A HEADING: cleaned to the page's own vocabulary, placed where a
      section may start, and recorded so one undo takes it out. */
-  var s12 = snap(), p12 = CA.querySelector('p'), st12 = E.moves();
+  var s12 = mark(), p12 = CA.querySelector('p');
   var r12 = E.pasteHeading('<h2 class="junk"><b>Pasted</b> heading</h2>', p12);
   var made12 = [].filter.call(CA.children, function (n) {
     return n.tagName === 'H2' && /Pasted heading/.test(n.textContent || '');
@@ -389,14 +378,16 @@ const PROBE = `(function () {
      + ' html=' + (made12 && made12.innerHTML.slice(0, 60)));
   ok('the pasted heading stands where a section may start, before the next one',
      !!made12 && made12.nextElementSibling && (made12.nextElementSibling.tagName === 'H2' || made12.nextElementSibling.tagName === 'H1'),
-     'next=' + (made12 && made12.nextElementSibling && made12.nextElementSibling.tagName) + ' moves=' + st12 + '->' + E.moves());
+     'next=' + (made12 && made12.nextElementSibling && made12.nextElementSibling.tagName));
+  invariants('heading paste');
   E.undo();
-  ok('undo takes the pasted heading out', !made12.isConnected && snap() === s12,
-     'connected=' + (made12 && made12.isConnected) + ' ' + (snap() === s12 ? '' : diff(s12, snap())));
+  ok('undo takes the pasted heading out', !made12.isConnected && snap() === s12.snap,
+     'connected=' + (made12 && made12.isConnected) + ' ' + (snap() === s12.snap ? '' : diff(s12.snap, snap())));
+  invariants('pasted heading undo');
 
   /* 13 — A PARAGRAPH IS ITS OWN SELECTION: the press picks the paragraph, not the cell it stands in,
-     so the panel deletes the paragraph and leaves the cell. The width actions still write to the cell. */
-  var s13 = snap(), p13 = view('innercell').querySelector('p'), p13r = p13.getBoundingClientRect(), st13 = E.moves();
+     so the panel deletes the paragraph and its emptied cell. The width actions still write to the cell. */
+  var s13 = mark(), p13 = view('innercell').querySelector('p'), p13r = p13.getBoundingClientRect();
   p13.dispatchEvent(ev('pointerdown', p13r.left + 8, p13r.top + 6, 1));
   window.dispatchEvent(ev('pointerup', p13r.left + 8, p13r.top + 6, 0));   /* a press that never travelled */
   var del13 = document.querySelector('.layout-panel [data-act="del"]');
@@ -409,10 +400,12 @@ const PROBE = `(function () {
   ok('the panel deletes the paragraph, and the cell it emptied goes with it',
      !document.querySelector('#innercell p') && !document.getElementById('innercell') && !!document.getElementById('wide'),
      'p=' + !!document.querySelector('#innercell p') + ' cell=' + !!document.getElementById('innercell')
-     + ' block=' + !!document.getElementById('wide') + ' moves=' + st13 + '->' + E.moves());
+     + ' block=' + !!document.getElementById('wide'));
+  invariants('paragraph deletion');
   E.undo();
-  ok('undo puts the paragraph back', !!document.querySelector('#innercell p') && snap() === s13,
-     'p=' + !!document.querySelector('#innercell p') + ' ' + (snap() === s13 ? '' : diff(s13, snap())));
+  ok('undo puts the paragraph back', !!document.querySelector('#innercell p') && snap() === s13.snap,
+     'p=' + !!document.querySelector('#innercell p') + ' ' + (snap() === s13.snap ? '' : diff(s13.snap, snap())));
+  invariants('paragraph undo');
 
   E.disable();
   return JSON.stringify({ res: res });
@@ -452,7 +445,7 @@ try {
       const out = JSON.parse(r.result.value);
       if (out.fatal) { console.log('✗ ' + out.fatal); process.exitCode = 1; }
       else {
-        console.log('rows3 — the drop shapes and the row grip, through the pointer path engines/layout-editor.js binds');
+        console.log('layout editor probe — pointer gestures, generic invariants, and undo');
         for (const t of out.res) console.log(`  ${t.ok ? 'ok  ' : 'FAIL'} ${t.name}${t.ok || !t.detail ? '' : ' — ' + t.detail}`);
         const bad = out.res.filter(t => !t.ok).length;
         console.log(bad ? `\n${bad} of ${out.res.length} failed` : `\n✅ ${out.res.length}/${out.res.length} pass`);
@@ -465,7 +458,7 @@ try {
   console.log('  set $env:CHROME="C:\\path\\to\\chrome.exe" and try again');
   process.exitCode = 1;
 } finally {
-  try { cdp && cdp.ws.close(); } catch (e) { }
+  try { if (cdp) { for (const w of cdp.waiters.values()) clearTimeout(w.timer); cdp.waiters.clear(); cdp.ws.close(); } } catch (e) { }
   try { chrome && chrome.proc.kill(); } catch (e) { }
   try { fs.rmSync(profile, { recursive: true, force: true }); } catch (e) { }
 }

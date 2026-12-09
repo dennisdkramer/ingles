@@ -40,7 +40,7 @@ window.PronKey = (function () {
         if (ch === '[') {
           const j = seg.indexOf(']', i);
           if (j < 0) { buf += ch; }
-          else { flush(); html += '<span class="pr-g">' + seg.slice(i + 1, j) + '</span>'; i = j; }
+          else { flush(); html += '<c-g>' + seg.slice(i + 1, j) + '</c-g>'; i = j; }
         } else { buf += ch; }
       }
       flush();
