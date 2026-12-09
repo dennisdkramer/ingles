@@ -59,6 +59,24 @@
       "title": "always, never, still: Your Day From Alarm to Bed",
       "file": "lessons/lesson_10.html",
       "i": 10
+    },
+    {
+      "n": 11,
+      "title": "Números, horas, datas e preços",
+      "file": "lessons/lesson_11.html",
+      "i": 11
+    },
+    {
+      "n": 12,
+      "title": "O be + -ing: agora, por um tempo e já combinado",
+      "file": "lessons/lesson_12_optimized.html",
+      "i": 12
+    },
+    {
+      "n": 13,
+      "title": "in, on, at, to, for: lugar, tempo e destino",
+      "file": "lessons/lesson_13.html",
+      "i": 13
     }
   ],
   "tracks/Business": [
