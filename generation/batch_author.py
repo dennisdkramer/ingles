@@ -21,8 +21,7 @@ Options:
   --no-index        do not run the index build at all (Pass 3 and the final batch step)
 
 Every CLI task receives generation/cline-system.md (the repository prompt) through
-`--system`. That file embeds the repository rules, so the deleted
-`.clinerules/Parse-Batch.md` source is not needed at run time.
+`--system`. That file starts with the repository rules and places the shared identity after them.
 
 Exit 0 = every requested lesson reached its final checkpoint, 1 = failure/halt.
 """
@@ -48,16 +47,14 @@ RUN_STAMP = time.strftime("%Y-%m-%d_%H%M%S")
 RUN_LOG_DIR = LOGS / RUN_STAMP
 CLINE = shutil.which("cline")
 SYSTEM_PROMPT = ROOT / "generation" / "cline-system.md"
-# Legacy source path retained for metadata only; the rules are embedded in SYSTEM_PROMPT.
-RULES_FILE = ROOT / ".clinerules" / "Parse-Batch.md"
 
 
 def load_system_prompt() -> str:
     """The repository-owned prompt used by every batch CLI task.
 
     `-s` replaces Cline's whole default prompt, including its environment
-    interpolation. The repository rules are embedded in the template, so the
-    deleted `.clinerules` source file is not needed at run time.
+    interpolation. The template starts with the repository rules and places the
+    shared identity after them.
     """
     prompt = SYSTEM_PROMPT.read_text(encoding="utf-8").strip()
     values = {
@@ -144,7 +141,6 @@ def note_batch(track: str) -> None:
         "command": sys.argv,
         "generator_sha256": digest(ROOT / "LESSON_GENERATOR.md"),
         "system_prompt_sha256": digest(SYSTEM_PROMPT),
-        "rules_sha256": digest(RULES_FILE),
         "prompt_sha256": {
             name: digest(ROOT / "generation" / name)
             for name in (

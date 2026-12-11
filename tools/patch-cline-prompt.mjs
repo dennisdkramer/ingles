@@ -7,11 +7,10 @@
  * The base prompt is a string literal shipped in several copies inside the extension bundle. It cannot
  * be replaced or switched off through extension settings (there is no custom-prompt setting, and
  * `{{CLINE_RULES}}` is interpolated INSIDE it), so the conflicting sentences are deleted from every copy.
- * The exact contents of .clinerules/Parse-Batch.md are also prepended to every copy, making the
- * supreme directive the first text in the system prompt. The file is escaped as template-literal data
- * before insertion. Cline's runtime rule loading is left intact; once the source file is removed, the
- * injected copy is the only one. If the source file is already gone, an existing injected prefix is
- * left intact; a fresh bundle still needs the source file to receive the prefix.
+ * The canonical rules block at the top of generation/cline-system.md is also prepended to every copy,
+ * making the supreme directive the first text in the system prompt. The block is escaped as
+ * template-literal data before insertion. Cline's runtime rule loading is left intact; with the old
+ * .clinerules source removed, the injected copy is the only one.
  *
  * What it says that we cannot obey, and why it has to go:
  *   - "Always show your planning process before executing any task" and "present your plan at the
@@ -23,8 +22,9 @@
  *     the user should know" — our rule is the final answer is the result, not a report about it.
  *
  * The opening "AI coding agent" paragraph is also replaced. The shared identity is read from the
- * first paragraph of generation/cline-system.md, so persona edits there are applied to already-patched
- * bundles on the next run. The tool-use sentence in that paragraph is retained.
+ * first paragraph after the rules in generation/cline-system.md, preserving rules-first primacy.
+ * Persona edits there are applied to already-patched bundles on the next run. The tool-use sentence
+ * in that paragraph is retained.
  *
  * What is deliberately KEPT: "IMPORTANT: Always include tool calls in your response until the task is
  * completed" — that keeps the agent working to the end instead of stopping early with prose.
@@ -55,16 +55,27 @@ import { fileURLToPath } from 'url';
 const DRY = process.argv.includes('--dry');
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const signed = n => (n >= 0 ? '+' : '') + n;
-/* The first paragraph of the CLI prompt is the shared identity for both targets. */
-const IDENTITY = fs.readFileSync(path.join(ROOT, 'generation', 'cline-system.md'), 'utf8')
-  .split(/\r?\n\r?\n/, 1)[0].trim();
+/* The CLI prompt starts with the canonical rules; the shared identity is the first paragraph after them. */
+const SYSTEM_PROMPT = fs.readFileSync(path.join(ROOT, 'generation', 'cline-system.md'), 'utf8');
+const RULES_END = '</SUPREME_SYSTEM_DIRECTIVE>';
+const rulesEnd = SYSTEM_PROMPT.indexOf(RULES_END);
+if (rulesEnd === -1) {
+  console.error('patch-prompt: closing supreme directive missing from generation/cline-system.md');
+  process.exit(1);
+}
+const RULES = SYSTEM_PROMPT.slice(0, rulesEnd + RULES_END.length);
+const IDENTITY = SYSTEM_PROMPT.slice(rulesEnd + RULES_END.length).trimStart().split(/\r?\n\r?\n/, 1)[0].trim();
+if (!IDENTITY) {
+  console.error('patch-prompt: identity paragraph missing after the rules');
+  process.exit(1);
+}
 /* Stable discovery text: it survives the identity rewrite, so a rerun still finds patched files. */
 const MARKER = 'Given the user\'s prompt, you should use the tools available to you to answer user\'s question.';
-/* The rules file is data, not source: escape it before putting it in a template literal. */
-const PREFIX_FILE = path.join(ROOT, '.clinerules', 'Parse-Batch.md');
-const PREFIX = fs.existsSync(PREFIX_FILE) ? fs.readFileSync(PREFIX_FILE, 'utf8') : null;
+/* The rules are data, not source: escape them before putting them in a template literal. Keep a blank
+   line between the closed rules block and the identity in the runtime prompt. */
+const PREFIX = RULES + '\n\n';
 /* Cooked template literals normalize CRLF to LF, so line breaks must be escaped to stay verbatim. */
-const PREFIX_LITERAL = PREFIX === null ? null : PREFIX
+const PREFIX_LITERAL = PREFIX
   .replace(/\\/g, '\\\\')
   .replace(/`/g, '\\`')
   .replace(/\$\{/g, '\\${')
@@ -91,7 +102,7 @@ function findBaseAnchor(text, markerIndex) {
   const open = openingBacktickBefore(text, markerIndex);
   if (open === -1) return -1;
   const start = open + 1;
-  if (PREFIX_LITERAL !== null && text.startsWith(PREFIX_LITERAL, start)) {
+  if (text.startsWith(PREFIX_LITERAL, start)) {
     return start + PREFIX_LITERAL.length;
   }
   const youAre = text.indexOf('You are ', start);
@@ -128,12 +139,6 @@ function injectPrefix(text) {
   if (open === -1) return { text, changed: false, ok: false, reason: 'base prompt literal missing' };
   const start = open + 1;
   const existing = text.slice(start, anchor);
-  if (PREFIX_LITERAL === null) {
-    /* The source file was deleted after injection; keep the existing prefix, but never invent one. */
-    return existing
-      ? { text, changed: false, ok: true }
-      : { text, changed: false, ok: false, reason: 'rules source missing and no injected prefix' };
-  }
   if (existing === PREFIX_LITERAL) return { text, changed: false, ok: true };
   return { text: text.slice(0, start) + PREFIX_LITERAL + text.slice(anchor), changed: true, ok: true };
 }
@@ -164,13 +169,14 @@ const walk = d => fs.readdirSync(d, { withFileTypes: true })
   .flatMap(e => e.isDirectory() ? walk(path.join(d, e.name)) : (/\.(js|mjs|cjs)$/.test(e.name) ? [path.join(d, e.name)] : []));
 
 /* --- the baseline ------------------------------------------------------------
-   The stable, measurable halves are the base literal (including the injected rules) and
-   .clinerules/Parse-Batch.md. Cline also interpolates runtime metadata (Plan/Act instructions) and
-   environment values; those are deliberately excluded from this fixed subtotal. The base half is a
-   moving target: an extension update replaces the bundle with a fresh, unpatched one. One command
-   prints both halves and refuses to be quiet about a version change, so the number cannot drift
-   unremarked. Update EXPECTED only after re-running the patch and confirming the new bundle still
-   carries all EDITS.length edit strings plus the rules prefix. */
+   The stable, measurable parts are the base literal and the canonical rules block at the top of
+   generation/cline-system.md. The base literal includes the injected rules once patched, so the fixed
+   subtotal counts them once. Cline also interpolates runtime metadata (Plan/Act instructions) and
+   environment values; those are deliberately excluded. The base is a moving target: an extension
+   update replaces the bundle with a fresh, unpatched one. One command prints both parts and refuses
+   to be quiet about a version change, so the number cannot drift unremarked. Update EXPECTED only
+   after re-running the patch and confirming the new bundle still carries all EDITS.length edit
+   strings plus the rules prefix. */
 const EXPECTED = '4.1.28';
 const newest = dirs[0];
 const version = (path.basename(newest).match(/(\d+\.\d+\.\d+)/) || [, 'unknown'])[1];
@@ -188,12 +194,8 @@ function basePromptChars() {
     if (k === -1) continue;
     const raw = t.slice(open + 1, k);
     /* Escaped backticks/interpolation add source characters that are not in the runtime prompt. */
-    const injected = PREFIX_LITERAL !== null
-      ? raw.startsWith(PREFIX_LITERAL)
-      : !(raw.startsWith(BASE_START) || raw.startsWith(PATCHED_START));
-    const escapeOverhead = injected && PREFIX_LITERAL !== null
-      ? PREFIX_LITERAL.length - PREFIX.length
-      : 0;
+    const injected = raw.startsWith(PREFIX_LITERAL);
+    const escapeOverhead = injected ? PREFIX_LITERAL.length - PREFIX.length : 0;
     return { chars: raw.length - escapeOverhead, injected };
   }
   return { chars: 0, injected: false };
@@ -201,16 +203,14 @@ function basePromptChars() {
 
 if (process.argv.includes('--baseline')) {
   /* measure characters, not UTF-8 bytes, so the subtotal uses one unit throughout */
-  const rules = PREFIX === null ? 0 : PREFIX.length;
+  const rules = PREFIX.length;
   const baseInfo = basePromptChars();
   const base = baseInfo.chars;
-  const rulesLabel = PREFIX === null
-    ? (baseInfo.injected ? 'missing (existing prefix retained)' : 'missing')
-    : rules + ' chars' + (baseInfo.injected ? ' (injected)' : ' (not yet injected)');
+  const fixed = baseInfo.injected ? base : base + rules;
   console.log('extension      ' + version + '   (' + path.basename(newest) + ')');
   console.log('base literal   ' + base + ' chars' + (baseInfo.injected ? ' (includes rules)' : ''));
-  console.log('Parse-Batch.md ' + rulesLabel);
-  console.log('fixed subtotal ' + (base + rules) + ' chars  ~' + Math.round((base + rules) / 4) + ' tokens');
+  console.log('rules prefix   ' + rules + ' chars (from cline-system.md)' + (baseInfo.injected ? '' : ' (not yet injected)'));
+  console.log('fixed subtotal ' + fixed + ' chars  ~' + Math.round(fixed / 4) + ' tokens');
   console.log('               (excludes runtime metadata and environment values)');
   if (version !== EXPECTED) {
     console.log('\nFAIL version changed: the edits were authored against ' + EXPECTED + '.');
