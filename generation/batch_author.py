@@ -20,6 +20,10 @@ Options:
   --no-commit       pass --no-commit to Pass 3; skip the index commit
   --no-index        do not run the index build at all (Pass 3 and the final batch step)
 
+Every CLI task receives generation/cline-system.md (the repository prompt) through
+`--system`. That file embeds the repository rules, so the deleted
+`.clinerules/Parse-Batch.md` source is not needed at run time.
+
 Exit 0 = every requested lesson reached its final checkpoint, 1 = failure/halt.
 """
 
@@ -43,6 +47,27 @@ STATE_DIR.mkdir(exist_ok=True)
 RUN_STAMP = time.strftime("%Y-%m-%d_%H%M%S")
 RUN_LOG_DIR = LOGS / RUN_STAMP
 CLINE = shutil.which("cline")
+SYSTEM_PROMPT = ROOT / "generation" / "cline-system.md"
+# Legacy source path retained for metadata only; the rules are embedded in SYSTEM_PROMPT.
+RULES_FILE = ROOT / ".clinerules" / "Parse-Batch.md"
+
+
+def load_system_prompt() -> str:
+    """The repository-owned prompt used by every batch CLI task.
+
+    `-s` replaces Cline's whole default prompt, including its environment
+    interpolation. The repository rules are embedded in the template, so the
+    deleted `.clinerules` source file is not needed at run time.
+    """
+    prompt = SYSTEM_PROMPT.read_text(encoding="utf-8").strip()
+    values = {
+        "{{PLATFORM_NAME}}": sys.platform,
+        "{{CURRENT_DATE}}": time.strftime("%Y-%m-%d"),
+        "{{CWD}}": str(ROOT),
+    }
+    for token, value in values.items():
+        prompt = prompt.replace(token, value)
+    return prompt
 
 
 def _marker(path: Path, kind: str, track: str, number: int) -> Path:
@@ -118,6 +143,8 @@ def note_batch(track: str) -> None:
         "track": track_rel(track),
         "command": sys.argv,
         "generator_sha256": digest(ROOT / "LESSON_GENERATOR.md"),
+        "system_prompt_sha256": digest(SYSTEM_PROMPT),
+        "rules_sha256": digest(RULES_FILE),
         "prompt_sha256": {
             name: digest(ROOT / "generation" / name)
             for name in (
@@ -281,7 +308,8 @@ def start_task(track: str, number: int, mode: str, pass_n: int = 1, from_pass: i
     log.write(f"\n=== {time.strftime('%Y-%m-%d %H:%M:%S')} {mode} pass={pass_n} from={from_pass} ===\n")
     log.flush()
     proc = subprocess.Popen(
-        [CLINE, "-y", prompt], cwd=ROOT, stdout=log, stderr=subprocess.STDOUT,
+        [CLINE, "-y", "--system", load_system_prompt(), prompt],
+        cwd=ROOT, stdout=log, stderr=subprocess.STDOUT,
         creationflags=getattr(subprocess, "CREATE_NEW_PROCESS_GROUP", 0),
     )
     log.close()
@@ -507,6 +535,11 @@ def main(argv=None):
     args = build_parser().parse_args(argv)
     if not CLINE:
         print("batch: 'cline' CLI not found on PATH.")
+        return 1
+    missing = [p for p in (SYSTEM_PROMPT,) if not p.is_file()]
+    if missing:
+        for path in missing:
+            print(f"batch: required prompt file not found: {path}")
         return 1
     try:
         if args.command == "pass":
