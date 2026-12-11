@@ -5,7 +5,7 @@
 <allowed_inputs>
 	<mandatory> read when starting Pass processing:
 		<voice>For a normal lesson, read `tracks/<track>/voice.md`; for a novel lesson 00, read `tracks/Track Templates/voice.md`.</voice>
-		<lesson_content>For a normal lesson, call `node generation/roadmap-entry.mjs tracks/<track> [LESSON_NUMBER] --pass=0`; for a novel lesson 00, do not call it—use the prompt's concepts.</lesson_content>
+		<lesson_content>For a normal lesson, call `node generation/roadmap-entry.mjs "tracks/<track>" [LESSON_NUMBER] --pass=0`; for a novel lesson 00, do not call it—use the prompt's concepts.</lesson_content>
         <roadmap_interpretation>
 		 		 
 		Execute only one of the following:

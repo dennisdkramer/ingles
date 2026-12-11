@@ -10,8 +10,8 @@
    <mandatory> read when starting Pass processing:
       <pass_0> The lesson's Pass 0 baseline: `tracks/<track>/lessons/lesson_<NN>.pass0.txt` for a normal lesson, or `tracks/Track Templates/lessons/lesson_00_<slug>.pass0.txt` for a novel lesson.</pass_0>
       <pedagogy>`generation/language-rules.md`</pedagogy>
-      <voice>`tracks/<track>/voice.md`</voice>
-      <lesson_content>Call `node generation/roadmap-entry.mjs --pass=1` using the task's canonical track and lesson number. It returns the roadmap entry for the current lesson, and some info about what the prior lessons taught to be called back to or utilized in the current lesson if appropriate.
+      <voice>For a normal lesson, read `tracks/<track>/voice.md`; for a novel lesson 00, read `tracks/Track Templates/voice.md`.</voice>
+      <lesson_content>For a normal lesson, call `node generation/roadmap-entry.mjs "tracks/<track>" [LESSON_NUMBER] --pass=1` using the task's canonical track and lesson number. For a novel lesson 00, do not call it—use the prompt's concepts. For a normal lesson, the call returns the roadmap entry for the current lesson and some info about what the prior lessons taught to be called back to or utilized in the current lesson if appropriate.
          <roadmap_interpretation>
          - Roadmap Header and example phrases give a social context in which the lesson's concepts and vocabulary are used, and some realistic and relevant phrases heard in that context. They are strongly suggested, but not mandatory inclusions - a different context may be used (and the lesson may explore more than one context) if it enhances teaching.
          - Roadmap vocabulary remains a **teaching checklist**: every roadmap item must be taught and recorded, even when it does not directly develop a Pass 0 concept. It is not, however, a prose, example, reuse, or activity quota. Do not omit an item merely because it contributes little to the lesson's broader concepts; teach it concisely instead.
@@ -116,8 +116,7 @@ Before handoff, audit the finished lesson:
 - Adapting the register has not changed the linguistic facts, weakened a distinction, or made an expression sound more general, polite, current, or appropriate than it really is.
 
 ## Handoff
-When authoring is finished, use the editor (UTF-8, no BOM) to write `lesson_<NN>.pass1.words.json` beside the WIP fragment. It contains the lesson's taught vocabulary as a JSON array, for example `["word", "phrase"]`. Then mark the pass complete:
-```
-python generation/checks/complete_pass1.py <track> NN --words-file tracks/<track>/lessons/lesson_<NN>.pass1.words.json
-```
+When authoring is finished, use the editor (UTF-8, no BOM) to write the words file beside the WIP fragment: `tracks/<track>/lessons/lesson_<NN>.pass1.words.json` for a normal lesson, or `tracks/Track Templates/lessons/lesson_00_<slug>.pass1.words.json` for a novel lesson. It contains the lesson's taught vocabulary as a JSON array, for example `["word", "phrase"]`. Then mark the pass complete:
+- Normal lesson: `python generation/checks/complete_pass1.py "<track>" NN --words-file "tracks/<track>/lessons/lesson_<NN>.pass1.words.json"`
+- Novel lesson 00: `python generation/checks/complete_pass1.py "tracks/Track Templates" 0 --words-file "tracks/Track Templates/lessons/lesson_00_<slug>.pass1.words.json"`
 Do not rewrite either file through a PowerShell read/modify/write loop. Pass 2 reads only the renamed file. Report the title and target concepts.
