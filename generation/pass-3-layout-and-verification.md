@@ -116,10 +116,10 @@ Run the completion helper:
 ```
 python generation/checks/finalize_pass3.py tracks/<track> NN
 ```
-Pass 3 only formats the page; the optimizer validates its own output. The helper requires the current `lesson_<NN>_optimized.html` and `lesson_<NN>.report.json`, rejects a failed report or unresolved seed violations, and renames the optimized page to `lesson_<NN>.html`. It then runs the index build and commits the page with the derived indexes, track ledger, and referenced media. A failure leaves the WIP file in place and commits nothing.
+Pass 3 only formats the page; the optimizer validates its own output. The helper requires the current `lesson_<NN>_optimized.html` and `lesson_<NN>.report.json`, rejects a failed report or unresolved seed violations, and renames the optimized page to `lesson_<NN>.html`. It then runs the index build, commits the page with the derived indexes, track ledger, and referenced media, and pushes the commit. A failure before commit leaves the WIP file in place and commits nothing; a push failure returns the page to the optimized artifact and leaves the local commit in place.
 
 `engines/content-equalizer.js` remains the live runtime solver and is not edited here.
 
 ## Handoff
 
-The finalized `lesson_<NN>.html` is committed with the derived `lessons.json`/`tracks.json` indexes, the track ledger, and the media it references. The `*.pass1.html` and `*.pass2.html` checkpoints stay in the lesson folder as ignored local recovery points. The index build is part of the same Pass-3 step because each page is pushed when its pass finishes.
+The finalized `lesson_<NN>.html` is committed and pushed with the derived `lessons.json`/`tracks.json` indexes, the track ledger, and the media it references. The `*.pass1.html` and `*.pass2.html` checkpoints stay in the lesson folder as ignored local recovery points. The index build is part of the same Pass-3 step because each page is pushed when its pass finishes.

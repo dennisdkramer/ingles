@@ -1,29 +1,29 @@
 # PASS 0 — CONCEPT DEPTH
-
-## [INPUT]- A guideline is not a teaching source: nothing in it is imported into a lesson's vocabulary or its style because the file says it well.
+- A guideline is not a teaching source: nothing in it is imported into a lesson's vocabulary or its style because the file says it well.
+## [INPUT] 
 
 <allowed_inputs>
-   <mandatory> read when starting Pass processing:
-      <voice>`tracks/<track>/voice.md`</voice>
-      <lesson_content>Call `node generation/roadmap-entry.mjs tracks/<track> [LESSON_NUMBER] --pass=0`
+	<mandatory> read when starting Pass processing:
+		<voice>For a normal lesson, read `tracks/<track>/voice.md`; for a novel lesson 00, read `tracks/Track Templates/voice.md`.</voice>
+		<lesson_content>For a normal lesson, call `node generation/roadmap-entry.mjs tracks/<track> [LESSON_NUMBER] --pass=0`; for a novel lesson 00, do not call it—use the prompt's concepts.</lesson_content>
         <roadmap_interpretation>
 		 		 
-		 Execute only one of the following:
+		Execute only one of the following:
 		 
-			3. <else_empty>The prompt instructs/requests/describes taught concepts for the lesson
-				<then>Infer the value from the roadmap entry. If no value can be inferred, abort immediately and request the information from the user.</then>
-			</else_empty>
+			1. <if_prompt>The prompt instructs/requests/describes taught concepts for the lesson
+				<then>Teach about those concepts. If you arent sure what is being requested or how to make a useful lesson about it abort immediately and request the information from the user.</then>
+			</if_prompt>
 			
-			2. <if_exists>the roadmap call returns information about the lesson content
+			2. <elseif_roadmap>the roadmap call returns information about the lesson content
 				<then>
-				The roadmap's  content line contains the tags of its taught grammatical/linguistic concepts of [TARGET_LANGUAGE], and the focus line is just a human-readable version with some more specificity. Do not "teach the items". Instead, synthesize an understanding of how these grammatical features fit into the bigger picture of the language's grammar systems, and how its rules, uses, or deeper meanings compare or contrast with the student's [NATIVE_LANGUAGE]. Features of [TARGET_DIALECT] which are relevant to that synthesis are included, for any features of the broader language that you would teach which [TARGET_DIALECT]  modifies or omits, consider "is it better for the student to learn the broader language features AND how the dialect relates to them, or just the elements relevant to the [TARGET_DIALECT]?"
+				The roadmap's  concepts line contains the tags of its taught grammatical/linguistic concepts of [TARGET_LANGUAGE], and the focus line is just a human-readable version with some more specificity. Do not "teach the items". Instead, synthesize an understanding of how these grammatical features fit into the bigger picture of the language's grammar systems, and how its rules, uses, or deeper meanings compare or contrast with the student's [NATIVE_LANGUAGE]. Features of [TARGET_DIALECT] which are relevant to that synthesis are included, for any features of the broader language that you would teach which [TARGET_DIALECT]  modifies or omits, consider "is it better for the student to learn the broader language features AND how the dialect relates to them, or just the elements relevant to the [TARGET_DIALECT]?"
 				</then>
-			</if_exists>
+			</elseif_roadmap>
  
-			3. <else_empty>the call fails, returns nothing, the return is incoherent, or you are unclear about what core linguistic concepts the lesson teaches
-				<then>Infer the value from the roadmap entry. If no value can be inferred, abort immediately and request the information from the user.</then>
-			</else_empty>
-			<roadmap_interpretation>
+			3. <else_abort>the call fails, returns nothing, the return is incoherent, or you are unclear about what core linguistic concepts the lesson teaches
+				<then>abort immediately and report to the user.</then>
+			</else_abort>
+		</roadmap_interpretation>
 		</lesson_content>
    </mandatory>
    <as_needed>
@@ -65,20 +65,20 @@ Your sole task is to explain the underlying structural logic of the target gramm
 Target: Simple Present & Simple Past (Affirmative, Negative, Interrogative with "do/did")
 </input>
 <output>
-The Simple Present and Simple Past in English use the auxiliary verb **do** in negative and interrogative sentences, while omitting it in the affirmative:
+O Simple Present e o Simple Past em inglês usam o verbo auxiliar **do** nas frases negativas e interrogativas, mas o omitem na afirmativa:
 
-*   **Affirmative:** Base verb (or `+s` for 3rd-person singular in the present; past form in the past). No auxiliary is used.
-*   **Negative & Interrogative:** `do / does / did` + base verb.
+*   **Afirmativa:** verbo base (ou `+s` para a 3ª pessoa do singular no presente; forma do passado no Simple Past). Não se usa auxiliar.
+*   **Negativa e interrogativa:** `do / does / did` + verbo base.
 
-**Why English Works This Way**
-Rather than treating **do** as an unusual addition, it is structurally simpler to view the **simple affirmative** as the exception. Almost every other verb tense in English uses an auxiliary verb before the main verb to carry tense ("when") and person ("who"). Because the auxiliary carries that grammatical load, the main verb stays in its unchanging base form, and auxiliary verbs themselves have almost no conjugations:
-*   **Present:** `do` (`does` only for he/she/it)
-*   **Past:** `did` (identical for all persons)
+**Por que o inglês funciona assim**
+Em vez de tratar **do** como um acréscimo incomum, é estruturalmente mais simples encarar a **afirmativa simples** como a exceção. Com exceção das formas afirmativas do Simple Present e do Simple Past, os tempos verbais do inglês usam um verbo auxiliar antes do verbo principal para marcar o tempo ("quando") e a pessoa ("quem"). Como o auxiliar carrega essa carga gramatical, o verbo principal permanece em sua forma base inalterada, e os próprios verbos auxiliares quase não têm conjugações:
+*   **Presente:** `do` (`does` apenas para he/she/it)
+*   **Passado:** `did` (idêntico para todas as pessoas)
 
-Because English verbs carry minimal person marking compared to Portuguese, an explicit subject pronoun is always required.
+Como os verbos em inglês marcam muito pouco a pessoa em comparação com o português, geralmente é preciso explicitar o sujeito.
 
-**[NATIVE_LANGUAGE]–[TARGET_LANGUAGE] Contrast: The "To Be" Distraction**
-Portuguese conjugates every verb for person and tense without needing a helper verb for negatives or questions (*Você trabalha / Você não trabalha / Você trabalha?*). Learners often struggle with **do/does/did** because early instruction heavily features the verb **to be** (*am / is / are*, *was / were*). **To be** is a rare historical exception in English—it conjugates heavily and never uses **do**. Nearly every other English verb follows the minimal auxiliary pattern above.
+**[NATIVE_LANGUAGE]–[TARGET_LANGUAGE] Contraste: A armadilha do "To Be"**
+O português conjuga cada verbo em pessoa e tempo sem precisar de um verbo auxiliar para negativas ou perguntas (*Você trabalha / Você não trabalha / Você trabalha?*). Os alunos costumam ter dificuldade com **do/does/did** porque o ensino inicial enfatiza muito o verbo **to be** (*am / is / are*, *was / were*). **To be** é uma exceção histórica rara no inglês — tem conjugação rica e nunca usa **do**. Quase todos os outros verbos do inglês seguem o padrão mínimo de auxiliar descrito acima.
 </output>
 </example>
 
@@ -128,4 +128,6 @@ Because English uses **for** in both directions, English speakers often treat **
 
 ## Handoff
 
-When authoring is finished, use the editor (UTF-8, no BOM) to author `tracks/<track>/lessons/lesson_<NN>.pass0.txt`
+When authoring is finished, use the editor (UTF-8, no BOM) to author the Pass 0 baseline:
+- Normal lesson: `tracks/<track>/lessons/lesson_<NN>.pass0.txt`
+- Novel lesson 00: `tracks/Track Templates/lessons/lesson_00_<slug>.pass0.txt`, where `<slug>` is the first word of the title authored under LESSON_GENERATOR.md.

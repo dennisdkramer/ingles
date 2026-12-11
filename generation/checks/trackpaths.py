@@ -2,13 +2,19 @@
 
 Every generation script uses this module so `Kids`, `kids`, and `tracks/Kids` all
 resolve to the same real repo-relative folder, with its actual casing, rather than
-preserving whatever casing the caller supplied.
+preserving whatever casing the caller supplied. Track directories do not need a
+roadmap for path and ledger operations; only roadmap readers require one.
+
+Lesson 00 is the novel-lesson slot. Its files live in
+`tracks/Track Templates/lessons/` and may carry a `_<title>` suffix after the
+lesson number.
 """
 
 from pathlib import Path
 import re
 
 ROOT = Path(__file__).resolve().parents[2]
+NOVEL_LESSON_DIR = ROOT / "tracks" / "Track Templates" / "lessons"
 
 
 def resolve_track_dir(track: str) -> Path:
@@ -24,37 +30,59 @@ def resolve_track_dir(track: str) -> Path:
         if not name:
             continue
         for child in tracks.iterdir() if tracks.exists() else ():
-            if (child.is_dir() and child.name.lower() == name.lower()
-                    and (child / "roadmap.md").exists()):
+            if child.is_dir() and child.name.lower() == name.lower():
                 # Always return the directory's real casing, never the caller's.
                 return child
     for candidate in (tracks / raw, ROOT / raw):
-        if (candidate / "roadmap.md").exists():
+        if candidate.is_dir():
             # Recover the real directory entry even on a case-insensitive filesystem.
-            if candidate.is_dir():
-                parent = candidate.parent
-                for child in parent.iterdir():
-                    if child.name.lower() == candidate.name.lower():
-                        return child
+            parent = candidate.parent
+            for child in parent.iterdir():
+                if child.name.lower() == candidate.name.lower():
+                    return child
             return candidate
-    raise FileNotFoundError(f'no roadmap for track "{raw}" under tracks/ or the repo root')
+    raise FileNotFoundError(f'no track directory named "{raw}" under tracks/ or the repo root')
 
 
 def track_rel(track: str) -> str:
     return resolve_track_dir(track).relative_to(ROOT).as_posix()
 
 
-def lesson_dir(track: str) -> Path:
-    directory = resolve_track_dir(track) / "lessons"
+def lesson_dir(track: str, number: int = None) -> Path:
+    if number == 0:
+        directory = NOVEL_LESSON_DIR
+    else:
+        directory = resolve_track_dir(track) / "lessons"
     directory.mkdir(parents=True, exist_ok=True)
     return directory
 
 
-def lesson_paths(track: str, number: int) -> dict:
-    directory = lesson_dir(track)
-    stem = f"lesson_{number:02d}"
+def _lesson_stem(directory: Path, number: int, slug: str = None) -> str:
+    base = f"lesson_{number:02d}"
+    if number != 0:
+        return base
+    if slug:
+        safe_slug = str(slug).strip().replace("/", "_").replace("\\", "_")
+        if safe_slug:
+            return f"{base}_{safe_slug}"
+    suffixes = set()
+    for pattern in (f"{base}_*.pass0.txt", f"{base}_*.pass1.wip.html", f"{base}_*.pass1.html"):
+        for path in directory.glob(pattern):
+            suffixes.add(path.name[len(base) + 1:].split(".pass", 1)[0])
+    if len(suffixes) == 1:
+        return f"{base}_{suffixes.pop()}"
+    if len(suffixes) > 1:
+        choices = ", ".join(sorted(suffixes))
+        raise ValueError(f"multiple lesson_00 title suffixes found ({choices}); pass the lesson slug")
+    return base
+
+
+def lesson_paths(track: str, number: int, slug: str = None) -> dict:
+    directory = lesson_dir(track, number)
+    stem = _lesson_stem(directory, number, slug)
     return {
         "dir": directory,
+        "pass0": directory / f"{stem}.pass0.txt",
         "pass1_wip": directory / f"{stem}.pass1.wip.html",
         "pass1": directory / f"{stem}.pass1.html",
         "pass2_wip": directory / f"{stem}.pass2.wip.html",
@@ -76,5 +104,7 @@ def roadmap_lesson_numbers(track: str) -> list:
     return [int(n) for n in re.findall(r"^## \[(\d+)\]", text, re.M)]
 
 
-def ledger_path(track: str) -> Path:
+def ledger_path(track: str, number: int = None) -> Path:
+    if number == 0:
+        return NOVEL_LESSON_DIR.parent / "track_ledger.json"
     return resolve_track_dir(track) / "track_ledger.json"

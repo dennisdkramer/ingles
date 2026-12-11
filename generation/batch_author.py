@@ -1,16 +1,18 @@
 """batch_author.py — run lesson passes in the terminal, sequentially or rolling.
 
-The batch is a supervisor, not an author. It launches one fresh Cline task per
-lesson, watches the WIP/checkpoint files, opens the rolling gates, retries a
-failed pass once, and stops for review after a lesson's second failure.
+The batch is a supervisor, not an author. It launches fresh Cline tasks for each
+lesson's Pass 0-1 and Pass 2-3 groups, watches the WIP/checkpoint files, opens the
+rolling gates, retries a failed pass once, and stops for review after a lesson's
+second failure.
 
 Commands:
   python generation/batch_author.py pass --track tracks/Kids --lessons 1-3 --pass 2
       one pass only, sequentially per lesson; prerequisites must already exist.
   python generation/batch_author.py lessons --track tracks/Kids --lessons 1-3
-      rolling pipeline, one lesson per Cline task, up to three concurrent tasks.
+      rolling pipeline, two tasks per lesson (Passes 0-1 then 2-3), up to three concurrent tasks.
   python generation/batch_author.py track --track tracks/Kids
-      the rolling pipeline from the first incomplete roadmap lesson to the end.
+      the rolling pipeline from the first incomplete roadmap lesson to the end, using the same
+      two-task grouping.
 
 Options:
   --jobs N          rolling concurrency (default 3; pass mode is sequential)
@@ -191,6 +193,8 @@ def slug(text: str) -> str:
 
 def checkpoint(track: str, number: int, pass_n: int) -> bool:
     paths = lesson_paths(track, number)
+    if pass_n == 0:
+        return paths["pass0"].exists()
     if pass_n == 1:
         return paths["pass1"].exists()
     if pass_n == 2:
@@ -203,7 +207,7 @@ def checkpoint(track: str, number: int, pass_n: int) -> bool:
 
 def remove_wip(track: str, number: int, pass_n: int) -> None:
     paths = lesson_paths(track, number)
-    key = {1: "pass1_wip", 2: "pass2_wip", 3: "pass3_wip"}[pass_n]
+    key = {0: "pass0", 1: "pass1_wip", 2: "pass2_wip", 3: "pass3_wip"}[pass_n]
     try:
         paths[key].unlink()
     except FileNotFoundError:
@@ -224,18 +228,23 @@ def remove_wip(track: str, number: int, pass_n: int) -> None:
 def refresh(status: dict, track: str, number: int) -> dict:
     paths = lesson_paths(track, number)
     st = status.setdefault(str(number), {
-        "pass1": False, "pass2": False, "pass3": False, "failures": 0, "rate_retries": 0,
+        "pass0": False, "pass1": False, "pass2": False, "pass3": False,
+        "failures": 0, "rate_retries": 0,
     })
-    before = (st.get("pass1"), st.get("pass2"), st.get("pass3"))
+    st.setdefault("pass0", False)
+    before = (st.get("pass0"), st.get("pass1"), st.get("pass2"), st.get("pass3"))
+    if paths["pass0"].exists():
+        st["pass0"] = True
     if paths["pass1"].exists():
+        st["pass0"] = True
         st["pass1"] = True
     if paths["pass2"].exists():
-        st["pass1"] = True
+        st["pass0"] = st["pass1"] = True
         st["pass2"] = (paths["pass2_layout"].exists()
                        and paths["pass2_layout_json"].exists())
     if paths["final"].exists():
-        st["pass1"] = st["pass2"] = st["pass3"] = True
-    if before != (st.get("pass1"), st.get("pass2"), st.get("pass3")):
+        st["pass0"] = st["pass1"] = st["pass2"] = st["pass3"] = True
+    if before != (st.get("pass0"), st.get("pass1"), st.get("pass2"), st.get("pass3")):
         st["rate_retries"] = 0
     return st
 
@@ -263,8 +272,8 @@ def rate_limited(path: Path) -> bool:
 
 
 def start_task(track: str, number: int, mode: str, pass_n: int = 1, from_pass: int = 1,
-               stop_file: Path = None, no_commit: bool = False, no_index: bool = False,
-               tag: str = "") -> dict:
+               to_pass: int = None, stop_file: Path = None, no_commit: bool = False,
+               no_index: bool = False, tag: str = "") -> dict:
     paths = lesson_paths(track, number)
     directory = paths["dir"]
     note_batch(track)
@@ -274,26 +283,29 @@ def start_task(track: str, number: int, mode: str, pass_n: int = 1, from_pass: i
         for pending in range(from_pass, 4):
             remove_wip(track, number, pending)
     if mode == "pass":
+        run_to = pass_n
         prompt = (
             f"Read LESSON_GENERATOR.md and execute: write pass {pass_n} for lesson {number} of "
             f"{track}. Lesson folder: {directory}. Do only this pass."
         )
     else:
+        run_to = from_pass if to_pass is None else to_pass
         gates = []
-        if from_pass <= 2:
+        if (to_pass is None or run_to >= 2) and from_pass <= 2:
             gates.append(
                 f'Before Pass 2, run: "{sys.executable}" generation/checks/await_gate.py '
                 f'"{paths["pass2_go"]}" --stop "{stop_file}"; if it exits non-zero, stop.'
             )
-        if from_pass <= 3:
+        if (to_pass is None or run_to >= 3) and from_pass <= 3:
             gates.append(
                 f'Before Pass 3, run: "{sys.executable}" generation/checks/await_gate.py '
                 f'"{paths["pass3_go"]}" --stop "{stop_file}"; if it exits non-zero, stop.'
             )
+        span = f"Pass {from_pass}" if run_to == from_pass else f"Passes {from_pass} through {run_to}"
         prompt = (
-            f"Read LESSON_GENERATOR.md and execute: write lesson {number} of {track} in rolling "
-            f"batch mode. Lesson folder: {directory}. Start at Pass {from_pass}; earlier checkpoints "
-            f"are complete. " + " ".join(gates)
+            f"Read LESSON_GENERATOR.md and execute only {span} of: write lesson {number} of {track} "
+            f"in rolling batch mode. Lesson folder: {directory}. Earlier checkpoints are complete. "
+            + " ".join(gates)
         )
     if no_commit:
         prompt += " When running finalize_pass3.py, pass --no-commit."
@@ -312,7 +324,7 @@ def start_task(track: str, number: int, mode: str, pass_n: int = 1, from_pass: i
         creationflags=getattr(subprocess, "CREATE_NEW_PROCESS_GROUP", 0),
     )
     log.close()
-    return {"process": proc, "log": log_path, "pass": pass_n, "from": from_pass}
+    return {"process": proc, "log": log_path, "pass": pass_n, "from": from_pass, "to_pass": run_to}
 
 
 def open_gate(path: Path) -> None:
@@ -348,6 +360,9 @@ def run_pass_batch(track: str, lessons: list, pass_n: int, start_delay: float,
         if checkpoint(track, number, pass_n):
             print(f"lesson {number}: pass {pass_n} already complete — skipped")
             continue
+        if pass_n == 1 and not checkpoint(track, number, 0):
+            print(f"lesson {number}: REFUSED — Pass 1 needs {lesson_paths(track, number)['pass0']}")
+            return 1
         if pass_n == 2 and not checkpoint(track, number, 1):
             print(f"lesson {number}: REFUSED — Pass 2 needs {lesson_paths(track, number)['pass1']}")
             return 1
@@ -385,7 +400,7 @@ def run_pass_batch(track: str, lessons: list, pass_n: int, start_delay: float,
 
 def run_rolling(track: str, lessons: list, jobs: int, state_file: Path, resume: bool,
                 start_delay: float, max_backoff: int, no_commit: bool, no_index: bool) -> int:
-    """One fresh Cline task per lesson; at most one task in each pass."""
+    """Two fresh Cline tasks per lesson: Passes 0-1, then Passes 2-3."""
     state_file = Path(state_file)
     if resume and state_file.exists():
         state = json.loads(state_file.read_text(encoding="utf-8"))
@@ -412,6 +427,7 @@ def run_rolling(track: str, lessons: list, jobs: int, state_file: Path, resume: 
     save_state(state_file, state)
 
     active = {}
+    pending_b = []
     next_idx = 0
     halted = False
     last_launch = 0.0
@@ -424,21 +440,6 @@ def run_rolling(track: str, lessons: list, jobs: int, state_file: Path, resume: 
         if stop_file.exists():
             halted = True
 
-        if (not halted and next_idx < len(lessons) and len(active) < jobs
-                and time.time() - last_launch >= start_delay):
-            number = lessons[next_idx]
-            previous = lessons[next_idx - 1] if next_idx else None
-            if previous is None or status[str(previous)]["pass1"]:
-                st = status[str(number)]
-                from_pass = 3 if st["pass2"] else 2 if st["pass1"] else 1
-                active[number] = start_task(
-                    track, number, "lesson", from_pass=from_pass, stop_file=stop_file,
-                    no_commit=no_commit, no_index=no_index, tag=f"r{from_pass}",
-                )
-                next_idx += 1
-                last_launch = time.time()
-                print(f"lesson {number}: started at pass {from_pass}")
-
         if not halted:
             for i, number in enumerate(lessons):
                 st = status[str(number)]
@@ -449,17 +450,66 @@ def run_rolling(track: str, lessons: list, jobs: int, state_file: Path, resume: 
                 if st["pass2"] and (previous is None or previous["pass3"]):
                     open_gate(paths["pass3_go"])
 
+        if (not halted and pending_b and len(active) < jobs
+                and time.time() - last_launch >= start_delay):
+            for number in list(pending_b):
+                if len(active) >= jobs:
+                    break
+                paths = lesson_paths(track, number)
+                if not paths["pass2_go"].exists():
+                    continue
+                st = status[str(number)]
+                from_pass = 3 if st["pass2"] else 2
+                active[number] = start_task(
+                    track, number, "lesson", from_pass=from_pass, to_pass=3,
+                    stop_file=stop_file, no_commit=no_commit, no_index=no_index,
+                    tag=f"r{from_pass}",
+                )
+                pending_b.remove(number)
+                last_launch = time.time()
+                print(f"lesson {number}: started Passes {from_pass}-3")
+                break
+
+        if (not halted and next_idx < len(lessons) and len(active) < jobs
+                and time.time() - last_launch >= start_delay):
+            number = lessons[next_idx]
+            previous = lessons[next_idx - 1] if next_idx else None
+            if previous is None or status[str(previous)]["pass1"]:
+                st = status[str(number)]
+                from_pass = 3 if st["pass2"] else 2 if st["pass1"] else 1 if st["pass0"] else 0
+                to_pass = 1 if from_pass <= 1 else 3
+                active[number] = start_task(
+                    track, number, "lesson", from_pass=from_pass, to_pass=to_pass,
+                    stop_file=stop_file, no_commit=no_commit, no_index=no_index,
+                    tag=f"r{from_pass}",
+                )
+                next_idx += 1
+                last_launch = time.time()
+                print(f"lesson {number}: started Passes {from_pass}-{to_pass}")
+
         for number, proc in list(active.items()):
             if proc["process"].poll() is None:
                 continue
             del active[number]
             st = refresh(status, track, number)
             if st["pass3"]:
+                st["failures"] = 0
                 mark_fixed(proc["log"], track, number)
                 continue
             if halted:
                 continue
-            failed_pass = 1 if not st["pass1"] else 2 if not st["pass2"] else 3
+            if proc["to_pass"] == 1:
+                if st["pass1"]:
+                    st["failures"] = 0
+                    st["rate_retries"] = 0
+                    if number not in pending_b:
+                        pending_b.append(number)
+                    mark_fixed(proc["log"], track, number)
+                    print(f"lesson {number}: Passes 0-1 complete")
+                    continue
+                failed_pass = 0 if not st["pass0"] else 1
+            else:
+                failed_pass = 2 if not st["pass2"] else 3
             if rate_limited(proc["log"]):
                 st["rate_retries"] = st.get("rate_retries", 0) + 1
                 if st["rate_retries"] <= 5:
@@ -468,8 +518,9 @@ def run_rolling(track: str, lessons: list, jobs: int, state_file: Path, resume: 
                     remove_wip(track, number, failed_pass)
                     time.sleep(delay)
                     active[number] = start_task(
-                        track, number, "lesson", from_pass=failed_pass, stop_file=stop_file,
-                        no_commit=no_commit, no_index=no_index, tag=f"r{failed_pass}rate",
+                        track, number, "lesson", from_pass=failed_pass, to_pass=proc["to_pass"],
+                        stop_file=stop_file, no_commit=no_commit, no_index=no_index,
+                        tag=f"r{failed_pass}rate",
                     )
                     continue
             st["failures"] = st.get("failures", 0) + 1
@@ -482,8 +533,9 @@ def run_rolling(track: str, lessons: list, jobs: int, state_file: Path, resume: 
                 print(f"lesson {number}: pass {failed_pass} failed — retrying once")
                 remove_wip(track, number, failed_pass)
                 active[number] = start_task(
-                    track, number, "lesson", from_pass=failed_pass, stop_file=stop_file,
-                    no_commit=no_commit, no_index=no_index, tag=f"r{failed_pass}retry",
+                    track, number, "lesson", from_pass=failed_pass, to_pass=proc["to_pass"],
+                    stop_file=stop_file, no_commit=no_commit, no_index=no_index,
+                    tag=f"r{failed_pass}retry",
                 )
             save_state(state_file, state)
 
@@ -511,7 +563,7 @@ def build_parser():
     one = sub.add_parser("pass", parents=[common], help="one pass, sequentially per lesson")
     one.add_argument("--track", required=True)
     one.add_argument("--lessons", required=True)
-    one.add_argument("--pass", dest="pass_n", type=int, choices=(1, 2, 3), required=True)
+    one.add_argument("--pass", dest="pass_n", type=int, choices=(0, 1, 2, 3), required=True)
 
     rolling = sub.add_parser("lessons", parents=[common], help="rolling pipeline for a range")
     rolling.add_argument("--track", required=True)

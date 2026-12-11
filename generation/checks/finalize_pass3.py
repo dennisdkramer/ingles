@@ -3,9 +3,10 @@
 Pass 3 only formats the page; the optimizer owns layout validation. This helper
 requires the current `lesson_<NN>_optimized.html` and `lesson_<NN>.report.json`,
 promotes the optimized page to `lesson_<NN>.html`, rebuilds the derived indexes,
-and commits the page with the ledger and referenced media. A WIP page also
-requires the current Pass-2 topology seed and generated record. A failure leaves
-the WIP file in place and commits nothing.
+and commits and pushes the page with the ledger and referenced media. A WIP page
+also requires the current Pass-2 topology seed and generated record. A failure
+before commit leaves the WIP file in place and commits nothing; a push failure
+returns the page to the optimized artifact and leaves the local commit in place.
 
 Usage:
   python generation/checks/finalize_pass3.py tracks/Kids 01 [--no-commit] [--no-index]
@@ -127,6 +128,14 @@ def git(*args):
     return subprocess.run(["git", "-C", str(ROOT), *args], capture_output=True, text=True)
 
 
+def push():
+    result = git("push")
+    if result.returncode != 0:
+        print(result.stdout + result.stderr)
+        return False
+    return True
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description="Finalize a Pass-3 page.")
     parser.add_argument("track")
@@ -171,7 +180,7 @@ def main(argv=None):
     media = referenced_media(final)
     add = [
         str(final.relative_to(ROOT)),
-        str(ledger_path(args.track).relative_to(ROOT)),
+        str(ledger_path(args.track, args.lesson).relative_to(ROOT)),
         "lessons.json",
         "tracks.json",
     ]
@@ -190,6 +199,14 @@ def main(argv=None):
     git("add", "--", *dict.fromkeys(add))
     if git("diff", "--cached", "--quiet").returncode == 0:
         print("pass3: nothing to commit")
+        if not push():
+            if final.exists():
+                os.replace(final, optimized)
+                if not args.no_index:
+                    subprocess.run(["node", "generation/build-index.mjs"], cwd=ROOT)
+            print("pass3: push failed; the page was returned to the optimized artifact")
+            return 1
+        print("pass3: pushed")
         return 0
     message = f"lesson {args.track} {args.lesson:02d}: pass 3 finalized"
     commit = git("commit", "-m", message)
@@ -206,6 +223,14 @@ def main(argv=None):
             print("pass3: commit failed; the already-complete page was left in place")
         return 1
     print(f"pass3: committed {message}")
+    if not push():
+        if final.exists():
+            os.replace(final, optimized)
+            if not args.no_index:
+                subprocess.run(["node", "generation/build-index.mjs"], cwd=ROOT)
+        print("pass3: push failed; the page was returned to the optimized artifact")
+        return 1
+    print("pass3: pushed")
     return 0
 
 

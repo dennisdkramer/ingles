@@ -1,6 +1,8 @@
 /**
  * roadmap-entry.mjs — the roadmap as each generation pass is allowed to see it.
  *
+ * PASS 0 gets only the current lesson's `Focus:` and `Concepts:` lines.
+ *
  * PASS 1 gets the Focus lines of the prior three lessons (but not their headings) and the full current
  * entry without its `Clip:` line. The prior entries are cross-reference context; the current entry is the
  * only entry whose fields carry instructions. Media assignment belongs to Pass 2.
@@ -9,6 +11,7 @@
  * heading. Its teaching context comes from the Pass-1 fragment (which carries the focus line) and its
  * vocabulary history from track_ledger.json.
  *
+ *   node generation/roadmap-entry.mjs tracks/Kids 8 --pass=0
  *   node generation/roadmap-entry.mjs tracks/Kids 8 --pass=1
  *   node generation/roadmap-entry.mjs tracks/Kids 8 --pass=2
  *   node generation/roadmap-entry.mjs tracks/Kids --next --pass=1
@@ -22,12 +25,12 @@ import path from 'path';
 const argv = process.argv.slice(2);
 const flags = new Set(argv.filter(a => a.startsWith('--')));
 const args = argv.filter(a => !a.startsWith('--'));
-const p1 = flags.has('--pass=1'), p2 = flags.has('--pass=2');
-if (p1 === p2) {
-  console.error('usage: node generation/roadmap-entry.mjs <track> <lesson>|--next (--pass=1|--pass=2)');
+const p0 = flags.has('--pass=0'), p1 = flags.has('--pass=1'), p2 = flags.has('--pass=2');
+if ([p0, p1, p2].filter(Boolean).length !== 1) {
+  console.error('usage: node generation/roadmap-entry.mjs <track> <lesson>|--next (--pass=0|--pass=1|--pass=2)');
   process.exit(2);
 }
-const pass = p1 ? 1 : 2;
+const pass = p0 ? 0 : p1 ? 1 : 2;
 
 /* A track is a folder. The task may give `Kids` or the repo-relative path
    `tracks/Kids`; either resolves to the actual folder name and is returned with
@@ -62,7 +65,7 @@ if (!trackDir) {
       .filter(d => d.isDirectory() && fs.existsSync(path.join('tracks', d.name, 'roadmap.md')))
       .map(d => d.name)
     : [];
-  console.error('usage: node generation/roadmap-entry.mjs <track> <lesson>|--next (--pass=1|--pass=2)');
+  console.error('usage: node generation/roadmap-entry.mjs <track> <lesson>|--next (--pass=0|--pass=1|--pass=2)');
   console.error(`no roadmap found for "${trackArg || ''}". Tracks with a roadmap: ${available.join(', ') || '(none)'}`);
   process.exit(2);
 }
@@ -99,7 +102,11 @@ if (!entry) {
   process.exit(1);
 }
 
-if (pass === 1) {
+if (pass === 0) {
+  for (const line of entry.body) {
+    if (/^\s*-\s*(Focus|Concepts):/.test(line)) console.log(line);
+  }
+} else if (pass === 1) {
   const at = entries.indexOf(entry);
   const prior = entries.slice(Math.max(0, at - 3), at);
   console.log(`== ${file} — pass 1 context`);
