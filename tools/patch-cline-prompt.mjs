@@ -22,10 +22,9 @@
  *   - the paragraph telling it to write up "a summary ... what you did and any relevant information
  *     the user should know" — our rule is the final answer is the result, not a report about it.
  *
- * The opening "AI coding agent" paragraph is also replaced. The repository is not only a coding
- * project, so the shared neutral identity says "an AI agent executing the repository's instructed
- * work" and does not assume every task is a coding task. The tool-use sentence in that paragraph is
- * retained.
+ * The opening "AI coding agent" paragraph is also replaced. The shared identity is read from the
+ * first paragraph of generation/cline-system.md, so persona edits there are applied to already-patched
+ * bundles on the next run. The tool-use sentence in that paragraph is retained.
  *
  * What is deliberately KEPT: "IMPORTANT: Always include tool calls in your response until the task is
  * completed" — that keeps the agent working to the end instead of stopping early with prose.
