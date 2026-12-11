@@ -20,8 +20,8 @@ Options:
   --no-commit       pass --no-commit to Pass 3; skip the index commit
   --no-index        do not run the index build at all (Pass 3 and the final batch step)
 
-Every CLI task receives generation/cline-system.md (the repository prompt) through
-`--system`. That file starts with the repository rules and places the shared identity after them.
+Every CLI task receives CLINE_CLI_RULES.md followed by generation/cline-system.md through
+`--system`. The CLI-specific rules start the prompt; the shared identity follows them.
 
 Exit 0 = every requested lesson reached its final checkpoint, 1 = failure/halt.
 """
@@ -46,6 +46,7 @@ STATE_DIR.mkdir(exist_ok=True)
 RUN_STAMP = time.strftime("%Y-%m-%d_%H%M%S")
 RUN_LOG_DIR = LOGS / RUN_STAMP
 CLINE = shutil.which("cline")
+CLI_RULES = ROOT / "CLINE_CLI_RULES.md"
 SYSTEM_PROMPT = ROOT / "generation" / "cline-system.md"
 
 
@@ -53,10 +54,11 @@ def load_system_prompt() -> str:
     """The repository-owned prompt used by every batch CLI task.
 
     `-s` replaces Cline's whole default prompt, including its environment
-    interpolation. The template starts with the repository rules and places the
-    shared identity after them.
+    interpolation. The CLI-specific rules are prepended to the shared identity
+    and environment template.
     """
-    prompt = SYSTEM_PROMPT.read_text(encoding="utf-8").strip()
+    rules = CLI_RULES.read_text(encoding="utf-8").strip()
+    prompt = rules + "\n\n" + SYSTEM_PROMPT.read_text(encoding="utf-8").strip()
     values = {
         "{{PLATFORM_NAME}}": sys.platform,
         "{{CURRENT_DATE}}": time.strftime("%Y-%m-%d"),
@@ -140,6 +142,7 @@ def note_batch(track: str) -> None:
         "track": track_rel(track),
         "command": sys.argv,
         "generator_sha256": digest(ROOT / "LESSON_GENERATOR.md"),
+        "cli_rules_sha256": digest(CLI_RULES),
         "system_prompt_sha256": digest(SYSTEM_PROMPT),
         "prompt_sha256": {
             name: digest(ROOT / "generation" / name)
@@ -532,7 +535,7 @@ def main(argv=None):
     if not CLINE:
         print("batch: 'cline' CLI not found on PATH.")
         return 1
-    missing = [p for p in (SYSTEM_PROMPT,) if not p.is_file()]
+    missing = [p for p in (CLI_RULES, SYSTEM_PROMPT) if not p.is_file()]
     if missing:
         for path in missing:
             print(f"batch: required prompt file not found: {path}")

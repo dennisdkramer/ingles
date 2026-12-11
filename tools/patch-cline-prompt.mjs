@@ -7,8 +7,8 @@
  * The base prompt is a string literal shipped in several copies inside the extension bundle. It cannot
  * be replaced or switched off through extension settings (there is no custom-prompt setting, and
  * `{{CLINE_RULES}}` is interpolated INSIDE it), so the conflicting sentences are deleted from every copy.
- * The canonical rules block at the top of generation/cline-system.md is also prepended to every copy,
- * making the supreme directive the first text in the system prompt. The block is escaped as
+ * The canonical VS Code rules block in generation/cline-rules-vscode.md is also prepended to every
+ * copy, making the supreme directive the first text in the system prompt. The block is escaped as
  * template-literal data before insertion. Cline's runtime rule loading is left intact; with the old
  * .clinerules source removed, the injected copy is the only one.
  *
@@ -22,9 +22,9 @@
  *     the user should know" — our rule is the final answer is the result, not a report about it.
  *
  * The opening "AI coding agent" paragraph is also replaced. The shared identity is read from the
- * first paragraph after the rules in generation/cline-system.md, preserving rules-first primacy.
- * Persona edits there are applied to already-patched bundles on the next run. The tool-use sentence
- * in that paragraph is retained.
+ * first paragraph of generation/cline-system.md; the CLI prepends CLINE_CLI_RULES.md, while the
+ * extension uses generation/cline-rules-vscode.md. Persona edits are applied to already-patched
+ * bundles on the next run. The tool-use sentence in that paragraph is retained.
  *
  * What is deliberately KEPT: "IMPORTANT: Always include tool calls in your response until the task is
  * completed" — that keeps the agent working to the end instead of stopping early with prose.
@@ -55,18 +55,18 @@ import { fileURLToPath } from 'url';
 const DRY = process.argv.includes('--dry');
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const signed = n => (n >= 0 ? '+' : '') + n;
-/* The CLI prompt starts with the canonical rules; the shared identity is the first paragraph after them. */
+/* The CLI template starts with the shared identity; the extension has its own rules file. */
 const SYSTEM_PROMPT = fs.readFileSync(path.join(ROOT, 'generation', 'cline-system.md'), 'utf8');
-const RULES_END = '</SUPREME_SYSTEM_DIRECTIVE>';
-const rulesEnd = SYSTEM_PROMPT.indexOf(RULES_END);
-if (rulesEnd === -1) {
-  console.error('patch-prompt: closing supreme directive missing from generation/cline-system.md');
+const IDENTITY = SYSTEM_PROMPT.split(/\r?\n\r?\n/, 1)[0].trim();
+if (!IDENTITY) {
+  console.error('patch-prompt: identity paragraph missing from generation/cline-system.md');
   process.exit(1);
 }
-const RULES = SYSTEM_PROMPT.slice(0, rulesEnd + RULES_END.length);
-const IDENTITY = SYSTEM_PROMPT.slice(rulesEnd + RULES_END.length).trimStart().split(/\r?\n\r?\n/, 1)[0].trim();
-if (!IDENTITY) {
-  console.error('patch-prompt: identity paragraph missing after the rules');
+const RULES_FILE = path.join(ROOT, 'generation', 'cline-rules-vscode.md');
+const RULES = fs.readFileSync(RULES_FILE, 'utf8').trim();
+const RULES_END = '</SUPREME_SYSTEM_DIRECTIVE>';
+if (!RULES.startsWith('<SUPREME_SYSTEM_DIRECTIVE') || !RULES.endsWith(RULES_END)) {
+  console.error('patch-prompt: invalid supreme directive in generation/cline-rules-vscode.md');
   process.exit(1);
 }
 /* Stable discovery text: it survives the identity rewrite, so a rerun still finds patched files. */
@@ -169,8 +169,8 @@ const walk = d => fs.readdirSync(d, { withFileTypes: true })
   .flatMap(e => e.isDirectory() ? walk(path.join(d, e.name)) : (/\.(js|mjs|cjs)$/.test(e.name) ? [path.join(d, e.name)] : []));
 
 /* --- the baseline ------------------------------------------------------------
-   The stable, measurable parts are the base literal and the canonical rules block at the top of
-   generation/cline-system.md. The base literal includes the injected rules once patched, so the fixed
+   The stable, measurable parts are the base literal and the canonical VS Code rules block in
+   generation/cline-rules-vscode.md. The base literal includes the injected rules once patched, so the fixed
    subtotal counts them once. Cline also interpolates runtime metadata (Plan/Act instructions) and
    environment values; those are deliberately excluded. The base is a moving target: an extension
    update replaces the bundle with a fresh, unpatched one. One command prints both parts and refuses
@@ -209,7 +209,7 @@ if (process.argv.includes('--baseline')) {
   const fixed = baseInfo.injected ? base : base + rules;
   console.log('extension      ' + version + '   (' + path.basename(newest) + ')');
   console.log('base literal   ' + base + ' chars' + (baseInfo.injected ? ' (includes rules)' : ''));
-  console.log('rules prefix   ' + rules + ' chars (from cline-system.md)' + (baseInfo.injected ? '' : ' (not yet injected)'));
+  console.log('rules prefix   ' + rules + ' chars (from cline-rules-vscode.md)' + (baseInfo.injected ? '' : ' (not yet injected)'));
   console.log('fixed subtotal ' + fixed + ' chars  ~' + Math.round(fixed / 4) + ' tokens');
   console.log('               (excludes runtime metadata and environment values)');
   if (version !== EXPECTED) {
