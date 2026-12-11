@@ -4,6 +4,10 @@
  * This targets the VS Code extension only. The separate Cline CLI is driven with the
  * repository-owned `--system` prompt by generation/batch_author.py.
  *
+ * RULE-SYNC: Whenever generation/cline-rules-vscode.md is edited, review CLINE_CLI_RULES.md in the
+ * same change and update the corresponding CLI rule. Do not copy blindly: the CLI is unattended and
+ * its checkpoint/git rules differ. This is an edit-time obligation, not a runtime check.
+ *
  * The base prompt is a string literal shipped in several copies inside the extension bundle. It cannot
  * be replaced or switched off through extension settings (there is no custom-prompt setting, and
  * `{{CLINE_RULES}}` is interpolated INSIDE it), so the conflicting sentences are deleted from every copy.
