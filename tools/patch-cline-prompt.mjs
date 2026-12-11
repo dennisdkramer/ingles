@@ -86,12 +86,37 @@ function openingBacktickBefore(text, index) {
   return -1;
 }
 
-/* The base prompt starts with either Cline's original identity or our replacement identity. */
+/* The base prompt starts after the optional rules prefix. Its first paragraph starts with
+   "You are ", which keeps this working when the identity text changes or the rules file is gone. */
 function findBaseAnchor(text, markerIndex) {
+  const open = openingBacktickBefore(text, markerIndex);
+  if (open === -1) return -1;
+  const start = open + 1;
+  if (PREFIX_LITERAL !== null && text.startsWith(PREFIX_LITERAL, start)) {
+    return start + PREFIX_LITERAL.length;
+  }
+  const youAre = text.indexOf('You are ', start);
+  if (youAre !== -1 && youAre < markerIndex) return youAre;
   return Math.max(
     text.lastIndexOf(BASE_START, markerIndex),
     text.lastIndexOf(PATCHED_START, markerIndex),
   );
+}
+
+const IDENTITY_END = ' ' + MARKER;
+
+/* Replace the whole first paragraph, so identity edits work on already-patched bundles too. */
+function applyIdentity(text) {
+  const marker = text.indexOf(MARKER);
+  if (marker === -1) return { text, changed: false, ok: false, reason: 'prompt marker missing' };
+  const anchor = findBaseAnchor(text, marker);
+  if (anchor === -1) return { text, changed: false, ok: false, reason: 'base prompt anchor missing' };
+  const end = text.indexOf(IDENTITY_END, anchor);
+  if (end === -1) return { text, changed: false, ok: false, reason: 'identity tail missing' };
+  const after = end + IDENTITY_END.length;
+  const desired = IDENTITY + IDENTITY_END;
+  if (text.slice(anchor, after) === desired) return { text, changed: false, ok: true };
+  return { text: text.slice(0, anchor) + desired + text.slice(after), changed: true, ok: true };
 }
 
 /* Prepend/update the rules at index 0 of the base prompt, before any other edit runs. */
@@ -114,11 +139,9 @@ function injectPrefix(text) {
   return { text: text.slice(0, start) + PREFIX_LITERAL + text.slice(anchor), changed: true, ok: true };
 }
 
-/* old -> new. `new` is empty for every deletion; the first and fifth are rewrites. The last two
+/* old -> new. `new` is empty for every deletion; the final-summary entry is a rewrite. The last two
    entries restore the rules lookup/placeholder if an earlier experimental patch removed them. */
 const EDITS = [
-  ['You are Cline, an AI coding agent. Your primary goal is to assist users with various coding tasks by leveraging your knowledge and the tools at your disposal. Given the user\'s prompt, you should use the tools available to you to answer user\'s question.',
-    IDENTITY + ' Given the user\'s prompt, you should use the tools available to you to answer user\'s question.'],
   ['- Always show your planning process before executing any task. This will help ensure that you have a clear understanding of the requirements and that your approach aligns with the user\'s needs.\n', ''],
   [' Then, present your plan at the start of your response along with tool calls before proceeding with the task. It\'s OK for this section to be quite long.', ''],
   ['REMEMBER, be helpful and proactive! Don\'t ask for permission to do something when you can do it! Do not indicates you will be using a tool unless you are actually going to use it.\n\n', ''],
@@ -200,7 +223,7 @@ if (process.argv.includes('--baseline')) {
 }
 
 let files = 0, changed = 0, before = 0, after = 0, partial = [];
-const TOTAL_EDITS = EDITS.length + 1;
+const TOTAL_EDITS = EDITS.length + 2;
 for (const root of dirs) {
   for (const f of walk(root)) {
     const text = fs.readFileSync(f, 'utf8');
@@ -212,7 +235,12 @@ for (const root of dirs) {
       partial.push(rel + ' — ' + (prefix.reason || 'rules prefix unavailable'));
       continue;
     }
-    let next = prefix.text, applied = 0;
+    const identity = applyIdentity(prefix.text);
+    if (!identity.ok) {
+      partial.push(rel + ' — ' + (identity.reason || 'identity update failed'));
+      continue;
+    }
+    let next = identity.text, applied = 0;
     const missing = [];
     for (const [oldStr, newStr] of EDITS) {
       if (next.includes(oldStr)) { next = next.split(oldStr).join(newStr); applied++; }
@@ -220,7 +248,7 @@ for (const root of dirs) {
          when its old text is gone. Only a rewrite with neither form present is genuinely missing. */
       else if (newStr && !next.includes(newStr)) missing.push(oldStr.slice(0, 34));
     }
-    const edits = applied + (prefix.changed ? 1 : 0);
+    const edits = applied + (prefix.changed ? 1 : 0) + (identity.changed ? 1 : 0);
     /* some strings gone and some still here = an interrupted or hand-edited patch; report it loudly */
     if (applied && missing.length) partial.push(rel + ' — missing ' + missing.length + '/' + EDITS.length);
     if (edits) {
