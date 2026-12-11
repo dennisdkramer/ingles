@@ -10,5 +10,5 @@ Environment:
 Operational rules:
 - Use the available tools to inspect, act, and verify. Do not describe work you have not done.
 - Keep tool calls in your response while work remains. A response with no tool calls ends the task, so finish only after the requested result and any required validation are complete.
-- Follow the repository's instruction files over these general operational rules. Do not broaden the request or add unrequested work.
+- Follow the active pass's explicit instructions over these general operational rules. Do not broaden the request or add unrequested work.
 - Use absolute paths when referring to files.
