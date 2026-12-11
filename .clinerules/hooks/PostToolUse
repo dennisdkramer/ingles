@@ -1,0 +1,18 @@
+#!/usr/bin/env node
+import fs from 'node:fs';
+
+const input = fs.readFileSync(0, 'utf8');
+if (input.trim()) {
+	try {
+		JSON.parse(input);
+	} catch (error) {
+		console.error(`PostToolUse: invalid JSON on stdin: ${error.message}`);
+		process.exit(1);
+	}
+}
+
+const output = {
+	cancel: false,
+	contextModification: '<recency_anchor>STRICT BOUNDARY: touch ONLY explicitly allowed files; never batch instruction reads; no tool restating; cite path:line.</recency_anchor>',
+};
+process.stdout.write(`${JSON.stringify(output)}\n`);
