@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "elements": [
+    {
+      "id": "timeline-sequence",
+      "name": "Chronological timeline",
+      "aliases": ["timeline", "chronology", "sequence of events", "dates", "chronological order"],
+      "use_when": "Events, steps, or dated entries must be read in chronological order.",
+      "avoid_when": "The point is a verb form's position relative to now; use tense-axis.",
+      "markup": "timeline-sequence.html",
+      "decisions": [
+        "Replace each date label and event text.",
+        "Use one li per event, in chronological order."
+      ],
+      "atoms": "Mark each li as an atom; use a sequence relation in the seed when order is part of the teaching.",
+      "audit": "No inline layout styles, hidden attributes, or layout classes."
+    },
+    {
+      "id": "tense-axis",
+      "name": "Tense/time-relation diagram",
+      "aliases": ["axis", "tense timeline", "time relation", "tense diagram", "verb timeline"],
+      "use_when": "A verb form's position relative to now must be seen.",
+      "avoid_when": "The content is a chronological list of events; use timeline-sequence.",
+      "markup": "tense-axis.html",
+      "tenses": [
+        "simple-present",
+        "present-continuous",
+        "present-perfect",
+        "simple-past",
+        "past-continuous",
+        "past-perfect",
+        "going-to",
+        "future-perfect"
+      ],
+      "decisions": [
+        "Choose the data-tense value that matches the taught form.",
+        "Replace the sentence and any glosses.",
+        "Add optional marks only when the lesson teaches them."
+      ],
+      "atoms": "Mark the figure as one atom; do not split its internals.",
+      "audit": "No inline layout styles, hidden attributes, or layout classes."
+    }
+  ]
+}

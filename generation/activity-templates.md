@@ -2,7 +2,7 @@
 
 Read this file at the start of Pass 2. It is a **decision guide and pointer index**, not a catalog to read end to end and not a second copy of the Capability Map. Choose the teaching job, choose the element and activity shape, then follow only the pointer for the markup you actually need. Do not read markup for unused elements or unused variants.
 
-The full-markup pointers currently use the Capability Map as their transitional source. A pointer names one `details` box; read only that box or extract it with the targeted recipe. In particular, do not read the map lesson, its layout examples, or its old Pass instructions to get a few lines of markup.
+Registry-backed elements use `generation/elements/index.json` and `element.mjs`. Other full-markup pointers currently use the Capability Map as their transitional source. A pointer names one `details` box; read only that box or extract it with the targeted recipe. In particular, do not read the map lesson, its layout examples, or its old Pass instructions to get a few lines of markup.
 
 ## 1. What Pass 2 writes
 
@@ -81,7 +81,9 @@ An element earns its place only when it does teaching work that prose alone cann
 | Dialog | display turns; referent for meaning/form work; `dialoggap` answer surface | a two-sided exchange carries the point | `CM#markup-dialog`, `CM#markup-dialoggap` |
 | Clip | display with `subs`, `dialog`, or `none`; activity referent | the exact recorded exchange supplies what prose cannot | `CM#markup-clip` |
 | Song/audio | display with player/link, lyrics, and credit; listening referent | the actual recorded line matters | `CM#markup-audio` |
-| Pair/recipient/POS/gloss/ruby/axis | compact visual referent | one contrast, movement, class, pronunciation, explanation, or time relation is the point | `CM#markup-pair`, `CM#markup-recipient`, `CM#markup-pos`, `CM#markup-gloss`, `CM#markup-ruby-translation`, `CM#markup-ruby-sound`, `CM#markup-axis` |
+| Chronological timeline | ordered events or steps with dates/labels | sequence in time is the point | `element:timeline-sequence` |
+| Tense/time-relation diagram | a verb form's position relative to now | tense or aspect is the point | `element:tense-axis` |
+| Pair/recipient/POS/gloss/ruby | compact visual referent | one contrast, movement, class, pronunciation, or explanation is the point | `CM#markup-pair`, `CM#markup-recipient`, `CM#markup-pos`, `CM#markup-gloss`, `CM#markup-ruby-translation`, `CM#markup-ruby-sound` |
 
 Do not add these as decoration, do not invent a recording/lyric/geography/credit, and do not add a second map or player merely to give another question a copy.
 
@@ -105,7 +107,9 @@ Do not add these as decoration, do not invent a recording/lyric/geography/credit
 | flip | `CM#markup-flip` |
 | map | `CM#markup-map` plus the live `#map` asset noted in §4 |
 
-Read only the chosen box's `<pre>` markup. Leave behind page layout, old Pass instructions, `qgrid` examples, and comments. In particular:
+For elements in `generation/elements/index.json`, run `node generation/elements/element.mjs --id=<id>` and use its metadata and markup instead of a Capability Map box. The command substitutes the decisions it supports; fill any remaining placeholders.
+
+For elements not yet in the registry, read only the chosen box's `<pre>` markup. Leave behind page layout, old Pass instructions, `qgrid` examples, and comments. In particular:
 
 - Copy `.qitem`, controls, keys, and content-level classes; do not copy a `.block` or `.qgrid` wrapper from an older example.
 - `CM#markup-fill` shows typed and option blanks; use the shape that matches the item, not both by default.
@@ -176,7 +180,7 @@ After `ids`, the seed can say `relation proximal all-pairs: n1, n2, n3`. That pr
 
 For clips and songs, the media tool supplies the file, transcript, timing, and provenance. `clip.mjs` records clips in `generation/media/clips.json`; `audio.mjs` embeds provenance in the audio file's own tags. Never invent them. A `subs`/`dialog`/`none` clip is chosen for what the student should read; a song with no usable recording keeps the same figure shape with a link and untimed lyrics. When a `vz-play` figure and its lyric list must stay together, wrap them in one `data-atom` container; do not split their internals into independent atoms.
 
-Charts, `pair`, `recipient`, POS, gloss, ruby, and axis displays are references first. Add keyed items only when the teaching requires an answer; do not turn every display property into a question.
+Charts, `pair`, `recipient`, POS, gloss, ruby, chronological timelines, and tense-axis displays are references first. Add keyed items only when the teaching requires an answer; do not turn every display property into a question.
 
 ## Appendix A — insert the display map without reading the SVG
 
@@ -204,3 +208,4 @@ Do not use this display recipe for the keyed tick surface: its layout is differe
 - Seed relations are only those needed for teaching order/positionality; the ID helper and seed build pass.
 - Exercise types and item counts are defensible as one coherent learning task; no isolated thin block was created only to hold an item.
 - Quiz A and Quiz B are present in that order, each with one canonical keyed activity; Quiz B's `<h2>` and atoms carry `data-quiz-b`, and neither quiz uses the `hidden` attribute.
+- Registry elements were emitted with `element.mjs`; no `[[...]]` placeholders remain.

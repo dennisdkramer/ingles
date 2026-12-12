@@ -54,6 +54,7 @@ Read only:
 - Only when adding more displayed pronunciation: `## [TARGET LANGUAGE] - [NATIVE LANGUAGE]` section of `generation/pronunciation-rules.md` (for example, `## [American English - Brazilian Portuguese]`); if no matching section exists, write no pronunciation markup.
 - `generation/media/clip.mjs`, `generation/media/audio.mjs`, and `generation/media/AUDIO.md` when acquiring or registering media. Pass `clip.mjs` the canonical `--track=<track>` for asset identity and `--target-locale=<[TARGET LOCALE]>` so captions, audio, and transcript matching use the track's language; `audio.mjs` needs no language flag;
 - `generation/activity-templates.md` for the element/activity decision guide, composition rules, and targeted markup pointers. Follow only the pointer for the forms you choose; do not read unused variants;
+- `generation/elements/index.json` and `generation/elements/element.mjs` for registry-backed element decisions and markup; run `node generation/elements/element.mjs --id=<id>` and follow its decisions. For elements not in the registry, use the Capability Map pointer;
 - `tracks/extra/lesson1-The Capability Map.html`, only the `<details>` box named by a chosen `CM#...` pointer and the `#map` SVG for the map recipe. Read no other part of that page;
 - `generation/layout-topology.md` only at the topology handoff, after the fragment's content is complete.
 
