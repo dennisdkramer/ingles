@@ -17,7 +17,6 @@ Read only:
 - `generation/pass-0-grammar.md`
 - `generation/pass-1-teaching-prose.md`
 - `tracks/<track>/voice.md`
-- the templates in `generation/roadmap-template/`
 - when the task names existing entries as exemplars, only those entries from `tracks/<track>/roadmap.md`.
 
 Do not read other tracks, lessons, or roadmap content. Do not search the repository for precedent.
@@ -46,18 +45,13 @@ Do not write `Uses:`, `Teaches:`, exam entries, or per-lesson register fields.
 - Teach the language named by `voice.md`, not a generic substitute. Required slang, jargon, taboo language, and dialect features are taught, not deferred. Never tag a lesson with a register label; carry register through contexts, examples, and vocabulary.
 - Use contexts and stakes that matter to the student persona. Carrier content must grow in length and complexity as the course advances.
 
-### Early vocabulary
+### Starting point and difficulty
 
-In the first lessons, choose vocabulary for sentence-building utility, not scene fit. Prioritize the target language's high-frequency equivalents of:
-
-- connectors and function words (in English: *and, but, or*);
-- negation and question words;
-- quantifiers and degree words (in English: *more, less*);
-- spatial and temporal relations (in English: position, *here/there*, *now/then*);
-- pronouns and demonstratives;
-- high-frequency verbs (in English: *be, have, do, go, want, like*).
-
-Treat these as categories, not a fixed list. Omit categories the target language lacks, and prefer the forms students actually hear. Once the core is in place, let vocabulary serve the lesson's concepts, register, and contexts.
+- Establish the track's entry level and assumed prior knowledge from the task prompt, `voice.md`, or the user. Record both in `roadmap-work/spine.md`. If they are unclear, ask before sequencing.
+- Choose topics that are useful and learnable at that level. Build on what the student already knows, and do not spend lessons on material already secure unless the track explicitly remediates it.
+- For a student just starting the language, prioritize high-utility, high-frequency forms and the vocabulary needed to build basic meaning. Useful categories include connectors and function words, negation and question words, quantifiers and degree words, spatial and temporal relations, pronouns and demonstratives, and high-frequency verbs. Treat these as categories, not a fixed list: omit categories the target language lacks, and prefer the forms students actually hear. In English, examples include *and, but, or, more, less*, position words, and *be, have, do, go, want, like*.
+- For a student with prior knowledge, begin at the edge of their competence: the highest-utility gaps, distinctions, and contexts that the track exists to teach. Do not reteach a basic inventory unless the track calls for it.
+- Spread concepts by prerequisite depth, conceptual load, and utility, not by lesson position or a fixed lessons-per-concept ratio. Revisit and integrate them in richer contexts as the course advances.
 
 ### Language systems
 
@@ -89,13 +83,13 @@ Use this schema:
 
 ## Working files
 
-- `roadmap-work/spine.md` is temporary course-shape state: one line per concept family, its lesson range, and why it sits there. Do not ship it.
+- `roadmap-work/spine.md` is temporary course-shape state. Begin it with `Entry level:` and `Assumed prior knowledge:`, then write one line per concept family: `<family> — lessons N–M — why it sits here`. Do not ship it.
 - Do not create label or item ledgers.
 - Keep drafts in `roadmap-work/`. Promote only after user approval.
 
 ## Process
 
-1. Read the inputs. Record the voice, register, dialect, persona, and required language that the course must teach.
+1. Read the inputs. Record the entry level, assumed prior knowledge, voice, register, dialect, persona, and required language that the course must teach.
 2. Draft `roadmap-work/spine.md`. Place concept families, determine the lesson count, and check that every prerequisite precedes its dependents.
 3. Build the concept inventory and `l1_traps.json`. Assign each concept to exactly one lesson; set each trap's `unlock_lesson` from that sequence.
 4. Write entries in ascending order, two or three lessons per write, into `roadmap-work/roadmap.md`. Use the field contract exactly.
