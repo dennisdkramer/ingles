@@ -9,7 +9,7 @@ The full-markup pointers currently use the Capability Map as their transitional 
 Pass 2 writes the lesson fragment and its answer key. Pass 3 owns `rows`, `block`, `qgrid`, cells, looks, and all page layout. Therefore:
 
 - Do not emit `rows`, `row`, `block`, `qgrid`, `page-container`, `content-area`, `itemrow`, `panel`, `card`, `data-look`, `data-span`, `data-fit`, or `data-layout`.
-- Do not emit shell tags, scripts, styles, or free-form inline layout styles. The recipes use a small set of custom properties, including `--gap-w`, `--lines`, `--flip-h`, and `--map-w`; canonical SVG paint styles are content, not layout.
+- Do not emit document shell tags (`html`, `head`, `body`, `main`, and the like), scripts, styles, or free-form inline layout styles. The two quiz `<section>` containers are lesson content, not shell. The recipes use a small set of custom properties, including `--gap-w`, `--lines`, `--flip-h`, and `--map-w`; canonical SVG paint styles are content, not layout.
 - Do not emit raw game DOM or name a game. Game presentation is not a Pass-2 choice.
 - Use the element's own classes and the key attributes below. Pass 3 supplies surrounding formatting; the runtime supplies player, answer, and equalizer behavior.
 
@@ -60,13 +60,23 @@ A coherent exercise normally has one dominant activity type because the directio
 - Mixed items still use their canonical markup and independent keys. Do not unify, omit, or disguise keys to make the block look uniform.
 - Placement is pedagogical, not spacing: stop teaching when the point is secure, or gather training at the end; neither is required by an element.
 
+### Quiz A and Quiz B
+
+Author two quiz sections in the fragment, using the same canonical activity markup as any other exercise:
+
+- `<section id="quiz-a">` first, then `<section id="quiz-b">`. Quiz B immediately follows Quiz A in normal lesson flow.
+- Give each section an `<h2>` and exactly one canonical keyed activity. Quiz B uses the same activity type and item count as Quiz A.
+- Mark Quiz B's `<h2>` and every atom inside Quiz B with `data-quiz-b`. Leave Quiz A unmarked.
+- Do not add the `hidden` attribute, reveal controls, or persistence logic. Shared CSS and the engine own Quiz B's visibility.
+- Mirror the items one-to-one: Question `X` in Quiz B tests the same rule, spaced-review item, and trap as Question `X` in Quiz A, with a different carrier context.
+
 ## 3. Choose an element by role, not by novelty
 
 An element earns its place only when it does teaching work that prose alone cannot do as well. Prose before it must say what to notice; prose after it must use what it showed.
 
 | Element | Roles it can play | Choose it when | Pointer |
 |---|---|---|---|
-| Street map | teaching display; activity referent; keyed response surface | places, routes, spatial relations, or directions are being taught | §4 below |
+| Street map | teaching display; activity referent | places, routes, spatial relations, or directions are being taught | §4 below |
 | Chart/table | display/reference; matching answer surface | a set is read as rows/columns; matching needs one shared pool | `CM#markup-chart` |
 | Dialog | display turns; referent for meaning/form work; `dialoggap` answer surface | a two-sided exchange carries the point | `CM#markup-dialog`, `CM#markup-dialoggap` |
 | Clip | display with `subs`, `dialog`, or `none`; activity referent | the exact recorded exchange supplies what prose cannot | `CM#markup-clip` |
@@ -141,11 +151,9 @@ Example shape (the map appears once, outside these items):
 </div>
 ```
 
-### Role C — keyed response surface
+### Role C — keyed response surface (not currently emittable)
 
-Use this only when locating or identifying a place is the skill. The complete pattern is one `.qitem[data-a="place"]` containing the map, one tick label at every place, the key, and the stem. It is one MC-like item, not a license to copy the map for every question. The canonical key/tick geometry is in `CM#markup-map` and the live ticks in `#map`.
-
-**Current gate limitation:** the source tick labels use inline `position` and offsets. The present `pass2_audit.py` rejects inline `position`, so that exact tick-overlay markup must not be emitted yet. This is a portability/reference problem, not a reason to drop the response-surface option from this guide. Until the tick positions are moved to an allowed stylesheet or the audit explicitly allows the canonical overlay, use the map as a display/referent instead. Do not strip the positioning and leave unplaced tick labels.
+Do not author the tick-overlay response surface yet. The canonical tick labels require inline `position` and offsets, which the current Pass-2 audit rejects. Use Role A or Role B instead. Do not strip the positioning and leave unplaced tick labels, and do not invent a substitute tick surface. Restore this role only when the audit accepts the canonical overlay.
 
 ### Map atom and relationship rules
 
@@ -166,7 +174,7 @@ After `ids`, the seed can say `relation proximal all-pairs: n1, n2, n3`. That pr
 
 ### Canonical media and visual elements
 
-For clips and songs, the media tool/manifest supplies the file, transcript, timing, and provenance. Never invent them. A `subs`/`dialog`/`none` clip is chosen for what the student should read; a song with no usable recording keeps the same figure shape with a link and untimed lyrics. Keep the `vz-play` figure, transcripts/lyrics, and credit semantically coupled; do not split their internals into independent atoms.
+For clips and songs, the media tool supplies the file, transcript, timing, and provenance. `clip.mjs` records clips in `generation/media/clips.json`; `audio.mjs` embeds provenance in the audio file's own tags. Never invent them. A `subs`/`dialog`/`none` clip is chosen for what the student should read; a song with no usable recording keeps the same figure shape with a link and untimed lyrics. When a `vz-play` figure and its lyric list must stay together, wrap them in one `data-atom` container; do not split their internals into independent atoms.
 
 Charts, `pair`, `recipient`, POS, gloss, ruby, and axis displays are references first. Add keyed items only when the teaching requires an answer; do not turn every display property into a question.
 
@@ -195,3 +203,4 @@ Do not use this display recipe for the keyed tick surface: its layout is differe
 - Grouping wrappers needed only for readability have no `data-atom`; atoms are independent only where motion is allowed.
 - Seed relations are only those needed for teaching order/positionality; the ID helper and seed build pass.
 - Exercise types and item counts are defensible as one coherent learning task; no isolated thin block was created only to hold an item.
+- Quiz A and Quiz B are present in that order, each with one canonical keyed activity; Quiz B's `<h2>` and atoms carry `data-quiz-b`, and neither quiz uses the `hidden` attribute.

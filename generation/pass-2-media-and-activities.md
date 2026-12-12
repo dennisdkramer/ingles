@@ -71,7 +71,7 @@ Do not read other lessons, existing lesson pages (except the targeted Capability
 Preserve what works, but do not preserve a weak draft out of sunk cost. Fix errors, split or merge sections, remove redundant headings, and rewrite where the teaching is unclear. A bad Pass-2 result can be discarded and rebuilt from the clean Pass-1 checkpoint.
 
 Every sentence added or changed follows `generation/language-rules.md` and the track voice. Expand only where the reader gains something usable: another example, an exception, a contrast, or the sentence that sets an element up and the paragraph that works on what it showed. Never pad to fill a future cell.
-- **Sections divide concepts and have `<h2>` headers, blocks divide for organization and have `<h3>` headers.** One section is the default: split only where the split earns its place in clarity. Meaning, formation and contraction may be aspects of a single concept. An entire verb tense and its uses and conjugations may be a single 'concept'/section, they earn division only when defensibly taught better independently/separately than connectedly. No lesson should have more than four sections
+- **Sections divide concepts and have `<h2>` headers, blocks divide for organization and have `<h3>` headers.** One section is the default: split only where the split earns its place in clarity. Meaning, formation and contraction may be aspects of a single concept. An entire verb tense and its uses and conjugations may be a single 'concept'/section, they earn division only when defensibly taught better independently/separately than connectedly. No lesson should have more than four teaching sections, plus the two required quiz sections.
 
 ## Media and elements
 
@@ -81,14 +81,19 @@ Every element is integrated: the prose before it says what to notice, and the pr
 
 ## Video/Audio Clips
 
-Use the roadmap's `Clip:` brief first. It may name an existing clip or describe the media to find; it is the default, not a quota.
+Use the roadmap's `Clip:` brief first. If it is `—`, no roadmap clip is required. Otherwise it may name an existing clip or describe the media to find; it is the default, not a quota.
 
 At most **one supplemental media item total**—one clip or one song—may follow it, and only when a specific artifact immediately comes to mind as materially improving the lesson. Use one normal acquisition route. If the source, file, or integration resists, drop the optional item and keep the lesson as it stands; do not hunt for alternates.
 
-A missing or broken roadmap clip is a repair case, not a supplemental slot: use the ordinary replacement search. No lesson exceeds two clips and two audio files. The 2-4 minute acquisition target is measured, not enforced as a timer.
+A missing or broken roadmap clip is a repair case, not a supplemental slot: use the ordinary replacement search. No lesson exceeds two clips and two audio files. A clip window is a coherent exchange, not a fixed duration; audio length follows the selected lyric lines.
 
-- **Clips.** Quote the chosen clip's transcript exactly from the manifest. Choose `subs`, `dialog`, or `none` for a teaching reason: introductory lessons print the words; `none` belongs to a lesson about sound or delivery. Register any newly acquired clip with `generation/media/clip.mjs` before using it.
-- **Songs.** Use a real song and artist whose actual words carry the point, acquired through `generation/media/audio.mjs`. Name what to hear before the player, then work on the line after it. Run reduced or linked lyric words through the matching pair section of `generation/pronunciation-rules.md` when it exists. Never invent a recording or lyric.
+- **Clips.** Acquire through `generation/media/clip.mjs`; it writes `assets/clips/<track>/<slug>.mp4` and registers the clip in `generation/media/clips.json`. Quote the transcript exactly from the manifest. Choose `subs`, `dialog`, or `none` for a teaching reason: introductory lessons print the words; `none` belongs to a lesson about sound or delivery.
+  - Search with `node generation/media/clip.mjs --pool=<show> --concept=<slug> --target-locale=<[TARGET LOCALE]>` only when both the pool and a `clip-patterns.json` entry for the concept exist. Otherwise use `--find-source="<query>"`, then `--source=<id> --finds="<words>"`; never invent a pattern.
+  - Cut with `node generation/media/clip.mjs --source=<id> --line=<n> --track=tracks/<track> --lesson=<NN> --out=<slug> --mode=<subs|dialog|none> --target-locale=<[TARGET LOCALE]>`. `--lesson` is required for the pace/vocabulary gate; omit it for lesson 00. `--mode=dialog` needs named speakers (`--sp` or captions); otherwise use `subs`. For advanced material, set `--pace-cap=<w/s>` and/or `--vocab-cap=<0..1>` to the level's tolerance; `--pace-cap=0` disables the pace gate. Non-English target locales skip the vocabulary gate automatically. On a vocabulary-gate failure, teach the flagged words and include them in the Pass 2 words file, or choose another window; on a pace failure, choose another window. Do not use `--force` without user approval.
+- **Songs.** Use a real song and artist whose actual words carry the point, acquired through `generation/media/audio.mjs`. It writes `assets/audio/<name>.mp3` and embeds provenance in the file's own tags; do not create a repository provenance table.
+  - Search with `node generation/media/audio.mjs --search="<artist> <song>"` without `--out` to inspect the pairing, then rerun with `--out=<name> --lrc-id=<id> --lines=<first>,<count>` or `--finds="<line words>" --count=<n>`.
+  - For Commons or local audio, use `--file="File:<name>"` with `--lyrics="line|line"` (and `--times=` when needed), or `--in=<path>` with `--lrc-id`/`--lrc-file`. `audio.mjs` has no language flag; verify the recording and sheet language before use.
+  - Name what to hear before the player, then work on the line after it. Run reduced or linked lyric words through the matching pair section of `generation/pronunciation-rules.md` when it exists. Never invent a recording, lyric, or credit.
 
 ## Other elements
 
@@ -129,7 +134,7 @@ An item uses only language the lesson has taught. It never asks the student to c
 
 ## Vocabulary recovery
 
-After the lesson's inclusions and integration are complete, check the roadmap's current `Vocabulary:` items against what the lesson actually teaches. When an item appears in the finished lesson but its meaning is not taught, add it to one `<table class="chart">` only if its intended meaning is clear: one row with the [target item] in `<th>` and a concise, context-correct native translation in `<td><span data-native>…</span></td>`. Put the chart near the first use of the words it contains. Add no chart when every included item is taught; skip uncertain cases without investigation rather than forcing a translation.
+After the lesson's inclusions and integration are complete, check the roadmap's current `Vocabulary:` items (or, for lesson 00, the current lesson's `track_ledger.json` entry) against what the lesson actually teaches. When an item appears in the finished lesson but its meaning is not taught, add it to one `<table class="chart">` only if its intended meaning is clear: one row with the [target item] in `<th>` and a concise, context-correct native translation in `<td><span data-native>…</span></td>`. Put the chart near the first use of the words it contains. Add no chart when every included item is taught; skip uncertain cases without investigation rather than forcing a translation.
 
 ## Topology handoff
 

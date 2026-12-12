@@ -1,7 +1,6 @@
 # AUDIO — fetch, cut and time a recording
 
-`node generation/media/audio.mjs …` writes `assets/<name>.mp3` itself, then prints the block's markup and a provenance
-row for `assets/README.md`. Nothing is copied or renamed by hand.
+`node generation/media/audio.mjs …` writes `assets/audio/<name>.mp3` itself, then prints the block's markup. Provenance is embedded in the recording's own tags; if tagging fails, the tool prints the tags to preserve. Nothing is copied or renamed by hand.
 
 ## Routes
 
@@ -70,7 +69,7 @@ A lesson arrives at a song in one of two ways, and only the second needs a searc
 9. every `data-t` is proved to land on sound — 0.5 s after it (`t+0.1`–`t+0.6`) against 0.25 s before
    (`t−0.35`–`t−0.1`), at least 0.006; a line that lands in a hole stops the run. The "NO SINGING"
    voice-gate warning does not stop a sheet-timed run, because the sheet is direct evidence of the words;
-10. it prints the player figure with its lyric list, and the provenance row.
+10. it prints the player figure with its lyric list; provenance is stamped into the file (or printed if tagging fails).
 
 ## When the sync is off
 
@@ -79,18 +78,17 @@ Two reports, two flags, and the difference is whether the **audio** is wrong or 
 - **the highlight fires N seconds early or late, and the clip itself is right** → `--cue-shift=N` moves
   every line N seconds **later** (`data-t` grows), `--cue-shift=-N` N seconds **earlier**. It moves
   nothing but the `data-t` values, adds or removes no audio, and the clip is not rewritten, so the same
-  command still reproduces the page. The provenance row records it as
+  command still reproduces the page. The file's provenance tags record it as
   `every data-t moved N s (--cue-shift)`.
 - **the whole excerpt sits wrong inside the recording** → `--early` is a constant per song. "The lines
   fire N seconds early" means subtract N from the current `--early` (1 → -2 for three seconds). "N
-  seconds late" means add N. A recut overwrites `assets/<name>.mp3` and reprints the markup, and
+  seconds late" means add N. A recut overwrites `assets/audio/<name>.mp3` and reprints the markup, and
   `data-t` is unchanged by `--early` — only the clip's head moves, by the same second.
 
 Editing the page's `data-t` values by hand reaches the same result as `--cue-shift` and is the only
 thing to do when the audio cannot be rebuilt, but then the page and the command disagree: record the
-shift in the provenance row, or it is lost.
+shift in the file's provenance tags, or it is lost.
 
 ## What ships
 
-`data-duration` is the decoded length of the file that shipped, the provenance row goes to
-`assets/README.md`, and the page must load the player script named in `## AUDIO PLAYER` in `style.css`.
+`data-duration` is the decoded length of the file that shipped. Provenance (source, span, lyrics, licence, and credit) is embedded in the recording's own tags, not a repository table. The page must load the player script named in `## AUDIO PLAYER` in `style.css`; the tool prints the figure markup and, if tagging fails, the tags to preserve.
