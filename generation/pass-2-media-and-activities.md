@@ -19,7 +19,8 @@ Every lesson requires two parallel end-of-lesson assessments (**Quiz A** and **Q
 <trap_injection_logic>
   <if_traps_provided condition="[ELIGIBLE_TRAPS] is non-empty">
     * **Distribution & Diversity:** Select at least 3 distinct trap `category` items from `[ELIGIBLE_TRAPS]` and weave them across **50% of the quiz questions**.
-    * **Recency Weighting:** Prioritize traps with higher `unlock_lesson` numbers (unlocked within the last 10–15 lessons), while including at least 1 foundational trap (`unlock_lesson <= 10`).
+    * **Recency Weighting:** Prioritize recently unlocked traps, while including at least one earlier foundational trap when the eligible set contains one.
+    * **Trap Source:** Use the entry's `trap` text as the interference being tested and its `id` in the teacher diagnostic note.
     * **Anti-Frankenstein Cap:** Embed **at most ONE** trap per question. Never force multiple unrelated traps into the same sentence, and never use a specific lexical trap (e.g., `weren't`) more than once per quiz.
     * **Teacher Diagnostic Note:** Beneath the expected answer for any question containing an embedded trap, include a single compact line listing only the hidden trap(s) for live teacher review:
       `Hidden Trap: [trap id / brief note]`
@@ -48,6 +49,7 @@ Read only:
 - for a track lesson, the roadmap context: Call `node generation/roadmap-entry.mjs tracks/<track> <NN> --pass=2`. Lesson 00 skips the roadmap call and uses the Pass-1 checkpoint and the user-supplied lesson prompt as its source of truth;
  **Respect Pass 1** - if the Pass 1 WIP file's taught concepts clearly stray from the roadmap context, it is intentional: void the results of this call, infer the necessary information from what Pass 1 authored;
 - the track's `track_ledger.json` `lessons` map, including the current lesson's Pass-1 vocabulary;
+- for a track lesson, `tracks/<track>/l1_traps.json` if it exists. `[ELIGIBLE_TRAPS]` is the array of entries whose `unlock_lesson` is less than or equal to the current lesson number; if the file is absent or no entries qualify, it is empty. Lesson 00 has no trap map;
 - `generation/media/clips.json`, and `generation/media/clip-pools.json` / `generation/media/clip-patterns.json` when searching for a clip;
 - Only when adding more displayed pronunciation: `## [TARGET LANGUAGE] - [NATIVE LANGUAGE]` section of `generation/pronunciation-rules.md` (for example, `## [American English - Brazilian Portuguese]`); if no matching section exists, write no pronunciation markup.
 - `generation/media/clip.mjs`, `generation/media/audio.mjs`, and `generation/media/AUDIO.md` when acquiring or registering media. Pass `clip.mjs` the canonical `--track=<track>` for asset identity and `--target-locale=<[TARGET LOCALE]>` so captions, audio, and transcript matching use the track's language; `audio.mjs` needs no language flag;
@@ -79,7 +81,7 @@ Every element is integrated: the prose before it says what to notice, and the pr
 
 ## Video/Audio Clips
 
-Use the roadmap clip first. It is the default, not a quota.
+Use the roadmap's `Clip:` brief first. It may name an existing clip or describe the media to find; it is the default, not a quota.
 
 At most **one supplemental media item total**—one clip or one song—may follow it, and only when a specific artifact immediately comes to mind as materially improving the lesson. Use one normal acquisition route. If the source, file, or integration resists, drop the optional item and keep the lesson as it stands; do not hunt for alternates.
 

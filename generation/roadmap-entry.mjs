@@ -8,8 +8,9 @@
  * only entry whose fields carry instructions. Media assignment belongs to Pass 2.
  *
  * PASS 2 gets the current lesson's `Vocabulary:`, `Examples:`, and `Clip:` lines only, with no roadmap
- * heading. Its teaching context comes from the Pass-1 fragment (which carries the focus line) and its
- * vocabulary history from track_ledger.json.
+ * heading. Its teaching context comes from the Pass-1 fragment (which carries the focus line), its
+ * vocabulary history from track_ledger.json, and its eligible traps from the track's l1_traps.json
+ * as directed by the Pass 2 prompt.
  *
  *   node generation/roadmap-entry.mjs tracks/Kids 8 --pass=0
  *   node generation/roadmap-entry.mjs tracks/Kids 8 --pass=1

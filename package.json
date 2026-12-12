@@ -14,6 +14,8 @@
     "test:optimizer": "powershell -NoProfile -ExecutionPolicy Bypass -File generation/layout-optimizer/test/run-tests.ps1",
     "test:optimizer-scale": "node tests/optimizer-scale-check.mjs",
     "test:quiz-b": "node tests/quiz-b-check.mjs",
+    "test:roadmap": "python -m unittest discover -s tests -p \"test_roadmap_check.py\"",
+    "roadmap-check": "python generation/checks/roadmap_check.py",
     "landing": "node tests/landing-page-check.mjs",
     "live": "node tests/live-page-check.mjs",
     "games": "node tests/game-engine-check.mjs",
