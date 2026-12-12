@@ -1,5 +1,33 @@
 # PASS 2 — MEDIA, ELEMENTS & TRAINING
 
+*********************
+## End-of-Lesson Quiz Generation (Quiz A & Quiz B)
+
+Every lesson requires two parallel end-of-lesson assessments (**Quiz A** and **Quiz B**) testing the concepts taught in Lesson `[LESSON_NUMBER]`. Generate them after the main lesson prose is finalized; do not alter or add tangents to the main lesson explanations.
+
+### 1. Question Mix & Structure
+* **70% Current Lesson Targets:** Require active production (L1-to-L2 translation, sentence transformation, or error repair) testing today's grammar, vocabulary, and connected-speech mechanics.
+* **30% Spaced Retrieval (`N-1` & `N-3`):** Include 2–3 questions that combine today's target rule with structures from the immediately preceding lesson (`N-1`) and an earlier lesson (`N-3`).
+
+### 2. L1–L2 Interference Trap Integration
+<trap_injection_logic>
+  <if_traps_provided condition="[ELIGIBLE_TRAPS] is non-empty">
+    * **Distribution & Diversity:** Select at least 3 distinct trap `category` items from `[ELIGIBLE_TRAPS]` and weave them across **50% of the quiz questions**.
+    * **Recency Weighting:** Prioritize traps with higher `unlock_lesson` numbers (unlocked within the last 10–15 lessons), while including at least 1 foundational trap (`unlock_lesson <= 10`).
+    * **Anti-Frankenstein Cap:** Embed **at most ONE** trap per question. Never force multiple unrelated traps into the same sentence, and never use a specific lexical trap (e.g., `weren't`) more than once per quiz.
+    * **Teacher Diagnostic Note:** Beneath the expected answer for any question containing an embedded trap, include a single compact line listing only the hidden trap(s) for live teacher review:
+      `Hidden Trap: [trap id / brief note]`
+  </if_traps_provided>
+  <else>
+    * Proceed with standard quiz generation using only Section 1 (Question Mix & Structure) and Section 3 (Parallel Mirroring), with no L1 trap injection or diagnostic trap tags.
+  </else>
+</trap_injection_logic>
+
+### 3. Parallel Mirroring (Quiz A vs. Quiz B)
+* Generate **Quiz A** (for initial post-lesson completion) and **Quiz B** (for live teacher-led remediation of missed items).
+* Maintain **strict 1-to-1 item alignment**: Question `X` in Quiz B must test the exact same primary lesson rule, spaced-review rule, and embedded L1 trap (if applicable) as Question `X` in Quiz A.
+* **Carrier Frame Swap:** Retain any mandatory target vocabulary or target collocations from Quiz A, but change the scenario, subjects, and surrounding context in Quiz B so the student cannot rely on surface memorization.
+****************************
 ## Job
 
 Turn the Pass-1 fragment into the complete teaching content of the lesson. Choose and integrate the elements and activities that make the lesson work, and write or revise the prose around them. The output is another HTML fragment: Pass 3 wraps it in the shell and owns all layout.
@@ -10,8 +38,9 @@ Read only:
 
 - the lesson's `*.pass1.html` checkpoint;
 - this file and `generation/language-rules.md`;
-- `tracks/<track>/voice.md` and language tokens - use `[TARGET LANGUAGE]`, `[TARGET LOCALE]`, `[NATIVE LANGUAGE]`, and `[NATIVE LOCALE]` directly;
-- the roadmap context: call `node generation/roadmap-entry.mjs --pass=2` using the task's canonical track and lesson number;
+- `tracks/<track>/voice.md` for a track lesson, or `tracks/Track Templates/voice.md` for lesson 00; use its `[TARGET LANGUAGE]`, `[TARGET LOCALE]`, `[NATIVE LANGUAGE]`, and `[NATIVE LOCALE]` tokens directly;
+- for a track lesson, the roadmap context: Call `node generation/roadmap-entry.mjs tracks/<track> <NN> --pass=2`. Lesson 00 skips the roadmap call and uses the Pass-1 checkpoint and the user-supplied lesson prompt as its source of truth;
+ **Respect Pass 1** - if the Pass 1 WIP file's taught concepts clearly stray from the roadmap context, it is intentional: void the results of this call, infer the necessary information from what Pass 1 authored;
 - the track's `track_ledger.json` `lessons` map, including the current lesson's Pass-1 vocabulary;
 - `generation/media/clips.json`, and `generation/media/clip-pools.json` / `generation/media/clip-patterns.json` when searching for a clip;
 - Only when adding more displayed pronunciation: `## [TARGET LANGUAGE] - [NATIVE LANGUAGE]` section of `generation/pronunciation-rules.md` (for example, `## [American English - Brazilian Portuguese]`); if no matching section exists, write no pronunciation markup.
@@ -22,9 +51,9 @@ Read only:
 
 Write:
 
-- `tracks/<track>/lessons/lesson_<NN>.pass2.wip.html`, leaving the Pass-1 checkpoint untouched;
-- at handoff, `tracks/<track>/lessons/lesson_<NN>.pass2.layout.wip`, the topology seed for the WIP fragment;
-- at handoff, `tracks/<track>/lessons/lesson_<NN>.pass2.words.json`, written with the editor (UTF-8, no BOM);
+- the WIP HTML: `tracks/<track>/lessons/lesson_<NN>.pass2.wip.html` for a track lesson, or `tracks/Track Templates/lessons/lesson_00_<slug>.pass2.wip.html` for lesson 00, leaving the Pass-1 checkpoint untouched;
+- at handoff, the topology seed beside the WIP: `lesson_<NN>.pass2.layout.wip` or `lesson_00_<slug>.pass2.layout.wip`;
+- at handoff, the words file beside the WIP: `lesson_<NN>.pass2.words.json` or `lesson_00_<slug>.pass2.words.json`, written with the editor (UTF-8, no BOM);
 - new media and their manifest entries, through the media tools.
 
 Do not read other lessons, existing lesson pages (except the targeted Capability Map boxes allowed above), engines, or search the repository for precedent. Network access is through the named media tools, not arbitrary browsing.
@@ -111,9 +140,10 @@ Do this after the fragment's content is stable, and before the completion comman
    markers with `data-lid` and prints the ID/text crosswalk. If it reports a
    boundary error, repair the HTML and rerun it. Existing IDs are preserved; do not
    renumber them by hand.
-4. Write `lesson_<NN>.pass2.layout.wip` using that crosswalk and the section-order
-   and relationship notation in `generation/layout-topology.md`. A section with no
-   atoms gets no block.
+4. Write the WIP seed using that crosswalk and the section-order and relationship
+   notation in `generation/layout-topology.md`: `lesson_<NN>.pass2.layout.wip`
+   for a track lesson or `lesson_00_<slug>.pass2.layout.wip` for lesson 00.
+   A section with no atoms gets no block.
 5. Run `python generation/topology_seed.py build --check --html <WIP HTML> --seed <WIP seed>`
    to check the pair. Repair any reported reference, section, or nesting error
    before continuing.
@@ -124,11 +154,13 @@ unpromoted.
 
 ## End-of-pass audit
 
-First use the editor (UTF-8, no BOM) to write `lesson_<NN>.pass2.words.json` beside the WIP fragment. It contains a JSON array of the vocabulary this pass adds and every [target item] from the vocabulary recovery section above which is not already in the current lesson's ledger entry (`["new", "words"]`; use `[]` when it adds none). Then run the audit through the completion helper:
+First use the editor (UTF-8, no BOM) to write `lesson_<NN>.pass2.words.json` (or `lesson_00_<slug>.pass2.words.json`) beside the WIP fragment. It contains a JSON array of the vocabulary this pass adds and every [target item] from the vocabulary recovery section above which is not already in the current lesson's ledger entry (`["new", "words"]`; use `[]` when it adds none). Then run the audit through the completion helper:
 
 ```
-python generation/checks/complete_pass2.py tracks/Kids 01 --words-file tracks/Kids/lessons/lesson_01.pass2.words.json
+python generation/checks/complete_pass2.py <track-directory> <lesson-number> --words-file <words-file-path>
 ```
+
+Use `tracks/Track Templates 00` as the track directory for lesson 00, with the lesson-00 words file. For a track lesson, use that track's directory and normal lesson number.
 
 The helper audits `lesson_<NN>.pass2.wip.html` for answer keys, self-answering items, and shell/layout constructs, and it compiles the WIP topology seed against the WIP atom IDs. It does not re-check media: the acquisition tools validate a clip or recording when it is added, and the page verification checks that referenced local files exist. After both checks pass, the helper attempts the vocabulary ledger update, then promotes the HTML and seed and writes `lesson_<NN>.pass2.layout.json`. It deletes the temporary words file only after that promotion. PowerShell receives only a file path, so it never parses the JSON. A failure leaves the WIP and words files in place for repair. For its Pass-2 inputs, Pass 3 reads only the promoted files.
 
@@ -138,4 +170,4 @@ If the draft is weak, rebuild it from the Pass-1 checkpoint rather than layering
 
 ## Handoff
 
-Write `lesson_<NN>.pass2.wip.html` beside the Pass-1 checkpoint as an HTML fragment and write its `lesson_<NN>.pass2.layout.wip` seed at handoff. Report the elements added, any media registered, and any substantial prose changes. Pass 3 reads the promoted `lesson_<NN>.pass2.html` and `lesson_<NN>.pass2.layout.json`, wraps the fragment in the shell, and produces the final page.
+Write the WIP fragment beside the Pass-1 checkpoint (`lesson_<NN>.pass2.wip.html` or `lesson_00_<slug>.pass2.wip.html`) and its matching `.layout.wip` seed at handoff. Report the elements added, any media registered, and any substantial prose changes. Pass 3 reads the promoted `.pass2.html` and `.pass2.layout.json`, wraps the fragment in the shell, and produces the final page.
