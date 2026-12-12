@@ -5,7 +5,7 @@ resolve to the same real repo-relative folder, with its actual casing, rather th
 preserving whatever casing the caller supplied. Track directories do not need a
 roadmap for path and ledger operations; only roadmap readers require one.
 
-Lesson 00 is the novel-lesson slot. Its files live in
+Lesson 00 is the Track Templates lesson slot. Its files live in
 `tracks/Track Templates/lessons/` and may carry a `_<title>` suffix after the
 lesson number.
 """

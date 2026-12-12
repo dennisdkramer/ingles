@@ -4,8 +4,8 @@
 
 <allowed_inputs>
 	<mandatory> read when starting Pass processing:
-		<voice>For a normal lesson, read `tracks/<track>/voice.md`; for a novel lesson 00, read `tracks/Track Templates/voice.md`.</voice>
-		<lesson_content>For a normal lesson, call `node generation/roadmap-entry.mjs "tracks/<track>" [LESSON_NUMBER] --pass=0`; for a novel lesson 00, do not call it—use the prompt's concepts.</lesson_content>
+		<voice>For a track lesson, read `tracks/<track>/voice.md`; for lesson 00, read `tracks/Track Templates/voice.md`.</voice>
+		<lesson_content>For a track lesson, call `node generation/roadmap-entry.mjs "tracks/<track>" [LESSON_NUMBER] --pass=0`; for lesson 00, do not call it—use the prompt's concepts.</lesson_content>
         <roadmap_interpretation>
 		 		 
 		Execute only one of the following:
@@ -129,5 +129,5 @@ Because English uses **for** in both directions, English speakers often treat **
 ## Handoff
 
 When authoring is finished, use the editor (UTF-8, no BOM) to author the Pass 0 baseline:
-- Normal lesson: `tracks/<track>/lessons/lesson_<NN>.pass0.txt`
-- Novel lesson 00: `tracks/Track Templates/lessons/lesson_00_<slug>.pass0.txt`, where `<slug>` is the first word of the title authored under LESSON_GENERATOR.md.
+- Track lesson: `tracks/<track>/lessons/lesson_<NN>.pass0.txt`
+- Lesson 00: `tracks/Track Templates/lessons/lesson_00_<slug>.pass0.txt`, where `<slug>` is the first word of the title authored under LESSON_GENERATOR.md.

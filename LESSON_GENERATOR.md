@@ -15,7 +15,7 @@ For each lesson requested by the user strictly follow the behavior tree below be
 3. <elseif_order>If `tracks/<track>/` exists and the lesson number is (`tracks/<track>/track_ledger.json` `"current_lesson"`+1)</elseif_order>
    <then>Continue, generate that lesson starting with the requested Pass.</then>
 
-4. <elseif_novel>If no track name and no lesson number accompany the request (eg. Generate an advanced Klingon lesson on the topic of advanced ship hull materials for a Latin speaker)</elseif_novel>
+4. <elseif_lesson_00>If no track name and no lesson number accompany the request (eg. Generate an advanced Klingon lesson on the topic of advanced ship hull materials for a Latin speaker)</elseif_lesson_00>
    <then>Void all reads of and instructions based on the lesson roadmap and its contents, the ledger and its vocabulary. The lesson number becomes `00`, and the lesson stem is `lesson_00_<slug>`, where `<slug>` is the first word of the title (author a title that describes the lesson subject in as few words as possible). Write into `tracks/Track Templates/lessons/`; the Pass 0 baseline is `tracks/Track Templates/lessons/lesson_00_<slug>.pass0.txt`. The student's known_vocabulary is inferred only from the prompt. Read `tracks/Track Templates/voice.md` and synthesize its tokens - they are the track voice for this lesson and any other `voice.md` file and their contents are void. </then>
 
 ## A pass N may read only what it is explicitly instructed or allowed to read - it may not explore for precedent, it may not read other pass inputs, it may not read its own audit files or checks
