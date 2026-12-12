@@ -3446,4 +3446,11 @@ html.kbd .g4-tcard:focus-visible{outline:3px solid var(--tan);outline-offset:2px
 /* the item's own number is a number, not a piece of the sentence: no chip is drawn around it */
 .chips>.qnum{border:0;padding:0;margin-right:2px;text-transform:none}
 
+/* Quiz B visibility and Complete independence. Unlayered so they beat the layered .rows display. */
+h2[data-quiz-b]{display:none}
+.rows1:has([data-quiz-b]){display:none}
+body.quiz-b-revealed h2[data-quiz-b]{display:block}
+body.quiz-b-revealed .rows1:has([data-quiz-b]){display:flex}
+body.is-completed [data-quiz-b] .gap{background:transparent}
+
 

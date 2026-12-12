@@ -1695,6 +1695,8 @@ function scoreCurrentLayout(ctx, metrics) {
 /* ---- output ------------------------------------------------------------ */
 
 function buildOutputHtml(ctx) {
+  /* The optimizer measured Quiz B with the reveal class on; the saved page must start hidden. */
+  document.body.classList.remove("quiz-b-revealed");
   if (window.EqualizeRows && typeof window.EqualizeRows.clean === "function") {
     try { window.EqualizeRows.clean(ctx.contentArea); }
     catch (e) { ctx.warnings.push(`EqualizeRows.clean threw: ${e && e.message || e}`); }
@@ -1715,6 +1717,8 @@ function main() {
     seedRandom(config.search.seed);
     const contentArea = document.querySelector(config.contentArea);
     if (!contentArea) throw new Error(`Content area not found: ${config.contentArea}`);
+    /* Quiz B is display:none in the authored page; measure it as visible so it gets a real layout. */
+    document.body.classList.add("quiz-b-revealed");
 
     const ctx = {
       config,

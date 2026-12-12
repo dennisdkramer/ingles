@@ -1139,10 +1139,12 @@ function ensureCompleteBtn(){
   pb.onclick=()=>{if(L>1)goLesson(L-1)};
   const btn=document.createElement("button");
   btn.type="button";btn.id="completebtn";btn.className="complete-btn";
+  const qb=document.createElement("button");
+  qb.type="button";qb.id="quizbbtn";qb.className="quiz-b-btn";qb.textContent="Reveal Quiz B";qb.hidden=true;
   const nb=document.createElement("button");
   nb.type="button";nb.textContent="Next →";
   nb.onclick=()=>goLesson(L+1);
-  row.appendChild(pb);row.appendChild(btn);row.appendChild(nb);
+  row.appendChild(pb);row.appendChild(btn);row.appendChild(qb);row.appendChild(nb);
   if(anchor)anchor.parentNode.insertBefore(row,anchor);
   else{const ca=document.querySelector(".content-area");if(ca)ca.appendChild(row);}
  }
@@ -1155,6 +1157,34 @@ function ensureCompleteBtn(){
  };
  return btn;
 }
+/* QUIZ B IS A ONE-WAY, PER-STUDENT+LESSON REVEAL. The row lives in the same layer as everything else,
+   so a teacher's click writes it for the currently selected student and the poll carries it back. There
+   is no delete path: once revealed, the section stays revealed for that student. */
+function quizBRevealId(){return "quiz_b_"+STUDENT+"_"+TRACK+"_"+L;}
+function quizBRevealed(){
+ const id=quizBRevealId();
+ if(layer.some(r=>r.id===id&&r.type==="quiz_b"))return true;
+ const p=pendingFor(id);
+ return !!(p&&p.action!=="del");
+}
+function revealQuizB(){
+ if(!document.querySelector("[data-quiz-b]")||quizBRevealed())return;
+ const id=quizBRevealId();
+ if(!layer.some(r=>r.id===id)){
+  const row={id:id,type:"quiz_b",anchor:"",data:"1"};
+  layer.push(row);
+  send({action:"add",id:id,type:"quiz_b",anchor:"",data:"1",track:TRACK});
+ }
+ renderQuizB();
+}
+function renderQuizB(){
+ const present=!!document.querySelector("[data-quiz-b]");
+ const btn=document.getElementById("quizbbtn");
+ if(!present){document.body.classList.remove("quiz-b-revealed");if(btn)btn.hidden=true;return;}
+ const revealed=quizBRevealed();
+ document.body.classList.toggle("quiz-b-revealed",revealed);
+ if(btn){btn.hidden=revealed;btn.disabled=revealed;btn.onclick=revealQuizB;}
+}
 /* ---- reveal & lock: Complete shows each key and freezes the page, Clear takes both back ----
    The key lives in the page: data-answer on a typed control (pipes separate accepted forms), data-a on
    the .qitem for a radio group or a tick set (one place per pipe).
@@ -1166,7 +1196,9 @@ function ansKeyText(el){
 }
 function applyCompleted(on){
  document.body.classList.toggle("is-completed",!!on);
+ const inQuizB=el=>!!(el&&el.closest&&el.closest("[data-quiz-b]"));
  document.querySelectorAll("[data-answer]").forEach(el=>{
+  if(inQuizB(el))return;                              /* Quiz B is independent of Complete */
   const host=el.parentElement;if(!host)return;
   /* THE PILL IS THE CONTROL'S, NOT THE CELL'S. A cell can hold two fields — a gap and a written field, or
      two dictation boxes — and a host-wide lookup handed the second field the first one's pill and
@@ -1185,6 +1217,7 @@ function applyCompleted(on){
   const v=ansKeyText(el);if(sp.textContent!==v)sp.textContent=v;
  });
  document.querySelectorAll(".qitem[data-a]").forEach(q=>{
+  if(inQuizB(q))return;                              /* Quiz B keeps its own key/answer state */
   const right=q.getAttribute("data-a"), rights=right.split("|").map(t=>t.trim());
   q.querySelectorAll(".qopts label").forEach(lab=>{
    const inp=lab.querySelector('input[type="radio"],input[type="checkbox"]');
@@ -1196,9 +1229,13 @@ function applyCompleted(on){
  });
  document.querySelectorAll("input.gap, textarea").forEach(el=>{
   if(el.tagName==="TEXTAREA"&&el.id==="feed")return;
+  if(inQuizB(el))return;                             /* Complete never locks Quiz B */
   if(on)el.setAttribute("readonly","readonly");else el.removeAttribute("readonly");
  });
- document.querySelectorAll('input[type="radio"], .qitem[data-a] input[type="checkbox"]').forEach(el=>{el.disabled=!!on});
+ document.querySelectorAll('input[type="radio"], .qitem[data-a] input[type="checkbox"]').forEach(el=>{
+  if(inQuizB(el))return;                             /* nor disables its choices */
+  el.disabled=!!on;
+ });
 }
 function renderCompleteBtn(){
  const pid=completeId();
@@ -1208,6 +1245,7 @@ function renderCompleteBtn(){
  btn.textContent=completeNow?"Completed":"Complete?";
  btn.classList.toggle("is-done",completeNow);
  applyCompleted(completeNow);
+ renderQuizB();
 }
 (async()=>{try{
  const bar=document.getElementById("controlbar");
