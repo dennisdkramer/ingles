@@ -5,6 +5,14 @@
 
 Every lesson requires two parallel end-of-lesson assessments (**Quiz A** and **Quiz B**) testing the concepts taught in Lesson `[LESSON_NUMBER]`. Generate them after the main lesson prose is finalized; do not alter or add tangents to the main lesson explanations.
 
+### Quiz artifact and student state
+
+- Write both quizzes as sections in the Pass 2 fragment: `<section id="quiz-a">` followed by `<section id="quiz-b" hidden>`. They remain in normal lesson flow; Quiz B immediately follows Quiz A.
+- Each quiz is exactly one canonical keyed activity. Quiz B uses the same activity type and item count as Quiz A.
+- Quiz A is visible. Quiz B starts hidden; the shell/engine, not Pass 2, owns its reveal behavior. A button beside Complete reveals Quiz B for the current student. The reveal is one-way and persisted per student and lesson, and a teacher's action applies to the currently selected student. No re-hide control is required.
+- Quiz B is independent of Complete: Complete does not reveal it, show its answers, or freeze its inputs, and Quiz B does not affect Complete.
+- Quiz B answers persist and are teacher-visible as a separate answer set from Quiz A.
+
 ### 1. Question Mix & Structure
 * **70% Current Lesson Targets:** Require active production (L1-to-L2 translation, sentence transformation, or error repair) testing today's grammar, vocabulary, and connected-speech mechanics.
 * **30% Spaced Retrieval (`N-1` & `N-3`):** Include 2–3 questions that combine today's target rule with structures from the immediately preceding lesson (`N-1`) and an earlier lesson (`N-3`).
