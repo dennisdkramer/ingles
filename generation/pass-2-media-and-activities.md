@@ -53,7 +53,7 @@ Read only:
 - `generation/media/clips.json`, and `generation/media/clip-pools.json` / `generation/media/clip-patterns.json` when searching for a clip;
 - Only when adding more displayed pronunciation: `## [TARGET LANGUAGE] - [NATIVE LANGUAGE]` section of `generation/pronunciation-rules.md` (for example, `## [American English - Brazilian Portuguese]`); if no matching section exists, write no pronunciation markup.
 - `generation/media/clip.mjs`, `generation/media/audio.mjs`, and `generation/media/AUDIO.md` when acquiring or registering media. Pass `clip.mjs` the canonical `--track=<track>` for asset identity and `--target-locale=<[TARGET LOCALE]>` so captions, audio, and transcript matching use the track's language; `audio.mjs` needs no language flag;
-- `generation/elements/index.json` and `generation/elements/element.mjs`. Read `common_name` and `usage` for every registry entry first, including the field map appended to each usage string. Then read only the chosen entry's `parent`, `versions`, and `optional_subelements` fields; do not read unused entries. Use `node generation/elements/element.mjs --id=<id>` to obtain the selected entry's complete markup. The index is the only element/markup source;
+- `generation/elements/index.json` and `generation/elements/element.mjs`. At the start of Pass 2, run `node generation/elements/element.mjs --list` and read `id`, `common_name`, and `usage` for every registry entry, including the field map appended to each usage string. Do not read full entries for unchosen items. After the selection gate below, run `node generation/elements/element.mjs --id=<id>` to read only the chosen entry's `parent`, `versions`, and `optional_subelements` fields and obtain its complete markup. The index is the only element/markup source;
 - Registry mechanics: `entry_type: "markup_item"` and `inclusion_possibility: false` are not lesson elements. Do not select `percentage-ring`; it is registered only as a DO NOT USE reminder;
 - `generation/layout-topology.md` only at the topology handoff, after the fragment's content is complete.
 
@@ -78,6 +78,40 @@ Preserve what works, but do not preserve a weak draft out of sunk cost. Fix erro
 
 Every sentence added or changed follows `generation/language-rules.md` and the track voice. Expand only where the reader gains something usable: another example, an exception, a contrast, or the sentence that sets an element up and the paragraph that works on what it showed. Never pad to fill a future cell.
 - **Sections divide concepts and have `<h2>` headers, blocks divide for organization and have `<h3>` headers.** One section is the default: split only where the split earns its place in clarity. Meaning, formation and contraction may be aspects of a single concept. An entire verb tense and its uses and conjugations may be a single 'concept'/section, they earn division only when defensibly taught better independently/separately than connectedly. No lesson should have more than four teaching sections, plus the two required quiz sections.
+
+## Authoring order and selection gate
+
+Pass 2 has three responsibilities: teaching/assessment content, media/visual presentation, and the Pass 3 handoff.
+Do not run them as three independent passes over the lesson.
+Use this order:
+
+1. **Establish the teaching and assessment contract.** Read the allowed lesson inputs and the registry catalog first.
+   Fix the target constructs, intended student operation, difficulty, target locale/dialect, vocabulary, traps, and item counts before choosing presentation.
+   Sketch the Quiz A/B blueprint now, but do not author quiz items yet.
+2. **Build the main teaching and training content.** Revise the Pass-1 prose and integrate the media and activities the teaching needs.
+   Complete the selection gate below before reading any selected entry's full markup.
+3. **Author Quiz A and Quiz B after the main prose is stable.** Derive them from what the finished lesson actually teaches.
+   Apply the same selection gate to their activity type and markup.
+4. **Audit language and assessment before structure.** Confirm that the chosen presentation has not changed the construct, operation, difficulty, dialect, vocabulary load, or answer requirements.
+5. **Do the topology handoff last.** Pass 3 owns the surrounding layout.
+
+### Selection gate: lock content and operation before presentation
+
+Before selecting an activity type, game, version, or visual treatment, make an internal brief, not part of the student fragment, containing:
+
+- the target construct and intended student operation;
+- the item count and intended difficulty;
+- the target locale/dialect and permitted vocabulary;
+- trap and spaced-retrieval requirements;
+- accepted answers and, for quizzes, the Quiz A/B mirror mapping;
+- the teaching reason for considering the presentation.
+
+Only after that brief is complete may you run `node generation/elements/element.mjs --id=<id>` and read the selected entry's full instructions and markup.
+The registry supplies presentation options; it never sets the lesson's teaching targets, difficulty, dialect, or assessed operation.
+
+A game or visual treatment is allowed only when removing the skin would leave the same items, student operation, answers, and difficulty.
+If it would not, use the plain activity or element.
+A game must never turn production into recognition, add untaught language or instructions, or weaken Quiz A/B mirroring merely because the skin supports a different interaction.
 
 ## Media and elements
 
@@ -186,7 +220,7 @@ Use `tracks/Track Templates 00` as the track directory for lesson 00, with the l
 
 The helper audits `lesson_<NN>.pass2.wip.html` for answer keys, self-answering items, and shell/layout constructs, and it compiles the WIP topology seed against the WIP atom IDs. It does not re-check media: the acquisition tools validate a clip or recording when it is added, and the page verification checks that referenced local files exist. After both checks pass, the helper attempts the vocabulary ledger update, then promotes the HTML and seed and writes `lesson_<NN>.pass2.layout.json`. It deletes the temporary words file only after that promotion. PowerShell receives only a file path, so it never parses the JSON. A failure leaves the WIP and words files in place for repair. For its Pass-2 inputs, Pass 3 reads only the promoted files.
 
-Then confirm by reading what a script cannot judge: every element is set up and used, every item uses language the lesson taught, lyric quotations match their source, and the prose matches `generation/language-rules.md` and the track voice. Every selected registry element was emitted from its entry; all `[[...]]` placeholders were replaced with lesson-specific values.
+Then confirm by reading what a script cannot judge: every activity preserves its locked operation, difficulty, locale/dialect, and answer requirements; every game or visual treatment passes the selection gate; every element is set up and used; every item uses language the lesson taught; lyric quotations match their source; and the prose matches `generation/language-rules.md` and the track voice. Every selected registry element was emitted from its entry; all `[[...]]` placeholders were replaced with lesson-specific values.
 
 If the draft is weak, rebuild it from the Pass-1 checkpoint rather than layering repairs on repairs.
 
