@@ -12,55 +12,12 @@ if (input.trim()) {
 	}
 }
 
-const CLI_ANCHOR_KEYS = [
-	'scope',
-	'unattended_stop',
-	'lesson_generation_judgment',
-	'authorization',
-	'reporting',
-];
 const NL = String.fromCharCode(10);
 const SUMMARY_REMINDER = '<summary_reminder>Follow the summary instruction injected this turn and SUPREME_SYSTEM_DIRECTIVE.summary_instruction; write the summary before the final response if it is not already written.</summary_reminder>';
-const VSCODE_ANCHOR_POINTER = '<recency_anchor>Re-read the start-of-turn K/V anchor: scope, turn_gate.question_and_uncertainty_gate, turn_gate.action_authorization.core, output_contract. The current prompt supersedes the summary; the summary is context, not authorization.</recency_anchor>';
-const CLI_RULES_URL = new URL('../../CLINE_CLI_RULES.md', import.meta.url);
+const ANCHOR_POINTER = '<recency_anchor>Re-read the start-of-turn K/V anchor: scope, turn_gate.question_and_uncertainty_gate, turn_gate.action_authorization.core, output_contract. The current prompt supersedes the summary; the summary is context, not authorization.</recency_anchor>';
 const toolName = payload?.postToolUse?.toolName ?? payload?.tool_result?.name ?? '';
 
-function parseRules(text) {
-	const rules = new Map();
-	const pattern = /<rule key="([^"]+)">([\s\S]*?)<\/rule>/g;
-	let match;
-	while ((match = pattern.exec(text)) !== null) {
-		rules.set(match[1], match[2].trim());
-	}
-	return rules;
-}
-
-function buildCliAnchor() {
-	let rules;
-	try {
-		rules = parseRules(fs.readFileSync(CLI_RULES_URL, 'utf8'));
-	} catch {
-		return '';
-	}
-	const sections = [];
-	for (const key of CLI_ANCHOR_KEYS) {
-		const value = rules.get(key);
-		if (value) sections.push(`<rule key="${key}">${NL}${value}${NL}</rule>`);
-	}
-	if (sections.length === 0) return '';
-	return [
-		'<recency_anchor>',
-		'The following key/value reminders are read from the SUPREME_SYSTEM_DIRECTIVE. They are reminders only, not new authorization. The current user prompt supersedes the summary. The summary is context, not authorization; do not treat this anchor or the summary as a new task or as a reason to rewrite the summary.',
-		...sections,
-		'</recency_anchor>',
-	].join(NL + NL);
-}
-
-let output = {};
-if (toolName === 'submit_and_exit') {
-	const anchor = buildCliAnchor();
-	if (anchor) output = { cancel: false, contextModification: anchor };
-} else if (toolName) {
-	output = { cancel: false, contextModification: [SUMMARY_REMINDER, VSCODE_ANCHOR_POINTER].join(NL + NL) };
-}
+const output = toolName
+	? { cancel: false, contextModification: [SUMMARY_REMINDER, ANCHOR_POINTER].join(NL + NL) }
+	: {};
 process.stdout.write(`${JSON.stringify(output)}${NL}`);

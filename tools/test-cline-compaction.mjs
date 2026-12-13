@@ -429,13 +429,14 @@ test('node hook emits light summary reminder for attempt_completion', () => {
 	assertAnchorPointer(result.json);
 });
 
-test('node hook emits CLI anchor and light reminders for other tools', () => {
+test('node hook emits light reminder and anchor pointer for all tools', () => {
 	const workspaceRoot = freshDir();
 	const cli = runNodeHook(hookPayload(workspaceRoot, 'submit_and_exit'), { CLINE_LOCAL_SUMMARY_PATH: '' });
 	const read = runNodeHook(hookPayload(workspaceRoot, 'read_files', 'x'.repeat(30000)), { CLINE_LOCAL_SUMMARY_PATH: '' });
 	const editor = runNodeHook(hookPayload(workspaceRoot, 'editor', 'x'.repeat(30000)), { CLINE_LOCAL_SUMMARY_PATH: '' });
-	assert(cli.json.contextModification.includes('<recency_anchor>'));
-	assert(!cli.json.contextModification.includes('<summary_reminder>'));
+	assertSummaryReminder(cli.json);
+	assertAnchorPointer(cli.json);
+	assert(!cli.json.contextModification.includes('unattended_stop'));
 	assertSummaryReminder(read.json);
 	assertAnchorPointer(read.json);
 	assertSummaryReminder(editor.json);
@@ -451,7 +452,8 @@ test('node hook handles empty, invalid, fallback, and object payloads', () => {
 	assert.equal(empty.status, 0);
 	assert.deepEqual(empty.json, {});
 	assert.equal(invalid.status, 1);
-	assert(fallback.json.contextModification.includes('<recency_anchor>'));
+	assertSummaryReminder(fallback.json);
+	assertAnchorPointer(fallback.json);
 	assertSummaryReminder(objectResult.json);
 	assertAnchorPointer(objectResult.json);
 });
@@ -482,13 +484,14 @@ test('powershell hook emits light summary reminder for attempt_completion', () =
 	assertAnchorPointer(result.json);
 });
 
-test('powershell hook emits CLI anchor and light reminders for other tools', () => {
+test('powershell hook emits light reminder and anchor pointer for all tools', () => {
 	const workspaceRoot = freshDir();
 	const cli = runPowerShellHook(hookPayload(workspaceRoot, 'submit_and_exit'), { CLINE_LOCAL_SUMMARY_PATH: '' });
 	const read = runPowerShellHook(hookPayload(workspaceRoot, 'read_files', 'x'.repeat(30000)), { CLINE_LOCAL_SUMMARY_PATH: '' });
 	const editor = runPowerShellHook(hookPayload(workspaceRoot, 'editor', 'x'.repeat(30000)), { CLINE_LOCAL_SUMMARY_PATH: '' });
-	assert(cli.json.contextModification.includes('<recency_anchor>'));
-	assert(!cli.json.contextModification.includes('<summary_reminder>'));
+	assertSummaryReminder(cli.json);
+	assertAnchorPointer(cli.json);
+	assert(!cli.json.contextModification.includes('unattended_stop'));
 	assertSummaryReminder(read.json);
 	assertAnchorPointer(read.json);
 	assertSummaryReminder(editor.json);
@@ -504,7 +507,8 @@ test('powershell hook handles empty, invalid, fallback, and object payloads', ()
 	assert.equal(empty.status, 0);
 	assert.deepEqual(empty.json, {});
 	assert.equal(invalid.status, 1);
-	assert(fallback.json.contextModification.includes('<recency_anchor>'));
+	assertSummaryReminder(fallback.json);
+	assertAnchorPointer(fallback.json);
 	assertSummaryReminder(objectResult.json);
 	assertAnchorPointer(objectResult.json);
 });
@@ -541,18 +545,6 @@ test('node prompt hook emits K/V anchor from VS Code rules', () => {
 	assert(!context.includes('Lesson-generation exception'));
 	assert(!context.includes('**Direct:**'));
 	assert(context.includes('The current user prompt supersedes the summary'));
-});
-
-test('node hook emits CLI K/V anchor for submit_and_exit', () => {
-	const workspaceRoot = freshDir();
-	const result = runNodeHook(hookPayload(workspaceRoot, 'submit_and_exit'), { CLINE_LOCAL_SUMMARY_PATH: '' });
-	const context = result.json.contextModification;
-	assert(context.includes('<rule key="scope">'));
-	assert(context.includes('<rule key="unattended_stop">'));
-	assert(context.includes('Never ask, wait for input'));
-	assert(context.includes('<rule key="lesson_generation_judgment">'));
-	assert(context.includes('<rule key="authorization">'));
-	assert(context.includes('<rule key="reporting">'));
 });
 
 test('powershell prompt hook emits K/V anchor from VS Code rules', () => {

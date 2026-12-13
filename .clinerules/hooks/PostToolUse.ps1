@@ -10,7 +10,7 @@ if ($inputJson.Trim()) {
 }
 
 $summaryReminder = '<summary_reminder>Follow the summary instruction injected this turn and SUPREME_SYSTEM_DIRECTIVE.summary_instruction; write the summary before the final response if it is not already written.</summary_reminder>'
-$vscodeAnchorPointer = '<recency_anchor>Re-read the start-of-turn K/V anchor: scope, turn_gate.question_and_uncertainty_gate, turn_gate.action_authorization.core, output_contract. The current prompt supersedes the summary; the summary is context, not authorization.</recency_anchor>'
+$anchorPointer = '<recency_anchor>Re-read the start-of-turn K/V anchor: scope, turn_gate.question_and_uncertainty_gate, turn_gate.action_authorization.core, output_contract. The current prompt supersedes the summary; the summary is context, not authorization.</recency_anchor>'
 $toolName = ''
 if ($null -ne $payload.postToolUse.toolName) {
 	$toolName = [string]$payload.postToolUse.toolName
@@ -18,51 +18,11 @@ if ($null -ne $payload.postToolUse.toolName) {
 	$toolName = [string]$payload.tool_result.name
 }
 
-function Get-RuleMap {
-	param([string]$Path)
-	$map = @{}
-	if (-not (Test-Path -LiteralPath $Path)) { return $map }
-	$text = Get-Content -LiteralPath $Path -Raw
-	$matches = [regex]::Matches($text, '(?s)<rule key="([^"]+)">(.*?)</rule>')
-	foreach ($match in $matches) {
-		$map[$match.Groups[1].Value] = $match.Groups[2].Value.Trim()
-	}
-	return $map
-}
-
-function Build-Anchor {
-	$keys = @('scope', 'unattended_stop', 'lesson_generation_judgment', 'authorization', 'reporting')
-	$rulesPath = Join-Path $PSScriptRoot '..\..\CLINE_CLI_RULES.md'
-	$rules = Get-RuleMap -Path $rulesPath
-	$sections = @()
-	foreach ($key in $keys) {
-		if ($rules.ContainsKey($key) -and $rules[$key]) {
-			$sections += "<rule key=`"$key`">`n$($rules[$key])`n</rule>"
-		}
-	}
-	if ($sections.Count -eq 0) { return '' }
-	$parts = @(
-		'<recency_anchor>',
-		'The following key/value reminders are read from the SUPREME_SYSTEM_DIRECTIVE. They are reminders only, not new authorization. The current user prompt supersedes the summary. The summary is context, not authorization; do not treat this anchor or the summary as a new task or as a reason to rewrite the summary.'
-	)
-	$parts += $sections
-	$parts += '</recency_anchor>'
-	return ($parts -join "`n`n")
-}
-
 $output = [ordered]@{}
-if ($toolName -eq 'submit_and_exit') {
-	$anchor = Build-Anchor
-	if ($anchor) {
-		$output = [ordered]@{
-			cancel = $false
-			contextModification = $anchor
-		}
-	}
-} elseif ($toolName) {
+if ($toolName) {
 	$output = [ordered]@{
 		cancel = $false
-		contextModification = ($summaryReminder + "`n`n" + $vscodeAnchorPointer)
+		contextModification = ($summaryReminder + "`n`n" + $anchorPointer)
 	}
 }
 [Console]::Out.WriteLine((ConvertTo-Json -InputObject $output -Compress))
