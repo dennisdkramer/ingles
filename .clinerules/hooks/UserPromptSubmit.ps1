@@ -79,7 +79,7 @@ if ($summaryDir -and -not (Test-Path -LiteralPath $summaryDir)) {
 
 $context = @(
     '<summary_instruction>'
-    "Follow SUPREME_SYSTEM_DIRECTIVE.summary_instruction. $summaryDisclaimer At the end of this turn, after all other work, write the resulting summary to $summaryPath using the editor tool, overwriting the existing file if present. Do not read the existing summary first. The file must contain only the summary text. This write is required on every turn."
+    "Follow <SUPREME_SYSTEM_DIRECTIVE.summary_instruction>. $summaryDisclaimer At the end of this turn, after all other work, write the resulting summary to $summaryPath using the editor tool, overwriting the existing file if present. Do not read the existing summary first. The file must contain only the summary text. This write is required on every turn."
     '</summary_instruction>'
 )
 $anchor = Build-Anchor

@@ -381,14 +381,14 @@ function assertSummaryReminder(json) {
 	const context = json.contextModification || '';
 	assert(context.includes('<final_actions>'));
 	assert(context.includes('As your last two actions before ending the turn:'));
-	assert(context.includes('1. Write the current state summary according to SUPREME_SYSTEM_DIRECTIVE.summary_instruction'));
+	assert(context.includes('1. Write the current state summary according to <SUPREME_SYSTEM_DIRECTIVE.summary_instruction>'));
 	assert(context.includes('derived from the existing directives and goals and state of the project'));
 	assert(context.includes('never instructions for what those should be'));
 }
 
 function assertAnchorPointer(json) {
 	const context = json.contextModification || '';
-	assert(context.includes('2. Read SUPREME_SYSTEM_DIRECTIVE and print the selected clauses: <scope>, <turn_gate.question_and_uncertainty_gate>, <turn_gate.action_authorization.core>, <output_contract>.'));
+	assert(context.includes('2. Read <SUPREME_SYSTEM_DIRECTIVE> and print the selected clauses: <scope>, <turn_gate.question_and_uncertainty_gate>, <turn_gate.action_authorization.core>, <output_contract>.'));
 	assert(!context.includes('selected clause pointers'));
 	assert(context.trimEnd().endsWith('</final_actions>'));
 }
@@ -396,7 +396,7 @@ function assertAnchorPointer(json) {
 function assertPromptInstruction(json, summaryPath) {
 	const context = json.contextModification || '';
 	assert(context.includes('<summary_instruction>'));
-	assert(context.includes('SUPREME_SYSTEM_DIRECTIVE.summary_instruction'));
+	assert(context.includes('Follow <SUPREME_SYSTEM_DIRECTIVE.summary_instruction>'));
 	assert(context.includes(summaryPath));
 	assert(context.includes('overwriting the existing file'));
 	assert(context.includes('Do not read the existing summary first'));
