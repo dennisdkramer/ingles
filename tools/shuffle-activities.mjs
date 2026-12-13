@@ -14,7 +14,7 @@
  * numbering is untouched. A chip set is re-dealt and renumbered in display order — the number is the
  * display order, never the answer. Every deal is a derangement, never the order it found, and never a
  * cyclic shift of the sorted answer order; a three-item set has only two derangements and may take one.
- * The capability map's own examples are hand-kept, not in this tool's scope.
+ * The retired map's own examples were hand-kept and are not in this tool's scope.
  *
  * Scope: business/, kids/ and adult/ .html only. The map, the shells and the root pages are not touched.
  */

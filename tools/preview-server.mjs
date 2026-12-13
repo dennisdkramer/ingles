@@ -28,8 +28,8 @@ import { fileURLToPath } from 'url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const NOTES = path.join(ROOT, 'tools', 'preview-notes.md');
-/* the page this opens: the demo, because it is the one page that needs no login */
-const PAGE = '/tracks/extra/lesson1-The Capability Map.html';
+/* The Capability Map is retired; open the site's own landing page. */
+const PAGE = '/index.html';
 const CHROME = process.env.CHROME || 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
 
 const argv = process.argv.slice(2);

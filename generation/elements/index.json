@@ -1,27 +1,99 @@
 {
   "version": 1,
+  "formatting_policy": {
+    "comment": "JSON has no comments; this metadata is the formatting-policy comment immediately under the version header.",
+    "consumer_contract": "Read common_name and usage first for every entry. Read parent, version, and optional-subelement fields only after choosing the entry.",
+    "field_layout": [
+      "1: common_name",
+      "2: usage, including version/optional-subelement purpose and field map",
+      "3: [P] parent.full_inclusion_instructions",
+      "4: [P] parent.markup with placeholder values",
+      "5-6: [Va] versions[0].full_instructions and versions[0].markup; later version pairs continue in order",
+      "7+: [E1] optional_subelements[0].instructions and .markup after all version pairs; later subelement pairs continue in order"
+    ],
+    "numbering": "Parent rows are N. Versions are N.a, N.b, ... and optional subelements are N.E1, N.E2, ...; both are subordinate table rows with no common-name field. A subelement whose inclusion changes behavior is represented as a version instead.",
+    "placeholders": "All markup examples use placeholder values; canonical SVG geometry and icon paths are retained only where they are the required asset.",
+    "markup_items": "entry_type='markup_item' and inclusion_possibility=false mean the row is a markup part, not a standalone lesson-element choice."
+  },
   "elements": [
     {
+      "common_name": "Chronological timeline",
+      "usage": "Use for events, steps, or dated entries that must be read in chronological order. No version is needed; use tense-axis when the point is a verb form relative to now. Field map: parent=3-4.",
       "id": "timeline-sequence",
-      "name": "Chronological timeline",
-      "aliases": ["timeline", "chronology", "sequence of events", "dates", "chronological order"],
-      "use_when": "Events, steps, or dated entries must be read in chronological order.",
-      "avoid_when": "The point is a verb form's position relative to now; use tense-axis.",
-      "markup": "timeline-sequence.html",
-      "decisions": [
-        "Replace each date label and event text.",
-        "Use one li per event, in chronological order."
-      ],
-      "atoms": "Mark each li as an atom; use a sequence relation in the seed when order is part of the teaching.",
-      "audit": "No inline layout styles, hidden attributes, or layout classes."
+      "number": 1,
+      "entry_type": "element",
+      "inclusion_possibility": true,
+      "parent": {
+        "marker": "[P]",
+        "full_inclusion_instructions": "Use only when chronological order itself is the teaching point. Replace each date label and event text, using one li per event in chronological order. Mark every li as a data-atom and express the order in the Pass 2 seed when sequence matters. This element is not for verb tense or position relative to now. Never add inline layout styles, layout classes, or hidden attributes.",
+        "markup": "<ol class=\"seq\" data-mode=\"timeline\">\n  <li data-atom><span class=\"at\">[[DATE_OR_STEP_LABEL]]</span><p>[[EVENT_TEXT]]</p></li>\n  <li data-atom><span class=\"at\">[[NEXT_DATE_OR_STEP_LABEL]]</span><p>[[NEXT_EVENT_TEXT]]</p></li>\n</ol>"
+      },
+      "versions": [],
+      "optional_subelements": [],
+      "aliases": [
+        "timeline",
+        "chronology",
+        "sequence of events",
+        "dates",
+        "chronological order"
+      ]
     },
     {
+      "common_name": "Tense/time-relation diagram",
+      "usage": "Use for an English verb form's position relative to now. Version a adds Portuguese glosses only in English–Portuguese lessons; use the interactive time-relation axis for other targets. E1 is the required internal line; E2/E3 are its anchor and connector. Field map: parent=3-4, a=5-6, E1=7-8, E2=9-10, E3=11-12.",
       "id": "tense-axis",
-      "name": "Tense/time-relation diagram",
-      "aliases": ["axis", "tense timeline", "time relation", "tense diagram", "verb timeline"],
-      "use_when": "A verb form's position relative to now must be seen.",
-      "avoid_when": "The content is a chronological list of events; use timeline-sequence.",
-      "markup": "tense-axis.html",
+      "number": 2,
+      "entry_type": "element",
+      "inclusion_possibility": true,
+      "parent": {
+        "marker": "[P]",
+        "full_inclusion_instructions": "Use only for English target lessons when a verb form's position relative to now must be seen. The visible before/now/then labels are fixed English labels. Choose the data-tense value matching the taught form, replace the sentence, and add only marks the lesson teaches. The figure is one atom; do not split its internals. Include the required E1 time-line primitive, without using it independently. Do not use for chronological event lists.",
+        "markup": "<figure class=\"tlw\" data-tense=\"[[TENSE]]\">\n  <p class=\"tlw-say\">[[SENTENCE_WITH_OPTIONAL_POS_MARKUP]]</p>\n  <div class=\"tln\">\n    <b class=\"tln-before\">before</b><i class=\"tln-past\"></i>\n    <i class=\"tln-head\"><svg class=\"tln-star\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 2 14.7 9.3 22 12l-7.3 2.7L12 22l-2.7-7.3L2 12l7.3-2.7Z\"></path></svg><b>now</b></i>\n    <i class=\"tln-ahead\"></i><i class=\"tln-end\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M3 12h13M11 7l5 5-5 5M16 7l5 5-5 5\"></path></svg></i>\n    <b class=\"tln-then\">then</b>\n    [[PERFECT_MARK]]\n    [[GLOSSES]]\n  </div>\n</figure>"
+      },
+      "versions": [
+        {
+          "number": "2.a",
+          "marker": "[Va]",
+          "label": "a",
+          "full_instructions": "Use only in English–Portuguese lessons. Add Portuguese glosses at the taught points; do not use in any other language pair. The fixed English before/now/then labels remain. Include E1 exactly once and mark the whole figure as one atom. All parent instructions apply.",
+          "markup": "<figure class=\"tlw\" data-tense=\"[[TENSE]]\">\n  <p class=\"tlw-say\">[[SENTENCE_WITH_OPTIONAL_POS_MARKUP]]</p>\n  <div class=\"tln\">\n    <b class=\"tln-before\">before</b><i class=\"tln-past\"></i>\n    <i class=\"tln-head\"><svg class=\"tln-star\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 2 14.7 9.3 22 12l-7.3 2.7L12 22l-2.7-7.3L2 12l7.3-2.7Z\"></path></svg><b>now</b></i>\n    <i class=\"tln-ahead\"></i><i class=\"tln-end\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M3 12h13M11 7l5 5-5 5M16 7l5 5-5 5\"></path></svg></i>\n    <b class=\"tln-then\">then</b>\n    [[PERFECT_MARK]]\n    [[GLOSSES]]\n  </div>\n</figure>"
+        }
+      ],
+      "optional_subelements": [
+        {
+          "number": "2.E1",
+          "marker": "[E1]",
+          "label": "E1",
+          "instructions": "The time-line primitive is the required internal .tln line of the tense/time-relation diagram. It cannot be used independently. Place it inside figure.tlw after tlw-say, including its before/now/then landmarks; add only the marks and glosses selected for the parent or version. Do not give it a separate name, atom, or registry row.",
+          "markup": "<div class=\"tln\">\n  <b class=\"tln-before\">before</b><i class=\"tln-past\"></i>\n  <i class=\"tln-head\"><svg class=\"tln-star\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 2 14.7 9.3 22 12l-7.3 2.7L12 22l-2.7-7.3L2 12l7.3-2.7Z\"></path></svg><b>now</b></i>\n  <i class=\"tln-ahead\"></i><i class=\"tln-end\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M3 12h13M11 7l5 5-5 5M16 7l5 5-5 5\"></path></svg></i>\n  <b class=\"tln-then\">then</b>\n  [[PERFECT_MARK_AND_OPTIONAL_GLOSSES]]\n</div>"
+        },
+        {
+          "number": "2.E2",
+          "marker": "[E2]",
+          "label": "E2",
+          "instructions": "Use the anchor mark only on the one word or contracted letters the figure is pinned to. The .tlw host supplies anchor-scope; do not add a second anchor or use .an independently.",
+          "markup": "<span class=\"an\">[[ANCHOR_WORD_OR_CONTRACTED_LETTERS]]</span>"
+        },
+        {
+          "number": "2.E3",
+          "marker": "[E3]",
+          "label": "E3",
+          "instructions": "Use an under-word connector only inside the tense figure to point from a word to the axis. data-to must be before, now, or then. The host must carry the anchor and the connector must not be used independently.",
+          "markup": "<span class=\"uw\" data-to=\"[[before_OR_now_OR_then]]\">[[WORD]]</span>"
+        }
+      ],
+      "aliases": [
+        "axis",
+        "tense timeline",
+        "time relation",
+        "tense diagram",
+        "verb timeline"
+      ],
+      "language_scope": {
+        "parent": "English target only; no Portuguese text.",
+        "version_a": "English target with Portuguese native/gloss text only in English–Portuguese lessons.",
+        "other_targets": "Use interactive-time-relation-axis."
+      },
       "tenses": [
         "simple-present",
         "present-continuous",
@@ -31,14 +103,1344 @@
         "past-perfect",
         "going-to",
         "future-perfect"
+      ]
+    },
+    {
+      "common_name": "Interactive time-relation axis",
+      "usage": "Use as the any-language fallback when the English-labelled tense-axis cannot serve. The parent is a static axis; versions a/b add word- or shape-selection practice, and optional subelements provide a legend or additional marker shapes. Formerly the stale tlx experiment. Field map: parent=3-4, a=5-6, b=7-8, E1=9-10, E2=11-12.",
+      "id": "interactive-time-relation-axis",
+      "number": 3,
+      "entry_type": "element",
+      "inclusion_possibility": true,
+      "parent": {
+        "marker": "[P]",
+        "full_inclusion_instructions": "Use for a verb form's position relative to now when the target language is not English and the fixed English tense-axis labels would be wrong. Use lesson-language labels. Build a .tlx with .tlx-say followed by .tlx-axis; position now with --now and use only marks the lesson actually teaches. Do not use for chronological event lists. The parent is display-only. Interaction versions are experimental until their answer-key behavior is verified in the target page.",
+        "markup": "<div class=\"tlx\">\n  <p class=\"tlx-say\">[[SENTENCE]]</p>\n  <div class=\"tlx-axis\">\n    <span class=\"tlx-now\"><b>[[NOW_LABEL]]</b></span>\n    <span class=\"tlx-mark\" style=\"--a:[[START_PERCENT]];--b:[[END_PERCENT]]\"><i>[[MARK_LABEL]]</i></span>\n  </div>\n</div>"
+      },
+      "versions": [
+        {
+          "number": "3.a",
+          "marker": "[Va]",
+          "label": "a",
+          "full_instructions": "Use when the student must choose which word carries the time relation. Wrap the axis in .qitem[data-a], provide one .qitem per item with a distinct radio group name, and put .qstem immediately before .qopts so the current engine can persist the answer. Keep the labels.tlx-w choices inside .qopts. The axis and its choices have no answer if .qopts is elsewhere. Verify persistence before using in a quiz.",
+          "markup": "<div class=\"qitem\" data-a=\"[[CORRECT_VALUE]]\">\n  <div class=\"tlx tlx-pick\">\n    <p class=\"tlx-say\">[[SENTENCE]]</p>\n    <p class=\"qstem\">[[WORD_CHOICE_INSTRUCTION]]</p>\n    <div class=\"qopts\">\n      <label class=\"tlx-w\"><input type=\"radio\" name=\"[[GROUP_NAME]]\" value=\"[[VALUE_1]]\">[[WORD_1]]</label>\n      <label class=\"tlx-w\"><input type=\"radio\" name=\"[[GROUP_NAME]]\" value=\"[[VALUE_2]]\">[[WORD_2]]</label>\n    </div>\n    <div class=\"tlx-axis\">\n      <span class=\"tlx-now\"><b>[[NOW_LABEL]]</b></span>\n      <span class=\"tlx-mark\" style=\"--a:[[START_PERCENT]];--b:[[END_PERCENT]]\"><i>[[MARK_LABEL]]</i></span>\n    </div>\n  </div>\n</div>"
+        },
+        {
+          "number": "3.b",
+          "marker": "[Vb]",
+          "label": "b",
+          "full_instructions": "Use when the student must choose the correct time shape. Use one radio per candidate shape, each inside its own label.tlx-build with .qopts immediately after .qstem for the current answer engine. Use one .qitem per item and verify persistence before quiz use. Do not combine with version a.",
+          "markup": "<div class=\"qitem\" data-a=\"[[CORRECT_VALUE]]\">\n  <div class=\"tlx\">\n    <p class=\"qstem\">[[SHAPE_CHOICE_INSTRUCTION]]</p>\n    <div class=\"qopts\">\n      <label class=\"tlx-build\"><span class=\"tlx-cap\">[[SHAPE_DESCRIPTION]]</span><span class=\"tlx-axis\"><span class=\"tlx-mark\" style=\"--a:[[START_PERCENT]];--b:[[END_PERCENT]]\"><input type=\"radio\" name=\"[[GROUP_NAME]]\" value=\"[[VALUE]]\"><i>[[MARK_LABEL]]</i></span></span></label>\n    </div>\n  </div>\n</div>"
+        }
       ],
-      "decisions": [
-        "Choose the data-tense value that matches the taught form.",
-        "Replace the sentence and any glosses.",
-        "Add optional marks only when the lesson teaches them."
+      "optional_subelements": [
+        {
+          "number": "3.E1",
+          "marker": "[E1]",
+          "label": "E1",
+          "instructions": "Use the shape legend only when more than one mark shape needs explaining. Place it after the axis, with one span per shape and text in the lesson language. It is not a standalone element.",
+          "markup": "<div class=\"tlx-key\"><span><i></i>[[LEGEND_LABEL]]</span><span><i class=\"band\"></i>[[BAND_LEGEND_LABEL]]</span><span><i class=\"fade\"></i>[[OPEN_LEGEND_LABEL]]</span></div>"
+        },
+        {
+          "number": "3.E2",
+          "marker": "[E2]",
+          "label": "E2",
+          "instructions": "Use these additional markers only for their literal time meaning: a band for a closed interval, a dot for a point, a tick for a labelled moment, and a wall for a boundary. Place each inside .tlx-axis and position it with --at or --a/--b. Do not use them decoratively or independently.",
+          "markup": "<span class=\"tlx-band\" style=\"--a:[[START_PERCENT]];--b:[[END_PERCENT]]\"><i>[[BAND_LABEL]]</i></span>\n<span class=\"tlx-dot\" style=\"--at:[[POINT_PERCENT]]\"></span>\n<span class=\"tlx-tick\" style=\"--at:[[POINT_PERCENT]]\"><b>[[TICK_LABEL]]</b></span>\n<span class=\"tlx-wall\" style=\"--at:[[BOUNDARY_PERCENT]]\"><b>[[BOUNDARY_LABEL]]</b></span>"
+        }
       ],
-      "atoms": "Mark the figure as one atom; do not split its internals.",
-      "audit": "No inline layout styles, hidden attributes, or layout classes."
+      "aliases": [
+        "tlx",
+        "interactive time relation",
+        "any-language timeline",
+        "multilingual tense axis",
+        "language-neutral axis"
+      ],
+      "language_scope": "Any target/native language pair; all visible labels come from the lesson.",
+      "status": "evolved_any_language_fallback"
+    },
+    {
+      "common_name": "Street map",
+      "usage": "Use for places, routes, spatial relations, or directions. The parent is the canonical nine-place display map; version a is the same map used once as a shared activity referent. The legacy map-response activity is dropped. Field map: parent=3-4, a=5-6.",
+      "id": "street-map",
+      "number": 4,
+      "entry_type": "element",
+      "inclusion_possibility": true,
+      "parent": {
+        "marker": "[P]",
+        "full_inclusion_instructions": "Use the canonical nine-place SVG exactly as supplied; do not redraw it, add places, or alter its geometry. The wrapper and complete SVG are required and live in this registry entry, not in the retired Capability Map. Include it once as a display, with an aria-label naming every visible feature. Questions may use ordinary lesson language about the places and routes. Do not invent geography, credits, or a second map.",
+        "markup": "<div class=\"vz-map\">\n<svg viewBox=\"0 0 360 240\" role=\"img\" aria-label=\"a street map: High Street and Low Street crossed by Mill Lane and Park Lane, with nine places, each named on a sign in the drawing — a station with a canopy and a platform clock, a café with a striped awning and two tables outside, a park with trees behind railings, a bank with a columned front and steps, a library with tall windows, a post office with a mailbox on the sidewalk, a bus stop with a shelter and a bench, a market with two stalls, and a hotel with a door canopy\">\r\n                            <!-- MAP GEOMETRY — THE ONE TABLE. Every number in this drawing, and every tick a lesson lays over it,       is read from this table, so a tick can never sit off its building.         canvas      360 x 240         columns     left x 4-112 · Mill Lane x 116-128 · middle x 132-244 · Park Lane x 248-260 · right x 264-356         rows        top y 6-76 · High Street y 80-92 · middle y 96-160 · Low Street y 164-176 · bottom y 180-234         tick %      left 16% · middle 52% · right 86%    top 27.75% · middle 63.2% · bottom 95%       a tick sits at the BOTTOM CENTRE of its place, so the checkbox never covers the name       THE NINE PLACES, by column and row:         top     station (left)   café (middle)     park (right)         middle  bank (left)      library (middle)  post office (right)         bottom  bus stop (left)  market (middle)   hotel (right)       A lesson copies this drawing verbatim — viewBox, streets, nine places, signs, labels and the       table above — and writes only its own question and its own tick labels. No page draws its own map. -->\r\n                            <rect x=\"0\" y=\"0\" width=\"360\" height=\"240\" style=\"fill:var(--paper)\"></rect>\r\n                            <g style=\"fill:var(--tan);opacity:.45\"> <rect x=\"0\" y=\"80\" width=\"360\" height=\"12\"></rect> <rect x=\"0\" y=\"164\" width=\"360\" height=\"12\"></rect> <rect x=\"116\" y=\"0\" width=\"12\" height=\"240\"></rect> <rect x=\"248\" y=\"0\" width=\"12\" height=\"240\"></rect> </g>\r\n                            <g style=\"stroke:var(--ink);stroke-width:.8;opacity:.4;fill:none\"> <path d=\"M0 80h360M0 92h360M0 164h360M0 176h360M116 0v240M128 0v240M248 0v240M260 0v240\"></path> </g>\r\n                            <g style=\"stroke:var(--paper);stroke-width:1.4;stroke-dasharray:6 7;opacity:.95;fill:none\"> <path d=\"M0 86h138M196 86h56M0 170h360M122 0v70M122 104v136M254 0v70M254 104v136\"></path> </g>\r\n                            <g style=\"fill:var(--paper);opacity:.95\"> <rect x=\"152\" y=\"81\" width=\"4\" height=\"10\"></rect> <rect x=\"160\" y=\"81\" width=\"4\" height=\"10\"></rect> <rect x=\"168\" y=\"81\" width=\"4\" height=\"10\"></rect> <rect x=\"176\" y=\"81\" width=\"4\" height=\"10\"></rect> <rect x=\"184\" y=\"81\" width=\"4\" height=\"10\"></rect> </g>\r\n                            <g style=\"fill:var(--ink);opacity:.07\"> <rect x=\"12.5\" y=\"32.5\" width=\"94\" height=\"44\"></rect> <rect x=\"140.5\" y=\"36.5\" width=\"100\" height=\"40\"></rect> <rect x=\"16.5\" y=\"114.5\" width=\"88\" height=\"34\"></rect> <rect x=\"138.5\" y=\"102.5\" width=\"80\" height=\"52\"></rect> <rect x=\"272.5\" y=\"104.5\" width=\"80\" height=\"46\"></rect> <rect x=\"272.5\" y=\"186.5\" width=\"82\" height=\"44\"></rect> </g>\r\n                            <!-- STATION — left, top -->\r\n                            <g style=\"fill:var(--paper);stroke:var(--ink);stroke-width:1.6\"> <rect x=\"10\" y=\"30\" width=\"94\" height=\"44\"></rect> <path d=\"M6 30h102v-7H6z\"></path> </g>\r\n                            <g style=\"fill:var(--ink);opacity:.55\"> <path d=\"M8 25h20v2H8zM34 25h20v2H34zM60 25h20v2H60zM86 25h20v2H86z\"></path> </g>\r\n                            <g style=\"stroke:var(--ink);stroke-width:1.3;fill:none\"> <circle cx=\"92\" cy=\"42\" r=\"5.5\"></circle> <path d=\"M92 42v-3M92 42h2.2\"></path> <path d=\"M16 42h12v10H16zM34 42h12v10H34zM52 42h12v10H52z\"></path> <path d=\"M20 74v-9h12v9\"></path> <path d=\"M10 74h94\"></path> </g>\r\n                            <g style=\"fill:var(--tan);stroke:var(--ink);stroke-width:1\"><rect x=\"21.3\" y=\"30\" width=\"71.4\" height=\"18\" rx=\"1\"></rect></g>\r\n                            <g style=\"fill:var(--ink);font-size:12px;font-weight:300;font-family:var(--sans);letter-spacing:1px;text-anchor:middle;paint-order:stroke;stroke:var(--ink);stroke-width:1;stroke-linejoin:round\">\r\n                            <text x=\"57\" y=\"43\">STATION</text> </g>\r\n                            <!-- CAFÉ — middle, top -->\r\n                            <g style=\"fill:var(--paper);stroke:var(--ink);stroke-width:1.6\"> <rect x=\"138\" y=\"34\" width=\"100\" height=\"40\"></rect> </g>\r\n                            <g style=\"fill:var(--tan);stroke:var(--ink);stroke-width:1.4\"> <path d=\"M134 34h108l-5-9h-98z\"></path> </g>\r\n                            <g style=\"stroke:var(--ink);stroke-width:.9;opacity:.5;fill:none\"> <path d=\"M146 25v9M158 25v9M170 25v9M182 25v9M194 25v9M206 25v9M218 25v9M230 25v9\"></path> </g>\r\n                            <g style=\"stroke:var(--ink);stroke-width:1.3;fill:none\"> <path d=\"M146 48h20v12h-20z\"></path> <path d=\"M176 48h28v10h-28z\"></path> <path d=\"M216 48v26M216 48h14v18h-14\"></path> <path d=\"M148 74h84\"></path> </g>\r\n                            <g style=\"fill:var(--tan);stroke:var(--ink);stroke-width:1\"><rect x=\"173.2\" y=\"34\" width=\"47.7\" height=\"18\" rx=\"1\"></rect></g>\r\n                            <g style=\"fill:var(--ink);font-size:12px;font-weight:300;font-family:var(--sans);letter-spacing:1px;text-anchor:middle;paint-order:stroke;stroke:var(--ink);stroke-width:1;stroke-linejoin:round\">\r\n                            <text x=\"197\" y=\"47\">CAFÉ</text> </g>\r\n                            <!-- PARK — right, top -->\r\n                            <g style=\"fill:var(--green);opacity:.2\"> <rect x=\"266\" y=\"10\" width=\"88\" height=\"58\"></rect> </g>\r\n                            <g style=\"fill:var(--green);opacity:.5;stroke:var(--ink);stroke-width:1.2\"> <circle cx=\"286\" cy=\"44\" r=\"9\"></circle> <circle cx=\"306\" cy=\"50\" r=\"8\"></circle> <circle cx=\"330\" cy=\"42\" r=\"10\"></circle> </g>\r\n                            <g style=\"stroke:var(--ink);stroke-width:1.5;fill:none\"> <path d=\"M286 53v8M306 58v5M330 52v9\"></path> <path d=\"M266 66h88\"></path> <path d=\"M270 66v8M278 66v8M286 66v8M294 66v8M302 66v8M310 66v8M318 66v8M326 66v8M334 66v8M342 66v8M350 66v8\"></path> </g>\r\n                            <g style=\"fill:var(--paper);stroke:var(--ink);stroke-width:1\"> <rect x=\"258.5\" y=\"6\" width=\"47\" height=\"14\" rx=\"1\"></rect> <path d=\"M282 20v6\"></path> </g>\r\n                            <g style=\"fill:var(--ink);font-size:12px;font-weight:300;font-family:var(--sans);letter-spacing:1px;text-anchor:middle;paint-order:stroke;stroke:var(--ink);stroke-width:1;stroke-linejoin:round\">\r\n                            <text x=\"282\" y=\"16.8\">PARK</text> </g>\r\n                            <!-- BANK — left, middle -->\r\n                            <g style=\"fill:var(--paper);stroke:var(--ink);stroke-width:1.6\"> <path d=\"M12 112l46-12 46 12z\"></path> <rect x=\"14\" y=\"112\" width=\"88\" height=\"34\"></rect> </g>\r\n                            <g style=\"stroke:var(--ink);stroke-width:2;fill:none\"> <path d=\"M26 118v22M44 118v22M62 118v22M80 118v22M92 118v22\"></path> </g>\r\n                            <g style=\"stroke:var(--ink);stroke-width:1.4;fill:none\"> <path d=\"M10 146h96M6 152h104\"></path> </g>\r\n                            <g style=\"fill:var(--tan);stroke:var(--ink);stroke-width:1\"><rect x=\"19.2\" y=\"98\" width=\"47.7\" height=\"18\" rx=\"1\"></rect></g>\r\n                            <g style=\"fill:var(--ink);font-size:12px;font-weight:300;font-family:var(--sans);letter-spacing:1px;text-anchor:middle;paint-order:stroke;stroke:var(--ink);stroke-width:1;stroke-linejoin:round\">\r\n                            <text x=\"43\" y=\"111\">BANK</text> </g>\r\n                            <!-- LIBRARY — middle, middle -->\r\n                            <g style=\"fill:var(--paper);stroke:var(--ink);stroke-width:1.6\"> <rect x=\"136\" y=\"100\" width=\"80\" height=\"52\"></rect> </g>\r\n                            <g style=\"stroke:var(--ink);stroke-width:1.2;fill:var(--paper)\"> <rect x=\"144\" y=\"118\" width=\"10\" height=\"30\"></rect> <rect x=\"160\" y=\"118\" width=\"10\" height=\"30\"></rect> <rect x=\"176\" y=\"118\" width=\"10\" height=\"30\"></rect> <rect x=\"192\" y=\"118\" width=\"10\" height=\"30\"></rect> </g>\r\n                            <g style=\"stroke:var(--ink);stroke-width:1.4;fill:none\"> <path d=\"M136 152h80M132 157h88\"></path> </g>\r\n                            <g style=\"fill:var(--tan);stroke:var(--ink);stroke-width:1\"><rect x=\"140.3\" y=\"102\" width=\"71.4\" height=\"18\" rx=\"1\"></rect></g>\r\n                            <g style=\"fill:var(--ink);font-size:12px;font-weight:300;font-family:var(--sans);letter-spacing:1px;text-anchor:middle;paint-order:stroke;stroke:var(--ink);stroke-width:1;stroke-linejoin:round\">\r\n                            <text x=\"176\" y=\"115\">LIBRARY</text> </g>\r\n                            <!-- POST OFFICE — right, middle -->\r\n                            <g style=\"fill:var(--paper);stroke:var(--ink);stroke-width:1.6\"> <rect x=\"270\" y=\"102\" width=\"80\" height=\"46\"></rect> </g>\r\n                            <g style=\"stroke:var(--ink);stroke-width:1.2;fill:var(--paper)\"> <rect x=\"278\" y=\"120\" width=\"16\" height=\"12\"></rect> <rect x=\"300\" y=\"120\" width=\"16\" height=\"12\"></rect> <path d=\"M320 134v14h12v-14\"></path> </g>\r\n                            <g style=\"fill:var(--blue);stroke:var(--ink);stroke-width:1.3\"> <rect x=\"340\" y=\"126\" width=\"12\" height=\"22\" rx=\"2\"></rect> </g>\r\n                            <g style=\"stroke:var(--ink);stroke-width:1;fill:none\"> <path d=\"M342 133h8M340 130h12\"></path> </g>\r\n                            <g style=\"fill:var(--tan);stroke:var(--ink);stroke-width:1\"><rect x=\"260.5\" y=\"102\" width=\"87\" height=\"18\" rx=\"1\"></rect></g>\r\n                            <g style=\"fill:var(--ink);font-size:11px;font-weight:300;font-family:var(--sans);letter-spacing:0.4px;text-anchor:middle;paint-order:stroke;stroke:var(--ink);stroke-width:1;stroke-linejoin:round\">\r\n                            <text x=\"304\" y=\"115\">POST OFFICE</text> </g>\r\n                            <!-- BUS STOP — left, bottom -->\r\n                            <g style=\"stroke:var(--ink);stroke-width:1.6;fill:none\"> <path d=\"M10 190h56\"></path> <path d=\"M14 190v40M62 190v40\"></path> <path d=\"M22 208h34v5H22z\"></path> <path d=\"M26 213v8M52 213v8\"></path> </g>\r\n                            <g style=\"fill:var(--paper);stroke:var(--ink);stroke-width:1.4\"> <rect x=\"74\" y=\"194\" width=\"18\" height=\"22\" rx=\"2\"></rect> </g>\r\n                            <g style=\"stroke:var(--ink);stroke-width:.9;opacity:.6;fill:none\"> <path d=\"M78 200h10M78 205h10M78 210h10\"></path> </g>\r\n                            <g style=\"fill:var(--tan);stroke:var(--ink);stroke-width:1\"><rect x=\"15.4\" y=\"180\" width=\"71.3\" height=\"18\" rx=\"1\"></rect></g>\r\n                            <g style=\"fill:var(--ink);font-size:11px;font-weight:300;font-family:var(--sans);letter-spacing:0.4px;text-anchor:middle;paint-order:stroke;stroke:var(--ink);stroke-width:1;stroke-linejoin:round\">\r\n                            <text x=\"51\" y=\"193\">BUS STOP</text> </g>\r\n                            <!-- MARKET — middle, bottom -->\r\n                            <g style=\"fill:var(--tan);stroke:var(--ink);stroke-width:1.4\"> <path d=\"M134 196l24-10 24 10z\"></path> <path d=\"M186 196l24-10 24 10z\"></path> </g>\r\n                            <g style=\"stroke:var(--ink);stroke-width:1.3;fill:none\"> <path d=\"M140 196v30M176 196v30M192 196v30M228 196v30\"></path> <path d=\"M140 214h36M192 214h36\"></path> </g>\r\n                            <g style=\"fill:var(--paper);stroke:var(--ink);stroke-width:1\"> <circle cx=\"150\" cy=\"205\" r=\"3\"></circle> <circle cx=\"164\" cy=\"205\" r=\"3\"></circle> <circle cx=\"202\" cy=\"205\" r=\"3\"></circle> <circle cx=\"216\" cy=\"205\" r=\"3\"></circle> </g>\r\n                            <g style=\"fill:var(--tan);stroke:var(--ink);stroke-width:1\"><rect x=\"143.3\" y=\"182\" width=\"63.5\" height=\"18\" rx=\"1\"></rect></g>\r\n                            <g style=\"fill:var(--ink);font-size:12px;font-weight:300;font-family:var(--sans);letter-spacing:1px;text-anchor:middle;paint-order:stroke;stroke:var(--ink);stroke-width:1;stroke-linejoin:round\">\r\n                            <text x=\"175\" y=\"195\">MARKET</text> </g>\r\n                            <!-- HOTEL — right, bottom -->\r\n                            <g style=\"fill:var(--paper);stroke:var(--ink);stroke-width:1.6\"> <rect x=\"270\" y=\"184\" width=\"82\" height=\"44\"></rect> </g>\r\n                            <g style=\"stroke:var(--ink);stroke-width:1.2;fill:var(--paper)\"> <rect x=\"276\" y=\"202\" width=\"12\" height=\"10\"></rect> <rect x=\"294\" y=\"202\" width=\"12\" height=\"10\"></rect> <rect x=\"330\" y=\"202\" width=\"12\" height=\"10\"></rect> <path d=\"M310 210v18h14v-18\"></path> </g>\r\n                            <g style=\"fill:var(--tan);stroke:var(--ink);stroke-width:1.3\"> <path d=\"M306 210h22l-4-7h-14z\"></path> </g>\r\n                            <g style=\"fill:var(--tan);stroke:var(--ink);stroke-width:1\"><rect x=\"267.2\" y=\"184\" width=\"55.6\" height=\"18\" rx=\"1\"></rect></g>\r\n                            <g style=\"fill:var(--ink);font-size:12px;font-weight:300;font-family:var(--sans);letter-spacing:1px;text-anchor:middle;paint-order:stroke;stroke:var(--ink);stroke-width:1;stroke-linejoin:round\">\r\n                            <text x=\"295\" y=\"197\">HOTEL</text> </g>\r\n                            <g style=\"fill:var(--ink);font-size:13px;font-weight:500;font-style:italic;font-family:var(--serif);text-anchor:middle;filter:drop-shadow(0 0 2.4px var(--paper)) drop-shadow(0 0 2px var(--paper)) drop-shadow(0 0 1.2px var(--paper)) drop-shadow(0 0 0.6px var(--paper))\">\r\n                            <text x=\"180\" y=\"89.6\">High Street</text>\r\n                            <text x=\"180\" y=\"173.6\">Low Street</text>\r\n                            <text transform=\"translate(124.7,120) rotate(-90)\">Mill Lane</text>\r\n                            <text transform=\"translate(256.7,120) rotate(-90)\">Park Lane</text> </g>\r\n                          </svg>\n</div>"
+      },
+      "versions": [
+        {
+          "number": "4.a",
+          "marker": "[Va]",
+          "label": "a",
+          "full_instructions": "Use when several questions refer to one map. Keep one display map as the parent and author ordinary keyed items whose stems refer to it. Do not add tick labels, an overlay, a second map, or a keyed response surface. The map-response activity is not in the current registry.",
+          "markup": "[[STREET_MAP_PARENT_MARKUP]]\n<div class=\"qitem\" data-a=\"[[CORRECT_VALUE]]\">\n  <div class=\"qline\"><span class=\"qnum\">[[ITEM_NUMBER]]</span><span class=\"qstem\">[[PLACE_OR_ROUTE_QUESTION]]</span></div>\n  <div class=\"qopts\">\n    <label class=\"opt\"><input type=\"radio\" name=\"[[GROUP_NAME]]\" value=\"[[VALUE_1]]\"><span>[[OPTION_1]]</span></label>\n    <label class=\"opt\"><input type=\"radio\" name=\"[[GROUP_NAME]]\" value=\"[[VALUE_2]]\"><span>[[OPTION_2]]</span></label>\n  </div>\n</div>"
+        }
+      ],
+      "optional_subelements": [],
+      "aliases": [
+        "map",
+        "town map",
+        "street map",
+        "directions",
+        "places",
+        "routes"
+      ]
+    },
+    {
+      "common_name": "Chart/table",
+      "usage": "Use for a set read as rows or columns. Version a adds split-family vertical labels, version b makes a word chart fit its content, and version c is the legacy wrapper. Optional subelements add captions, collapsed headers, or note rows. Field map: parent=3-4, a=5-6, b=7-8, c=9-10, E1=11-12, E2=13-14, E3=15-16.",
+      "id": "chart-table",
+      "number": 5,
+      "entry_type": "element",
+      "inclusion_possibility": true,
+      "parent": {
+        "marker": "[P]",
+        "full_inclusion_instructions": "Use only when the set's rows and columns do teaching work. A chart may have any number of columns, including one. Keep it beside the prose that reads it; do not park explanations inside cells. The sentence above names the chart and does not add a separate title. Use header cells only where the student needs them. Do not stretch single-family charts or use the matching-only gcol outside matching. Atoms should be the chart itself, not its individual rows.",
+        "markup": "<table class=\"chart\">\n  <tbody>\n    <tr><th>[[ROW_OR_FAMILY_LABEL]]</th><td>[[CELL_VALUE]]</td><td>[[CELL_VALUE]]</td></tr>\n    <tr><th>[[ROW_OR_FAMILY_LABEL]]</th><td>[[CELL_VALUE]]</td><td>[[CELL_VALUE]]</td></tr>\n  </tbody>\n</table>"
+      },
+      "versions": [
+        {
+          "number": "5.a",
+          "marker": "[Va]",
+          "label": "a",
+          "full_instructions": "Use a split-family chart when the table holds two or more families. Give each family its own tbody and a th.vlab rowspan equal to that family's row count; never use vlab for a single family. The vertical label lives outside the frame, and the chart takes the width of its own items. All parent instructions apply.",
+          "markup": "<table class=\"chart\">\n  <tbody>\n    <tr class=\"bare\"><th colspan=\"[[COLUMN_COUNT]]\"></th></tr>\n    <tr><th class=\"vlab\" rowspan=\"[[FAMILY_ROW_COUNT]]\"><span>[[FAMILY_LABEL]]</span></th><td>[[CELL_VALUE]]</td><td>[[CELL_VALUE]]</td></tr>\n    <tr><td>[[CELL_VALUE]]</td><td>[[CELL_VALUE]]</td></tr>\n  </tbody>\n</table>"
+        },
+        {
+          "number": "5.b",
+          "marker": "[Vb]",
+          "label": "b",
+          "full_instructions": "Use data-fit=\"content\" only for a chart whose columns are words, forms, or short examples, so it takes the width of its own contents. Do not use it for a chart carrying full sentences; that chart fills its cell. All other parent instructions apply.",
+          "markup": "<table class=\"chart\" data-fit=\"content\">\n  <tbody>\n    <tr><th>[[WORD_OR_FORM]]</th><td>[[SHORT_EXAMPLE]]</td></tr>\n  </tbody>\n</table>"
+        },
+        {
+          "number": "5.c",
+          "marker": "[Vc]",
+          "label": "c",
+          "full_instructions": "Use the legacy figure.chartwrap only when preserving an existing page that already has that wrapper. It carries no semantic role and must not be added to new charts. The direct table child is the current form.",
+          "markup": "<figure class=\"chartwrap\">\n  <table class=\"chart\">\n    <tbody>\n      <tr><th>[[ROW_LABEL]]</th><td>[[CELL_VALUE]]</td></tr>\n    </tbody>\n  </table>\n</figure>"
+        }
+      ],
+      "optional_subelements": [
+        {
+          "number": "5.E1",
+          "marker": "[E1]",
+          "label": "E1",
+          "instructions": "Use a chart caption only when the chart itself needs a visible caption beyond the prose or heading. Place it immediately before the chart. Do not use it to restate an obvious column label.",
+          "markup": "<div class=\"chartcap\">[[CHART_CAPTION]]</div>"
+        },
+        {
+          "number": "5.E2",
+          "marker": "[E2]",
+          "label": "E2",
+          "instructions": "Use a collapsed header row only when headings are unnecessary but the chart needs its top rule preserved. Set colspan to the true number of columns. Never delete the row or leave it with visible text.",
+          "markup": "<thead><tr class=\"bare\"><th colspan=\"[[COLUMN_COUNT]]\"></th></tr></thead>"
+        },
+        {
+          "number": "5.E3",
+          "marker": "[E3]",
+          "label": "E3",
+          "instructions": "Use one note row for a genuine remark spanning the chart. Set colspan to the true number of columns. Do not use a note row as a substitute for prose outside the chart.",
+          "markup": "<tr class=\"note\"><td colspan=\"[[COLUMN_COUNT]]\">[[NOTE_TEXT]]</td></tr>"
+        }
+      ],
+      "aliases": [
+        "chart",
+        "table",
+        "grid",
+        "reference table",
+        "split chart"
+      ]
+    },
+    {
+      "common_name": "Comic/strip panels",
+      "usage": "Use to illustrate a four-step sequence as four standalone SVG scenes. Use strip-panel-gaps when the panels need questions or activity wiring; optional E1 adds short panel labels. The strict emoji-SVG instruction replaces all prior comic markup. Field map: parent=3-4, E1=5-6.",
+      "id": "comic-strip-panels",
+      "number": 6,
+      "entry_type": "element",
+      "inclusion_possibility": true,
+      "parent": {
+        "marker": "[P]",
+        "full_inclusion_instructions": "Illustrate the sequence of events as 4 separate, standalone SVG panels. Each panel must tell a clear, self-contained step of the story with zero external context needed.\n\nSTRICT SVG RULES:\n1. Output 4 distinct <svg viewBox=\"0 0 220 150\" width=\"220\" height=\"150\" xmlns=\"http://www.w3.org/2000/svg\"> blocks.\n2. NO vector drawings: Do NOT use <path>, <circle>, <polygon>, or <line>.\n3. Allowed elements ONLY:\n   - One background <rect width=\"220\" height=\"150\" rx=\"8\" fill=\"...\" stroke=\"#cbd5e1\" stroke-width=\"2\"/> (use subtle background hex colors to show setting/mood).\n   - <text> elements using Unicode emojis (font-size=\"32\" to \"64\") for all characters, objects, and actions.\n   - Optional short <text> labels (1–3 words max, font-size=\"12\" to \"14\", font-family=\"sans-serif\") for signs, sounds, or time jumps.\n4. Positioning: Use x (25 to 195), y (35 to 135), text-anchor=\"middle\", and optional transform=\"rotate(...)\" to show spatial relationships, scale, and motion clearly inside each 220x150 frame.\n5. Output ONLY the 4 raw <svg> blocks in chronological order. No markdown fences, no commentary.\n\nAt topology handoff, mark each svg as one atom and preserve chronological order with a sequence relation; do not add wrappers or alter the four-block output.",
+        "markup": "<svg viewBox=\"0 0 220 150\" width=\"220\" height=\"150\" xmlns=\"http://www.w3.org/2000/svg\">\n  <rect width=\"220\" height=\"150\" rx=\"8\" fill=\"[[PANEL_1_BACKGROUND]]\" stroke=\"#cbd5e1\" stroke-width=\"2\"/>\n  <text x=\"[[PANEL_1_EMOJI_X]]\" y=\"[[PANEL_1_EMOJI_Y]]\" font-size=\"[[PANEL_1_EMOJI_SIZE]]\" text-anchor=\"middle\">[[PANEL_1_EMOJI]]</text>\n  <text x=\"[[PANEL_1_LABEL_X]]\" y=\"[[PANEL_1_LABEL_Y]]\" font-size=\"12\" font-family=\"sans-serif\" text-anchor=\"middle\">[[PANEL_1_LABEL]]</text>\n</svg>\n<svg viewBox=\"0 0 220 150\" width=\"220\" height=\"150\" xmlns=\"http://www.w3.org/2000/svg\">\n  <rect width=\"220\" height=\"150\" rx=\"8\" fill=\"[[PANEL_2_BACKGROUND]]\" stroke=\"#cbd5e1\" stroke-width=\"2\"/>\n  <text x=\"[[PANEL_2_EMOJI_X]]\" y=\"[[PANEL_2_EMOJI_Y]]\" font-size=\"[[PANEL_2_EMOJI_SIZE]]\" text-anchor=\"middle\">[[PANEL_2_EMOJI]]</text>\n  <text x=\"[[PANEL_2_LABEL_X]]\" y=\"[[PANEL_2_LABEL_Y]]\" font-size=\"12\" font-family=\"sans-serif\" text-anchor=\"middle\">[[PANEL_2_LABEL]]</text>\n</svg>\n<svg viewBox=\"0 0 220 150\" width=\"220\" height=\"150\" xmlns=\"http://www.w3.org/2000/svg\">\n  <rect width=\"220\" height=\"150\" rx=\"8\" fill=\"[[PANEL_3_BACKGROUND]]\" stroke=\"#cbd5e1\" stroke-width=\"2\"/>\n  <text x=\"[[PANEL_3_EMOJI_X]]\" y=\"[[PANEL_3_EMOJI_Y]]\" font-size=\"[[PANEL_3_EMOJI_SIZE]]\" text-anchor=\"middle\">[[PANEL_3_EMOJI]]</text>\n  <text x=\"[[PANEL_3_LABEL_X]]\" y=\"[[PANEL_3_LABEL_Y]]\" font-size=\"12\" font-family=\"sans-serif\" text-anchor=\"middle\">[[PANEL_3_LABEL]]</text>\n</svg>\n<svg viewBox=\"0 0 220 150\" width=\"220\" height=\"150\" xmlns=\"http://www.w3.org/2000/svg\">\n  <rect width=\"220\" height=\"150\" rx=\"8\" fill=\"[[PANEL_4_BACKGROUND]]\" stroke=\"#cbd5e1\" stroke-width=\"2\"/>\n  <text x=\"[[PANEL_4_EMOJI_X]]\" y=\"[[PANEL_4_EMOJI_Y]]\" font-size=\"[[PANEL_4_EMOJI_SIZE]]\" text-anchor=\"middle\">[[PANEL_4_EMOJI]]</text>\n  <text x=\"[[PANEL_4_LABEL_X]]\" y=\"[[PANEL_4_LABEL_Y]]\" font-size=\"12\" font-family=\"sans-serif\" text-anchor=\"middle\">[[PANEL_4_LABEL]]</text>\n</svg>"
+      },
+      "versions": [],
+      "optional_subelements": [
+        {
+          "number": "6.E1",
+          "marker": "[E1]",
+          "label": "E1",
+          "instructions": "Use a short label only for a sign, sound, or time jump that cannot be shown clearly by emoji alone. Keep it to 1–3 words and font-size 12–14. Omit the label text element entirely when no label is needed; do not add commentary or extra drawing elements.",
+          "markup": "<text x=\"[[LABEL_X]]\" y=\"[[LABEL_Y]]\" font-size=\"[[LABEL_SIZE_12_TO_14]]\" font-family=\"sans-serif\" text-anchor=\"middle\">[[SHORT_LABEL]]</text>"
+        }
+      ],
+      "aliases": [
+        "comic",
+        "strip",
+        "panels",
+        "visual sequence",
+        "four panels",
+        "comic strip"
+      ],
+      "status": "strict_svg_protocol"
+    },
+    {
+      "common_name": "Dialog",
+      "usage": "Use when a two-sided exchange carries the teaching point. The parent is an authored display conversation; version a is an inert transcript linked to a clip. Optional E1 is only the legacy wrapper. Field map: parent=3-4, a=5-6, E1=7-8.",
+      "id": "dialog",
+      "number": 7,
+      "entry_type": "element",
+      "inclusion_possibility": true,
+      "parent": {
+        "marker": "[P]",
+        "full_inclusion_instructions": "Use only when the exchange itself teaches and the prose before it says what to notice and the prose after uses it. Each li is one turn. data-side belongs to the speaker, not the turn index: the first speaker takes left, the second right, and a third joins the first on the left. A repeated speaker keeps a .who span; CSS hides the repeated visible name. Do not alternate sides mechanically. Treat the whole conversation as one atom by default.",
+        "markup": "<ol class=\"seq\" data-mode=\"turns\">\n  <li data-side=\"left\"><span class=\"who\">[[SPEAKER_1]]</span><span class=\"say\">[[TURN_1]]</span></li>\n  <li data-side=\"right\"><span class=\"who\">[[SPEAKER_2]]</span><span class=\"say\">[[TURN_2]]</span></li>\n  <li data-side=\"left\"><span class=\"who\">[[SPEAKER_1]]</span><span class=\"say\">[[TURN_3]]</span></li>\n</ol>"
+      },
+      "versions": [
+        {
+          "number": "7.a",
+          "marker": "[Va]",
+          "label": "a",
+          "full_instructions": "Use for an inert transcript linked to a clip that has already been acquired. Every li uses .who/.say and data-side as in the parent, and the list carries data-play with the clip id. Do not add data-t unless the media tool supplied timings, and do not add question controls. The clip's own figure and this transcript can be separate atoms with a proximal seed relation, or one atom when they must travel together.",
+          "markup": "<ol class=\"seq\" data-mode=\"turns\" data-play=\"[[CLIP_ID]]\">\n  <li data-side=\"left\"><span class=\"who\">[[SPEAKER_1]]</span><span class=\"say\">[[TRANSCRIPT_TURN_1]]</span></li>\n  <li data-side=\"right\"><span class=\"who\">[[SPEAKER_2]]</span><span class=\"say\">[[TRANSCRIPT_TURN_2]]</span></li>\n</ol>"
+        }
+      ],
+      "optional_subelements": [
+        {
+          "number": "7.E1",
+          "marker": "[E1]",
+          "label": "E1",
+          "instructions": "The .dialog wrapper is legacy. Use it only to preserve an existing legacy page that already has it; do not add it to new dialog markup and do not confuse it with the required .seq list.",
+          "markup": "<div class=\"dialog\">[[DIALOG_LIST_MARKUP]]</div>"
+        }
+      ],
+      "aliases": [
+        "dialogue",
+        "conversation",
+        "turns",
+        "dialog display"
+      ]
+    },
+    {
+      "common_name": "Video clip",
+      "usage": "Use when the exact recorded exchange teaches more than prose. The parent is the no-transcript clip; version a adds subtitles, version b a dialog transcript, and version c is link-only. Player controls are included in every non-link markup and need no separate registry row. Field map: parent=3-4, a=5-6, b=7-8, c=9-10.",
+      "id": "video-clip",
+      "number": 8,
+      "entry_type": "element",
+      "inclusion_possibility": true,
+      "parent": {
+        "marker": "[P]",
+        "full_inclusion_instructions": "Acquire and register the clip with generation/media/clip.mjs; never invent a source or transcript. The parent has no transcript and is for a lesson about sound, delivery, or listening without printed words. Use a real measured data-duration. The figure includes its own transport controls; no separate player-controls row exists. A lesson names what to notice before the figure and uses the exchange after it. Use the tool's canonical track and locale flags. Do not put a time-bearing list in the parent.",
+        "markup": "<figure class=\"vz-play viz\" id=\"clip-[[SLUG]]\">\n  <div class=\"vz-frame\">\n    <video class=\"vz-video\" src=\"[[CLIP_RELATIVE_PATH]]\" data-duration=\"[[DURATION_SECONDS]]\" playsinline preload=\"metadata\"></video>\n    <div class=\"vz-controls\"><button class=\"vz-btn\" type=\"button\" aria-label=\"play\" aria-pressed=\"false\">▶</button>\n      <span class=\"vz-time\" data-now>0:00</span>\n      <div class=\"vz-bar\" role=\"slider\" tabindex=\"0\" aria-label=\"seek\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"0\"><span class=\"vz-fill\"></span><span class=\"vz-knob\"></span></div>\n      <span class=\"vz-time\" data-dur>0:00</span>\n    </div>\n  </div>\n</figure>"
+      },
+      "versions": [
+        {
+          "number": "8.a",
+          "marker": "[Va]",
+          "label": "a",
+          "full_instructions": "Use subtitles when introductory lessons should print the words as they are spoken. The .vz-sub list lives inside .vz-frame after the video and uses the measured data-t values supplied by clip.mjs. Include one li per caption with the exact transcript text. Do not add a second transcript outside the figure or retype timings. The rest of the parent markup and all acquisition rules apply.",
+          "markup": "<figure class=\"vz-play viz\" id=\"clip-[[SLUG]]\">\n  <div class=\"vz-frame\">\n    <video class=\"vz-video\" src=\"[[CLIP_RELATIVE_PATH]]\" data-duration=\"[[DURATION_SECONDS]]\" playsinline preload=\"metadata\"></video>\n    <ol class=\"vz-sub\">\n      <li data-t=\"[[START_SECONDS]]\">[[EXACT_TRANSCRIPT_LINE]]</li>\n      <li data-t=\"[[START_SECONDS]]\">[[NEXT_EXACT_TRANSCRIPT_LINE]]</li>\n    </ol>\n    <div class=\"vz-controls\"><button class=\"vz-btn\" type=\"button\" aria-label=\"play\" aria-pressed=\"false\">▶</button>\n      <span class=\"vz-time\" data-now>0:00</span>\n      <div class=\"vz-bar\" role=\"slider\" tabindex=\"0\" aria-label=\"seek\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"0\"><span class=\"vz-fill\"></span><span class=\"vz-knob\"></span></div>\n      <span class=\"vz-time\" data-dur>0:00</span>\n    </div>\n  </div>\n</figure>"
+        },
+        {
+          "number": "8.b",
+          "marker": "[Vb]",
+          "label": "b",
+          "full_instructions": "Use a dialog transcript when the exchange should be read as speaker turns. The figure is the same as the parent. Follow it with an inert .seq data-mode=turns list using data-play=clip id, .who for known speakers, and .say for exact transcript text; no data-t, keys, or controls in that list. Side belongs to the speaker, not the line index. A third speaker joins the first on the left; an unknown speaker gets no side or name. All parent rules apply.",
+          "markup": "[[VIDEO_CLIP_PARENT_MARKUP]]\n<ol class=\"seq\" data-mode=\"turns\" data-play=\"clip-[[SLUG]]\">\n  <li data-side=\"left\"><span class=\"who\">[[SPEAKER_1]]</span><span class=\"say\">[[EXACT_TRANSCRIPT_TURN]]</span></li>\n  <li data-side=\"right\"><span class=\"who\">[[SPEAKER_2]]</span><span class=\"say\">[[NEXT_EXACT_TRANSCRIPT_TURN]]</span></li>\n</ol>"
+        },
+        {
+          "number": "8.c",
+          "marker": "[Vc]",
+          "label": "c",
+          "full_instructions": "Use only when clip.mjs emits a link-only repair because no file ships. Keep the source-specific watch URL and start time generated by the tool; do not invent either. This version has no video, frame, transcript, or transport controls. Use it as a repair path, not to avoid acquiring a working clip.",
+          "markup": "<figure class=\"vz-play viz\" id=\"clip-[[SLUG]]\">\n  <p><a class=\"vz-link\" href=\"[[SOURCE_URL_WITH_START]]\">Watch the clip</a></p>\n</figure>"
+        }
+      ],
+      "optional_subelements": [],
+      "aliases": [
+        "clip",
+        "video",
+        "scene",
+        "subs",
+        "dialog clip",
+        "film clip"
+      ]
+    },
+    {
+      "common_name": "Song/audio",
+      "usage": "Use when a real recorded song or spoken line carries the teaching point. The parent is the half-width player with timed lyrics; version a is the full lyric sheet and version b is link-only with untimed lyrics. Transport controls are included here and need no separate row. Field map: parent=3-4, a=5-6, b=7-8.",
+      "id": "song-audio",
+      "number": 9,
+      "entry_type": "element",
+      "inclusion_possibility": true,
+      "parent": {
+        "marker": "[P]",
+        "full_inclusion_instructions": "Use a real song/recording and artist acquired through generation/media/audio.mjs; never invent a recording, lyric, timing, or credit. The parent is the half-width player: figure with title, performer, audio, and transport controls, followed by a .vz-lyrics list naming the player with data-play and carrying tool-supplied data-t values. Name what to hear before the figure and work on the words after it. Keep provenance in the media file, not a new repository table. Use the recording only when its actual words support the lesson.",
+        "markup": "<figure class=\"vz-play viz\" id=\"music-[[SLUG]]\">\n  <h4>[[SONG_TITLE]]</h4>\n  <p class=\"dim\">[[PERFORMER_AND_CREDIT]]</p>\n  <audio class=\"vz-audio\" src=\"[[AUDIO_RELATIVE_PATH]]\" data-duration=\"[[DURATION_SECONDS]]\" controls preload=\"metadata\"></audio>\n  <div class=\"vz-controls\">\n    <button class=\"vz-btn\" type=\"button\" aria-label=\"play\" aria-pressed=\"false\">▶</button>\n    <span class=\"vz-time\" data-now>0:00</span>\n    <div class=\"vz-bar\" role=\"slider\" tabindex=\"0\" aria-label=\"Play position\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"0\"><span class=\"vz-fill\"></span><span class=\"vz-knob\"></span></div>\n    <span class=\"vz-time\" data-dur>0:00</span>\n  </div>\n</figure>\n<ol class=\"vz-lyrics\" data-play=\"music-[[SLUG]]\">\n  <li data-t=\"[[START_SECONDS]]\">[[EXACT_LYRIC_LINE]]</li>\n  <li data-t=\"[[START_SECONDS]]\">[[NEXT_EXACT_LYRIC_LINE]]</li>\n</ol>\n<p>[[WHAT_THE_WORDS_DO]]</p>"
+      },
+      "versions": [
+        {
+          "number": "9.a",
+          "marker": "[Va]",
+          "label": "a",
+          "full_instructions": "Use the full lyric sheet when the lyric lines and a short explainer belong in two columns. Wrap the .vz-lyrics list and one explainer paragraph in .vz-sheet after the same player figure. Each lyric line remains one row so the highlight stays honest. The explainer is about what the words are doing, not what the block is. All parent acquisition and credit rules apply.",
+          "markup": "[[SONG_AUDIO_PARENT_FIGURE_AND_CONTROLS]]\n<div class=\"vz-sheet\">\n  <ol class=\"vz-lyrics\" data-play=\"music-[[SLUG]]\">\n    <li data-t=\"[[START_SECONDS]]\">[[EXACT_LYRIC_LINE]]</li>\n    <li data-t=\"[[START_SECONDS]]\">[[NEXT_EXACT_LYRIC_LINE]]</li>\n  </ol>\n  <p class=\"dim\">[[WHAT_THESE_WORDS_ARE_DOING]]</p>\n</div>"
+        },
+        {
+          "number": "9.b",
+          "marker": "[Vb]",
+          "label": "b",
+          "full_instructions": "Use only when no usable recording exists. Keep the same figure shape, replace the player and controls with a source link that includes the quoted line's start time, and write the lyrics untimed with no data-t. Credit the recording source under the link and never invent a local audio path.",
+          "markup": "<figure class=\"vz-play viz\" id=\"music-[[SLUG]]\">\n  <h4>[[SONG_TITLE]]</h4>\n  <p class=\"dim\">[[PERFORMER_AND_CREDIT]]</h4>\n  <p><a href=\"[[SOURCE_URL_WITH_START]]\">hear it online — the quoted line starts at [[START_TIME]]</a></p>\n  <ol class=\"vz-lyrics\">\n    <li>[[EXACT_LYRIC_LINE]]</li>\n    <li>[[NEXT_EXACT_LYRIC_LINE]]</li>\n  </ol>\n  <p>[[WHAT_THE_WORDS_DO]]</p>\n</figure>"
+        }
+      ],
+      "optional_subelements": [],
+      "aliases": [
+        "song",
+        "audio",
+        "music",
+        "lyrics",
+        "recording",
+        "lyric sheet"
+      ]
+    },
+    {
+      "common_name": "Pair contrast",
+      "usage": "Use for one right form against the wrong form a student would reach for, or two parallel versions/languages. The parent is stacked; version a is two columns. Pass 2 emits this markup; Pass 3 supplies block styling only and does not rebuild the pair. Field map: parent=3-4, a=5-6.",
+      "id": "pair-contrast",
+      "number": 10,
+      "entry_type": "element",
+      "inclusion_possibility": true,
+      "parent": {
+        "marker": "[P]",
+        "full_inclusion_instructions": "Use only when the contrast itself is the point and the prose uses both sides. Use data-state=wrong and correct with a mark glyph for error contrast. For two true versions rather than right/wrong, omit data-state. Use one pair, not a decorative card grid. Pass 2 includes the complete pair markup. Pass 3 may style the surrounding block at the end but must not add, remove, or rebuild pair internals.",
+        "markup": "<div class=\"pair-stack\">\n  <div class=\"side\" data-state=\"wrong\"><p><i class=\"mark\"></i> [[WRONG_OR_FIRST_VERSION]]</p></div>\n  <div class=\"side\" data-state=\"correct\"><p><i class=\"mark\"></i> [[CORRECT_OR_SECOND_VERSION]]</p></div>\n</div>"
+      },
+      "versions": [
+        {
+          "number": "10.a",
+          "marker": "[Va]",
+          "label": "a",
+          "full_instructions": "Use when two languages or two versions belong side by side and each side has the same number of child elements. Put two .side children in .sides with subgrid-aligned rows. Omit data-state for neutral versions. Pass 2 includes both sides and every aligned child; Pass 3 must not reconstruct them.",
+          "markup": "<div class=\"sides\">\n  <div class=\"side\"><p>[[FIRST_LANGUAGE_OR_VERSION_LINE_1]]</p><p>[[FIRST_LANGUAGE_OR_VERSION_LINE_2]]</p></div>\n  <div class=\"side\"><p>[[SECOND_LANGUAGE_OR_VERSION_LINE_1]]</p><p>[[SECOND_LANGUAGE_OR_VERSION_LINE_2]]</p></div>\n</div>"
+        }
+      ],
+      "optional_subelements": [],
+      "aliases": [
+        "pair",
+        "contrast",
+        "correct incorrect",
+        "wrong right",
+        "sides",
+        "parallel versions"
+      ]
+    },
+    {
+      "common_name": "Parts of speech",
+      "usage": "Active. Use to show grammatical jobs only on the words the lesson teaches. Version a is the recipient arrow for direct/indirect objects; version b prints abbreviations instead of underlines. Optional subelements add a legend, POS chart, or clause-relation join. Field map: parent=3-4, a=5-6, b=7-8, E1=9-10, E2=11-12, E3=13-14.",
+      "id": "parts-of-speech",
+      "number": 11,
+      "entry_type": "element",
+      "inclusion_possibility": true,
+      "parent": {
+        "marker": "[P]",
+        "full_inclusion_instructions": "Use selectively to make the taught words' grammatical jobs visible; a sentence with every word marked shows nothing. Run node tools/parts-of-speech.mjs \"<sentence>\" and paste its spans rather than typing labels. If the marks do not land on the words being taught, leave the sentence unmarked rather than rewriting it. Use pos-n, pos-v, pos-m, pos-adj, pos-adv, and pos-prep; pos-subj and pos-o are additional functions. The .pos paragraph is one atom; a poschart is separate only if it must move independently. This element is active, not excluded.",
+        "markup": "<p class=\"pos\">\n  <span class=\"pos-adj\">[[ADJECTIVE_OR_DETERMINER]]</span>\n  <span class=\"pos-n pos-subj\">[[SUBJECT_NOUN]]</span>\n  <span class=\"pos-m\">[[MODAL_OR_AUXILIARY]]</span>\n  <span class=\"pos-v\">[[VERB]]</span>\n  <span class=\"pos-n pos-o\">[[OBJECT_NOUN]]</span>\n</p>"
+      },
+      "versions": [
+        {
+          "number": "11.a",
+          "marker": "[Va]",
+          "label": "a",
+          "full_instructions": "Use the recipient arrow only when direct/indirect objects or recipient order is the teaching point. Mark the recipient with pos-n pos-i and choose data-side=right for 'gave her the book' or left for 'gave it to her'. Include the canonical .pos-i-arr SVG paths. Contrast both orders when the order itself is taught; do not use the arrow as a generic noun decoration.",
+          "markup": "<p>I gave <span class=\"pos-n pos-i\" data-side=\"right\">[[RECIPIENT]] <i class=\"pos-i-arr\" aria-hidden=\"true\"><svg viewBox=\"0 0 20 18\" fill=\"none\"><path class=\"shaft\" d=\"M18.5 1.8C12 2.2 7.2 6 6.4 13\"/><path class=\"head\" d=\"M2.2 10.2 6.4 13.8 10.2 10.4\"/></svg></i></span> [[DIRECT_OBJECT]].</p>\n<p>I gave [[DIRECT_OBJECT]] to <span class=\"pos-n pos-i\" data-side=\"left\">[[RECIPIENT]]<i class=\"pos-i-arr\" aria-hidden=\"true\"><svg viewBox=\"0 0 20 18\" fill=\"none\"><path class=\"shaft\" d=\"M18.5 1.8C12 2.2 7.2 6 6.4 13\"/><path class=\"head\" d=\"M2.2 10.2 6.4 13.8 10.2 10.4\"/></svg></i></span>.</p>"
+        },
+        {
+          "number": "11.b",
+          "marker": "[Vb]",
+          "label": "b",
+          "full_instructions": "Use pos-labels on the containing element only when the lesson needs explicit grammatical abbreviations printed on the words rather than colored underlines. Use the same selected words and helpers as the parent; do not combine labels and underlines and do not mark every word merely because the mode exists.",
+          "markup": "<div class=\"pos-labels\">\n  <p class=\"pos\"><span class=\"pos-n pos-subj\">[[SUBJECT_NOUN]]</span> <span class=\"pos-v\">[[VERB]]</span> <span class=\"pos-n pos-o\">[[OBJECT_NOUN]]</span></p>\n</div>"
+        }
+      ],
+      "optional_subelements": [
+        {
+          "number": "11.E1",
+          "marker": "[E1]",
+          "label": "E1",
+          "instructions": "Use a POS legend when more than one word-class mark needs a key. Keep one span per taught class, with the class name visible in the lesson language. Do not include classes not used in the sentence.",
+          "markup": "<p class=\"pos-key\"><span><b class=\"pos-n\">[[NOUN_LABEL]]</b> noun</span><span><b class=\"pos-v\">[[VERB_LABEL]]</b> verb</span><span><b class=\"pos-m\">[[AUXILIARY_LABEL]]</b> auxiliary</span></p>"
+        },
+        {
+          "number": "11.E2",
+          "marker": "[E2]",
+          "label": "E2",
+          "instructions": "Use a POS chart when each group needs one column. Give each th the class it names and keep the chart beside the sentence it explains. It can be a separate movable atom only if that move is pedagogically safe.",
+          "markup": "<table class=\"poschart\"><tr><th class=\"pos-n\">[[NOUN_GROUP]]</th><th class=\"pos-v\">[[VERB_GROUP]]</th><th class=\"pos-m\">[[AUXILIARY_GROUP]]</th></tr><tr><td>[[NOUN_EXAMPLE]]</td><td>[[VERB_EXAMPLE]]</td><td>[[AUXILIARY_EXAMPLE]]</td></tr></table>"
+        },
+        {
+          "number": "11.E3",
+          "marker": "[E3]",
+          "label": "E3",
+          "instructions": "Use a clause-relation join only on the connector that joins the clauses. data-rel must be one of add, contrast, alternative, cause, condition, time, place, comparison, or content. Do not invent relation values.",
+          "markup": "<span class=\"pos-join\" data-rel=\"[[RELATION]]\">[[CONNECTOR]]</span>"
+        }
+      ],
+      "active": true,
+      "aliases": [
+        "pos",
+        "parts of speech",
+        "grammar marks",
+        "word classes",
+        "recipient",
+        "recipient arrow",
+        "direct object",
+        "indirect object"
+      ]
+    },
+    {
+      "common_name": "Inline gloss",
+      "usage": "Use for a new word, idiom, or literal whose local meaning needs a short explanation without leaving the line. No version or subelement is required; the button and its popover card are one inseparable unit. Field map: parent=3-4.",
+      "id": "inline-gloss",
+      "number": 12,
+      "entry_type": "element",
+      "inclusion_possibility": true,
+      "parent": {
+        "marker": "[P]",
+        "full_inclusion_instructions": "Wrap only the word or phrase that needs local explanation. The button opens a .defcard popover whose content gives the actual local meaning or contrast; do not use it for ordinary words or generic dictionary definitions. Every popovertarget must match one unique card id, and each card id must be unique on the page. Keep the button and card in the same content atom so they cannot be separated. Do not nest another control inside the button.",
+        "markup": "<button class=\"glossbtn\" popovertarget=\"[[GLOSS_ID]]\">[[WORD_OR_PHRASE]]</button>\n<div class=\"defcard\" popover id=\"[[GLOSS_ID]]\"><b>[[HEADWORD]]</b>[[LOCAL_DEFINITION_OR_CONTRAST]]</div>"
+      },
+      "versions": [],
+      "optional_subelements": [],
+      "aliases": [
+        "gloss",
+        "definition",
+        "popover",
+        "gloss button",
+        "defcard"
+      ]
+    },
+    {
+      "common_name": "Ruby translation",
+      "usage": "Use to place a native-language translation directly above the word or short phrase it explains. No version is needed; rp fallback parentheses are mandatory. Field map: parent=3-4.",
+      "id": "ruby-translation",
+      "number": 13,
+      "entry_type": "element",
+      "inclusion_possibility": true,
+      "parent": {
+        "marker": "[P]",
+        "full_inclusion_instructions": "Use for one word or short phrase whose translation belongs directly above it. Put the translation in rt and never omit the rp fallback parentheses. Keep the surrounding sentence in normal prose and do not use a ruby to translate an entire sentence by default. The translation must fit the taught meaning in this context.",
+        "markup": "<p class=\"center\">[[SENTENCE_START]] <ruby>[[TARGET_WORD]]<rp>(</rp><rt>[[NATIVE_TRANSLATION]]</rt><rp>)</rp></ruby> [[SENTENCE_END]]</p>"
+      },
+      "versions": [],
+      "optional_subelements": [],
+      "aliases": [
+        "ruby translation",
+        "translation above word",
+        "inline translation",
+        "ruby"
+      ],
+      "language_scope": "Any target/native language pair; write the translation in the native language."
+    },
+    {
+      "common_name": "Ruby sound",
+      "usage": "Use to show how an already-taught word is said, syllable by syllable, above that word. Optional E1/E2 mark silent letters and stressed syllables from the pronunciation key. Never invent a respelling. Field map: parent=3-4, E1=5-6, E2=7-8.",
+      "id": "ruby-sound",
+      "number": 14,
+      "entry_type": "element",
+      "inclusion_possibility": true,
+      "parent": {
+        "marker": "[P]",
+        "full_inclusion_instructions": "Use only for a word whose pronunciation has been taught. Copy the answer from generation/pronunciation-rules.md for that word or phrase, including its syllable breaks, greyed silent letters, schwa, and stress; do not type a new key from intuition. Keep rp fallback parentheses. The key must be the exact current pronunciation answer, not an approximation.",
+        "markup": "<p class=\"center\"><ruby>[[TAUGHT_WORD]]<rp>(</rp><rt>[[PASTED_PRONUNCIATION_KEY]]</rt><rp>)</rp></ruby></p>"
+      },
+      "versions": [],
+      "optional_subelements": [
+        {
+          "number": "14.E1",
+          "marker": "[E1]",
+          "label": "E1",
+          "instructions": "Use pr-g only around a letter that is written but not said in the pronunciation key. The letter remains visible and greyed; it is not deleted.",
+          "markup": "<span class=\"pr-g\">[[SILENT_LETTER]]</span>"
+        },
+        {
+          "number": "14.E2",
+          "marker": "[E2]",
+          "label": "E2",
+          "instructions": "Use b around a stressed syllable and a middle dot between syllables exactly as the pronunciation key requires. Do not add stress marks beyond the key.",
+          "markup": "<b>[[STRESSED_SYLLABLE]]</b>·[[UNSTRESSED_SYLLABLE]]"
+        }
+      ],
+      "aliases": [
+        "ruby pronunciation",
+        "pronunciation ruby",
+        "sound above word",
+        "syllable key",
+        "pr-g"
+      ]
+    },
+    {
+      "common_name": "Bar chart",
+      "usage": "Use to display proportionality or known statistics with a label, proportional bar, and exact value. Do not use for arbitrary decoration or when a chart/table would teach the relationship better. Field map: parent=3-4.",
+      "id": "bar-chart",
+      "number": 15,
+      "entry_type": "element",
+      "inclusion_possibility": true,
+      "parent": {
+        "marker": "[P]",
+        "full_inclusion_instructions": "Use for parts of one whole, comparisons of known quantities, or statistics the lesson can source. Each .bar-row has the category label in span, the proportional fill in .bar > i with --w set to the percentage, and the exact value in the sibling b. Set --bar-h only when the lesson needs a different bar height. Never invent statistics or show a percentage in the bar that disagrees with the exact value. Mark each complete .bar-row as one atom when movable.",
+        "markup": "<div class=\"bar-row\">\n  <span>[[CATEGORY_LABEL]]</span>\n  <div class=\"bar\"><i style=\"--w:[[PERCENT_NUMBER]]%\"></i></div>\n  <b>[[EXACT_VALUE]]</b>\n</div>"
+      },
+      "versions": [],
+      "optional_subelements": [],
+      "aliases": [
+        "bar",
+        "proportion bar",
+        "statistics bars",
+        "bar-row",
+        "percentage bar"
+      ]
+    },
+    {
+      "common_name": "Percentage ring",
+      "usage": "DO NOT USE — Reserved for a future lesson-level display of the percentage of keyed answers completed. It is registered only so the owner does not forget it; do not select it in Pass 2. Version a is the reactive score meter for the same future wiring. Field map: parent=3-4, a=5-6.",
+      "id": "percentage-ring",
+      "number": 16,
+      "entry_type": "element",
+      "inclusion_possibility": false,
+      "parent": {
+        "marker": "[P]",
+        "full_inclusion_instructions": "DO NOT USE — This entry is reserved for a future lesson-page percentage-of-keyed-answers-complete display. Do not insert it in any lesson now and do not wire its behavior in Pass 2 or Pass 3. When the owner later requests it, --pct is the numeric percentage and the nested b receives the generated number; --ring-w controls the diameter.",
+        "markup": "<div class=\"ring\" style=\"--pct:[[PERCENT_NUMBER]]\"><b></b></div>"
+      },
+      "versions": [
+        {
+          "number": "16.a",
+          "marker": "[Va]",
+          "label": "a",
+          "full_instructions": "DO NOT USE — This is the reactive score meter version of percentage ring, also reserved for future completion/score wiring. Do not insert it now. The .meter > i width is driven by an engine-written --score value from 0 to 1 on a data-reactive host; the host and any block wrapper require the later wiring pass.",
+          "markup": "<div class=\"meter\"><i></i></div>"
+        }
+      ],
+      "optional_subelements": [],
+      "do_not_use": true,
+      "aliases": [
+        "progress ring",
+        "completion ring",
+        "percentage completion",
+        "score ring",
+        "reactive score meter",
+        "meter"
+      ]
+    },
+    {
+      "common_name": "Fill in the blank",
+      "usage": "Use when the student types an exact taught form into a sentence. Version a is the option-blank form where choosing among forms is the skill. Do not copy a sentence already printed in the lesson. Field map: parent=3-4, a=5-6.",
+      "id": "fill",
+      "number": 17,
+      "entry_type": "element",
+      "inclusion_possibility": true,
+      "parent": {
+        "marker": "[P]",
+        "full_inclusion_instructions": "Use one .qitem per item and number every item with .qnum. The gap sits in the sentence that needs the form; data-answer carries accepted alternatives separated by |. Set --gap-w to roughly 1.3 times the longest answer. Use language the lesson taught and never a sentence already printed on the page. One coherent exercise normally has one dominant activity type. Pass 3 owns the surrounding layout, not this markup.",
+        "markup": "<div class=\"qitem\">\n  <p><span class=\"qnum\">[[ITEM_NUMBER]]</span> [[SENTENCE_BEFORE_GAP]] <input class=\"gap\" data-answer=\"[[ACCEPTED_ANSWER]]\" style=\"--gap-w:[[GAP_WIDTH]]\"> [[SENTENCE_AFTER_GAP]]</p>\n</div>"
+      },
+      "versions": [
+        {
+          "number": "17.a",
+          "marker": "[Va]",
+          "label": "a",
+          "full_instructions": "Use when recognition among three or four short options is the intended operation. Write the blank as ___ in .qstem, use .qopts with label.opt radios, give every item a distinct radio group name, and set data-a to the correct value. Use one or two words per option. A block of only option blanks counts as mc; a block mixing typed and option blanks counts as fill.",
+          "markup": "<div class=\"qitem\" data-a=\"[[CORRECT_VALUE]]\">\n  <p class=\"qstem\"><span class=\"qnum\">[[ITEM_NUMBER]]</span> [[SENTENCE_BEFORE_BLANK]] <b>___</b> [[SENTENCE_AFTER_BLANK]]</p>\n  <div class=\"qopts\">\n    <label class=\"opt\"><input type=\"radio\" name=\"[[GROUP_NAME]]\" value=\"[[VALUE_1]]\"><span>[[OPTION_1]]</span></label>\n    <label class=\"opt\"><input type=\"radio\" name=\"[[GROUP_NAME]]\" value=\"[[VALUE_2]]\"><span>[[OPTION_2]]</span></label>\n    <label class=\"opt\"><input type=\"radio\" name=\"[[GROUP_NAME]]\" value=\"[[VALUE_3]]\"><span>[[OPTION_3]]</span></label>\n  </div>\n</div>"
+        }
+      ],
+      "optional_subelements": [],
+      "data_activity": "fill",
+      "aliases": [
+        "fill",
+        "fill in the blank",
+        "typed blank",
+        "option blank"
+      ]
+    },
+    {
+      "common_name": "Multiple choice",
+      "usage": "Use when the student must choose one right meaning, form, or fact among wrong options. A block of only option blanks also counts as mc; use fill when production matters more than recognition. Field map: parent=3-4.",
+      "id": "mc",
+      "number": 18,
+      "entry_type": "element",
+      "inclusion_possibility": true,
+      "parent": {
+        "marker": "[P]",
+        "full_inclusion_instructions": "Use one .qitem per item with data-a naming the correct radio value. The stem goes in .qstem or .qline, and options go in .qopts as label.opt children. Every item has its own radio group name and every value is distinct. Use four options by default unless the teaching point requires otherwise. Do not alternate types at random or split items into thin blocks. The item and its options share one justification; do not write alignment styles.",
+        "markup": "<div class=\"qitem\" data-a=\"[[CORRECT_VALUE]]\">\n  <div class=\"qline\"><span class=\"qnum\">[[ITEM_NUMBER]]</span><span class=\"qstem\">[[QUESTION_STEM]]</span></div>\n  <div class=\"qopts\">\n    <label class=\"opt\"><input type=\"radio\" name=\"[[GROUP_NAME]]\" value=\"[[VALUE_1]]\"><span>[[OPTION_1]]</span></label>\n    <label class=\"opt\"><input type=\"radio\" name=\"[[GROUP_NAME]]\" value=\"[[VALUE_2]]\"><span>[[OPTION_2]]</span></label>\n    <label class=\"opt\"><input type=\"radio\" name=\"[[GROUP_NAME]]\" value=\"[[VALUE_3]]\"><span>[[OPTION_3]]</span></label>\n    <label class=\"opt\"><input type=\"radio\" name=\"[[GROUP_NAME]]\" value=\"[[VALUE_4]]\"><span>[[OPTION_4]]</span></label>\n  </div>\n</div>"
+      },
+      "versions": [],
+      "optional_subelements": [],
+      "data_activity": "mc",
+      "aliases": [
+        "mc",
+        "multiple choice",
+        "choose the answer",
+        "radio question"
+      ]
+    },
+    {
+      "common_name": "Matching",
+      "usage": "Use when the student pairs items with meanings from one shared pool; it is not shuffled multiple choice. The pool, keys, and target rows form one coupled answer surface and one atom. Do not add level chips. Field map: parent=3-4, E1=5-6.",
+      "id": "matching",
+      "number": 19,
+      "entry_type": "element",
+      "inclusion_possibility": true,
+      "parent": {
+        "marker": "[P]",
+        "full_inclusion_instructions": "Use a chart with the pool in column 1, numbered gaps in column 2 using td.gcol, and target words in column 3. The pool stays in letter order; target rows and expected letters must be fully shuffled so no row keeps its answer position. Each .gap keys its expected pool letter. The table is one coupled answer surface and one atom; do not split the pool, keys, and targets. Do not add level labels or explanatory-note markup to new entries.",
+        "markup": "<table class=\"chart\">\n  <tr>\n    <td><b>[[POOL_LETTER_1]]</b> [[POOL_MEANING_1]]</td>\n    <td class=\"gcol\"><span class=\"qnum\">[[ITEM_NUMBER]]</span> <input class=\"gap\" data-answer=\"[[POOL_LETTER_FOR_TARGET]]\" style=\"--gap-w:3em\"></td>\n    <td><b>[[TARGET_WORD]]</b></td>\n  </tr>\n  <tr>\n    <td><b>[[POOL_LETTER_2]]</b> [[POOL_MEANING_2]]</td>\n    <td class=\"gcol\"><span class=\"qnum\">[[NEXT_ITEM_NUMBER]]</span> <input class=\"gap\" data-answer=\"[[POOL_LETTER_FOR_TARGET]]\" style=\"--gap-w:3em\"></td>\n    <td><b>[[NEXT_TARGET_WORD]]</b></td>\n  </tr>\n</table>"
+      },
+      "versions": [],
+      "optional_subelements": [
+        {
+          "number": "19.E1",
+          "marker": "[E1]",
+          "label": "E1",
+          "instructions": "td.gcol is the required dotted answer column inside matching, not a standalone element. It holds the item number and gap. Keep the whole table together as one atom; do not add .gcol to ordinary fill tables.",
+          "markup": "<td class=\"gcol\"><span class=\"qnum\">[[ITEM_NUMBER]]</span> <input class=\"gap\" data-answer=\"[[POOL_LETTER]]\" style=\"--gap-w:3em\"></td>"
+        }
+      ],
+      "data_activity": "matching",
+      "aliases": [
+        "matching",
+        "match meanings",
+        "shared pool",
+        "letter matching"
+      ]
+    },
+    {
+      "common_name": "Sentence reconstruction",
+      "usage": "Use when word order is the skill: the student rebuilds a sentence from shuffled chips and writes it in a keyed final field. Do not use chips as an ordinary fill or copy an already-printed sentence. Field map: parent=3-4.",
+      "id": "chunks",
+      "number": 20,
+      "entry_type": "element",
+      "inclusion_possibility": true,
+      "parent": {
+        "marker": "[P]",
+        "full_inclusion_instructions": "Use .chips with one span per word or piece, and keep the item number outside the chips on the same line. Chips must not include order numbers or sentence-initial capitals. Shuffle the whole set so no piece stays in its answer position and the result is not a cyclic shift. The answer line is a .gap or .write carrying the full sentence in data-answer; keep the chips and answer field in one .qitem, with the number on the chips line.",
+        "markup": "<div class=\"qitem\">\n  <p class=\"chips\"><span class=\"qnum\">[[ITEM_NUMBER]]</span><span>[[WORD_OR_PIECE_1]]</span><span>[[WORD_OR_PIECE_2]]</span><span>[[WORD_OR_PIECE_3]]</span></p>\n  <p><input class=\"gap\" data-answer=\"[[FULL_SENTENCE]]\" style=\"--gap-w:[[GAP_WIDTH]]\"></p>\n</div>"
+      },
+      "versions": [],
+      "optional_subelements": [],
+      "data_activity": "chunks",
+      "aliases": [
+        "chunks",
+        "unscramble",
+        "word order",
+        "sentence pieces",
+        "chips"
+      ]
+    },
+    {
+      "common_name": "Error correction",
+      "usage": "Use when the student finds one wrong word or form and writes the corrected sentence. Version a uses a multiline field for longer answers; use translation when the prompt is a native-language line. Field map: parent=3-4, a=5-6.",
+      "id": "correction",
+      "number": 21,
+      "entry_type": "element",
+      "inclusion_possibility": true,
+      "parent": {
+        "marker": "[P]",
+        "full_inclusion_instructions": "Mark one wrong word in the prompt and put the corrected sentence in data-answer with accepted alternatives separated by |. Keep the sentence and field in one .qitem and use a single-line .gap when the answer fits on one line. Do not introduce a second independent error or rewrite unrelated words into a different sentence. The corrected answer must differ from the printed prompt.",
+        "markup": "<div class=\"qitem\">\n  <p><span class=\"qnum\">[[ITEM_NUMBER]]</span> [[SENTENCE_WITH_ONE_WRONG_WORD_MARKED]]</p>\n  <input class=\"gap\" data-answer=\"[[CORRECTED_SENTENCE]]\" style=\"--gap-w:[[GAP_WIDTH]]\">\n</div>"
+      },
+      "versions": [
+        {
+          "number": "21.a",
+          "marker": "[Va]",
+          "label": "a",
+          "full_instructions": "Use a .write field when the corrected answer needs more than one line. Keep the same one-error rule and the same .qitem pairing; set --lines to the number of text lines the answer needs. Never use a scrolling one-line gap for a paragraph.",
+          "markup": "<div class=\"qitem\">\n  <p><span class=\"qnum\">[[ITEM_NUMBER]]</span> [[SENTENCE_WITH_ONE_WRONG_WORD_MARKED]]</p>\n  <textarea class=\"write\" rows=\"[[LINE_COUNT]]\" style=\"--lines:[[LINE_COUNT]]\" data-answer=\"[[CORRECTED_SENTENCE]]\" placeholder=\"[[ANSWER_PLACEHOLDER]]\"></textarea>\n</div>"
+        }
+      ],
+      "optional_subelements": [],
+      "data_activity": "correction",
+      "aliases": [
+        "correction",
+        "error correction",
+        "fix the sentence",
+        "rewrite"
+      ]
+    },
+    {
+      "common_name": "Translation",
+      "usage": "Use when the operation is moving taught meaning between the native and target languages. The parent is a written native-language prompt; version a uses a spoken prompt à la dictation. Record this as translation, not correction or dictation. Field map: parent=3-4, a=5-6.",
+      "id": "translation",
+      "number": 22,
+      "entry_type": "element",
+      "inclusion_possibility": true,
+      "parent": {
+        "marker": "[P]",
+        "full_inclusion_instructions": "Use a native-language prompt and a target-language answer in .gap or .write. The answer must express the taught meaning and use language the lesson has taught; accepted alternatives go in data-answer separated by |. This is a translation activity, not correction or dictation. Use the correction markup when a single-line target answer is enough.",
+        "markup": "<div class=\"qitem\">\n  <p><span class=\"qnum\">[[ITEM_NUMBER]]</span> [[NATIVE_LANGUAGE_PROMPT]]</p>\n  <input class=\"gap\" data-answer=\"[[TARGET_LANGUAGE_ANSWER]]\" style=\"--gap-w:[[GAP_WIDTH]]\">\n</div>"
+      },
+      "versions": [
+        {
+          "number": "22.a",
+          "marker": "[Va]",
+          "label": "a",
+          "full_instructions": "Use when the translation is heard rather than read. The .listen data-say carries the source-language line and the field carries the other language; it remains a translation activity even though it uses dictation markup. Use .write for a sentence answer and .gap only for a short answer.",
+          "markup": "<div class=\"qitem\">\n  <p class=\"dim\"><span class=\"qnum\">[[ITEM_NUMBER]]</span> <button class=\"listen\" type=\"button\" data-say=\"[[SOURCE_LANGUAGE_LINE]]\">▶</button> <span>[[TRANSLATION_INSTRUCTION]]</span></p>\n  <textarea class=\"write\" rows=\"[[LINE_COUNT]]\" style=\"--lines:[[LINE_COUNT]]\" data-answer=\"[[TARGET_LANGUAGE_ANSWER]]\" placeholder=\"[[ANSWER_PLACEHOLDER]]\"></textarea>\n</div>"
+        }
+      ],
+      "optional_subelements": [],
+      "data_activity": "translation",
+      "aliases": [
+        "translation",
+        "translate",
+        "L1 to L2",
+        "L2 to L1"
+      ]
+    },
+    {
+      "common_name": "Dictation",
+      "usage": "Use when listening is the skill: hear a sentence and write it. The parent uses a listen button with a multiline field; version a is one-line/short gap, and version b uses a media player as the source. No visible text may give away the answer. Field map: parent=3-4, a=5-6, b=7-8.",
+      "id": "dictation",
+      "number": 23,
+      "entry_type": "element",
+      "inclusion_possibility": true,
+      "parent": {
+        "marker": "[P]",
+        "full_inclusion_instructions": "Use a .listen button whose data-say contains the exact sentence and a .write answer field with the same sentence in data-answer. The instruction and field share one .qitem and one justification. Set --lines to the expected answer length. Do not print the sentence on the page as a prompt. A one-word answer uses version a, and when an acquired clip or song supplies the audio, use version b.",
+        "markup": "<div class=\"qitem\">\n  <p class=\"dim\"><span class=\"qnum\">[[ITEM_NUMBER]]</span> <button class=\"listen\" type=\"button\" data-say=\"[[EXACT_SENTENCE]]\">▶</button> <span>[[LISTEN_AND_WRITE_INSTRUCTION]]</span></p>\n  <textarea class=\"write\" rows=\"[[LINE_COUNT]]\" style=\"--lines:[[LINE_COUNT]]\" data-answer=\"[[EXACT_SENTENCE]]\" placeholder=\"[[ANSWER_PLACEHOLDER]]\"></textarea>\n</div>"
+      },
+      "versions": [
+        {
+          "number": "23.a",
+          "marker": "[Va]",
+          "label": "a",
+          "full_instructions": "Use a one-line .gap after the .listen button only when the answer is one word or a short phrase. The same exact text must appear in data-say and data-answer. All other parent rules apply.",
+          "markup": "<div class=\"qitem\">\n  <p class=\"dim\"><span class=\"qnum\">[[ITEM_NUMBER]]</span> <button class=\"listen\" type=\"button\" data-say=\"[[SHORT_ANSWER]]\">▶</button> <span>[[LISTEN_AND_WRITE_INSTRUCTION]]</span> <input class=\"gap\" data-answer=\"[[SHORT_ANSWER]]\" style=\"--gap-w:[[GAP_WIDTH]]\"></p>\n</div>"
+        },
+        {
+          "number": "23.b",
+          "marker": "[Vb]",
+          "label": "b",
+          "full_instructions": "Use an acquired video clip or song as the audio source and follow it with the same .write field. The audio's transcript is the answer, but it must not be visible to the student as a prompt. Keep the media id and answer text identical to the acquired asset. Do not use a .listen button unless an actual recording is not needed.",
+          "markup": "[[ACQUIRED_CLIP_OR_SONG_MARKUP]]\n<div class=\"qitem\">\n  <p class=\"dim\"><span class=\"qnum\">[[ITEM_NUMBER]]</span> [[LISTEN_AND_WRITE_INSTRUCTION]]</p>\n  <textarea class=\"write\" rows=\"[[LINE_COUNT]]\" style=\"--lines:[[LINE_COUNT]]\" data-answer=\"[[EXACT_TRANSCRIPT]]\" placeholder=\"[[ANSWER_PLACEHOLDER]]\"></textarea>\n</div>"
+        }
+      ],
+      "optional_subelements": [],
+      "data_activity": "dictation",
+      "aliases": [
+        "dictation",
+        "listen and write",
+        "hear and write",
+        "transcription"
+      ]
+    },
+    {
+      "common_name": "Dialog-gap activity",
+      "usage": "Use when the student supplies missing turns or forms inside a conversation. Each turn carries its own number and gap inside .say; do not wrap turns in .qitem or reuse a conversation the prose prints in full. Field map: parent=3-4.",
+      "id": "dialoggap",
+      "number": 24,
+      "entry_type": "element",
+      "inclusion_possibility": true,
+      "parent": {
+        "marker": "[P]",
+        "full_inclusion_instructions": "Use one .seq data-mode=turns list for the whole conversation and preserve speaker-side assignment. Each missing turn has its own .qnum and a .gap inside .say; do not add a .qitem around the turn. If the lesson also displays the complete conversation elsewhere, do not reuse it as the answer source unless the owner asks for that. Keep the item numbers sequential and the answer forms taught.",
+        "markup": "<ol class=\"seq\" data-mode=\"turns\">\n  <li data-side=\"right\"><span class=\"who\">[[SPEAKER_1]]</span><span class=\"say\"><span class=\"qnum\">[[ITEM_NUMBER]]</span> [[TURN_BEFORE_GAP]] <input class=\"gap\" data-answer=\"[[ACCEPTED_ANSWER]]\" style=\"--gap-w:[[GAP_WIDTH]]\"> [[TURN_AFTER_GAP]]</span></li>\n  <li data-side=\"left\"><span class=\"who\">[[SPEAKER_2]]</span><span class=\"say\"><span class=\"qnum\">[[NEXT_ITEM_NUMBER]]</span> [[NEXT_TURN_BEFORE_GAP]] <input class=\"gap\" data-answer=\"[[NEXT_ACCEPTED_ANSWER]]\" style=\"--gap-w:[[GAP_WIDTH]]\"> [[NEXT_TURN_AFTER_GAP]]</span></li>\n</ol>"
+      },
+      "versions": [],
+      "optional_subelements": [],
+      "data_activity": "dialoggap",
+      "aliases": [
+        "dialoggap",
+        "dialog gap",
+        "conversation gap",
+        "missing turns"
+      ]
+    },
+    {
+      "common_name": "Flash cards",
+      "usage": "Use for instant unkeyed recall of a vocabulary set, idioms, or short forms. The prompt is one card's back in .flip-ask; cards flip freely. Do not use as a quiz, add data-answer/data-a, or use for a target that is form rather than a set. Field map: parent=3-4.",
+      "id": "flip",
+      "number": 25,
+      "entry_type": "element",
+      "inclusion_possibility": true,
+      "parent": {
+        "marker": "[P]",
+        "full_inclusion_instructions": "Use only for a set whose meaning must arrive instantly. Put the prompt in a centered .flip-ask with aria-live=polite, then a .flip-grid of label.flip cards. Each card has a checkbox and .card3d with front and back .face spans; set --flip-h on each label. No data-answer or data-a is permitted. The prompt is one card's back, and any number of cards may be turned in a round. Do not add game markup.",
+        "markup": "<div data-activity=\"flip\">\n  <h4 class=\"flip-ask\" aria-live=\"polite\">[[PROMPT_MEANING]]</h4>\n  <div class=\"flip-grid\">\n    <label class=\"flip\" style=\"--flip-h:[[CARD_HEIGHT]]\">\n      <input type=\"checkbox\">\n      <span class=\"card3d\">\n        <span class=\"face\"><b>[[FRONT_WORD_OR_PHRASE]]</b><span class=\"dim\">[[FRONT_SUPPORT]]</span></span>\n        <span class=\"face back\"><b>[[BACK_MEANING]]</b></span>\n      </span>\n    </label>\n  </div>\n</div>"
+      },
+      "versions": [],
+      "optional_subelements": [],
+      "data_activity": "flip",
+      "aliases": [
+        "flip",
+        "flash cards",
+        "flashcards",
+        "card recall",
+        "flip grid"
+      ]
+    },
+    {
+      "common_name": "Chart-answer activity",
+      "usage": "Legacy named activity restored from existing lessons: the chart is the answer surface, with one prompt and keyed gap per row. The parent uses text prompts; version a adds .listen audio prompts; E1 is the legacy chart wrapper. Field map: parent=3-4, a=5-6, E1=7-8.",
+      "id": "chartanswer",
+      "number": 26,
+      "entry_type": "element",
+      "inclusion_possibility": true,
+      "parent": {
+        "marker": "[P]",
+        "full_inclusion_instructions": "Use only when the chart itself organizes a set of answers: one row per item, with the prompt or clue in the first cell and a keyed .gap in the answer cell. data-answer on each gap holds the expected value. Keep the rows as one coupled activity surface and do not separate prompts from answers into independent atoms. Use a normal table.chart for a new lesson; add .chartwrap only when preserving existing markup that already has it.",
+        "markup": "<table class=\"chart\">\n  <tbody>\n    <tr><td>[[ROW_PROMPT_OR_CLUE]]</td><td><span class=\"qnum\">[[ITEM_NUMBER]]</span> <input class=\"gap\" data-answer=\"[[EXPECTED_ANSWER]]\" style=\"--gap-w:[[GAP_WIDTH]]\"></td></tr>\n    <tr><td>[[NEXT_ROW_PROMPT_OR_CLUE]]</td><td><span class=\"qnum\">[[NEXT_ITEM_NUMBER]]</span> <input class=\"gap\" data-answer=\"[[NEXT_EXPECTED_ANSWER]]\" style=\"--gap-w:[[GAP_WIDTH]]\"></td></tr>\n  </tbody>\n</table>"
+      },
+      "versions": [
+        {
+          "number": "26.a",
+          "marker": "[Va]",
+          "label": "a",
+          "full_instructions": "Use when each row's prompt is spoken rather than read. Put a .listen button with the exact data-say text in the prompt cell and the same text in the row's data-answer. Do not display the answer elsewhere in the row; all other parent rules apply.",
+          "markup": "<table class=\"chart\">\n  <tbody>\n    <tr><td><button class=\"listen\" type=\"button\" data-say=\"[[SPOKEN_PROMPT]]\">▶</button> [[OPTIONAL_VISIBLE_CLUE]]</td><td><span class=\"qnum\">[[ITEM_NUMBER]]</span> <input class=\"gap\" data-answer=\"[[EXPECTED_ANSWER]]\" style=\"--gap-w:[[GAP_WIDTH]]\"></td></tr>\n  </tbody>\n</table>"
+        }
+      ],
+      "optional_subelements": [
+        {
+          "number": "26.E1",
+          "marker": "[E1]",
+          "label": "E1",
+          "instructions": "The figure.chartwrap wrapper is legacy. Use it only when preserving an existing chart-answer block that already has it; new chart-answer markup uses the table directly. It is not a standalone element.",
+          "markup": "<figure class=\"chartwrap\">[[CHART_ANSWER_TABLE_MARKUP]]</figure>"
+        }
+      ],
+      "data_activity": "chartanswer",
+      "aliases": [
+        "chartanswer",
+        "chart answer",
+        "answer each row",
+        "chart gaps"
+      ],
+      "status": "restored_legacy_activity"
+    },
+    {
+      "common_name": "Strip-panel gaps",
+      "usage": "Use as a pointer to comic/strip panels when the four scenes drive questions or another activity. Version a places questions/gaps by the panels; version b wires another registered activity. The old table/td.strip markup is replaced and must not be used. Field map: parent=3-4, a=5-6, b=7-8.",
+      "id": "strip-panel-gaps",
+      "number": 27,
+      "entry_type": "pointer",
+      "inclusion_possibility": true,
+      "parent": {
+        "marker": "[P]",
+        "full_inclusion_instructions": "This is a pointer, not a second copy of the comic. Resolve comic-strip-panels first and include its four strict SVG panels exactly once, in order. Then author the questions or activity from those panel meanings. Never use the retired table.comic/td.strip/vector-panel markup, duplicate the SVGs for each question, or alter the comic's strict SVG protocol. The activity identity is stripgaps.",
+        "markup": "[[COMIC_STRIP_PANELS_FOUR_SVG_BLOCKS]]\n[[PANEL_REFERENCED_QUESTION_OR_ACTIVITY_MARKUP]]"
+      },
+      "versions": [
+        {
+          "number": "27.a",
+          "marker": "[Va]",
+          "label": "a",
+          "full_instructions": "Use after the four SVG panels when the student writes a sentence or completion for each panel. Use one .qitem per panel, with a .qnum and keyed .gap or .write in the caption/answer area outside the SVGs. The question must be answerable from its own panel with zero external context. Do not put HTML controls inside an SVG or use an old td.strip caption.",
+          "markup": "<div class=\"qitem\">\n  <p><span class=\"qnum\">[[PANEL_AND_ITEM_NUMBER]]</span> [[PANEL_PROMPT_OR_SENTENCE_FRAME]]</p>\n  <input class=\"gap\" data-answer=\"[[PANEL_ANSWER]]\" style=\"--gap-w:[[GAP_WIDTH]]\">\n</div>"
+        },
+        {
+          "number": "27.b",
+          "marker": "[Vb]",
+          "label": "b",
+          "full_instructions": "Use when the four panels are referents for another registered activity, such as mc, matching, correction, chunks, or fill. Include the comic once, then use the chosen element's canonical markup with stems that name the relevant panel. Do not alter the SVG panels or force every panel into a question. The other element's own instructions also apply.",
+          "markup": "[[COMIC_STRIP_PANELS_FOUR_SVG_BLOCKS]]\n[[REGISTERED_ACTIVITY_MARKUP_FOR_PANEL_REFERENTS]]"
+        }
+      ],
+      "optional_subelements": [],
+      "data_activity": "stripgaps",
+      "target": "comic-strip-panels",
+      "aliases": [
+        "stripgaps",
+        "strip-panel gaps",
+        "panel questions",
+        "comic questions"
+      ],
+      "status": "pointer_to_comic_strip_panels"
+    },
+    {
+      "common_name": "Typed gap",
+      "usage": "Markup item, not an inclusion possibility. Use inside an activity for a keyed inline blank. It is a component, not an activity; use the write field for multiline answers. Field map: parent=3-4.",
+      "id": "gap",
+      "number": 28,
+      "entry_type": "markup_item",
+      "inclusion_possibility": false,
+      "parent": {
+        "marker": "[P]",
+        "full_inclusion_instructions": "Use inside the sentence or answer line where the student types. data-answer holds accepted alternatives separated by |, and --gap-w is roughly 1.3 times the longest answer including padding. Do not use 100% or calc() widths. A gap alone does not constitute an activity; it belongs to fill, correction, translation, dictation, matching, or another canonical activity.",
+        "markup": "<input class=\"gap\" data-answer=\"[[ACCEPTED_ANSWER_OR_ALTERNATIVES]]\" style=\"--gap-w:[[GAP_WIDTH]]\">"
+      },
+      "versions": [],
+      "optional_subelements": [],
+      "aliases": [
+        "gap",
+        "typed blank",
+        "answer field",
+        "data-answer"
+      ]
+    },
+    {
+      "common_name": "Written-answer field",
+      "usage": "Markup item, not an inclusion possibility. Use for answers that need more than one line; pair it with a prompt inside the same .qitem and key it with data-answer. Field map: parent=3-4.",
+      "id": "write",
+      "number": 29,
+      "entry_type": "markup_item",
+      "inclusion_possibility": false,
+      "parent": {
+        "marker": "[P]",
+        "full_inclusion_instructions": "Use a textarea.write for a paragraph, list, or several sentences, not for a short inline form. data-answer holds accepted alternatives separated by |. Set rows and --lines to the expected answer lines. The field and its prompt share one .qitem and one justification. Do not use a scrolling one-line gap where a .write belongs.",
+        "markup": "<textarea class=\"write\" rows=\"[[LINE_COUNT]]\" style=\"--lines:[[LINE_COUNT]]\" data-answer=\"[[ACCEPTED_ANSWER_OR_ALTERNATIVES]]\" placeholder=\"[[ANSWER_PLACEHOLDER]]\"></textarea>"
+      },
+      "versions": [],
+      "optional_subelements": [],
+      "aliases": [
+        "write",
+        "textarea",
+        "written answer",
+        "multiline answer"
+      ]
+    },
+    {
+      "common_name": "Choice option",
+      "usage": "Markup item, not an inclusion possibility. The parent is a radio option for one-correct-answer items; version a is the checkbox/multi-select control. Use inside .qopts and a .qitem with data-a. Field map: parent=3-4, a=5-6.",
+      "id": "choice-option",
+      "number": 30,
+      "entry_type": "markup_item",
+      "inclusion_possibility": false,
+      "parent": {
+        "marker": "[P]",
+        "full_inclusion_instructions": "Use label.opt with a radio input and span for one-correct-answer items. All radios in one item share one name, and that name is distinct from every other item's name. The input value must match .qitem data-a for the correct option. Put options in .qopts and do not write alignment or data-layout. The item and its options share one justification.",
+        "markup": "<div class=\"qopts\">\n  <label class=\"opt\"><input type=\"radio\" name=\"[[GROUP_NAME]]\" value=\"[[VALUE]]\"><span>[[OPTION_LABEL]]</span></label>\n  <label class=\"opt\"><input type=\"radio\" name=\"[[GROUP_NAME]]\" value=\"[[OTHER_VALUE]]\"><span>[[OTHER_OPTION_LABEL]]</span></label>\n</div>"
+      },
+      "versions": [
+        {
+          "number": "30.a",
+          "marker": "[Va]",
+          "label": "a",
+          "full_instructions": "Use checkboxes only when multiple independent selections are intended. The current deterministic audit requires .qitem data-a to match one checkbox value, so multiple-correct semantics are experimental and must be verified before use. Use distinct values and name one per item unless a later engine contract explicitly says otherwise.",
+          "markup": "<div class=\"qopts\">\n  <label class=\"opt\"><input type=\"checkbox\" name=\"[[GROUP_NAME]]\" value=\"[[VALUE]]\"><span>[[OPTION_LABEL]]</span></label>\n  <label class=\"opt\"><input type=\"checkbox\" name=\"[[GROUP_NAME]]\" value=\"[[OTHER_VALUE]]\"><span>[[OTHER_OPTION_LABEL]]</span></label>\n</div>"
+        }
+      ],
+      "optional_subelements": [],
+      "aliases": [
+        "opt",
+        "option",
+        "radio",
+        "checkbox",
+        "qopts"
+      ]
+    },
+    {
+      "common_name": "Question-item shell",
+      "usage": "Markup item, not an inclusion possibility. Use .qitem for one numbered item with its prompt and answer surface. Optional subelements are the qline and qstem structural classes; neither is an independent element. Field map: parent=3-4, E1=5-6, E2=7-8.",
+      "id": "question-item",
+      "number": 31,
+      "entry_type": "markup_item",
+      "inclusion_possibility": false,
+      "parent": {
+        "marker": "[P]",
+        "full_inclusion_instructions": "Use one .qitem for one item and number it with .qnum. A typed field or textarea carries data-answer; an option item carries data-a. Use .qline for the number/stem line and .qstem for the prompt text, with .qopts for options. Keep the prompt and answer line as one item, not unrelated paragraphs. Do not put an empty .qitem around dialoggap turns or flip cards. Pass 3 owns the surrounding block and grid, not this item markup.",
+        "markup": "<div class=\"qitem\" data-a=\"[[CORRECT_VALUE_FOR_OPTION_ITEM]]\">\n  <div class=\"qline\"><span class=\"qnum\">[[ITEM_NUMBER]]</span><span class=\"qstem\">[[PROMPT]]</span></div>\n  [[ANSWER_SURFACE_MARKUP]]\n</div>"
+      },
+      "versions": [],
+      "optional_subelements": [
+        {
+          "number": "31.E1",
+          "marker": "[E1]",
+          "label": "E1",
+          "instructions": "Use .qline when the number and stem sit together on one line, including game and multiple-choice markup. It is structural and has no independent meaning.",
+          "markup": "<div class=\"qline\"><span class=\"qnum\">[[ITEM_NUMBER]]</span><span class=\"qstem\">[[PROMPT]]</span></div>"
+        },
+        {
+          "number": "31.E2",
+          "marker": "[E2]",
+          "label": "E2",
+          "instructions": "Use .qstem for the actual prompt text so the answer engine can anchor the item. It can sit inside .qline or directly before .qopts, but it must remain associated with the item's controls.",
+          "markup": "<span class=\"qstem\">[[PROMPT]]</span>"
+        }
+      ],
+      "aliases": [
+        "qitem",
+        "question item",
+        "qnum",
+        "qstem",
+        "qline",
+        "item shell"
+      ]
+    },
+    {
+      "common_name": "Listen button",
+      "usage": "Markup item, not an inclusion possibility. Use to supply authored audio from data-say in dictation, chart-answer, or games. It is a control, not a standalone teaching element. Field map: parent=3-4.",
+      "id": "listen-button",
+      "number": 32,
+      "entry_type": "markup_item",
+      "inclusion_possibility": false,
+      "parent": {
+        "marker": "[P]",
+        "full_inclusion_instructions": "Use a button.listen with type=button and data-say containing the exact words to speak. Use it inside the item whose answer it supplies so the answer key and prompt stay associated. Do not treat the visible arrow as the prompt, and do not use it for recorded media that belongs in video-clip or song-audio.",
+        "markup": "<button class=\"listen\" type=\"button\" data-say=\"[[SPOKEN_TEXT]]\">▶</button>"
+      },
+      "versions": [],
+      "optional_subelements": [],
+      "aliases": [
+        "listen",
+        "listen button",
+        "data-say",
+        "audio prompt"
+      ]
+    },
+    {
+      "common_name": "State mark",
+      "usage": "Markup item, not an inclusion possibility. Use an .mark glyph inside an element carrying data-state=correct|wrong|odd to show a response or semantic state. Do not use it decoratively. Field map: parent=3-4.",
+      "id": "state-mark",
+      "number": 33,
+      "entry_type": "markup_item",
+      "inclusion_possibility": false,
+      "parent": {
+        "marker": "[P]",
+        "full_inclusion_instructions": "Use .mark inside the element that carries the state: a .side in pair contrast, an .opt in choices, a .qitem, or a .block. Set data-state to correct, wrong, or odd and let CSS draw the glyph. Do not create a separate control or substitute a typed ✓/✗ character. The state can be authored for a display pair or written by the runtime for a response.",
+        "markup": "<span data-state=\"[[STATE]]\"><i class=\"mark\"></i>[[CONTENT]]</span>"
+      },
+      "versions": [],
+      "optional_subelements": [],
+      "aliases": [
+        "mark",
+        "state glyph",
+        "correct mark",
+        "wrong mark",
+        "odd mark"
+      ]
+    },
+    {
+      "common_name": "Quiz section pair",
+      "usage": "Required markup item, not an optional inclusion possibility. Use exactly two sections at the end of every lesson: quiz-a then quiz-b, each with one canonical keyed activity. Quiz B uses data-quiz-b on its heading and every atom and remains one-way revealable. Field map: parent=3-4.",
+      "id": "quiz-sections",
+      "number": 34,
+      "entry_type": "markup_item",
+      "inclusion_possibility": false,
+      "parent": {
+        "marker": "[P]",
+        "full_inclusion_instructions": "Use section#quiz-a followed immediately by section#quiz-b in normal lesson flow, with an h2 and exactly one canonical keyed activity in each. Quiz B mirrors Quiz A's activity type and item count one-to-one: same primary rule, spaced-review rule, and trap per aligned item with a different carrier context. Mark Quiz B's h2 and every atom inside Quiz B with data-quiz-b; leave Quiz A unmarked. Do not add hidden, reveal controls, persistence logic, or Complete-related behavior. Do not use any other section elements in a Pass 2 fragment.",
+        "markup": "<section id=\"quiz-a\">\n  <h2>[[QUIZ_A_TITLE]]</h2>\n  [[QUIZ_A_CANONICAL_KEYED_ACTIVITY_MARKUP]]\n</section>\n<section id=\"quiz-b\">\n  <h2 data-quiz-b>[[QUIZ_B_TITLE]]</h2>\n  [[QUIZ_B_MATCHING_ACTIVITY_MARKUP_WITH_DATA_QUIZ_B_ON_EVERY_ATOM]]\n</section>"
+      },
+      "versions": [],
+      "optional_subelements": [],
+      "aliases": [
+        "quiz",
+        "quiz-a",
+        "quiz-b",
+        "quiz sections",
+        "end of lesson quiz"
+      ]
+    },
+    {
+      "common_name": "Catch Basket",
+      "usage": "Game presentation for sorting each prompt into a labeled bucket; it is not new content. The parent derives buckets from each item's option labels; version a pins a shared bucket list with data-buckets. Field map: parent=3-4, a=5-6.",
+      "id": "game-catch-basket",
+      "number": 35,
+      "entry_type": "game",
+      "inclusion_possibility": true,
+      "parent": {
+        "marker": "[P]",
+        "full_inclusion_instructions": "Use with a .game wrapper containing .game-how, .game-list of .qitem radio items, and a .game-start button. Each item has one .qstem prompt and options whose labels become the buckets; data-a names the correct option value. The card is the prompt, so the game owns the prompt line. The engine draws only .g4-*; never author .g4 markup. Pass 2 emits this game row; Pass 3 does not add or change the skin. The normal .game-list is the no-JS fallback. Coach text belongs in .game-how.",
+        "markup": "<div class=\"game\" data-game=\"catchBasket\">\n  <p class=\"game-how\">[[HOW_TO_PLAY]]</p>\n  <div class=\"game-list\">\n    <div class=\"qitem\" data-a=\"[[CORRECT_VALUE]]\">\n      <div class=\"qline\"><span class=\"qnum\">[[ITEM_NUMBER]]</span><span class=\"qstem\">[[PROMPT]]</span></div>\n      <div class=\"qopts\">\n        <label><input type=\"radio\" name=\"[[GROUP_NAME]]\" value=\"[[VALUE_1]]\">[[OPTION_1]]</label>\n        <label><input type=\"radio\" name=\"[[GROUP_NAME]]\" value=\"[[VALUE_2]]\">[[OPTION_2]]</label>\n        <label><input type=\"radio\" name=\"[[GROUP_NAME]]\" value=\"[[VALUE_3]]\">[[OPTION_3]]</label>\n        <label><input type=\"radio\" name=\"[[GROUP_NAME]]\" value=\"[[VALUE_4]]\">[[OPTION_4]]</label>\n      </div>\n    </div>\n  </div>\n  <button class=\"game-start\" type=\"button\">▶ Play</button>\n</div>"
+      },
+      "versions": [
+        {
+          "number": "35.a",
+          "marker": "[Va]",
+          "label": "a",
+          "full_instructions": "Use when the same bucket labels apply to every item. Set data-buckets to a pipe-separated list in the intended order and ensure every item's option values/labels correspond to those buckets. Do not use data-buckets when each item needs its own bucket labels. All parent rules apply.",
+          "markup": "<div class=\"game\" data-game=\"catchBasket\" data-buckets=\"[[BUCKET_1]]|[[BUCKET_2]]|[[BUCKET_3]]|[[BUCKET_4]]\">\n  <p class=\"game-how\">[[HOW_TO_PLAY]]</p>\n  <div class=\"game-list\">\n    <div class=\"qitem\" data-a=\"[[CORRECT_VALUE]]\">\n      <div class=\"qline\"><span class=\"qnum\">[[ITEM_NUMBER]]</span><span class=\"qstem\">[[PROMPT]]</span></div>\n      <div class=\"qopts\">\n        <label><input type=\"radio\" name=\"[[GROUP_NAME]]\" value=\"[[VALUE_1]]\">[[OPTION_1]]</label>\n        <label><input type=\"radio\" name=\"[[GROUP_NAME]]\" value=\"[[VALUE_2]]\">[[OPTION_2]]</label>\n        <label><input type=\"radio\" name=\"[[GROUP_NAME]]\" value=\"[[VALUE_3]]\">[[OPTION_3]]</label>\n        <label><input type=\"radio\" name=\"[[GROUP_NAME]]\" value=\"[[VALUE_4]]\">[[OPTION_4]]</label>\n      </div>\n    </div>\n  </div>\n  <button class=\"game-start\" type=\"button\">▶ Play</button>\n</div>"
+        }
+      ],
+      "optional_subelements": [],
+      "game_id": "catchBasket",
+      "aliases": [
+        "catchBasket",
+        "catch basket",
+        "bucket sort",
+        "flowers"
+      ]
+    },
+    {
+      "common_name": "Whack-a-Mole",
+      "usage": "Game presentation for recognition under a clock; each option surfaces on its own mole. Use substantial option sets because two options make a thin garden. Not a separate content type. Field map: parent=3-4.",
+      "id": "game-whack-mole",
+      "number": 36,
+      "entry_type": "game",
+      "inclusion_possibility": true,
+      "parent": {
+        "marker": "[P]",
+        "full_inclusion_instructions": "Use a .game wrapper with .game-how, .game-list, and .game-start. Each .qitem has a .qstem prompt and radio options; data-a names the correct value. data-time is the deadline for each hit. Use enough options to make the garden worth playing; the engine draws one mole per option. Do not author .g4-* markup or change the skin in Pass 3. The radio list is the no-JS fallback.",
+        "markup": "<div class=\"game\" data-game=\"whackMole\" data-time=\"[[MILLISECONDS]]\">\n  <p class=\"game-how\">[[HOW_TO_PLAY]]</p>\n  <div class=\"game-list\">\n    <div class=\"qitem\" data-a=\"[[CORRECT_VALUE]]\">\n      <div class=\"qline\"><span class=\"qnum\">[[ITEM_NUMBER]]</span><span class=\"qstem\">[[PROMPT]]</span></div>\n      <div class=\"qopts\">\n        <label><input type=\"radio\" name=\"[[GROUP_NAME]]\" value=\"[[VALUE_1]]\">[[OPTION_1]]</label>\n        <label><input type=\"radio\" name=\"[[GROUP_NAME]]\" value=\"[[VALUE_2]]\">[[OPTION_2]]</label>\n        <label><input type=\"radio\" name=\"[[GROUP_NAME]]\" value=\"[[VALUE_3]]\">[[OPTION_3]]</label>\n        <label><input type=\"radio\" name=\"[[GROUP_NAME]]\" value=\"[[VALUE_4]]\">[[OPTION_4]]</label>\n      </div>\n    </div>\n  </div>\n  <button class=\"game-start\" type=\"button\">▶ Play</button>\n</div>"
+      },
+      "versions": [],
+      "optional_subelements": [],
+      "game_id": "whackMole",
+      "aliases": [
+        "whackMole",
+        "whack-a-mole",
+        "mole",
+        "timed recognition"
+      ]
+    },
+    {
+      "common_name": "Stack Drop",
+      "usage": "Game presentation where each right answer adds a block to a visible tower. Use a coherent run of roughly six to ten questions so the climb matters; not a separate content type. Field map: parent=3-4.",
+      "id": "game-stack-drop",
+      "number": 37,
+      "entry_type": "game",
+      "inclusion_possibility": true,
+      "parent": {
+        "marker": "[P]",
+        "full_inclusion_instructions": "Use a .game wrapper with .game-how, .game-list, and .game-start. Each .qitem is a question with .qstem and radio options; data-a names the correct value and the options are the blocks. data-time is the deadline for one block. Use six to ten questions for a satisfying climb. The engine owns the tower, climber, roof, and all .g4-* drawing; do not author or restyle it. Pass 3 does not change the skin.",
+        "markup": "<div class=\"game\" data-game=\"stackDrop\" data-time=\"[[MILLISECONDS]]\">\n  <p class=\"game-how\">[[HOW_TO_PLAY]]</p>\n  <div class=\"game-list\">\n    <div class=\"qitem\" data-a=\"[[CORRECT_VALUE]]\">\n      <div class=\"qline\"><span class=\"qnum\">[[ITEM_NUMBER]]</span><span class=\"qstem\">[[PROMPT]]</span></div>\n      <div class=\"qopts\">\n        <label><input type=\"radio\" name=\"[[GROUP_NAME]]\" value=\"[[VALUE_1]]\">[[OPTION_1]]</label>\n        <label><input type=\"radio\" name=\"[[GROUP_NAME]]\" value=\"[[VALUE_2]]\">[[OPTION_2]]</label>\n      </div>\n    </div>\n  </div>\n  <button class=\"game-start\" type=\"button\">▶ Play</button>\n</div>"
+      },
+      "versions": [],
+      "optional_subelements": [],
+      "game_id": "stackDrop",
+      "aliases": [
+        "stackDrop",
+        "stack drop",
+        "tower",
+        "climb"
+      ]
+    },
+    {
+      "common_name": "Flap Gate",
+      "usage": "Game presentation where the wall itself is the clock: the student flies through the gap labeled with the right answer. Do not set data-time. Not a separate content type. Field map: parent=3-4.",
+      "id": "game-flap-gate",
+      "number": 38,
+      "entry_type": "game",
+      "inclusion_possibility": true,
+      "parent": {
+        "marker": "[P]",
+        "full_inclusion_instructions": "Use a .game wrapper with .game-how, .game-list, and .game-start. Each .qitem has .qstem and radio options; each option becomes one labeled gap in a wall. data-a names the correct value. Never set data-time: the arriving wall is the clock. Set data-shuffle=0 when the authored order matters, as in the existing exam use. The engine owns the bird, walls, hearts, and final score; do not author .g4-* or change the skin in Pass 3.",
+        "markup": "<div class=\"game\" data-game=\"flapGate\" data-shuffle=\"[[SHUFFLE_0_OR_1]]\">\n  <p class=\"game-how\">[[HOW_TO_PLAY]]</p>\n  <div class=\"game-list\">\n    <div class=\"qitem\" data-a=\"[[CORRECT_VALUE]]\">\n      <div class=\"qline\"><span class=\"qnum\">[[ITEM_NUMBER]]</span><span class=\"qstem\">[[PROMPT]]</span></div>\n      <div class=\"qopts\">\n        <label><input type=\"radio\" name=\"[[GROUP_NAME]]\" value=\"[[VALUE_1]]\">[[OPTION_1]]</label>\n        <label><input type=\"radio\" name=\"[[GROUP_NAME]]\" value=\"[[VALUE_2]]\">[[OPTION_2]]</label>\n        <label><input type=\"radio\" name=\"[[GROUP_NAME]]\" value=\"[[VALUE_3]]\">[[OPTION_3]]</label>\n        <label><input type=\"radio\" name=\"[[GROUP_NAME]]\" value=\"[[VALUE_4]]\">[[OPTION_4]]</label>\n      </div>\n    </div>\n  </div>\n  <button class=\"game-start\" type=\"button\">▶ Play</button>\n</div>"
+      },
+      "versions": [],
+      "optional_subelements": [],
+      "game_id": "flapGate",
+      "aliases": [
+        "flapGate",
+        "flap gate",
+        "bird",
+        "wall gaps",
+        "no timer"
+      ]
+    },
+    {
+      "common_name": "Skeet Range",
+      "usage": "Game presentation of discrimination under time pressure, with each option on a flying disc. Use two to four options per item; data-time is both deadline and flight time and runs 30% slower than written. Not a separate content type. Field map: parent=3-4.",
+      "id": "game-skeet-range",
+      "number": 39,
+      "entry_type": "game",
+      "inclusion_possibility": true,
+      "parent": {
+        "marker": "[P]",
+        "full_inclusion_instructions": "Use a .game wrapper with .game-how, .game-list, and .game-start. Each .qitem has .qstem and two to four radio options; data-a names the correct value. data-time sets the deadline and flight time, and the engine slows that flight by 30%. Do not author .g4-* discs, targets, or sound markup. Pass 3 does not change the skin. The radio list remains the no-JS fallback.",
+        "markup": "<div class=\"game\" data-game=\"skeetRange\" data-time=\"[[MILLISECONDS]]\">\n  <p class=\"game-how\">[[HOW_TO_PLAY]]</p>\n  <div class=\"game-list\">\n    <div class=\"qitem\" data-a=\"[[CORRECT_VALUE]]\">\n      <div class=\"qline\"><span class=\"qnum\">[[ITEM_NUMBER]]</span><span class=\"qstem\">[[PROMPT]]</span></div>\n      <div class=\"qopts\">\n        <label><input type=\"radio\" name=\"[[GROUP_NAME]]\" value=\"[[VALUE_1]]\">[[OPTION_1]]</label>\n        <label><input type=\"radio\" name=\"[[GROUP_NAME]]\" value=\"[[VALUE_2]]\">[[OPTION_2]]</label>\n        <label><input type=\"radio\" name=\"[[GROUP_NAME]]\" value=\"[[VALUE_3]]\">[[OPTION_3]]</label>\n        <label><input type=\"radio\" name=\"[[GROUP_NAME]]\" value=\"[[VALUE_4]]\">[[OPTION_4]]</label>\n      </div>\n    </div>\n  </div>\n  <button class=\"game-start\" type=\"button\">▶ Play</button>\n</div>"
+      },
+      "versions": [],
+      "optional_subelements": [],
+      "game_id": "skeetRange",
+      "aliases": [
+        "skeetRange",
+        "skeet range",
+        "discs",
+        "shooting"
+      ]
+    },
+    {
+      "common_name": "Mine Grid",
+      "usage": "Game presentation where the student opens the door carrying the right answer and avoids three snakes. Exactly four options are required; not a separate content type. Field map: parent=3-4.",
+      "id": "game-mine-grid",
+      "number": 40,
+      "entry_type": "game",
+      "inclusion_possibility": true,
+      "parent": {
+        "marker": "[P]",
+        "full_inclusion_instructions": "Use a .game wrapper with .game-how, .game-list, and .game-start. Each .qitem has .qstem and exactly four radio options; data-a names the correct value. The question appears on the game board, so it does not also appear on the HUD line. Three snakes end the run. Do not author doors, snakes, or other .g4-* markup and do not change the skin in Pass 3.",
+        "markup": "<div class=\"game\" data-game=\"mineGrid\">\n  <p class=\"game-how\">[[HOW_TO_PLAY]]</p>\n  <div class=\"game-list\">\n    <div class=\"qitem\" data-a=\"[[CORRECT_VALUE]]\">\n      <div class=\"qline\"><span class=\"qnum\">[[ITEM_NUMBER]]</span><span class=\"qstem\">[[PROMPT]]</span></div>\n      <div class=\"qopts\">\n        <label><input type=\"radio\" name=\"[[GROUP_NAME]]\" value=\"[[VALUE_1]]\">[[OPTION_1]]</label>\n        <label><input type=\"radio\" name=\"[[GROUP_NAME]]\" value=\"[[VALUE_2]]\">[[OPTION_2]]</label>\n        <label><input type=\"radio\" name=\"[[GROUP_NAME]]\" value=\"[[VALUE_3]]\">[[OPTION_3]]</label>\n        <label><input type=\"radio\" name=\"[[GROUP_NAME]]\" value=\"[[VALUE_4]]\">[[OPTION_4]]</label>\n      </div>\n    </div>\n  </div>\n  <button class=\"game-start\" type=\"button\">▶ Play</button>\n</div>"
+      },
+      "versions": [],
+      "optional_subelements": [],
+      "game_id": "mineGrid",
+      "aliases": [
+        "mineGrid",
+        "mine grid",
+        "doors",
+        "snakes"
+      ]
+    },
+    {
+      "common_name": "Wordle Board",
+      "usage": "Game presentation of spelling a word from a clue, with lives instead of options. Every word in one block must have the same length because the board is built once. Not a separate content type. Field map: parent=3-4.",
+      "id": "game-wordle-board",
+      "number": 41,
+      "entry_type": "game",
+      "inclusion_possibility": true,
+      "parent": {
+        "marker": "[P]",
+        "full_inclusion_instructions": "Use a .game wrapper with .game-how, .game-list, and .game-start. Each .qitem has data-answer set to the word and .qstem as its clue; do not add radio options. Every word in one block must have the same length, because the board is built once from the first word. data-lives sets the lives (default 2) and data-time may set a deadline. The engine owns the tiles and .g4-* drawing; do not author them. Keep the same item shape and answer rules as any other game.",
+        "markup": "<div class=\"game\" data-game=\"wordleBoard\" data-lives=\"[[LIVES]]\">\n  <p class=\"game-how\">[[HOW_TO_PLAY]]</p>\n  <div class=\"game-list\">\n    <div class=\"qitem\" data-answer=\"[[ANSWER_WORD]]\">\n      <div class=\"qline\"><span class=\"qnum\">[[ITEM_NUMBER]]</span><span class=\"qstem\">[[CLUE]]</span></div>\n    </div>\n  </div>\n  <button class=\"game-start\" type=\"button\">▶ Play</button>\n</div>"
+      },
+      "versions": [],
+      "optional_subelements": [],
+      "game_id": "wordleBoard",
+      "aliases": [
+        "wordleBoard",
+        "wordle",
+        "spelling",
+        "tiles",
+        "lives"
+      ]
+    },
+    {
+      "common_name": "Crossword Board",
+      "usage": "Game presentation of a set of clued words crossing on a shared board. It uses data-answer words and clues, no radio options, and rewards words with shared letters. Not a separate content type. Field map: parent=3-4.",
+      "id": "game-crossword-board",
+      "number": 42,
+      "entry_type": "game",
+      "inclusion_possibility": true,
+      "parent": {
+        "marker": "[P]",
+        "full_inclusion_instructions": "Use a .game wrapper with .game-how, .game-list, and .game-start. Every .qitem carries data-answer (the word) and .qstem (its clue); do not add options. Choose a set whose words share letters: the first word goes across, later words cross existing letters where possible, and words that cannot cross drop to their own row. A shared letter is typed once and fills both. The engine owns the grid and .g4-* drawing; do not author it.",
+        "markup": "<div class=\"game\" data-game=\"crosswordBoard\">\n  <p class=\"game-how\">[[HOW_TO_PLAY]]</p>\n  <div class=\"game-list\">\n    <div class=\"qitem\" data-answer=\"[[ANSWER_WORD]]\">\n      <div class=\"qline\"><span class=\"qnum\">[[ITEM_NUMBER]]</span><span class=\"qstem\">[[CLUE]]</span></div>\n    </div>\n  </div>\n  <button class=\"game-start\" type=\"button\">▶ Play</button>\n</div>"
+      },
+      "versions": [],
+      "optional_subelements": [],
+      "game_id": "crosswordBoard",
+      "aliases": [
+        "crosswordBoard",
+        "crossword",
+        "crossword grid",
+        "clues"
+      ]
+    },
+    {
+      "common_name": "Echo Pads",
+      "usage": "Game presentation for building one sentence word by word from a given opening. Each item is the next word with four single-word choices, one plausible continuation and three tested near misses. Not a separate content type. Field map: parent=3-4.",
+      "id": "game-echo-pads",
+      "number": 43,
+      "entry_type": "game",
+      "inclusion_possibility": true,
+      "parent": {
+        "marker": "[P]",
+        "full_inclusion_instructions": "Use a .game wrapper with data-first for the opening, data-lives (default 3), .game-how, .game-list, and .game-start. One run is one sentence: each .qitem after the opening is the next word, data-a is the one word that fits, and the four single-word options include three near misses. Test every near miss by substituting it into the words placed before it; reject any candidate that could plausibly continue. Do not set data-time or shuffle; engine order is the sentence. The engine owns the pads and .g4-* drawing; do not author it.",
+        "markup": "<div class=\"game\" data-game=\"echoPads\" data-first=\"[[GIVEN_OPENING]]\" data-lives=\"[[LIVES]]\">\n  <p class=\"game-how\">[[HOW_TO_PLAY]]</p>\n  <div class=\"game-list\">\n    <div class=\"qitem\" data-a=\"[[CORRECT_VALUE]]\">\n      <div class=\"qline\"><span class=\"qnum\">[[ITEM_NUMBER]]</span><span class=\"qstem\">[[PROMPT]]</span></div>\n      <div class=\"qopts\">\n        <label><input type=\"radio\" name=\"[[GROUP_NAME]]\" value=\"[[VALUE_1]]\">[[FITTING_WORD]]</label>\n        <label><input type=\"radio\" name=\"[[GROUP_NAME]]\" value=\"[[VALUE_2]]\">[[NEAR_MISS_1]]</label>\n        <label><input type=\"radio\" name=\"[[GROUP_NAME]]\" value=\"[[VALUE_3]]\">[[NEAR_MISS_2]]</label>\n        <label><input type=\"radio\" name=\"[[GROUP_NAME]]\" value=\"[[VALUE_4]]\">[[NEAR_MISS_3]]</label>\n      </div>\n    </div>\n  </div>\n  <button class=\"game-start\" type=\"button\">▶ Play</button>\n</div>"
+      },
+      "versions": [],
+      "optional_subelements": [],
+      "game_id": "echoPads",
+      "aliases": [
+        "echoPads",
+        "echo pads",
+        "sentence builder",
+        "next word"
+      ]
+    },
+    {
+      "common_name": "Bingo Card",
+      "usage": "Game presentation for hearing a word once and finding it on a board. The parent keys the answer with data-a; version a omits data-a and lets a .listen chip's data-say name the answer. Do not set data-time. Field map: parent=3-4, a=5-6.",
+      "id": "game-bingo-card",
+      "number": 44,
+      "entry_type": "game",
+      "inclusion_possibility": true,
+      "parent": {
+        "marker": "[P]",
+        "full_inclusion_instructions": "Use a .game wrapper with .game-how, .game-list, and .game-start. Each .qitem has .qstem and radio options; data-a names the correct option. Leave data-time at 0 or omit it: this game has its own countdown and says nothing until the student presses Begin, so the one chance is their decision. The engine adds decoys from the rest of the block and owns all .g4-* drawing. In a quiz section set data-retry=0; training leaves the default.",
+        "markup": "<div class=\"game\" data-game=\"bingoCard\">\n  <p class=\"game-how\">[[HOW_TO_PLAY]]</p>\n  <div class=\"game-list\">\n    <div class=\"qitem\" data-a=\"[[CORRECT_VALUE]]\">\n      <div class=\"qline\"><span class=\"qnum\">[[ITEM_NUMBER]]</span><span class=\"qstem\">[[PROMPT]]</span></div>\n      <div class=\"qopts\">\n        <label><input type=\"radio\" name=\"[[GROUP_NAME]]\" value=\"[[VALUE_1]]\">[[OPTION_1]]</label>\n        <label><input type=\"radio\" name=\"[[GROUP_NAME]]\" value=\"[[VALUE_2]]\">[[OPTION_2]]</label>\n        <label><input type=\"radio\" name=\"[[GROUP_NAME]]\" value=\"[[VALUE_3]]\">[[OPTION_3]]</label>\n      </div>\n    </div>\n  </div>\n  <button class=\"game-start\" type=\"button\">▶ Play</button>\n</div>"
+      },
+      "versions": [
+        {
+          "number": "44.a",
+          "marker": "[Va]",
+          "label": "a",
+          "full_instructions": "Use when the spoken word itself is the answer key and no data-a should be written. Put a .listen button with data-say equal to the correct option text in .qstem and omit data-a; the engine matches the normalized text to an option. The board still has one correct answer and the same one-chance rule. All other parent rules apply.",
+          "markup": "<div class=\"game\" data-game=\"bingoCard\">\n  <p class=\"game-how\">[[HOW_TO_PLAY]]</p>\n  <div class=\"game-list\">\n    <div class=\"qitem\">\n      <div class=\"qline\"><span class=\"qnum\">[[ITEM_NUMBER]]</span><span class=\"qstem\"><button class=\"listen\" type=\"button\" data-say=\"[[SPOKEN_WORD]]\">▶</button></span></div>\n      <div class=\"qopts\">\n        <label><input type=\"radio\" name=\"[[GROUP_NAME]]\" value=\"[[VALUE_1]]\">[[OPTION_1]]</label>\n        <label><input type=\"radio\" name=\"[[GROUP_NAME]]\" value=\"[[VALUE_2]]\">[[SPOKEN_ANSWER]]</label>\n        <label><input type=\"radio\" name=\"[[GROUP_NAME]]\" value=\"[[VALUE_3]]\">[[OPTION_3]]</label>\n      </div>\n    </div>\n  </div>\n  <button class=\"game-start\" type=\"button\">▶ Play</button>\n</div>"
+        }
+      ],
+      "optional_subelements": [],
+      "game_id": "bingoCard",
+      "aliases": [
+        "bingoCard",
+        "bingo",
+        "listening bingo",
+        "caller"
+      ]
+    },
+    {
+      "common_name": "Ladder Run",
+      "usage": "Game presentation where each right answer is a rung and a miss returns the climber to the previous checkpoint. Use one item per rung and a question that remains the goal. Not a separate content type. Field map: parent=3-4.",
+      "id": "game-ladder-run",
+      "number": 45,
+      "entry_type": "game",
+      "inclusion_possibility": true,
+      "parent": {
+        "marker": "[P]",
+        "full_inclusion_instructions": "Use a .game wrapper with .game-how, .game-list, and .game-start. Use one .qitem per rung with .qstem and radio options; data-a names the correct value. The .qstem is drawn as a board at the top of the rail, so the question is what the student climbs toward. A wrong answer keeps what was earned and slides back to every fifth rung; only all-correct play reaches the top. Do not author .g4-* rungs, climbers, or scenery, and do not change the skin in Pass 3.",
+        "markup": "<div class=\"game\" data-game=\"ladderRun\">\n  <p class=\"game-how\">[[HOW_TO_PLAY]]</p>\n  <div class=\"game-list\">\n    <div class=\"qitem\" data-a=\"[[CORRECT_VALUE]]\">\n      <div class=\"qline\"><span class=\"qnum\">[[ITEM_NUMBER]]</span><span class=\"qstem\">[[PROMPT]]</span></div>\n      <div class=\"qopts\">\n        <label><input type=\"radio\" name=\"[[GROUP_NAME]]\" value=\"[[VALUE_1]]\">[[OPTION_1]]</label>\n        <label><input type=\"radio\" name=\"[[GROUP_NAME]]\" value=\"[[VALUE_2]]\">[[OPTION_2]]</label>\n        <label><input type=\"radio\" name=\"[[GROUP_NAME]]\" value=\"[[VALUE_3]]\">[[OPTION_3]]</label>\n      </div>\n    </div>\n  </div>\n  <button class=\"game-start\" type=\"button\">▶ Play</button>\n</div>"
+      },
+      "versions": [],
+      "optional_subelements": [],
+      "game_id": "ladderRun",
+      "aliases": [
+        "ladderRun",
+        "ladder run",
+        "rungs",
+        "climb"
+      ]
+    },
+    {
+      "common_name": "Boss Raid",
+      "usage": "Game presentation of a long drill as a fight: each right answer attacks and a wrong answer gives the boss a turn. Three hits taken end the run. The fighter choice is runtime presentation, not authored content. Field map: parent=3-4.",
+      "id": "game-boss-raid",
+      "number": 46,
+      "entry_type": "game",
+      "inclusion_possibility": true,
+      "parent": {
+        "marker": "[P]",
+        "full_inclusion_instructions": "Use a .game wrapper with .game-how, .game-list, and .game-start. Use one .qitem per question with .qstem and radio options; data-a names the correct value. data-time is the deadline for an answer. The student picks a fighter on the intro card; nothing about that fighter is authored. A wrong answer gives the boss a turn and three hits end the run. Do not author .g4-* fighters, bosses, effects, or skins, and do not change the skin in Pass 3.",
+        "markup": "<div class=\"game\" data-game=\"bossRaid\" data-time=\"[[MILLISECONDS]]\">\n  <p class=\"game-how\">[[HOW_TO_PLAY]]</p>\n  <div class=\"game-list\">\n    <div class=\"qitem\" data-a=\"[[CORRECT_VALUE]]\">\n      <div class=\"qline\"><span class=\"qnum\">[[ITEM_NUMBER]]</span><span class=\"qstem\">[[PROMPT]]</span></div>\n      <div class=\"qopts\">\n        <label><input type=\"radio\" name=\"[[GROUP_NAME]]\" value=\"[[VALUE_1]]\">[[OPTION_1]]</label>\n        <label><input type=\"radio\" name=\"[[GROUP_NAME]]\" value=\"[[VALUE_2]]\">[[OPTION_2]]</label>\n        <label><input type=\"radio\" name=\"[[GROUP_NAME]]\" value=\"[[VALUE_3]]\">[[OPTION_3]]</label>\n      </div>\n    </div>\n  </div>\n  <button class=\"game-start\" type=\"button\">▶ Play</button>\n</div>"
+      },
+      "versions": [],
+      "optional_subelements": [],
+      "game_id": "bossRaid",
+      "aliases": [
+        "bossRaid",
+        "boss raid",
+        "boss fight",
+        "long drill"
+      ]
+    },
+    {
+      "common_name": "Train Order",
+      "usage": "Game presentation of adjective order on a train: one item per word, grouped by data-train and keyed to its slot. Use data-noun for the frame and data-slots/data-labels for the slot scaffolding. Not a separate content type. Field map: parent=3-4.",
+      "id": "game-train-order",
+      "number": 47,
+      "entry_type": "game",
+      "inclusion_possibility": true,
+      "parent": {
+        "marker": "[P]",
+        "full_inclusion_instructions": "Use a .game wrapper with .game-how, .game-list, and .game-start. Use one .qitem per word; items sharing data-train form one sentence/train, while an item without it starts a train. Each item has .qstem and radio options for slots; data-a names the correct slot value or position. data-noun supplies the frame's noun. data-slots optionally names slots in language order (otherwise option labels, then the canonical eight). data-depart sets dock seconds (0 for no clock), data-labels controls car plaques, and data-label-max hides them above a level. Order is content: do not enable shuffle. The engine owns the train, sounds, and .g4-* drawing; do not author them.",
+        "markup": "<div class=\"game\" data-game=\"trainOrder\" data-noun=\"[[NOUN]]\" data-slots=\"[[SLOT_1]]|[[SLOT_2]]|[[SLOT_3]]|[[SLOT_4]]|[[SLOT_5]]|[[SLOT_6]]|[[SLOT_7]]|[[SLOT_8]]\" data-depart=\"[[SECONDS]]\" data-labels=\"auto\" data-label-max=\"[[LEVEL]]\">\n  <p class=\"game-how\">[[HOW_TO_PLAY]]</p>\n  <div class=\"game-list\">\n    <div class=\"qitem\" data-train=\"[[TRAIN_ID]]\" data-a=\"[[CORRECT_VALUE]]\">\n      <div class=\"qline\"><span class=\"qnum\">[[ITEM_NUMBER]]</span><span class=\"qstem\">[[PROMPT]]</span></div>\n      <div class=\"qopts\">\n        <label><input type=\"radio\" name=\"[[GROUP_NAME]]\" value=\"[[VALUE_1]]\">[[SLOT_1_VALUE]]</label>\n        <label><input type=\"radio\" name=\"[[GROUP_NAME]]\" value=\"[[VALUE_2]]\">[[SLOT_2_VALUE]]</label>\n        <label><input type=\"radio\" name=\"[[GROUP_NAME]]\" value=\"[[VALUE_3]]\">[[SLOT_3_VALUE]]</label>\n        <label><input type=\"radio\" name=\"[[GROUP_NAME]]\" value=\"[[VALUE_4]]\">[[SLOT_4_VALUE]]</label>\n        <label><input type=\"radio\" name=\"[[GROUP_NAME]]\" value=\"[[VALUE_5]]\">[[SLOT_5_VALUE]]</label>\n        <label><input type=\"radio\" name=\"[[GROUP_NAME]]\" value=\"[[VALUE_6]]\">[[SLOT_6_VALUE]]</label>\n        <label><input type=\"radio\" name=\"[[GROUP_NAME]]\" value=\"[[VALUE_7]]\">[[SLOT_7_VALUE]]</label>\n        <label><input type=\"radio\" name=\"[[GROUP_NAME]]\" value=\"[[VALUE_8]]\">[[SLOT_8_VALUE]]</label>\n      </div>\n    </div>\n  </div>\n  <button class=\"game-start\" type=\"button\">▶ Play</button>\n</div>"
+      },
+      "versions": [],
+      "optional_subelements": [],
+      "game_id": "trainOrder",
+      "aliases": [
+        "trainOrder",
+        "train order",
+        "adjective order",
+        "yard",
+        "slots"
+      ]
     }
   ]
 }

@@ -1067,8 +1067,8 @@ const creditParts = String(credit).split(/;\s*/).map(s => s.trim()).filter(Boole
 const perfClause = (creditParts.find(p => /^Performance:/i.test(p)) || '').replace(/^Performance:\s*/i, '');
 const performer = perfClause || String(credit);
 
-/* ONE FRAME, THE MAP'S. The printed figure is `figure.vz-play viz` — the frame the capability map
-   draws for a player — carrying the song in its `<h4>` and the performer in its `p.dim`. It is not a
+/* ONE FRAME, THE REGISTRY'S. The printed figure is `figure.vz-play viz` — the canonical player
+   frame — carrying the song in its `<h4>` and the performer in its `p.dim`. It is not a
    `.panel` and it carries no `<h3>`: the block it is pasted into supplies the heading, and that
    heading names what the section teaches, never the song.
    TWO SHAPES, ONE PIPELINE. `--width=half` is `musicPlayer`: the lines sit in a single list under the

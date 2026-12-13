@@ -1,5 +1,5 @@
 /**
- * engines/lesson-flip-cards.js — the flipCard primitive (capability map #flip).
+ * engines/lesson-flip-cards.js — the flipCard primitive (registry flip entry).
  *
  * WHAT IT IS FOR. Rote training on single words and short phrases: one prompt stands at the top of
  * the block, and the student picks the card that answers it. A right pick turns the card and tints

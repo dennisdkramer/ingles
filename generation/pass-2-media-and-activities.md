@@ -53,9 +53,8 @@ Read only:
 - `generation/media/clips.json`, and `generation/media/clip-pools.json` / `generation/media/clip-patterns.json` when searching for a clip;
 - Only when adding more displayed pronunciation: `## [TARGET LANGUAGE] - [NATIVE LANGUAGE]` section of `generation/pronunciation-rules.md` (for example, `## [American English - Brazilian Portuguese]`); if no matching section exists, write no pronunciation markup.
 - `generation/media/clip.mjs`, `generation/media/audio.mjs`, and `generation/media/AUDIO.md` when acquiring or registering media. Pass `clip.mjs` the canonical `--track=<track>` for asset identity and `--target-locale=<[TARGET LOCALE]>` so captions, audio, and transcript matching use the track's language; `audio.mjs` needs no language flag;
-- `generation/activity-templates.md` for the element/activity decision guide, composition rules, and targeted markup pointers. Follow only the pointer for the forms you choose; do not read unused variants;
-- `generation/elements/index.json` and `generation/elements/element.mjs` for registry-backed element decisions and markup; run `node generation/elements/element.mjs --id=<id>` and follow its decisions. For elements not in the registry, use the Capability Map pointer;
-- `tracks/extra/lesson1-The Capability Map.html`, only the `<details>` box named by a chosen `CM#...` pointer and the `#map` SVG for the map recipe. Read no other part of that page;
+- `generation/elements/index.json` and `generation/elements/element.mjs`. Read `common_name` and `usage` for every registry entry first, including the field map appended to each usage string. Then read only the chosen entry's `parent`, `versions`, and `optional_subelements` fields; do not read unused entries. Use `node generation/elements/element.mjs --id=<id>` to obtain the selected entry's complete markup. The index is the only element/markup source;
+- Registry mechanics: `entry_type: "markup_item"` and `inclusion_possibility: false` are not lesson elements. Do not select `percentage-ring`; it is registered only as a DO NOT USE reminder;
 - `generation/layout-topology.md` only at the topology handoff, after the fragment's content is complete.
 
 Write:
@@ -65,7 +64,13 @@ Write:
 - at handoff, the words file beside the WIP: `lesson_<NN>.pass2.words.json` or `lesson_00_<slug>.pass2.words.json`, written with the editor (UTF-8, no BOM);
 - new media and their manifest entries, through the media tools.
 
-Do not read other lessons, existing lesson pages (except the targeted Capability Map boxes allowed above), engines, or search the repository for precedent. Network access is through the named media tools, not arbitrary browsing.
+Do not read other lessons, existing lesson pages, engines, or search the repository for precedent. The Capability Map is retired and is not an input. Network access is through the named media tools, not arbitrary browsing.
+
+## Fragment boundaries
+
+Do not emit `rows`, `row`, `block`, `qgrid`, `page-container`, `content-area`, `itemrow`, `panel`, `card`, `data-look`, `data-span`, `data-fit`, or `data-layout` unless a registry entry explicitly requires one as content. The quiz `<section>` containers are content, not shell.
+
+Do not emit document shell tags (`html`, `head`, `body`, `main`, and the like), scripts, styles, or free-form inline layout styles. Registry examples may use their named custom properties, including `--gap-w`, `--lines`, `--flip-h`, `--map-w`, `--pct`, `--score`, `--w`, `--bar-h`, `--a`, `--b`, `--at`, and `--now`; canonical SVG paint and the registry comic's required width/height attributes are content, not layout.
 
 ## Editing the Pass-1 draft
 
@@ -98,8 +103,9 @@ A missing or broken roadmap clip is a repair case, not a supplemental slot: use 
 
 ## Other elements
 
-- **Dialog.** A dialog is one presentation style among many, not an obligation. Set it up, use its lines, and return to it. A `dialoggap` built from the same conversation would print its answers above it; reuse one conversation for both only when the owner explicitly asks for that.
-- **Maps and images.** Use only a canonical asset supplied for the lesson. Do not invent map geography or an image credit. Register a newly acquired image and its credit before use.
+- **Dialog.** A dialog is one presentation style among many, not an obligation. Set it up, use its lines, and return to it. A `dialoggap` built from the same conversation would print its answers above it; reuse one conversation for both only when the owner explicitly asks for that. Use the registry `dialog` entry for display/transcripts and `dialoggap` for missing turns.
+- **Maps.** Use only the canonical `street-map` registry entry, including its complete SVG. Do not invent map geography or a second map. The keyed `map-response` activity is dropped; do not author its tick overlay. Registry `image/media figure`, `set/grid`, `plain/numbered sequence`, `reveal panel`, and `folded section` entries do not exist and must not be invented.
+- **Pair and POS.** Pair contrast is complete Pass-2 markup; Pass 3 must not rebuild it. Parts of speech is active, with the recipient arrow as version `a` only for direct/indirect-object teaching.
 
 ## Training and activities
 
@@ -124,12 +130,14 @@ Choose the activity by what the student must do:
 | `dictation` | hears a sentence and writes it down |
 | `dialoggap` | supplies turns in a conversation |
 | `flip` | recalls single words or short phrases |
+| `chartanswer` | answers row-by-row in a chart with keyed gaps |
+| `strip-panel-gaps` | answers questions or wires another activity from the four registry comic panels |
 
 An exercise normally has one dominant activity type so the directions and the student's operation stay stable, but mixing is allowed when it serves one coherent purpose. For example, a substantial set of multiple-choice items may end with two open responses that consolidate the same point. Do not alternate types at random, and do not create a thin exercise in its own block just to hold one item. Number each coherent exercise from `1.`.
 
-Use the canonical item markup, not a remembered approximation. A `.qitem` holds one item; number it with `.qnum`. A gap or written field carries its accepted answer in `data-answer` (`|` between alternatives); a radio/checkbox item carries `data-a` naming the correct input's `value`. Use `--gap-w` at about 1.3× the longest accepted answer. Write no raw game DOM and never name a game.
+Use the canonical item markup, not a remembered approximation. A `.qitem` holds one item; number it with `.qnum`. A gap or written field carries its accepted answer in `data-answer` (`|` between alternatives); a radio/checkbox item carries `data-a` naming the correct input's `value`. Use `--gap-w` at about 1.3× the longest accepted answer. When a game is pedagogically useful, select its registry row and emit its complete `.game` shell and ordinary answer content; never author `.g4-*` internals, and do not leave game-skin selection to Pass 3.
 
-Pass 3 decides the surrounding block, rows, cells, grids, and looks. Write the activity's content and item markup, not its page layout.
+Pass 3 decides the surrounding block, rows, cells, grids, and looks. Write the activity's content and item markup, not its page layout. For pair and game entries, Pass 2 already emits the complete internal markup; Pass 3's later work is limited to surrounding block styling. For a game in a quiz section, set `data-retry="0"`; training leaves the default. Authored game content remains the real answer key and the no-JS fallback.
 
 An item uses only language the lesson has taught. It never asks the student to copy a sentence already printed on the page; a meaning question about a printed line is valid, and so is an exercise whose purpose is to find something in the text.
 
@@ -178,7 +186,7 @@ Use `tracks/Track Templates 00` as the track directory for lesson 00, with the l
 
 The helper audits `lesson_<NN>.pass2.wip.html` for answer keys, self-answering items, and shell/layout constructs, and it compiles the WIP topology seed against the WIP atom IDs. It does not re-check media: the acquisition tools validate a clip or recording when it is added, and the page verification checks that referenced local files exist. After both checks pass, the helper attempts the vocabulary ledger update, then promotes the HTML and seed and writes `lesson_<NN>.pass2.layout.json`. It deletes the temporary words file only after that promotion. PowerShell receives only a file path, so it never parses the JSON. A failure leaves the WIP and words files in place for repair. For its Pass-2 inputs, Pass 3 reads only the promoted files.
 
-Then confirm by reading what a script cannot judge: every element is set up and used, every item uses language the lesson taught, lyric quotations match their source, and the prose matches `generation/language-rules.md` and the track voice.
+Then confirm by reading what a script cannot judge: every element is set up and used, every item uses language the lesson taught, lyric quotations match their source, and the prose matches `generation/language-rules.md` and the track voice. Every selected registry element was emitted from its entry; all `[[...]]` placeholders were replaced with lesson-specific values.
 
 If the draft is weak, rebuild it from the Pass-1 checkpoint rather than layering repairs on repairs.
 

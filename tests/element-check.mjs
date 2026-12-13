@@ -7,49 +7,135 @@ import { fileURLToPath } from 'url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const CLI = path.join(ROOT, 'generation', 'elements', 'element.mjs');
 const INDEX = path.join(ROOT, 'generation', 'elements', 'index.json');
-
 const run = args => execFileSync(process.execPath, [CLI, ...args], { encoding: 'utf8' });
 
 const index = JSON.parse(fs.readFileSync(INDEX, 'utf8'));
 assert.equal(index.version, 1);
-assert.ok(Array.isArray(index.elements) && index.elements.length >= 2);
+assert.ok(index.formatting_policy.comment);
+assert.match(index.formatting_policy.consumer_contract, /common_name and usage/);
+assert.deepEqual(Object.keys(index).slice(0, 2), ['version', 'formatting_policy']);
+
+const expectedIds = [
+  'timeline-sequence', 'tense-axis', 'interactive-time-relation-axis', 'street-map',
+  'chart-table', 'comic-strip-panels', 'dialog', 'video-clip', 'song-audio',
+  'pair-contrast', 'parts-of-speech', 'inline-gloss', 'ruby-translation',
+  'ruby-sound', 'bar-chart', 'percentage-ring', 'fill', 'mc', 'matching',
+  'chunks', 'correction', 'translation', 'dictation', 'dialoggap', 'flip',
+  'chartanswer', 'strip-panel-gaps', 'gap', 'write', 'choice-option',
+  'question-item', 'listen-button', 'state-mark', 'quiz-sections',
+  'game-catch-basket', 'game-whack-mole', 'game-stack-drop', 'game-flap-gate',
+  'game-skeet-range', 'game-mine-grid', 'game-wordle-board',
+  'game-crossword-board', 'game-echo-pads', 'game-bingo-card',
+  'game-ladder-run', 'game-boss-raid', 'game-train-order',
+];
+assert.deepEqual(index.elements.map(entry => entry.id), expectedIds);
+assert.equal(index.elements.length, 47);
+
 for (const element of index.elements) {
-  assert.ok(element.id && element.name && element.markup, 'element has id/name/markup');
-  assert.ok(fs.existsSync(path.join(ROOT, 'generation', 'elements', element.markup)), `${element.id} markup exists`);
+  assert.deepEqual(Object.keys(element).slice(0, 2), ['common_name', 'usage'], `${element.id} first fields`);
+  assert.match(element.usage, /Field map: parent=3-4/);
+  assert.ok(element.id && element.entry_type);
+  assert.equal(typeof element.inclusion_possibility, 'boolean');
+  assert.equal(typeof element.parent.full_inclusion_instructions, 'string');
+  assert.equal(typeof element.parent.markup, 'string');
+  assert.ok(element.parent.markup.length > 0, `${element.id} has markup`);
+  assert.equal('markup_asset' in element.parent, false, `${element.id} markup is inlined`);
+  assert.equal(element.parent.marker, '[P]');
+  assert.equal(typeof element.number, 'number');
+  for (const version of element.versions) {
+    assert.equal(typeof version.label, 'string');
+    assert.equal('common_name' in version, false);
+    assert.equal(version.marker, `[V${version.label}]`);
+    assert.equal(version.number, `${element.number}.${version.label}`);
+    assert.equal(typeof version.full_instructions, 'string');
+    assert.equal(typeof version.markup, 'string');
+  }
+  for (const subelement of element.optional_subelements) {
+    assert.equal(typeof subelement.label, 'string');
+    assert.equal('common_name' in subelement, false);
+    assert.equal(subelement.marker, `[${subelement.label}]`);
+    assert.equal(subelement.number, `${element.number}.${subelement.label}`);
+    assert.equal(typeof subelement.instructions, 'string');
+    assert.equal(typeof subelement.markup, 'string');
+  }
+}
+
+const byId = Object.fromEntries(index.elements.map(entry => [entry.id, entry]));
+assert.equal(byId['parts-of-speech'].active, true);
+assert.match(byId['parts-of-speech'].versions[0].markup, /pos-i-arr/);
+assert.equal(byId['percentage-ring'].inclusion_possibility, false);
+assert.match(byId['percentage-ring'].usage, /^DO NOT USE/);
+assert.equal(byId['percentage-ring'].versions[0].label, 'a');
+assert.match(byId['percentage-ring'].versions[0].markup, /class="meter"/);
+assert.equal(byId['strip-panel-gaps'].entry_type, 'pointer');
+assert.equal(byId['strip-panel-gaps'].target, 'comic-strip-panels');
+assert.equal(byId['tense-axis'].optional_subelements[0].label, 'E1');
+assert.match(byId['tense-axis'].optional_subelements[0].instructions, /cannot be used independently/);
+assert.equal(byId['street-map'].parent.markup.includes('<svg'), true);
+assert.ok(byId['street-map'].parent.markup.length > 10000);
+assert.equal(byId['street-map'].parent.markup.includes('lesson1-The Capability Map'), false);
+assert.equal(index.elements.filter(entry => entry.entry_type === 'game').length, 13);
+for (const id of ['set-grid', 'plain-numbered-sequence', 'reveal-panel', 'folded-section',
+  'image-media-figure', 'map-response', 'level-chip', 'player-transport-controls',
+  'recipient', 'time-line-primitive']) {
+  assert.equal(id in byId, false, `${id} must not be a top-level entry`);
 }
 
 const list = run(['--list']);
-assert.match(list, /timeline-sequence/);
-assert.match(list, /tense-axis/);
+for (const id of expectedIds) assert.match(list, new RegExp(id));
 
 const timeline = run(['--id=timeline-sequence']);
 assert.match(timeline, /data-mode="timeline"/);
 assert.match(timeline, /<li data-atom><span class="at">/);
-assert.doesNotMatch(timeline, /\[\[/);
+assert.match(timeline, /\[\[DATE_OR_STEP_LABEL\]\]/);
+assert.doesNotMatch(timeline, /1990|First event/);
+const past = JSON.parse(run(['--id=tense-axis', '--tense=simple-past', '--sentence=I wrote it.', '--json']));
+assert.match(past.markup, /data-tense="simple-past"/);
+assert.match(past.markup, /I wrote it\./);
+assert.match(past.markup, /<svg/);
+assert.doesNotMatch(past.markup, /\[\[(?:TENSE|SENTENCE_WITH_OPTIONAL_POS_MARKUP|PERFECT_MARK|GLOSSES)\]\]/);
 
-const past = run(['--id=tense-axis', '--tense=simple-past', '--sentence=I wrote it.']);
-assert.match(past, /data-tense="simple-past"/);
-assert.match(past, /I wrote it\./);
-assert.match(past, /<svg/);
-assert.doesNotMatch(past, /\[\[|\.\.\./);
-
-const perfect = run([
+const perfect = JSON.parse(run([
   '--id=tense-axis', '--tense=present-perfect', '--sentence=I have lost my keys.',
-  '--gloss-before=started', '--gloss-now=result'
-]);
-assert.match(perfect, /tln-span/);
-assert.match(perfect, /data-at="before">started</);
-assert.match(perfect, /data-at="now">result</);
+  '--gloss-before=started', '--gloss-now=result', '--json',
+]));
+assert.match(perfect.markup, /tln-span/);
+assert.match(perfect.markup, /data-at="before">started</);
+assert.match(perfect.markup, /data-at="now">result</);
 
-const pastPerfect = run(['--id=tense-axis', '--tense=past-perfect', '--sentence=I had left.']);
-assert.match(pastPerfect, /tln-sweep/);
+const pastPerfect = JSON.parse(run([
+  '--id=tense-axis', '--tense=past-perfect', '--sentence=I had left.', '--json',
+]));
+assert.match(pastPerfect.markup, /tln-sweep/);
 
-const json = JSON.parse(run(['--id=timeline-sequence', '--json']));
-assert.equal(json.id, 'timeline-sequence');
-assert.match(json.markup, /data-mode="timeline"/);
+const bilingual = JSON.parse(run([
+  '--id=tense-axis', '--version=a', '--tense=present-perfect',
+  '--sentence=I have lost my keys.', '--gloss-before=comecei', '--gloss-now=resultado', '--json',
+]));
+assert.equal(bilingual.selected_version, 'a');
+assert.match(bilingual.markup, /data-at="before">comecei</);
+assert.match(bilingual.markup, /data-at="now">resultado</);
+
+const map = JSON.parse(run(['--id=street-map', '--json']));
+assert.match(map.markup, /^<div class="vz-map">/);
+assert.match(map.markup, /<svg/);
+assert.match(map.markup, /<\/svg>/);
+assert.equal(map.markup.includes('lesson1-The Capability Map'), false);
+
+const pos = run(['--id=parts-of-speech', '--version=a']);
+assert.match(pos, /pos-i-arr/);
+const ring = run(['--id=percentage-ring', '--version=a']);
+assert.match(ring, /class="meter"/);
+const game = run(['--id=game-skeet-range']);
+assert.match(game, /data-game="skeetRange"/);
+assert.match(game, /class="game-list"/);
+assert.match(game, /class="game-start"/);
 
 const bad = spawnSync(process.execPath, [CLI, '--id=tense-axis', '--tense=not-a-tense', '--sentence=x'], { encoding: 'utf8' });
 assert.notEqual(bad.status, 0);
 assert.match(bad.stderr, /--tense must be one of/);
+const badVersion = spawnSync(process.execPath, [CLI, '--id=timeline-sequence', '--version=a'], { encoding: 'utf8' });
+assert.notEqual(badVersion.status, 0);
+assert.match(badVersion.stderr, /unknown version/);
 
 console.log('element registry checks: OK');

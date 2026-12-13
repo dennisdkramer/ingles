@@ -25,9 +25,10 @@ OPTION_TYPES = {"radio", "checkbox", "hidden", "submit", "button"}
 LAYOUT_CLASSES = {"rows", "row", "block", "qgrid", "page-container", "content-area", "itemrow", "panel", "card"}
 LAYOUT_ATTRS = ("data-look", "data-span", "data-fit", "data-layout")
 SHELL_TAGS = {
-    "html", "head", "body", "main", "header", "footer", "nav", "section",
+    "html", "head", "body", "main", "header", "footer", "nav",
     "script", "style", "link", "meta", "title", "base",
 }
+QUIZ_SECTION_IDS = ["quiz-a", "quiz-b"]
 LAYOUT_STYLE = re.compile(
     r"(?:^|;)\s*(?:text-align|display|flex|flex-direction|justify-content|align-items|"
     r"width|min-width|max-width|height|min-height|max-height|margin|margin-left|"
@@ -84,7 +85,15 @@ def check_answer_keys(soup):
         asked += 1
         key = (q.get("data-a") or "").strip()
         if not key:
-            missing.append(f"line {q.sourceline}: .qitem holds options but no data-a")
+            listen = q.select_one(".listen[data-say]")
+            say = norm_text(listen.get("data-say") if listen else "").lower()
+            if say and any(
+                norm_text(o.parent.get_text(" ", strip=True)).lower() == say
+                for o in opts if o.parent is not None
+            ):
+                answered += 1
+            else:
+                missing.append(f"line {q.sourceline}: .qitem holds options but no data-a")
         elif any(o.get("value") == key for o in opts):
             answered += 1
         else:
@@ -176,6 +185,61 @@ def check_fragment(soup):
     return found
 
 
+def _next_element_sibling(el):
+    node = el.next_sibling
+    while node is not None and isinstance(node, NavigableString) and (
+        isinstance(node, Comment) or not str(node).strip()
+    ):
+        node = node.next_sibling
+    return node
+
+
+def check_quiz_sections(soup):
+    """The only Pass-2 sections are quiz-a then quiz-b, in that order, with Quiz B marked."""
+    problems = []
+    sections = soup.find_all("section")
+    ids = [section.get("id") for section in sections]
+    if ids != QUIZ_SECTION_IDS:
+        problems.append(f"expected section ids {QUIZ_SECTION_IDS} in order; found {ids}")
+    elif _next_element_sibling(sections[0]) is not sections[1]:
+        problems.append("quiz-b must immediately follow quiz-a")
+
+    for section in sections:
+        if section.find_parent("section") is not None:
+            problems.append(f"line {section.sourceline}: nested section is not lesson content")
+        extra = set(section.attrs) - {"id", "data-quiz-b"}
+        if extra:
+            problems.append(f"line {section.sourceline}: section has non-quiz attributes {sorted(extra)}")
+        sid = section.get("id")
+        if sid not in QUIZ_SECTION_IDS:
+            continue
+        headings = section.find_all("h2", recursive=False)
+        if len(headings) != 1:
+            problems.append(f"line {section.sourceline}: {sid} must have exactly one direct h2")
+            heading = None
+        else:
+            heading = headings[0]
+        if sid == "quiz-b":
+            if heading is not None and not heading.has_attr("data-quiz-b"):
+                problems.append("quiz-b h2 is missing data-quiz-b")
+            for atom in section.select("[data-atom]"):
+                if not atom.has_attr("data-quiz-b"):
+                    problems.append(f"line {atom.sourceline}: atom inside quiz-b is missing data-quiz-b")
+        elif section.has_attr("data-quiz-b") or section.select("[data-quiz-b]"):
+            problems.append("quiz-a must not carry data-quiz-b")
+        if section.has_attr("hidden") or section.select("[hidden]"):
+            problems.append(f"{sid} must not use the hidden attribute")
+
+    headings = soup.find_all("h2")
+    if len(headings) > 6:
+        problems.append(f"{len(headings)} h2 sections exceed four teaching sections plus two quiz sections")
+    if ids == QUIZ_SECTION_IDS:
+        quiz_headings = [sections[0].find("h2"), sections[1].find("h2")]
+        if len(headings) >= 2 and (headings[-2] is not quiz_headings[0] or headings[-1] is not quiz_headings[1]):
+            problems.append("quiz-a and quiz-b must be the final two h2 sections")
+    return list(dict.fromkeys(problems))
+
+
 def audit(html_path):
     html_path = Path(html_path)
     if not html_path.exists():
@@ -184,6 +248,7 @@ def audit(html_path):
 
     soup = BeautifulSoup(html_path.read_text(encoding="utf-8"), "html.parser")
     layout = check_fragment(soup)
+    quiz = check_quiz_sections(soup)
 
     for comment in soup.find_all(string=lambda t: isinstance(t, Comment)):
         comment.extract()
@@ -199,11 +264,13 @@ def audit(html_path):
     print(f"Questions with an answer: {answered} / {asked}")
     print(f"Items printing their own answer: {len(printed)}")
     print(f"Shell/layout constructs: {len(layout)}")
+    print(f"Quiz structure defects: {len(quiz)}")
 
     sections = [
         ("answer keys", missing_keys),
         ("self-answering items", printed),
         ("shell/layout constructs", layout),
+        ("quiz structure", quiz),
     ]
     failed = False
     for title, items in sections:

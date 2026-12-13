@@ -103,7 +103,9 @@ Now that block contents are finalized, based on your read, style the blocks acco
 | `stripes` | Primarily training/quiz contant and/or keyed controls |
 | `float` | for a block whos content is less discrete, or occasionally to reduce the repetitiveness of a page with too many similar blocks |
 
-No additional authoring or styling is permitted unless explicitly prompted - author no `flex` or width on a cell
+No additional authoring or styling is permitted unless explicitly prompted - author no `flex` or width on a cell.
+
+Registry-owned composite elements (pair contrast and games) arrive complete from Pass 2. Do not add, remove, or rebuild their internal markup, and never change a game skin. Only surrounding block styling, including the `data-look` decisions above, is permitted.
 
 ## Finalization
 Before finalizing, check that `ok`/`validationErrors` pass and inspect

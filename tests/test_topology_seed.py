@@ -289,13 +289,20 @@ class CompletionTests(unittest.TestCase):
         self.paths = complete_pass2.lesson_paths(self.track_dir.name, 1)
         self.paths["pass1"].write_text("<h1>Lesson</h1>", encoding="utf-8")
         self.paths["pass2_wip"].write_text(
-            '<h1>Lesson</h1><h2>One</h2><p data-atom>Alpha</p>', encoding="utf-8")
+            '<h1>Lesson</h1><h2>One</h2><p data-atom>Alpha</p>'
+            '<section id="quiz-a"><h2>Quiz A</h2>'
+            '<div class="qitem" data-atom><input class="gap" data-answer="x"></div></section>'
+            '<section id="quiz-b"><h2 data-quiz-b>Quiz B</h2>'
+            '<div class="qitem" data-atom data-quiz-b><input class="gap" data-answer="y"></div></section>',
+            encoding="utf-8")
         assigned, _, errors = seed_tool.analyze_ids(
             self.paths["pass2_wip"].read_text(encoding="utf-8"), write=True)
         self.assertEqual(errors, [])
         self.paths["pass2_wip"].write_text(assigned, encoding="utf-8")
         self.paths["pass2_layout_wip"].write_text(
-            "section\n  topology: n1\n", encoding="utf-8")
+            "section\n  topology: n1\n\n"
+            "section\n  topology: n2\n\n"
+            "section\n  topology: n3\n", encoding="utf-8")
         self.words = self.lessons / "lesson_01.pass2.words.json"
         self.words.write_text("[]", encoding="utf-8")
 

@@ -2,7 +2,7 @@
  * clip.mjs — find, prove, cut and time a video clip.
  *
  * WHICH CLIP. The rules for choosing one live here, above the code that finds and cuts it, because this is
- * where the choice is made. The Capability Map shows the markup; the roadmap's `Clip:` line is the media brief.
+ * where the choice is made. The element registry holds the markup; the roadmap's `Clip:` line is the media brief.
  *
  *   - THE ROADMAP NAMES THE PRIMARY MEDIA BRIEF. Pass 2 may add at most one supplemental media item, with no more
  *     than two clips and two audio files in a lesson. A clip two tracks share is allowed only when it is an
