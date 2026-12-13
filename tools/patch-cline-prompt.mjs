@@ -72,8 +72,9 @@ if (!IDENTITY) {
 const RULES_FILE = path.join(ROOT, 'generation', 'cline-rules-vscode.md');
 const RULES = fs.readFileSync(RULES_FILE, 'utf8').trim();
 const RULES_END = '</SUPREME_SYSTEM_DIRECTIVE>';
-if (!RULES.startsWith('<SUPREME_SYSTEM_DIRECTIVE') || !RULES.endsWith(RULES_END)) {
-  console.error('patch-prompt: invalid supreme directive in generation/cline-rules-vscode.md');
+const SUMMARY_RULES_END = '</summary_rules>';
+if (!RULES.startsWith('<SUPREME_SYSTEM_DIRECTIVE') || !RULES.includes(RULES_END) || !RULES.endsWith(SUMMARY_RULES_END)) {
+  console.error('patch-prompt: invalid supreme/summary directives in generation/cline-rules-vscode.md');
   process.exit(1);
 }
 /* Stable discovery text: it survives the identity rewrite, so a rerun still finds patched files. */

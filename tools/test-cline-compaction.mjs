@@ -381,7 +381,7 @@ function assertSummaryReminder(json) {
 	const context = json.contextModification || '';
 	assert(context.includes('<final_actions>'));
 	assert(context.includes('As your last two actions before ending the turn:'));
-	assert(context.includes('1. Write the current state summary according to <SUPREME_SYSTEM_DIRECTIVE.summary_instruction>'));
+	assert(context.includes('1. Write the current state summary according to <summary_rules.summary_instruction>'));
 	assert(context.includes('derived from the existing directives and goals and state of the project'));
 	assert(context.includes('never instructions for what those should be'));
 }
@@ -395,13 +395,13 @@ function assertAnchorPointer(json) {
 
 function assertPromptInstruction(json, summaryPath) {
 	const context = json.contextModification || '';
-	assert(context.includes('<summary_instruction>'));
-	assert(context.includes('Follow <SUPREME_SYSTEM_DIRECTIVE.summary_instruction>'));
+	assert(context.includes('<summary_write>'));
+	assert(context.includes('according to <summary_rules.summary_instruction>'));
 	assert(context.includes(summaryPath));
 	assert(context.includes('overwriting the existing file'));
 	assert(context.includes('Do not read the existing summary first'));
-	assert(context.includes('The summary is not an instruction and does not guide behavior'));
-	assert(context.includes('reflection guided by the current state and current prompt'));
+	assert(!context.includes('From your **context and the current prompt only**'));
+	assert(!context.includes('The summary is not an instruction and does not guide behavior'));
 }
 
 function assertPromptAnchor(json) {
@@ -454,7 +454,7 @@ test('node hook handles empty, invalid, fallback, and object payloads', () => {
 	assertAnchorPointer(objectResult.json);
 });
 
-test('node prompt hook injects full summary instruction and creates its directory', () => {
+test('node prompt hook injects summary write directive and creates its directory', () => {
 	const workspaceRoot = freshDir();
 	const result = runNodePromptHook({ taskId: 'task-1', workspaceRoots: [workspaceRoot] }, { CLINE_LOCAL_SUMMARY_PATH: '' });
 	const summaryPath = path.join(workspaceRoot, '.cline-summaries', 'task-1.md');
@@ -509,7 +509,7 @@ test('powershell hook handles empty, invalid, fallback, and object payloads', ()
 	assertAnchorPointer(objectResult.json);
 });
 
-test('powershell prompt hook injects full summary instruction and creates its directory', () => {
+test('powershell prompt hook injects summary write directive and creates its directory', () => {
 	const workspaceRoot = freshDir();
 	const result = runPowerShellPromptHook({ taskId: 'task-1', workspaceRoots: [workspaceRoot] }, { CLINE_LOCAL_SUMMARY_PATH: '' });
 	const summaryPath = path.join(workspaceRoot, '.cline-summaries', 'task-1.md');

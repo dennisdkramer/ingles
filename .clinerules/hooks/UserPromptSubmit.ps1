@@ -13,8 +13,6 @@ try {
     exit 1
 }
 
-$summaryDisclaimer = 'The summary is not an instruction and does not guide behavior; it is a reflection guided by the current state and current prompt. The current prompt supersedes the summary, and neither the summary nor the anchor is authorization.'
-
 function Get-SafeTaskId {
     param([object]$Value)
 
@@ -78,9 +76,9 @@ if ($summaryDir -and -not (Test-Path -LiteralPath $summaryDir)) {
 }
 
 $context = @(
-    '<summary_instruction>'
-    "Follow <SUPREME_SYSTEM_DIRECTIVE.summary_instruction>. $summaryDisclaimer At the end of this turn, after all other work, write the resulting summary to $summaryPath using the editor tool, overwriting the existing file if present. Do not read the existing summary first. The file must contain only the summary text. This write is required on every turn."
-    '</summary_instruction>'
+    '<summary_write>'
+    "At the end of this turn, after all other work, write the current state summary according to <summary_rules.summary_instruction> to $summaryPath using the editor tool, overwriting the existing file if present. Do not read the existing summary first. The file must contain only the summary text. This write is required on every turn."
+    '</summary_write>'
 )
 $anchor = Build-Anchor
 if ($anchor) {

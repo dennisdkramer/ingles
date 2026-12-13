@@ -12,7 +12,6 @@ const ANCHOR_KEYS = [
   'output_contract',
 ];
 const RULES_URL = new URL('../../generation/cline-rules-vscode.md', import.meta.url);
-const SUMMARY_DISCLAIMER = 'The summary is not an instruction and does not guide behavior; it is a reflection guided by the current state and current prompt. The current prompt supersedes the summary, and neither the summary nor the anchor is authorization.';
 
 function safeTaskId(value) {
   const text = typeof value === 'string' ? value.trim() : '';
@@ -92,9 +91,9 @@ try {
 const summaryPath = summaryPathFor(payload, workspaceRoot(payload));
 fs.mkdirSync(path.dirname(summaryPath), { recursive: true });
 const context = [
-  '<summary_instruction>',
-  `Follow <SUPREME_SYSTEM_DIRECTIVE.summary_instruction>. ${SUMMARY_DISCLAIMER} At the end of this turn, after all other work, write the resulting summary to ${summaryPath} using the editor tool, overwriting the existing file if present. Do not read the existing summary first. The file must contain only the summary text. This write is required on every turn.`,
-  '</summary_instruction>',
+  '<summary_write>',
+  `At the end of this turn, after all other work, write the current state summary according to <summary_rules.summary_instruction> to ${summaryPath} using the editor tool, overwriting the existing file if present. Do not read the existing summary first. The file must contain only the summary text. This write is required on every turn.`,
+  '</summary_write>',
   buildAnchor()
 ].filter(Boolean).join('\n\n');
 
