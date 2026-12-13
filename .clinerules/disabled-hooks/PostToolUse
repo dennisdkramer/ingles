@@ -1,0 +1,56 @@
+#!/usr/bin/env node
+// DISABLED during rules/compaction work: return a valid no-op hook response.
+process.stdout.write('{}\n');
+process.exit(0);
+
+import fs from 'node:fs';
+import path from 'node:path';
+
+const input = fs.readFileSync(0, 'utf8');
+let payload = {};
+if (input.trim()) {
+	try {
+		payload = JSON.parse(input);
+	} catch (error) {
+		console.error(`PostToolUse: invalid JSON on stdin: ${error.message}`);
+		process.exit(1);
+	}
+}
+
+/* Re-feed the rules and refresh the local summary only after substantial context growth. */
+const HIGH_VOLUME_TOOLS = new Set([
+	'read_files',
+	'read_file',
+	'search_codebase',
+	'search_files',
+	'run_commands',
+	'execute_command',
+	'bash',
+	'fetch_web_content',
+	'use_mcp_tool',
+	'access_mcp_resource',
+]);
+const MIN_RESULT_CHARS = 20000;
+const workspaceRoot = payload?.workspaceRoots?.[0] || process.cwd();
+const taskId = typeof payload?.taskId === 'string' && payload.taskId.trim() ? payload.taskId.trim() : 'unknown-task';
+const safeTaskId = taskId.replace(/[^A-Za-z0-9._-]/g, '_');
+const SUMMARY_PATH = process.env.CLINE_LOCAL_SUMMARY_PATH || path.join(workspaceRoot, '.cline-summaries', `${safeTaskId}.md`);
+const PROMPT_URL = new URL('../../generation/cline-compaction.md', import.meta.url);
+const RECENCY_ANCHOR = '<recency_anchor>STRICT BOUNDARY: touch ONLY explicitly allowed files; never batch instruction reads; no tool restating; cite path:line.</recency_anchor>';
+const toolName = payload?.postToolUse?.toolName ?? payload?.tool_result?.name ?? '';
+const rawResult = payload?.postToolUse?.result ?? payload?.tool_result?.output ?? '';
+const result = typeof rawResult === 'string' ? rawResult : JSON.stringify(rawResult ?? '');
+let output = {};
+if (HIGH_VOLUME_TOOLS.has(toolName) && result.length >= MIN_RESULT_CHARS) {
+	fs.mkdirSync(path.dirname(SUMMARY_PATH), { recursive: true });
+	const priorSummary = fs.existsSync(SUMMARY_PATH) ? fs.readFileSync(SUMMARY_PATH, 'utf8').trim() : '';
+	const instruction = fs.readFileSync(PROMPT_URL, 'utf8').trim();
+	const context = [
+		RECENCY_ANCHOR,
+		`<summary_write>At the end of this turn, after all other work and tool calls, write the resulting summary to ${SUMMARY_PATH} using the editor tool, then give your final response. Treat this write as required, not optional; if a write attempt fails, retry it once. The reference point is the end of the turn, not the point at which this instruction was injected. Do not write it immediately upon reading this instruction. Make at most one successful summary write per turn. The file must contain only the summary text.</summary_write>`,
+		`<summary_instruction>\n${instruction}\n</summary_instruction>`,
+		priorSummary ? `<prior_summary>\n${priorSummary}\n</prior_summary>` : '',
+	].filter(Boolean).join('\n\n');
+	output = { cancel: false, contextModification: context };
+}
+process.stdout.write(`${JSON.stringify(output)}\n`);

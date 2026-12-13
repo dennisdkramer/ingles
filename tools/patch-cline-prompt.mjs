@@ -33,6 +33,9 @@
  * What is deliberately KEPT: "IMPORTANT: Always include tool calls in your response until the task is
  * completed" — that keeps the agent working to the end instead of stopping early with prose.
  *
+ * The ask_question tool is disabled in the act/plan tool configurations. Clarifications belong in the
+ * final response, not a terminal tool call.
+ *
  * These strings are hand-maintained prose with typos ("Do not indicates", "will considered"). Match on
  * the typo, not on a corrected form — a corrected form does not exist in the bundle.
  *
@@ -155,6 +158,7 @@ const EDITS = [
   ['REMEMBER, be helpful and proactive! Don\'t ask for permission to do something when you can do it! Do not indicates you will be using a tool unless you are actually going to use it.\n\n', ''],
   ['When you have completed the task, please provide a summary of what you did and any relevant information that the user should know. This will help ensure that the user understands the changes made and can easily follow up if they have any questions or need further assistance. Do not indicate that you will perform an action without actually doing it. Always provide the final result in your response. Always validate your answer with checking the code and running it if possible. ',
     'When you have completed the task, provide the final result in your response. Do not indicate that you will perform an action without actually doing it. Validate the result by checking the code and running it if possible. '],
+  ['enableSkills:!0,enableAskQuestion:!0,enableSubmitAndExit', 'enableSkills:!0,enableAskQuestion:!1,enableSubmitAndExit'],
   ['"{{CLINE_RULES_DISABLED}}"', '"{{CLINE_RULES}}"'],
   ['\n\n{{CLINE_METADATA}}', '\n{{CLINE_RULES}}\n{{CLINE_METADATA}}'],
 ];
