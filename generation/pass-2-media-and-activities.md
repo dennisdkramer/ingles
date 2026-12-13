@@ -13,7 +13,7 @@ Every lesson requires two parallel end-of-lesson assessments (**Quiz A** and **Q
 
 ### 1. Question Mix & Structure
 * **70% Current Lesson Targets:** Require active production (L1-to-L2 translation, sentence transformation, or error repair) testing today's grammar, vocabulary, and connected-speech mechanics.
-* **30% Spaced Retrieval (`N-1` & `N-3`):** Include 2–3 questions that combine today's target rule with structures from the immediately preceding lesson (`N-1`) and an earlier lesson (`N-3`).
+* **30% Spaced Retrieval (`N-1`–`N-3`):** Include 30% of the quiz questions as retrieval items that combine today's target rule with structures from the previous three lessons (`N-1`, `N-2`, `N-3`).
 
 ### 2. L1–L2 Interference Trap Integration
 <trap_injection_logic>
@@ -46,8 +46,8 @@ Read only:
 - the lesson's `*.pass1.html` checkpoint;
 - this file and `generation/language-rules.md`;
 - `tracks/<track>/voice.md` for a track lesson, or `tracks/Track Templates/voice.md` for lesson 00; use its `[TARGET LANGUAGE]`, `[TARGET LOCALE]`, `[NATIVE LANGUAGE]`, and `[NATIVE LOCALE]` tokens directly;
-- for a track lesson, the roadmap context: Call `node generation/roadmap-entry.mjs tracks/<track> <NN> --pass=2`. Lesson 00 skips the roadmap call and uses the Pass-1 checkpoint and the user-supplied lesson prompt as its source of truth;
- **Respect Pass 1** - if the Pass 1 WIP file's taught concepts clearly stray from the roadmap context, it is intentional: void the results of this call, infer the necessary information from what Pass 1 authored;
+- for a track lesson, the roadmap extract: Call `node generation/roadmap-entry.mjs tracks/<track> <NN> --pass=2`. It returns only the current lesson's `Clip:` line and the `Concepts:` lines for `N-1` through `N-3`, in that order. Lesson 00 skips the roadmap call and uses the Pass-1 checkpoint and the user-supplied lesson prompt as its source of truth;
+ **Respect Pass 1** - The `Concepts:` lines are retrieval tags only. If Pass 1's taught concepts differ from them, follow Pass 1; do not use roadmap tags to add or redirect teaching;
 - the track's `track_ledger.json` `lessons` map, including the current lesson's Pass-1 vocabulary;
 - for a track lesson, `tracks/<track>/l1_traps.json` if it exists. `[ELIGIBLE_TRAPS]` is the array of entries whose `unlock_lesson` is less than or equal to the current lesson number; if the file is absent or no entries qualify, it is empty. Lesson 00 has no trap map;
 - `generation/media/clips.json`, and `generation/media/clip-pools.json` / `generation/media/clip-patterns.json` when searching for a clip;
@@ -175,10 +175,6 @@ Pass 3 decides the surrounding block, rows, cells, grids, and looks. Write the a
 
 An item uses only language the lesson has taught. It never asks the student to copy a sentence already printed on the page; a meaning question about a printed line is valid, and so is an exercise whose purpose is to find something in the text.
 
-## Vocabulary recovery
-
-After the lesson's inclusions and integration are complete, check the roadmap's current `Vocabulary:` items (or, for lesson 00, the current lesson's `track_ledger.json` entry) against what the lesson actually teaches. When an item appears in the finished lesson but its meaning is not taught, add it to one `<table class="chart">` only if its intended meaning is clear: one row with the [target item] in `<th>` and a concise, context-correct native translation in `<td><span data-native>…</span></td>`. Put the chart near the first use of the words it contains. Add no chart when every included item is taught; skip uncertain cases without investigation rather than forcing a translation.
-
 ## Topology handoff
 
 Do this after the fragment's content is stable, and before the completion command.
@@ -210,7 +206,7 @@ unpromoted.
 
 ## End-of-pass audit
 
-First use the editor (UTF-8, no BOM) to write `lesson_<NN>.pass2.words.json` (or `lesson_00_<slug>.pass2.words.json`) beside the WIP fragment. It contains a JSON array of the vocabulary this pass adds and every [target item] from the vocabulary recovery section above which is not already in the current lesson's ledger entry (`["new", "words"]`; use `[]` when it adds none). Then run the audit through the completion helper:
+First use the editor (UTF-8, no BOM) to write `lesson_<NN>.pass2.words.json` (or `lesson_00_<slug>.pass2.words.json`) beside the WIP fragment. It contains a JSON array of the vocabulary this pass adds (`["new", "words"]`; use `[]` when it adds none). Then run the audit through the completion helper:
 
 ```
 python generation/checks/complete_pass2.py <track-directory> <lesson-number> --words-file <words-file-path>
