@@ -1,0 +1,61 @@
+#!/usr/bin/env node
+import fs from 'node:fs';
+import path from 'node:path';
+
+const FALLBACK_TASK_ID = 'unknown-task';
+const SUMMARY_DIR = '.cline-summaries';
+const MAX_ID_LENGTH = 100;
+
+function safeTaskId(value) {
+  const text = typeof value === 'string' ? value.trim() : '';
+  const base = path.basename(text || FALLBACK_TASK_ID).replace(/[^A-Za-z0-9._-]/g, '_');
+  return base.slice(0, MAX_ID_LENGTH) || FALLBACK_TASK_ID;
+}
+
+function workspaceRoot(payload) {
+  const fromEnv = process.env.CLINE_WORKSPACE_ROOT?.trim();
+  const fromPayload = Array.isArray(payload?.workspaceRoots) && typeof payload.workspaceRoots[0] === 'string'
+    ? payload.workspaceRoots[0].trim()
+    : '';
+  return path.resolve(fromEnv || fromPayload || process.cwd());
+}
+
+function summaryPathFor(payload, workspace) {
+  const override = process.env.CLINE_LOCAL_SUMMARY_PATH?.trim();
+  if (override) return override;
+  return path.join(workspace, SUMMARY_DIR, `${safeTaskId(payload?.taskId)}.md`);
+}
+
+function output(payload) {
+  return { cancel: false, contextModification: payload };
+}
+
+async function readStdin() {
+  const chunks = [];
+  for await (const chunk of process.stdin) chunks.push(chunk);
+  return Buffer.concat(chunks).toString('utf8');
+}
+
+const raw = await readStdin();
+if (!raw.trim()) {
+  process.stdout.write('{}\n');
+  process.exit(0);
+}
+
+let payload;
+try {
+  payload = JSON.parse(raw);
+} catch (error) {
+  process.stderr.write(`UserPromptSubmit hook: invalid JSON payload: ${error.message}\n`);
+  process.exit(1);
+}
+
+const summaryPath = summaryPathFor(payload, workspaceRoot(payload));
+fs.mkdirSync(path.dirname(summaryPath), { recursive: true });
+const context = [
+  '<summary_instruction>',
+  `Follow SUPREME_SYSTEM_DIRECTIVE.summary_instruction. At the end of this turn, after all other work, write the resulting summary to ${summaryPath} using the editor tool, overwriting the existing file if present. Do not read the existing summary first. The file must contain only the summary text. This write is required on every turn.`,
+  '</summary_instruction>'
+].join('\n');
+
+process.stdout.write(`${JSON.stringify(output(context))}\n`);

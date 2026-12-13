@@ -10,13 +10,7 @@ if ($inputJson.Trim()) {
 }
 
 $completionTools = @('attempt_completion', 'submit_and_exit')
-$workspaceRoot = if ($payload.workspaceRoots -and $payload.workspaceRoots.Count -gt 0) { [string]$payload.workspaceRoots[0] } else { (Get-Location).Path }
-$taskId = if ($payload.taskId) { [string]$payload.taskId } else { 'unknown-task' }
-$safeTaskId = [regex]::Replace($taskId, '[^A-Za-z0-9._-]', '_')
-$summaryPath = if ($env:CLINE_LOCAL_SUMMARY_PATH) { $env:CLINE_LOCAL_SUMMARY_PATH } else { Join-Path $workspaceRoot (Join-Path '.cline-summaries' ($safeTaskId + '.md')) }
-$summaryInstruction = @'
-From your **context and the current prompt only**: Consider the current state of the elements of the project that this task has touched and any planned or unfinished work that is definitely not stale. If plans and details were parked in PENDING.md or elsewhere, retain only a high level understanding of their intent, and knowledge of where they were authored. For plans that are still green and not parked in a file, consider the current user prompt and whether it redirects/contradicts/ or builds on any of those things - build a summary that includes the main direction(s) that this task has gone in, what is left to be done relative to those goals, what the most recent work entailed and whether the user is satisfied with that work or not and why, and what the user specifically wants to know or work on next as detailed in the current prompt
-'@
+$summaryReminder = '<summary_reminder>Follow the summary instruction injected this turn and SUPREME_SYSTEM_DIRECTIVE.summary_instruction; write the summary before the final response if it is not already written.</summary_reminder>'
 $toolName = ''
 if ($null -ne $payload.postToolUse.toolName) {
 	$toolName = [string]$payload.postToolUse.toolName
@@ -63,16 +57,21 @@ function Build-Anchor {
 }
 
 $output = [ordered]@{}
-if ($completionTools -contains $toolName) {
-	$summaryDir = Split-Path -Parent $summaryPath
-	if ($summaryDir -and -not (Test-Path -LiteralPath $summaryDir)) {
-		New-Item -ItemType Directory -Path $summaryDir -Force | Out-Null
-	}
+if ($toolName -eq 'submit_and_exit') {
 	$anchor = Build-Anchor -Tool $toolName
+	if ($anchor) {
+		$output = [ordered]@{
+			cancel = $false
+			contextModification = $anchor
+		}
+	}
+} elseif ($toolName) {
 	$sections = @()
-	if ($anchor) { $sections += $anchor }
-	$sections += "<summary_write>Write the resulting summary to $summaryPath using the editor tool, overwriting the existing file if present. Do not read the existing summary first. This write is required on every completion. The file must contain only the summary text.</summary_write>"
-	$sections += "<summary_instruction>`n$summaryInstruction`n</summary_instruction>"
+	if ($completionTools -contains $toolName) {
+		$anchor = Build-Anchor -Tool $toolName
+		if ($anchor) { $sections += $anchor }
+	}
+	$sections += $summaryReminder
 	$output = [ordered]@{
 		cancel = $false
 		contextModification = ($sections -join "`n`n")

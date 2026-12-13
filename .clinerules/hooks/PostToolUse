@@ -1,6 +1,5 @@
 #!/usr/bin/env node
 import fs from 'node:fs';
-import path from 'node:path';
 
 const input = fs.readFileSync(0, 'utf8');
 let payload = {};
@@ -30,11 +29,7 @@ const ANCHOR_KEYS = {
 	],
 };
 const NL = String.fromCharCode(10);
-const workspaceRoot = payload?.workspaceRoots?.[0] || process.cwd();
-const taskId = typeof payload?.taskId === 'string' && payload.taskId.trim() ? payload.taskId.trim() : 'unknown-task';
-const safeTaskId = taskId.replace(/[^A-Za-z0-9._-]/g, '_');
-const SUMMARY_PATH = process.env.CLINE_LOCAL_SUMMARY_PATH || path.join(workspaceRoot, '.cline-summaries', `${safeTaskId}.md`);
-const SUMMARY_INSTRUCTION = `From your **context and the current prompt only**: Consider the current state of the elements of the project that this task has touched and any planned or unfinished work that is definitely not stale. If plans and details were parked in PENDING.md or elsewhere, retain only a high level understanding of their intent, and knowledge of where they were authored. For plans that are still green and not parked in a file, consider the current user prompt and whether it redirects/contradicts/ or builds on any of those things - build a summary that includes the main direction(s) that this task has gone in, what is left to be done relative to those goals, what the most recent work entailed and whether the user is satisfied with that work or not and why, and what the user specifically wants to know or work on next as detailed in the current prompt`;
+const SUMMARY_REMINDER = '<summary_reminder>Follow the summary instruction injected this turn and SUPREME_SYSTEM_DIRECTIVE.summary_instruction; write the summary before the final response if it is not already written.</summary_reminder>';
 const VSCODE_RULES_URL = new URL('../../generation/cline-rules-vscode.md', import.meta.url);
 const CLI_RULES_URL = new URL('../../CLINE_CLI_RULES.md', import.meta.url);
 const toolName = payload?.postToolUse?.toolName ?? payload?.tool_result?.name ?? '';
@@ -74,14 +69,16 @@ function buildAnchor(tool) {
 }
 
 let output = {};
-if (COMPLETION_TOOLS.has(toolName)) {
-	fs.mkdirSync(path.dirname(SUMMARY_PATH), { recursive: true });
+if (toolName === 'submit_and_exit') {
 	const anchor = buildAnchor(toolName);
-	const context = [
-		anchor,
-		`<summary_write>Write the resulting summary to ${SUMMARY_PATH} using the editor tool, overwriting the existing file if present. Do not read the existing summary first. This write is required on every completion. The file must contain only the summary text.</summary_write>`,
-		`<summary_instruction>${NL}${SUMMARY_INSTRUCTION}${NL}</summary_instruction>`,
-	].filter(Boolean).join(NL + NL);
-	output = { cancel: false, contextModification: context };
+	if (anchor) output = { cancel: false, contextModification: anchor };
+} else if (toolName) {
+	const sections = [];
+	if (COMPLETION_TOOLS.has(toolName)) {
+		const anchor = buildAnchor(toolName);
+		if (anchor) sections.push(anchor);
+	}
+	sections.push(SUMMARY_REMINDER);
+	output = { cancel: false, contextModification: sections.join(NL + NL) };
 }
 process.stdout.write(`${JSON.stringify(output)}${NL}`);
