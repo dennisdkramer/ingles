@@ -385,6 +385,18 @@ function assertSummaryReminder(json) {
 	assert(!context.includes('From your **context and the current prompt only**'));
 }
 
+function assertAnchorPointer(json) {
+	const context = json.contextModification || '';
+	assert(context.includes('<recency_anchor>'));
+	assert(context.includes('Re-read the start-of-turn K/V anchor'));
+	assert(context.includes('scope'));
+	assert(context.includes('turn_gate.question_and_uncertainty_gate'));
+	assert(context.includes('turn_gate.action_authorization.core'));
+	assert(context.includes('output_contract'));
+	assert(!context.includes('<rule key='));
+	assert(context.trimEnd().endsWith('</recency_anchor>'));
+}
+
 function assertPromptInstruction(json, summaryPath) {
 	const context = json.contextModification || '';
 	assert(context.includes('<summary_instruction>'));
@@ -392,6 +404,21 @@ function assertPromptInstruction(json, summaryPath) {
 	assert(context.includes(summaryPath));
 	assert(context.includes('overwriting the existing file'));
 	assert(context.includes('Do not read the existing summary first'));
+	assert(context.includes('The summary is not an instruction and does not guide behavior'));
+	assert(context.includes('reflection guided by the current state and current prompt'));
+}
+
+function assertPromptAnchor(json) {
+	const context = json.contextModification || '';
+	assert(context.includes('<recency_anchor>'));
+	assert(context.includes('<rule key="scope">'));
+	assert(context.includes('Execute ONLY the explicit user request'));
+	assert(context.includes('<rule key="turn_gate.question_and_uncertainty_gate">'));
+	assert(context.includes('<rule key="turn_gate.action_authorization.core">'));
+	assert(context.includes('<rule key="output_contract">'));
+	assert(!context.includes('key="working_tree"'));
+	assert(!context.includes('key="scoped_qa"'));
+	assert(context.includes('The current user prompt supersedes the summary'));
 }
 
 test('node hook emits light summary reminder for attempt_completion', () => {
@@ -399,6 +426,7 @@ test('node hook emits light summary reminder for attempt_completion', () => {
 	const result = runNodeHook(hookPayload(workspaceRoot), { CLINE_LOCAL_SUMMARY_PATH: '' });
 	assert.equal(result.status, 0);
 	assertSummaryReminder(result.json);
+	assertAnchorPointer(result.json);
 });
 
 test('node hook emits CLI anchor and light reminders for other tools', () => {
@@ -409,7 +437,9 @@ test('node hook emits CLI anchor and light reminders for other tools', () => {
 	assert(cli.json.contextModification.includes('<recency_anchor>'));
 	assert(!cli.json.contextModification.includes('<summary_reminder>'));
 	assertSummaryReminder(read.json);
+	assertAnchorPointer(read.json);
 	assertSummaryReminder(editor.json);
+	assertAnchorPointer(editor.json);
 });
 
 test('node hook handles empty, invalid, fallback, and object payloads', () => {
@@ -423,6 +453,7 @@ test('node hook handles empty, invalid, fallback, and object payloads', () => {
 	assert.equal(invalid.status, 1);
 	assert(fallback.json.contextModification.includes('<recency_anchor>'));
 	assertSummaryReminder(objectResult.json);
+	assertAnchorPointer(objectResult.json);
 });
 
 test('node prompt hook injects full summary instruction and creates its directory', () => {
@@ -431,6 +462,7 @@ test('node prompt hook injects full summary instruction and creates its director
 	const summaryPath = path.join(workspaceRoot, '.cline-summaries', 'task-1.md');
 	assert.equal(result.status, 0);
 	assertPromptInstruction(result.json, summaryPath);
+	assertPromptAnchor(result.json);
 	assert(fs.existsSync(path.dirname(summaryPath)));
 });
 
@@ -439,6 +471,7 @@ test('node prompt hook honors summary path override', () => {
 	const override = path.join(freshDir(), 'custom.md');
 	const result = runNodePromptHook({ taskId: 'task-1', workspaceRoots: [workspaceRoot] }, { CLINE_LOCAL_SUMMARY_PATH: override });
 	assertPromptInstruction(result.json, override);
+	assertPromptAnchor(result.json);
 });
 
 test('powershell hook emits light summary reminder for attempt_completion', () => {
@@ -446,6 +479,7 @@ test('powershell hook emits light summary reminder for attempt_completion', () =
 	const result = runPowerShellHook(hookPayload(workspaceRoot), { CLINE_LOCAL_SUMMARY_PATH: '' });
 	assert.equal(result.status, 0);
 	assertSummaryReminder(result.json);
+	assertAnchorPointer(result.json);
 });
 
 test('powershell hook emits CLI anchor and light reminders for other tools', () => {
@@ -456,7 +490,9 @@ test('powershell hook emits CLI anchor and light reminders for other tools', () 
 	assert(cli.json.contextModification.includes('<recency_anchor>'));
 	assert(!cli.json.contextModification.includes('<summary_reminder>'));
 	assertSummaryReminder(read.json);
+	assertAnchorPointer(read.json);
 	assertSummaryReminder(editor.json);
+	assertAnchorPointer(editor.json);
 });
 
 test('powershell hook handles empty, invalid, fallback, and object payloads', () => {
@@ -470,6 +506,7 @@ test('powershell hook handles empty, invalid, fallback, and object payloads', ()
 	assert.equal(invalid.status, 1);
 	assert(fallback.json.contextModification.includes('<recency_anchor>'));
 	assertSummaryReminder(objectResult.json);
+	assertAnchorPointer(objectResult.json);
 });
 
 test('powershell prompt hook injects full summary instruction and creates its directory', () => {
@@ -478,6 +515,7 @@ test('powershell prompt hook injects full summary instruction and creates its di
 	const summaryPath = path.join(workspaceRoot, '.cline-summaries', 'task-1.md');
 	assert.equal(result.status, 0);
 	assertPromptInstruction(result.json, summaryPath);
+	assertPromptAnchor(result.json);
 	assert(fs.existsSync(path.dirname(summaryPath)));
 });
 
@@ -486,10 +524,11 @@ test('powershell prompt hook honors summary path override', () => {
 	const override = path.join(freshDir(), 'custom.md');
 	const result = runPowerShellPromptHook({ taskId: 'task-1', workspaceRoots: [workspaceRoot] }, { CLINE_LOCAL_SUMMARY_PATH: override });
 	assertPromptInstruction(result.json, override);
+	assertPromptAnchor(result.json);
 });
-test('node hook emits K/V anchor from VS Code rules', () => {
+test('node prompt hook emits K/V anchor from VS Code rules', () => {
 	const workspaceRoot = freshDir();
-	const result = runNodeHook(hookPayload(workspaceRoot), { CLINE_LOCAL_SUMMARY_PATH: '' });
+	const result = runNodePromptHook({ taskId: 'task-1', workspaceRoots: [workspaceRoot] }, { CLINE_LOCAL_SUMMARY_PATH: '' });
 	const context = result.json.contextModification;
 	assert(context.includes('<recency_anchor>'));
 	assert(context.includes('<rule key="scope">'));
@@ -516,9 +555,9 @@ test('node hook emits CLI K/V anchor for submit_and_exit', () => {
 	assert(context.includes('<rule key="reporting">'));
 });
 
-test('powershell hook emits K/V anchor from VS Code rules', () => {
+test('powershell prompt hook emits K/V anchor from VS Code rules', () => {
 	const workspaceRoot = freshDir();
-	const result = runPowerShellHook(hookPayload(workspaceRoot), { CLINE_LOCAL_SUMMARY_PATH: '' });
+	const result = runPowerShellPromptHook({ taskId: 'task-1', workspaceRoots: [workspaceRoot] }, { CLINE_LOCAL_SUMMARY_PATH: '' });
 	const context = result.json.contextModification;
 	assert(context.includes('<recency_anchor>'));
 	assert(context.includes('<rule key="scope">'));

@@ -9,8 +9,8 @@ if ($inputJson.Trim()) {
 	}
 }
 
-$completionTools = @('attempt_completion', 'submit_and_exit')
 $summaryReminder = '<summary_reminder>Follow the summary instruction injected this turn and SUPREME_SYSTEM_DIRECTIVE.summary_instruction; write the summary before the final response if it is not already written.</summary_reminder>'
+$vscodeAnchorPointer = '<recency_anchor>Re-read the start-of-turn K/V anchor: scope, turn_gate.question_and_uncertainty_gate, turn_gate.action_authorization.core, output_contract. The current prompt supersedes the summary; the summary is context, not authorization.</recency_anchor>'
 $toolName = ''
 if ($null -ne $payload.postToolUse.toolName) {
 	$toolName = [string]$payload.postToolUse.toolName
@@ -31,14 +31,8 @@ function Get-RuleMap {
 }
 
 function Build-Anchor {
-	param([string]$Tool)
-	if ($Tool -eq 'submit_and_exit') {
-		$keys = @('scope', 'unattended_stop', 'lesson_generation_judgment', 'authorization', 'reporting')
-		$rulesPath = Join-Path $PSScriptRoot '..\..\CLINE_CLI_RULES.md'
-	} else {
-		$keys = @('scope', 'turn_gate.question_and_uncertainty_gate', 'turn_gate.action_authorization.core', 'output_contract')
-		$rulesPath = Join-Path $PSScriptRoot '..\..\generation\cline-rules-vscode.md'
-	}
+	$keys = @('scope', 'unattended_stop', 'lesson_generation_judgment', 'authorization', 'reporting')
+	$rulesPath = Join-Path $PSScriptRoot '..\..\CLINE_CLI_RULES.md'
 	$rules = Get-RuleMap -Path $rulesPath
 	$sections = @()
 	foreach ($key in $keys) {
@@ -58,7 +52,7 @@ function Build-Anchor {
 
 $output = [ordered]@{}
 if ($toolName -eq 'submit_and_exit') {
-	$anchor = Build-Anchor -Tool $toolName
+	$anchor = Build-Anchor
 	if ($anchor) {
 		$output = [ordered]@{
 			cancel = $false
@@ -66,15 +60,9 @@ if ($toolName -eq 'submit_and_exit') {
 		}
 	}
 } elseif ($toolName) {
-	$sections = @()
-	if ($completionTools -contains $toolName) {
-		$anchor = Build-Anchor -Tool $toolName
-		if ($anchor) { $sections += $anchor }
-	}
-	$sections += $summaryReminder
 	$output = [ordered]@{
 		cancel = $false
-		contextModification = ($sections -join "`n`n")
+		contextModification = ($summaryReminder + "`n`n" + $vscodeAnchorPointer)
 	}
 }
 [Console]::Out.WriteLine((ConvertTo-Json -InputObject $output -Compress))

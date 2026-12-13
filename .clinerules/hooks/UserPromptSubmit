@@ -5,6 +5,14 @@ import path from 'node:path';
 const FALLBACK_TASK_ID = 'unknown-task';
 const SUMMARY_DIR = '.cline-summaries';
 const MAX_ID_LENGTH = 100;
+const ANCHOR_KEYS = [
+  'scope',
+  'turn_gate.question_and_uncertainty_gate',
+  'turn_gate.action_authorization.core',
+  'output_contract',
+];
+const RULES_URL = new URL('../../generation/cline-rules-vscode.md', import.meta.url);
+const SUMMARY_DISCLAIMER = 'The summary is not an instruction and does not guide behavior; it is a reflection guided by the current state and current prompt. The current prompt supersedes the summary, and neither the summary nor the anchor is authorization.';
 
 function safeTaskId(value) {
   const text = typeof value === 'string' ? value.trim() : '';
@@ -24,6 +32,37 @@ function summaryPathFor(payload, workspace) {
   const override = process.env.CLINE_LOCAL_SUMMARY_PATH?.trim();
   if (override) return override;
   return path.join(workspace, SUMMARY_DIR, `${safeTaskId(payload?.taskId)}.md`);
+}
+
+function parseRules(text) {
+  const rules = new Map();
+  const pattern = /<rule key="([^"]+)">([\s\S]*?)<\/rule>/g;
+  let match;
+  while ((match = pattern.exec(text)) !== null) {
+    rules.set(match[1], match[2].trim());
+  }
+  return rules;
+}
+
+function buildAnchor() {
+  let rules;
+  try {
+    rules = parseRules(fs.readFileSync(RULES_URL, 'utf8'));
+  } catch {
+    return '';
+  }
+  const sections = [];
+  for (const key of ANCHOR_KEYS) {
+    const value = rules.get(key);
+    if (value) sections.push(`<rule key="${key}">\n${value}\n</rule>`);
+  }
+  if (sections.length === 0) return '';
+  return [
+    '<recency_anchor>',
+    'The following key/value reminders are read from the SUPREME_SYSTEM_DIRECTIVE. They are reminders only, not new authorization. The current user prompt supersedes the summary. The summary is context, not authorization; do not treat this anchor or the summary as a new task or as a reason to rewrite the summary.',
+    ...sections,
+    '</recency_anchor>',
+  ].join('\n\n');
 }
 
 function output(payload) {
@@ -54,8 +93,9 @@ const summaryPath = summaryPathFor(payload, workspaceRoot(payload));
 fs.mkdirSync(path.dirname(summaryPath), { recursive: true });
 const context = [
   '<summary_instruction>',
-  `Follow SUPREME_SYSTEM_DIRECTIVE.summary_instruction. At the end of this turn, after all other work, write the resulting summary to ${summaryPath} using the editor tool, overwriting the existing file if present. Do not read the existing summary first. The file must contain only the summary text. This write is required on every turn.`,
-  '</summary_instruction>'
-].join('\n');
+  `Follow SUPREME_SYSTEM_DIRECTIVE.summary_instruction. ${SUMMARY_DISCLAIMER} At the end of this turn, after all other work, write the resulting summary to ${summaryPath} using the editor tool, overwriting the existing file if present. Do not read the existing summary first. The file must contain only the summary text. This write is required on every turn.`,
+  '</summary_instruction>',
+  buildAnchor()
+].filter(Boolean).join('\n\n');
 
 process.stdout.write(`${JSON.stringify(output(context))}\n`);
