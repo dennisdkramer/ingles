@@ -74,6 +74,20 @@ assert.match(byId['tense-axis'].optional_subelements[0].instructions, /cannot be
 assert.equal(byId['street-map'].parent.markup.includes('<svg'), true);
 assert.ok(byId['street-map'].parent.markup.length > 10000);
 assert.equal(byId['street-map'].parent.markup.includes('lesson1-The Capability Map'), false);
+assert.equal(byId['street-map'].versions.length, 0);
+assert.deepEqual(byId['chart-table'].versions.map(version => version.label), ['a']);
+assert.deepEqual(byId['chart-table'].optional_subelements.map(subelement => subelement.label), ['E1', 'E2', 'E3', 'E4', 'E5']);
+assert.equal(byId['correction'].versions.length, 0);
+assert.deepEqual(byId['dictation'].versions.map(version => version.label), ['b']);
+assert.equal(byId['chartanswer'].versions.length, 0);
+assert.equal(byId['chartanswer'].optional_subelements.length, 0);
+assert.match(byId['chartanswer'].parent.markup, /class="listen"/);
+assert.equal(byId['game-catch-basket'].versions.length, 0);
+assert.equal(byId['game-bingo-card'].versions.length, 0);
+assert.match(byId['game-bingo-card'].parent.markup, /class="listen"/);
+assert.match(byId['game-bingo-card'].parent.markup, /data-a=/);
+assert.match(byId['game-bingo-card'].parent.full_inclusion_instructions, /Fallback: if data-a is omitted/);
+assert.equal(byId['matching'].optional_subelements.length, 0);
 assert.equal(index.elements.filter(entry => entry.entry_type === 'game').length, 13);
 for (const id of ['set-grid', 'plain-numbered-sequence', 'reveal-panel', 'folded-section',
   'image-media-figure', 'map-response', 'level-chip', 'player-transport-controls',
@@ -83,6 +97,7 @@ for (const id of ['set-grid', 'plain-numbered-sequence', 'reveal-panel', 'folded
 
 const list = run(['--list']);
 for (const id of expectedIds) assert.match(list, new RegExp(id));
+assert.doesNotMatch(list, /full_inclusion_instructions|\[\[/);
 
 const timeline = run(['--id=timeline-sequence']);
 assert.match(timeline, /data-mode="timeline"/);
@@ -121,6 +136,13 @@ assert.match(map.markup, /^<div class="vz-map">/);
 assert.match(map.markup, /<svg/);
 assert.match(map.markup, /<\/svg>/);
 assert.equal(map.markup.includes('lesson1-The Capability Map'), false);
+
+const chart = run(['--id=chart-table']);
+assert.match(chart, /\[Va\]/);
+assert.match(chart, /\[E1\]/);
+assert.match(chart, /\[E5\]/);
+assert.match(chart, /data-fit="content"/);
+assert.match(chart, /figure class="chartwrap"/);
 
 const pos = run(['--id=parts-of-speech', '--version=a']);
 assert.match(pos, /pos-i-arr/);
