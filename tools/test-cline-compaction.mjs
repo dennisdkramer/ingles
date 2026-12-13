@@ -201,41 +201,41 @@ test('runtime keeps tagged regions over 20k tokens', async () => {
 	assert(hasText(result.messages, 'u2'));
 });
 
-test('runtime caps tagger-selected suffix at 60k plus the crossing region', async () => {
+test('runtime caps tagger-selected suffix at 100k plus the crossing region', async () => {
 	const messages = [user('old request', 0)];
-	for (let i = 0; i < 10; i++) messages.push(assistant(`a${i}`));
-	const tagText = ['R010', 'R009', 'R008', 'R007', 'R006', 'R005', 'R004', 'R003', 'R002', 'R001'].map((id) => `KEEP ${id}`).join('\n');
+	for (let i = 0; i < 15; i++) messages.push(assistant(`a${i}`));
+	const tagText = Array.from({ length: 15 }, (_, i) => `KEEP R${String(15 - i).padStart(3, '0')}`).join('\n');
 	const estimate = (message) => message === messages[0] ? 5000 : 10000;
 	const { result } = await runRuntime({ messages, fileContent: 'LOCAL', tagText, estimate });
 	const suffixTokens = result.messages.slice(1).reduce((sum, message) => sum + estimate(message), 0);
-	assert.equal(suffixTokens, 65000);
+	assert.equal(suffixTokens, 105000);
 	assert(hasText(result.messages, 'old request'));
-	assert(hasText(result.messages, 'a5'));
-	assert(hasText(result.messages, 'a9'));
-	assert(!hasText(result.messages, 'a4'));
+	assert(hasText(result.messages, 'a6'));
+	assert(hasText(result.messages, 'a14'));
+	assert(!hasText(result.messages, 'a5'));
 });
 
-test('runtime keeps a single region larger than 60k intact', async () => {
+test('runtime keeps a single region larger than 100k intact', async () => {
 	const messages = [user('huge'), assistant('answer')];
 	const { result } = await runRuntime({
 		messages,
 		fileContent: 'LOCAL',
 		tagText: 'KEEP R001',
-		estimate: (message) => message === messages[0] ? 70000 : 1,
+		estimate: (message) => message === messages[0] ? 110000 : 1,
 	});
 	assert(hasText(result.messages, 'huge'));
 	assert(hasText(result.messages, 'answer'));
 });
 
-test('runtime candidate window caps at 60k tokens', async () => {
+test('runtime candidate window caps at 100k tokens', async () => {
 	const messages = [];
 	for (let i = 0; i < 10; i++) messages.push(user(`u${i}`, i), assistant(`a${i}`));
 	const calls = [];
 	await runRuntime({ messages, fileContent: 'LOCAL', tagText: 'KEEP NONE', estimate: () => 10000, onCall: (call) => calls.push(call) });
 	const taggerCall = calls.find((call) => call.systemPrompt === 'TAGGER');
 	const request = taggerCall.messages[0].content[0].text;
-	assert(request.includes('R003'));
-	assert(!request.includes('R004'));
+	assert(request.includes('R005'));
+	assert(!request.includes('R006'));
 	assert(!request.includes('u0'));
 });
 
