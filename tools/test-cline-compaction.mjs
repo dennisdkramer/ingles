@@ -357,12 +357,13 @@ function hookPayload(workspaceRoot, toolName = 'attempt_completion', result = ''
 function assertHookContext(json, summaryPath) {
 	const context = json.contextModification || '';
 	assert(context.includes(summaryPath));
-	assert(context.includes('PRIOR SUMMARY MARKER'));
-	assert(context.includes('If a summary exists'));
-	assert(context.includes('Evaluate the summary now'));
-	assert(context.includes('before any other work'));
-	assert(context.includes('do not rewrite it'));
-	assert(context.includes('Make at most one successful summary write per turn'));
+	assert(!context.includes('PRIOR SUMMARY MARKER'));
+	assert(!context.includes('<prior_summary>'));
+	assert(context.includes('From your **context and the current prompt only**'));
+	assert(context.includes('Write the resulting summary'));
+	assert(context.includes('overwriting the existing file'));
+	assert(context.includes('Do not read the existing summary first'));
+	assert(context.includes('required on every completion'));
 }
 
 test('node hook injects summary evaluation for attempt_completion', () => {
