@@ -388,11 +388,8 @@ function assertSummaryReminder(json) {
 
 function assertAnchorPointer(json) {
 	const context = json.contextModification || '';
-	assert(context.includes('2. Read SUPREME_SYSTEM_DIRECTIVE and print the selected clause pointers:'));
-	assert(context.includes('scope'));
-	assert(context.includes('turn_gate.question_and_uncertainty_gate'));
-	assert(context.includes('turn_gate.action_authorization.core'));
-	assert(context.includes('output_contract'));
+	assert(context.includes('2. Read SUPREME_SYSTEM_DIRECTIVE and print the selected clauses: <scope>, <turn_gate.question_and_uncertainty_gate>, <turn_gate.action_authorization.core>, <output_contract>.'));
+	assert(!context.includes('selected clause pointers'));
 	assert(context.trimEnd().endsWith('</final_actions>'));
 }
 
