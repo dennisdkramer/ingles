@@ -493,9 +493,12 @@ function runPatcher(args) {
 	return { status: result.status, json, stdout: result.stdout, stderr: result.stderr };
 }
 
-function copyBundle(source) {
-	const file = path.join(freshDir(), 'bundle.js');
-	fs.copyFileSync(source, file);
+function syntheticBundle(variant) {
+	const file = path.join(freshDir(), `${variant}.js`);
+	const source = variant === 'extension'
+		? 'function Ih(n,l={}){}\nfunction X5(n){}\nvar Uv={};\nfunction ctx(P,n,x){return {messages:P.messages,model:P.model,mode:x};}\nasync function j5(n){return original()} function xP(n,l){}\n'
+		: 'function am(e,t={}){}\nfunction $M(e){}\nvar Kb={};\nfunction ctx(d,e,c){return {messages:d.messages,model:d.model,mode:c};}\nasync function LM(e){return original()} function NM(e,t){}\n';
+	fs.writeFileSync(file, source);
 	return file;
 }
 
@@ -521,7 +524,7 @@ function assertPatched(file, variant) {
 }
 
 test('patcher dry-run leaves extension copy unchanged', () => {
-	const file = copyBundle(EXTENSION_BUNDLE);
+	const file = syntheticBundle('extension');
 	const before = fs.readFileSync(file, 'utf8');
 	const result = runPatcher(['--target', file, '--json']);
 	assert.equal(result.status, 0);
@@ -530,7 +533,7 @@ test('patcher dry-run leaves extension copy unchanged', () => {
 });
 
 test('patcher applies and is idempotent on extension copy', () => {
-	const file = copyBundle(EXTENSION_BUNDLE);
+	const file = syntheticBundle('extension');
 	const before = fs.readFileSync(file, 'utf8');
 	const beforeBasic = basicSegment(before, 'extension');
 	const first = runPatcher(['--target', file, '--apply', '--json']);
@@ -548,7 +551,7 @@ test('patcher applies and is idempotent on extension copy', () => {
 });
 
 test('patcher dry-run leaves CLI copy unchanged', () => {
-	const file = copyBundle(CLI_BUNDLE);
+	const file = syntheticBundle('cli');
 	const before = fs.readFileSync(file, 'utf8');
 	const result = runPatcher(['--target', file, '--json']);
 	assert.equal(result.status, 0);
@@ -557,7 +560,7 @@ test('patcher dry-run leaves CLI copy unchanged', () => {
 });
 
 test('patcher applies and is idempotent on CLI copy', () => {
-	const file = copyBundle(CLI_BUNDLE);
+	const file = syntheticBundle('cli');
 	const before = fs.readFileSync(file, 'utf8');
 	const beforeBasic = basicSegment(before, 'cli');
 	const first = runPatcher(['--target', file, '--apply', '--json']);
@@ -573,7 +576,7 @@ test('patcher applies and is idempotent on CLI copy', () => {
 });
 
 test('patcher rejects missing extension end anchor without writing', () => {
-	const file = copyBundle(EXTENSION_BUNDLE);
+	const file = syntheticBundle('extension');
 	const before = fs.readFileSync(file, 'utf8');
 	fs.writeFileSync(file, before.replace('function xP(n,l){', 'function xP(n,l) {'));
 	const broken = fs.readFileSync(file, 'utf8');
@@ -584,7 +587,7 @@ test('patcher rejects missing extension end anchor without writing', () => {
 });
 
 test('patcher rejects missing CLI end anchor without writing', () => {
-	const file = copyBundle(CLI_BUNDLE);
+	const file = syntheticBundle('cli');
 	const before = fs.readFileSync(file, 'utf8');
 	fs.writeFileSync(file, before.replace('function NM(e,t){', 'function NM(e,t) {'));
 	const broken = fs.readFileSync(file, 'utf8');
