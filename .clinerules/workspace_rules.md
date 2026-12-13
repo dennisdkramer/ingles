@@ -12,7 +12,7 @@ Instruction files may contain ONLY task-execution instructions (including few-sh
 </instruction_authoring>
 
 <git_authorization>
-After completing requested edits and any requested QA, commit and push by default unless told otherwise. This is standing user authorization for those state changes.
+For non-lesson work, after completing updates to repo files that are neither ignored nor archived, commit and push by default unless told otherwise. Do not stage ignored files or paths under archive directories such as `ARCHIVED/` or `.old/`. Lesson-generation git behavior is governed by `LESSON_GENERATOR.md` and `CLINE_CLI_RULES.md`, not this rule. This is standing user authorization for those state changes.
 </git_authorization>
 
 <output_style>

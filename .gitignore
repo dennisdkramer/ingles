@@ -21,20 +21,16 @@ generation/checks/_*.txt
 !/batch logs/README.md
 **/__pycache__/
 *.pyc
-# Local generation checkpoints (kept in the lesson folder for debugging/re-authoring)
-**/lessons/*.pass1.html
-**/lessons/*.pass2.html
-**/lessons/*.pass1.wip.html
-**/lessons/*.pass2.wip.html
-**/lessons/*.pass2.layout
-**/lessons/*.pass2.layout.wip
-**/lessons/*.pass2.layout.json
-**/lessons/.pass2-layout-*.json
-**/lessons/.pass2-complete-*/
+# Lesson-generation intermediates are local checkpoints. Only the final
+# lesson_<NN>.html is tracked; pass checkpoints, WIP, gates, and handoffs are not.
+**/lessons/*.pass0.*
+**/lessons/*.pass1.*
+**/lessons/*.pass2.*
+**/lessons/*.pass3.*
 **/lessons/*_wip.html
 **/lessons/*_optimized.html
 **/lessons/*.report.json
-**/lessons/*.pass2.go
-**/lessons/*.pass3.go
-# Temporary vocabulary handoffs (deleted by completion helpers on success)
+**/lessons/*.go
 **/lessons/*.words.json
+**/lessons/.pass2-layout-*.json
+**/lessons/.pass2-complete-*/

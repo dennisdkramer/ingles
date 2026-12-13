@@ -46,6 +46,9 @@ The Pass 0 checkpoint is `lesson_<NN>.pass0.txt`; Passes 1–3 use `lesson_<NN>.
 	
 </read_order>
 
+## [GIT] — final lesson version control
+`generation/checks/finalize_pass3.py` commits and pushes the completed final `lesson_<NN>.html` by default when Pass 3 completes. `--no-commit` is the explicit opt-out. Pass 0/1/2/WIP artifacts are ignored and must not be committed.
+
 ## [ROLLING GATES] — the batch, not the model, decides when a pass may start
 - A rolling lesson uses two tasks: Passes 0–1, then Passes 2–3. Before Pass 2 a rolling task runs `python generation/checks/await_gate.py` with the `pass2.go` path in the lesson folder and the batch stop-file; before Pass 3 it runs the same command with `pass3.go`.
 - The batch opens `pass2.go` when the preceding lesson has completed Pass 2 and this lesson has completed Pass 1; it opens `pass3.go` when the preceding lesson has completed Pass 3 and this lesson has completed Pass 2. The first lesson's gates open after its own preceding pass.
