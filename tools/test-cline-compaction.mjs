@@ -350,7 +350,6 @@ function runPowerShellHook(payload, env = {}) {
 	try { json = JSON.parse(result.stdout || '{}'); } catch {}
 	return { status: result.status, json, stderr: result.stderr };
 }
-
 function hookPayload(workspaceRoot, toolName = 'attempt_completion', result = '') {
 	return { taskId: 'task-1', workspaceRoots: [workspaceRoot], postToolUse: { toolName, result } };
 }
@@ -439,6 +438,47 @@ test('powershell hook handles empty, invalid, fallback, and object payloads', ()
 	assert.equal(invalid.status, 1);
 	assert(fallback.json.contextModification.includes('summary_write'));
 	assert(objectResult.json.contextModification.includes('summary_write'));
+});
+test('node hook emits K/V anchor from VS Code rules', () => {
+	const workspaceRoot = freshDir();
+	const result = runNodeHook(hookPayload(workspaceRoot), { CLINE_LOCAL_SUMMARY_PATH: '' });
+	const context = result.json.contextModification;
+	assert(context.includes('<recency_anchor>'));
+	assert(context.includes('<rule key="scope">'));
+	assert(context.includes('Execute ONLY the explicit user request'));
+	assert(context.includes('<rule key="turn_gate.question_and_uncertainty_gate">'));
+	assert(context.includes('<rule key="turn_gate.action_authorization.core">'));
+	assert(context.includes('<rule key="output_contract">'));
+	assert(!context.includes('key="working_tree"'));
+	assert(!context.includes('key="scoped_qa"'));
+	assert(!context.includes('Lesson-generation exception'));
+	assert(!context.includes('**Direct:**'));
+	assert(context.includes('The current user prompt supersedes the summary'));
+});
+
+test('node hook emits CLI K/V anchor for submit_and_exit', () => {
+	const workspaceRoot = freshDir();
+	const result = runNodeHook(hookPayload(workspaceRoot, 'submit_and_exit'), { CLINE_LOCAL_SUMMARY_PATH: '' });
+	const context = result.json.contextModification;
+	assert(context.includes('<rule key="scope">'));
+	assert(context.includes('<rule key="unattended_stop">'));
+	assert(context.includes('Never ask, wait for input'));
+	assert(context.includes('<rule key="lesson_generation_judgment">'));
+	assert(context.includes('<rule key="authorization">'));
+	assert(context.includes('<rule key="reporting">'));
+});
+
+test('powershell hook emits K/V anchor from VS Code rules', () => {
+	const workspaceRoot = freshDir();
+	const result = runPowerShellHook(hookPayload(workspaceRoot), { CLINE_LOCAL_SUMMARY_PATH: '' });
+	const context = result.json.contextModification;
+	assert(context.includes('<recency_anchor>'));
+	assert(context.includes('<rule key="scope">'));
+	assert(context.includes('<rule key="turn_gate.question_and_uncertainty_gate">'));
+	assert(context.includes('<rule key="turn_gate.action_authorization.core">'));
+	assert(context.includes('<rule key="output_contract">'));
+	assert(!context.includes('key="working_tree"'));
+	assert(!context.includes('**Direct:**'));
 });
 
 const EXTENSION_BUNDLE = path.join(os.homedir(), '.vscode', 'extensions', 'saoudrizwan.claude-dev-4.1.28', 'dist', 'plugin-runtime', 'node_modules', '@cline', 'core', 'dist', 'index-0wrh3nrt.js');

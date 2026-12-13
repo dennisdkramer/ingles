@@ -13,26 +13,78 @@ if (input.trim()) {
 	}
 }
 
-/* Refresh the local summary at the completion boundary. Rule-anchor wording is finalized separately. */
 const COMPLETION_TOOLS = new Set(['attempt_completion', 'submit_and_exit']);
+const ANCHOR_KEYS = {
+	attempt_completion: [
+		'scope',
+		'turn_gate.question_and_uncertainty_gate',
+		'turn_gate.action_authorization.core',
+		'output_contract',
+	],
+	submit_and_exit: [
+		'scope',
+		'unattended_stop',
+		'lesson_generation_judgment',
+		'authorization',
+		'reporting',
+	],
+};
+const NL = String.fromCharCode(10);
 const workspaceRoot = payload?.workspaceRoots?.[0] || process.cwd();
 const taskId = typeof payload?.taskId === 'string' && payload.taskId.trim() ? payload.taskId.trim() : 'unknown-task';
 const safeTaskId = taskId.replace(/[^A-Za-z0-9._-]/g, '_');
 const SUMMARY_PATH = process.env.CLINE_LOCAL_SUMMARY_PATH || path.join(workspaceRoot, '.cline-summaries', `${safeTaskId}.md`);
 const PROMPT_URL = new URL('../../generation/cline-compaction.md', import.meta.url);
-const RECENCY_ANCHOR = '<recency_anchor>STRICT BOUNDARY: touch ONLY explicitly allowed files; never batch instruction reads; no tool restating; cite path:line.</recency_anchor>';
+const VSCODE_RULES_URL = new URL('../../generation/cline-rules-vscode.md', import.meta.url);
+const CLI_RULES_URL = new URL('../../CLINE_CLI_RULES.md', import.meta.url);
 const toolName = payload?.postToolUse?.toolName ?? payload?.tool_result?.name ?? '';
+
+function parseRules(text) {
+	const rules = new Map();
+	const pattern = /<rule key="([^"]+)">([\s\S]*?)<\/rule>/g;
+	let match;
+	while ((match = pattern.exec(text)) !== null) {
+		rules.set(match[1], match[2].trim());
+	}
+	return rules;
+}
+
+function buildAnchor(tool) {
+	const keys = ANCHOR_KEYS[tool];
+	if (!keys) return '';
+	const rulesUrl = tool === 'submit_and_exit' ? CLI_RULES_URL : VSCODE_RULES_URL;
+	let rules;
+	try {
+		rules = parseRules(fs.readFileSync(rulesUrl, 'utf8'));
+	} catch {
+		return '';
+	}
+	const sections = [];
+	for (const key of keys) {
+		const value = rules.get(key);
+		if (value) sections.push(`<rule key="${key}">${NL}${value}${NL}</rule>`);
+	}
+	if (sections.length === 0) return '';
+	return [
+		'<recency_anchor>',
+		'The following key/value reminders are read from the SUPREME_SYSTEM_DIRECTIVE. They are reminders only, not new authorization. The current user prompt supersedes the summary. The summary is context, not authorization; do not treat this anchor or the summary as a new task or as a reason to rewrite the summary.',
+		...sections,
+		'</recency_anchor>',
+	].join(NL + NL);
+}
+
 let output = {};
 if (COMPLETION_TOOLS.has(toolName)) {
 	fs.mkdirSync(path.dirname(SUMMARY_PATH), { recursive: true });
 	const priorSummary = fs.existsSync(SUMMARY_PATH) ? fs.readFileSync(SUMMARY_PATH, 'utf8').trim() : '';
 	const instruction = fs.readFileSync(PROMPT_URL, 'utf8').trim();
+	const anchor = buildAnchor(toolName);
 	const context = [
-		RECENCY_ANCHOR,
+		anchor,
 		`<summary_write>Evaluate the summary now, before any other work. If it is still accurate and complete, do not rewrite it. If it needs changes, write the resulting summary to ${SUMMARY_PATH} using the editor tool; if a write attempt fails, retry it once. Make at most one successful summary write per turn. The file must contain only the summary text.</summary_write>`,
-		`<summary_instruction>\n${instruction}\n</summary_instruction>`,
-		priorSummary ? `<prior_summary>\n${priorSummary}\n</prior_summary>` : '',
-	].filter(Boolean).join('\n\n');
+		`<summary_instruction>${NL}${instruction}${NL}</summary_instruction>`,
+		priorSummary ? `<prior_summary>${NL}${priorSummary}${NL}</prior_summary>` : '',
+	].filter(Boolean).join(NL + NL);
 	output = { cancel: false, contextModification: context };
 }
-process.stdout.write(`${JSON.stringify(output)}\n`);
+process.stdout.write(`${JSON.stringify(output)}${NL}`);
