@@ -1,0 +1,290 @@
+#!/usr/bin/env node
+/**
+ * tools/patch-cline-compaction.mjs — safely patch Cline's agentic compaction.
+ *
+ * Dry-run by default. `--apply` writes atomically with backups; `--baseline`
+ * checks installed versions and anchors; `--target <file>` patches a specific
+ * copy for offline tests. The basic strategy is never edited.
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+import os from 'node:os';
+import { fileURLToPath } from 'node:url';
+import { execFileSync } from 'node:child_process';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const RUNTIME_PATH = path.join(ROOT, 'tools', 'cline-compaction-runtime.mjs');
+const SUMMARY_PROMPT_PATH = path.join(ROOT, 'generation', 'cline-compaction.md');
+const TAGGER_PROMPT_PATH = path.join(ROOT, 'generation', 'cline-suffix-tagger.md');
+const EXPECTED = { extension: '4.1.28', cli: '3.0.76', core: '0.2.2' };
+const MARKER_START = '/* CLINE_LOCAL_COMPACTION_V1_START */';
+const MARKER_END = '/* CLINE_LOCAL_COMPACTION_V1_END */';
+
+const args = process.argv.slice(2);
+const has = (flag) => args.includes(flag);
+const APPLY = has('--apply');
+const BASELINE = has('--baseline');
+const JSON_OUT = has('--json');
+const TARGETS = args.flatMap((arg, index) => arg === '--target' ? [args[index + 1]] : []).filter(Boolean);
+
+const VARIANTS = {
+	extension: {
+		start: 'async function j5(n){',
+		end: 'function xP(n,l){',
+		contextOld: 'messages:P.messages,model:P.model,mode:x',
+		contextNew: 'messages:P.messages,requestContext:{systemPrompt:P.systemPrompt,apiMessages:P.apiMessages,tools:P.tools,workspaceRoot:n.workspaceRoot??n.cwd},model:P.model,mode:x',
+		basicStart: 'function X5(n){',
+		basicEnd: 'var Uv={',
+	},
+	cli: {
+		start: 'async function LM(e){',
+		end: 'function NM(e,t){',
+		contextOld: 'messages:d.messages,model:d.model,mode:c',
+		contextNew: 'messages:d.messages,requestContext:{systemPrompt:d.systemPrompt,apiMessages:d.apiMessages,tools:d.tools,workspaceRoot:e.workspaceRoot??e.cwd},model:d.model,mode:c',
+		basicStart: 'function $M(e){',
+		basicEnd: 'var Kb={',
+	},
+};
+
+function readText(file) {
+	return fs.readFileSync(file, 'utf8');
+}
+
+function readJson(file) {
+	try {
+		return JSON.parse(readText(file));
+	} catch {
+		return undefined;
+	}
+}
+
+function walk(dir, out = []) {
+	if (!fs.existsSync(dir)) return out;
+	for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+		const file = path.join(dir, entry.name);
+		if (entry.isDirectory()) walk(file, out);
+		else if (entry.isFile() && file.endsWith('.js')) out.push(file);
+	}
+	return out;
+}
+
+function detectVariant(text) {
+	const extension = text.includes(VARIANTS.extension.start) && text.includes('function Ih(n,l={})');
+	const cli = text.includes(VARIANTS.cli.start) && text.includes('function am(e,t={})');
+	if (extension === cli) return undefined;
+	return extension ? 'extension' : 'cli';
+}
+
+function basicSegment(text, variant) {
+	const spec = VARIANTS[variant];
+	const start = text.indexOf(spec.basicStart);
+	const end = text.indexOf(spec.basicEnd, start);
+	if (start < 0 || end < 0) throw new Error(`${variant} basic anchors missing`);
+	return text.slice(start, end);
+}
+
+function runtimeSource() {
+	const source = readText(RUNTIME_PATH);
+	const stripped = source.replace(/export\s*\{\s*__clineLocalCompaction\s*\};\s*$/, '');
+	if (stripped === source) throw new Error('runtime export anchor missing');
+	return stripped.trim();
+}
+
+function runtimeBlock(variant, summaryPrompt, taggerPrompt) {
+	const factory = variant === 'extension' ? 'Nt' : 'P4';
+	const fn = variant === 'extension' ? 'j5(n)' : 'LM(e)';
+	const arg = variant === 'extension' ? 'n' : 'e';
+	const wrapped = `const __clineLocalCompaction = (() => {\n${runtimeSource()}\nreturn __clineLocalCompaction;\n})();`;
+	return `${MARKER_START}\n${wrapped}\nasync function ${fn}{return __clineLocalCompaction(${arg},{providerFactory:${factory},summaryPrompt:${JSON.stringify(summaryPrompt)},taggerPrompt:${JSON.stringify(taggerPrompt)}})}\n${MARKER_END}`;
+}
+
+function patchSource(text, variant, summaryPrompt, taggerPrompt) {
+	const spec = VARIANTS[variant];
+	const beforeBasic = basicSegment(text, variant);
+	const startMarker = text.indexOf(MARKER_START);
+	const endMarker = text.indexOf(MARKER_END);
+	let blockStart;
+	let blockEnd;
+	if (startMarker >= 0 || endMarker >= 0) {
+		if (startMarker < 0 || endMarker < startMarker) throw new Error(`${variant} patch markers are incomplete`);
+		blockStart = startMarker;
+		blockEnd = endMarker + MARKER_END.length;
+	} else {
+		const start = text.indexOf(spec.start);
+		if (start < 0) throw new Error(`${variant} agentic anchor missing`);
+		if (text.indexOf(spec.start, start + 1) >= 0) throw new Error(`${variant} agentic anchor is ambiguous`);
+		const end = text.indexOf(spec.end, start);
+		if (end < 0) throw new Error(`${variant} agentic end anchor missing`);
+		blockStart = start;
+		blockEnd = end;
+	}
+	let next = text.slice(0, blockStart) + runtimeBlock(variant, summaryPrompt, taggerPrompt) + text.slice(blockEnd);
+	if (!next.includes('requestContext:{systemPrompt:')) {
+		const count = next.split(spec.contextOld).length - 1;
+		if (count !== 1) throw new Error(`${variant} context anchor count ${count}`);
+		next = next.replace(spec.contextOld, spec.contextNew);
+	} else if (!next.includes(spec.contextNew)) {
+		throw new Error(`${variant} has an unknown requestContext shape`);
+	}
+	if (basicSegment(next, variant) !== beforeBasic) throw new Error(`${variant} basic strategy changed`);
+	return next;
+}
+
+function versionForExtension(dir) {
+	const match = /saoudrizwan\.claude-dev-(\d+\.\d+\.\d+)/.exec(path.basename(dir));
+	return match?.[1];
+}
+
+function cliVersions(clineDir) {
+	const cli = readJson(path.join(clineDir, 'package.json'))?.version;
+	const core = readJson(path.join(clineDir, 'node_modules', '@cline', 'core', 'package.json'))?.version;
+	return { cli, core };
+}
+
+function addTarget(targets, file, variant, version, coreVersion, explicit) {
+	if (!fs.existsSync(file)) return;
+	const text = readText(file);
+	if (detectVariant(text) !== variant) return;
+	targets.push({ path: file, variant, version, coreVersion, explicit: Boolean(explicit) });
+}
+
+function discoverInstalled() {
+	const targets = [];
+	const extensionRoot = path.join(os.homedir(), '.vscode', 'extensions');
+	if (fs.existsSync(extensionRoot)) {
+		for (const name of fs.readdirSync(extensionRoot)) {
+			if (!name.startsWith('saoudrizwan.claude-dev-')) continue;
+			const dir = path.join(extensionRoot, name);
+			const version = versionForExtension(dir);
+			for (const file of walk(path.join(dir, 'dist'))) addTarget(targets, file, 'extension', version, undefined, false);
+		}
+	}
+	const cliRoots = new Set([path.join(path.dirname(process.execPath), 'node_modules')]);
+	if (process.env.APPDATA) cliRoots.add(path.join(process.env.APPDATA, 'npm', 'node_modules'));
+	for (const root of cliRoots) {
+		const clineDir = path.join(root, 'cline');
+		if (!fs.existsSync(clineDir)) continue;
+		const versions = cliVersions(clineDir);
+		for (const file of walk(path.join(clineDir, 'dist'))) addTarget(targets, file, 'cli', versions.cli, versions.core, false);
+		for (const file of walk(path.join(clineDir, 'node_modules', '@cline', 'core', 'dist'))) {
+			addTarget(targets, file, 'cli', versions.cli, versions.core, false);
+		}
+	}
+	const seen = new Set();
+	return targets.filter((target) => {
+		const key = path.resolve(target.path);
+		if (seen.has(key)) return false;
+		seen.add(key);
+		return true;
+	});
+}
+
+function expandTargets(inputs) {
+	const targets = [];
+	for (const input of inputs) {
+		if (!fs.existsSync(input)) throw new Error(`target not found: ${input}`);
+		const stat = fs.statSync(input);
+		const files = stat.isDirectory() ? walk(input) : [input];
+		for (const file of files) {
+			const text = readText(file);
+			const variant = detectVariant(text);
+			if (variant) targets.push({ path: file, variant, version: 'target', coreVersion: 'target', explicit: true });
+		}
+	}
+	return targets;
+}
+
+function syntaxCheck(text) {
+	const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'cline-compaction-check-'));
+	const file = path.join(dir, 'bundle.mjs');
+	try {
+		fs.writeFileSync(file, text, 'utf8');
+		execFileSync(process.execPath, ['--check', file], { stdio: 'pipe' });
+	} finally {
+		fs.rmSync(dir, { recursive: true, force: true });
+	}
+}
+
+function writeAtomic(file, text, backupLabel) {
+	const dir = path.dirname(file);
+	const temp = path.join(dir, `.${path.basename(file)}.${process.pid}.tmp`);
+	fs.writeFileSync(temp, text, 'utf8');
+	try {
+		const backup = `${file}.bak-${backupLabel}-${Date.now()}`;
+		fs.copyFileSync(file, backup);
+		fs.renameSync(temp, file);
+		return backup;
+	} finally {
+		if (fs.existsSync(temp)) fs.rmSync(temp, { force: true });
+	}
+}
+
+function versionProblem(target) {
+	if (target.explicit) return undefined;
+	if (target.variant === 'extension' && target.version !== EXPECTED.extension) {
+		return `extension ${target.version ?? 'unknown'} != ${EXPECTED.extension}`;
+	}
+	if (target.variant === 'cli' && (target.version !== EXPECTED.cli || target.coreVersion !== EXPECTED.core)) {
+		return `CLI ${target.version ?? 'unknown'} / core ${target.coreVersion ?? 'unknown'} != ${EXPECTED.cli} / ${EXPECTED.core}`;
+	}
+	return undefined;
+}
+
+function main() {
+	const summaryPrompt = readText(SUMMARY_PROMPT_PATH);
+	const taggerPrompt = readText(TAGGER_PROMPT_PATH);
+	const targets = TARGETS.length ? expandTargets(TARGETS) : discoverInstalled();
+	if (targets.length === 0) throw new Error('no Cline bundles found');
+	const prepared = [];
+	let failed = false;
+	for (const target of targets) {
+		const result = { path: target.path, variant: target.variant, version: target.version, coreVersion: target.coreVersion };
+		try {
+			const versionIssue = versionProblem(target);
+			if (versionIssue) throw new Error(versionIssue);
+			const before = readText(target.path);
+			const variant = detectVariant(before);
+			if (!variant) throw new Error('agentic anchors missing');
+			const after = patchSource(before, variant, summaryPrompt, taggerPrompt);
+			const changed = before !== after;
+			if (changed) syntaxCheck(after);
+			result.changed = changed;
+			result.status = BASELINE ? 'baseline-ok' : changed ? (APPLY ? 'pending' : 'would-patch') : 'unchanged';
+			prepared.push({ target, result, after, changed });
+		} catch (error) {
+			failed = true;
+			result.status = 'error';
+			result.error = error instanceof Error ? error.message : String(error);
+			prepared.push({ target, result, changed: false });
+		}
+	}
+	if (!failed && APPLY && !BASELINE) {
+		for (const item of prepared) {
+			if (!item.changed) continue;
+			try {
+				item.result.backup = writeAtomic(item.target.path, item.after, `${item.target.variant}-${item.target.version}`);
+				item.result.status = 'patched';
+			} catch (error) {
+				failed = true;
+				item.result.status = 'error';
+				item.result.error = error instanceof Error ? error.message : String(error);
+			}
+		}
+	}
+	const results = prepared.map((item) => item.result);
+	if (JSON_OUT) {
+		console.log(JSON.stringify(results, null, 2));
+	} else {
+		for (const result of results) {
+			console.log(`${result.status} ${result.variant} ${result.path}${result.error ? ` — ${result.error}` : ''}`);
+		}
+	}
+	if (failed) process.exitCode = 1;
+}
+
+try {
+	main();
+} catch (error) {
+	console.error(`patch-cline-compaction: ${error instanceof Error ? error.message : String(error)}`);
+	process.exitCode = 1;
+}
