@@ -379,22 +379,21 @@ function hookPayload(workspaceRoot, toolName = 'attempt_completion', result = ''
 
 function assertSummaryReminder(json) {
 	const context = json.contextModification || '';
-	assert(context.includes('<summary_reminder>'));
-	assert(context.includes('summary instruction injected this turn'));
-	assert(context.includes('SUPREME_SYSTEM_DIRECTIVE.summary_instruction'));
-	assert(!context.includes('From your **context and the current prompt only**'));
+	assert(context.includes('<final_actions>'));
+	assert(context.includes('As your last two actions before ending the turn:'));
+	assert(context.includes('1. Write the current state summary according to SUPREME_SYSTEM_DIRECTIVE.summary_instruction'));
+	assert(context.includes('derived from the existing directives and goals and state of the project'));
+	assert(context.includes('never instructions for what those should be'));
 }
 
 function assertAnchorPointer(json) {
 	const context = json.contextModification || '';
-	assert(context.includes('<recency_anchor>'));
-	assert(context.includes('Re-read the start-of-turn K/V anchor'));
+	assert(context.includes('2. Read SUPREME_SYSTEM_DIRECTIVE and print the selected clause pointers:'));
 	assert(context.includes('scope'));
 	assert(context.includes('turn_gate.question_and_uncertainty_gate'));
 	assert(context.includes('turn_gate.action_authorization.core'));
 	assert(context.includes('output_contract'));
-	assert(!context.includes('<rule key='));
-	assert(context.trimEnd().endsWith('</recency_anchor>'));
+	assert(context.trimEnd().endsWith('</final_actions>'));
 }
 
 function assertPromptInstruction(json, summaryPath) {
@@ -421,7 +420,7 @@ function assertPromptAnchor(json) {
 	assert(context.includes('The current user prompt supersedes the summary'));
 }
 
-test('node hook emits light summary reminder for attempt_completion', () => {
+test('node hook emits final-action instruction for attempt_completion', () => {
 	const workspaceRoot = freshDir();
 	const result = runNodeHook(hookPayload(workspaceRoot), { CLINE_LOCAL_SUMMARY_PATH: '' });
 	assert.equal(result.status, 0);
@@ -429,7 +428,7 @@ test('node hook emits light summary reminder for attempt_completion', () => {
 	assertAnchorPointer(result.json);
 });
 
-test('node hook emits light reminder and anchor pointer for all tools', () => {
+test('node hook emits final-action instruction for all tools', () => {
 	const workspaceRoot = freshDir();
 	const cli = runNodeHook(hookPayload(workspaceRoot, 'submit_and_exit'), { CLINE_LOCAL_SUMMARY_PATH: '' });
 	const read = runNodeHook(hookPayload(workspaceRoot, 'read_files', 'x'.repeat(30000)), { CLINE_LOCAL_SUMMARY_PATH: '' });
@@ -476,7 +475,7 @@ test('node prompt hook honors summary path override', () => {
 	assertPromptAnchor(result.json);
 });
 
-test('powershell hook emits light summary reminder for attempt_completion', () => {
+test('powershell hook emits final-action instruction for attempt_completion', () => {
 	const workspaceRoot = freshDir();
 	const result = runPowerShellHook(hookPayload(workspaceRoot), { CLINE_LOCAL_SUMMARY_PATH: '' });
 	assert.equal(result.status, 0);
@@ -484,7 +483,7 @@ test('powershell hook emits light summary reminder for attempt_completion', () =
 	assertAnchorPointer(result.json);
 });
 
-test('powershell hook emits light reminder and anchor pointer for all tools', () => {
+test('powershell hook emits final-action instruction for all tools', () => {
 	const workspaceRoot = freshDir();
 	const cli = runPowerShellHook(hookPayload(workspaceRoot, 'submit_and_exit'), { CLINE_LOCAL_SUMMARY_PATH: '' });
 	const read = runPowerShellHook(hookPayload(workspaceRoot, 'read_files', 'x'.repeat(30000)), { CLINE_LOCAL_SUMMARY_PATH: '' });

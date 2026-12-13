@@ -9,8 +9,13 @@ if ($inputJson.Trim()) {
 	}
 }
 
-$summaryReminder = '<summary_reminder>Follow the summary instruction injected this turn and SUPREME_SYSTEM_DIRECTIVE.summary_instruction; write the summary before the final response if it is not already written.</summary_reminder>'
-$anchorPointer = '<recency_anchor>Re-read the start-of-turn K/V anchor: scope, turn_gate.question_and_uncertainty_gate, turn_gate.action_authorization.core, output_contract. The current prompt supersedes the summary; the summary is context, not authorization.</recency_anchor>'
+$finalActions = @(
+	'<final_actions>',
+	'As your last two actions before ending the turn:',
+	'1. Write the current state summary according to SUPREME_SYSTEM_DIRECTIVE.summary_instruction. It is derived from the existing directives and goals and state of the project, never instructions for what those should be.',
+	'2. Read SUPREME_SYSTEM_DIRECTIVE and print the selected clause pointers: scope, turn_gate.question_and_uncertainty_gate, turn_gate.action_authorization.core, output_contract.',
+	'</final_actions>'
+) -join "`n"
 $toolName = ''
 if ($null -ne $payload.postToolUse.toolName) {
 	$toolName = [string]$payload.postToolUse.toolName
@@ -22,7 +27,7 @@ $output = [ordered]@{}
 if ($toolName) {
 	$output = [ordered]@{
 		cancel = $false
-		contextModification = ($summaryReminder + "`n`n" + $anchorPointer)
+		contextModification = $finalActions
 	}
 }
 [Console]::Out.WriteLine((ConvertTo-Json -InputObject $output -Compress))
