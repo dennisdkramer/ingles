@@ -3,7 +3,8 @@
 Checks the fragment is non-empty and has no shell/layout constructs, appends the
 lesson's taught vocabulary to the ledger, then renames
 `lesson_<NN>.pass1.wip.html` to `lesson_<NN>.pass1.html`. The renamed file is
-the only thing Pass 2 is allowed to read.
+the only thing Pass 2 is allowed to read. Lesson 00 resolves to
+`tracks/Track Templates/lessons/` and may carry a `_<title>` suffix.
 
 Usage:
   python generation/checks/complete_pass1.py tracks/Kids 01 --words-file tracks/Kids/lessons/lesson_01.pass1.words.json
@@ -12,12 +13,23 @@ Usage:
 import argparse
 import os
 import sys
+from pathlib import Path
 
 from bs4 import BeautifulSoup
 
 from trackpaths import lesson_paths
 from ledger_update import add_words_source, discard_words_file, update_ledger, words_from_source
 from pass2_audit import check_fragment
+
+
+def _lesson_slug(args):
+    if args.lesson != 0 or not args.words_file:
+        return None
+    name = Path(args.words_file).name
+    prefix = f"lesson_{args.lesson:02d}_"
+    if not name.startswith(prefix):
+        return None
+    return name[len(prefix):].split(".", 1)[0]
 
 
 def main(argv=None):
@@ -27,7 +39,7 @@ def main(argv=None):
     add_words_source(parser, required=True)
     args = parser.parse_args(argv)
 
-    paths = lesson_paths(args.track, args.lesson)
+    paths = lesson_paths(args.track, args.lesson, slug=_lesson_slug(args))
     wip, final = paths["pass1_wip"], paths["pass1"]
     if not wip.exists():
         if final.exists():

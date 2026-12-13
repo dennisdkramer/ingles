@@ -69,7 +69,7 @@ def discard_words_file(path):
 
 
 def update_ledger(track: str, number: int, words) -> dict:
-    path = ledger_path(track)
+    path = ledger_path(track, number)
     clean = sorted({str(w).strip() for w in words if str(w).strip()}, key=lambda s: (s.lower(), s))
     lock = path.with_name(path.name + ".lockdir")
     deadline = time.time() + 120

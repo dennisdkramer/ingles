@@ -1,0 +1,6 @@
+{
+  "track": " ",
+  "instruction": "Lessons authored into Track Templates are standalone and are not connected to one another. Any pass that reads this ledger must ignore its current_lesson and lessons data: do not use them for known vocabulary, code-switching, sequencing, prerequisites, or review.",
+  "current_lesson": 0,
+  "lessons": {}
+}
