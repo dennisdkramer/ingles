@@ -1,12 +1,10 @@
-"""Finalize a Pass-3 optimized page.
+"""Finalize a model-authored Pass-3 WIP page.
 
-Pass 3 only formats the page; the optimizer owns layout validation. This helper
-requires the current `lesson_<NN>_optimized.html` and `lesson_<NN>.report.json`,
-promotes the optimized page to `lesson_<NN>.html`, rebuilds the derived indexes,
-and commits and pushes the page with the ledger and referenced media. A WIP page
-also requires the current Pass-2 topology seed and generated record. A failure
-before commit leaves the WIP file in place and commits nothing; a push failure
-returns the page to the optimized artifact and leaves the local commit in place.
+The helper requires `lesson_<NN>_wip.html`, checks only shell integrity, promotes
+it to `lesson_<NN>.html`, rebuilds the derived indexes, and commits and pushes
+the page with the ledger and referenced media. A defective WIP is preserved and
+copied to `lesson_<NN>_FAIL.html`. Commit and push failures leave the normal
+final filename in place.
 
 Usage:
   python generation/checks/finalize_pass3.py tracks/Kids 01 [--no-commit] [--no-index]
@@ -16,16 +14,48 @@ import argparse
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
+from html.parser import HTMLParser
 from pathlib import Path
 
 from trackpaths import ROOT, lesson_paths, ledger_path
 
-_GENERATION = ROOT / "generation"
-if str(_GENERATION) not in sys.path:
-    sys.path.insert(0, str(_GENERATION))
-import topology_seed
+_PLACEHOLDERS = re.compile(
+    r"\{\{\s*(?:TARGET_LOCALE|TRACK_LABEL|TRACK|L|LESSON_TITLE)\s*\}\}")
+_ASSET_TAG = re.compile(r"<(?:script|link)\b[^>]*>", re.IGNORECASE)
+_ASSET_REF = re.compile(r'\b(?:src|href)="([^"]+)"', re.IGNORECASE)
+_VOID_TAGS = frozenset({
+    "area", "base", "br", "col", "embed", "hr", "img", "input", "link",
+    "meta", "param", "source", "track", "wbr",
+})
+
+
+class _ContentAreaH1s(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.depth = 0
+        self.h1_count = 0
+        self.closed = False
+
+    def handle_starttag(self, tag, attrs):
+        if self.depth:
+            if tag not in _VOID_TAGS:
+                self.depth += 1
+            if tag == "h1":
+                self.h1_count += 1
+            return
+        if tag == "div" and "content-area" in dict(attrs).get("class", "").split():
+            self.depth = 1
+            self.closed = False
+
+    def handle_endtag(self, tag):
+        if not self.depth or tag in _VOID_TAGS:
+            return
+        self.depth -= 1
+        if self.depth == 0:
+            self.closed = True
 
 
 def referenced_media(html_path: Path):
@@ -47,81 +77,50 @@ def referenced_media(html_path: Path):
     return found
 
 
-def _seed_problem(paths):
-    """Return a reason when the Pass-2 topology checkpoint is missing or stale."""
-    source, record_path = paths["pass2_layout"], paths["pass2_layout_json"]
-    if not source.exists():
-        return f"missing topology seed {source}"
-    if not record_path.exists():
-        return f"missing topology record {record_path}"
-    try:
-        html_text, _ = topology_seed.read_html(paths["pass2"])
-        seed_text = source.read_text(encoding="utf-8-sig")
-        record, errors = topology_seed.compile_seed(html_text, seed_text)
-        if errors:
-            return "topology seed failed: " + "; ".join(str(error) for error in errors)
-        existing = json.loads(record_path.read_text(encoding="utf-8-sig"))
-    except (OSError, json.JSONDecodeError) as exc:
-        return f"cannot read topology checkpoint: {exc}"
-    if existing != record:
-        return f"topology record {record_path} does not match the HTML and seed"
-    return ""
+def _normalise_ref(raw):
+    return raw.split("#", 1)[0].split("?", 1)[0]
 
 
-def _report_problem(paths):
-    """Return a reason when the optimizer output or its report is not current."""
-    optimized, report_path = paths["pass3_optimized"], paths["pass3_report"]
-    if not optimized.exists():
-        return f"missing optimized page {optimized}"
-    if not report_path.exists():
-        return f"missing optimizer report {report_path}"
+def _asset_refs(text):
+    refs = set()
+    for tag in _ASSET_TAG.findall(text):
+        match = _ASSET_REF.search(tag)
+        if match:
+            refs.add(_normalise_ref(match.group(1)))
+    return refs
+
+
+def _shell_problem(text):
+    """Return a shell-integrity defect, or an empty string when the WIP is sound."""
+    if _PLACEHOLDERS.search(text):
+        return "unfilled shell placeholder"
+    counter = _ContentAreaH1s()
     try:
-        payload = json.loads(report_path.read_text(encoding="utf-8-sig"))
-    except (OSError, json.JSONDecodeError) as exc:
-        return f"cannot read optimizer report: {exc}"
-    if not isinstance(payload, dict):
-        return "optimizer report is not a JSON object"
-    if payload.get("ok") is not True:
-        return "optimizer report is not ok"
-    result = payload.get("result")
-    if not isinstance(result, dict):
-        return "optimizer report has no result object"
-    if result.get("ok") is not True:
-        return "optimizer result is not ok"
-    errors = result.get("validationErrors")
-    if not isinstance(errors, list):
-        return "optimizer report has no validationErrors list"
-    if errors:
-        return "optimizer validation failed: " + "; ".join(str(error) for error in errors[:3])
-    sections = result.get("sectionScores")
-    if not isinstance(sections, list):
-        return "optimizer report has no sectionScores list"
-    unresolved = []
-    for section in sections:
-        if not isinstance(section, dict):
-            continue
-        seed = section.get("seed")
-        violations = seed.get("violations") if isinstance(seed, dict) else None
-        try:
-            count = int(violations or 0)
-        except (TypeError, ValueError):
-            return "optimizer report has invalid seed violations"
-        if count:
-            unresolved.append(f"{section.get('section', '?')}={count}")
-    if unresolved:
-        return "optimizer left seed violations: " + ", ".join(unresolved)
-    inputs = [
-        paths["pass3_wip"], paths["pass2"],
-        paths["pass2_layout"], paths["pass2_layout_json"],
-    ]
+        counter.feed(text)
+        counter.close()
+    except Exception as exc:
+        return f"cannot parse WIP HTML: {exc}"
+    if not counter.closed:
+        return "missing or unclosed .content-area"
+    if counter.h1_count != 1:
+        return f"expected one lesson h1 in .content-area, found {counter.h1_count}"
+    shell_path = ROOT / "_shell.html"
     try:
-        newest_input = max(path.stat().st_mtime_ns for path in inputs if path.exists())
-        if (optimized.stat().st_mtime_ns < newest_input
-                or report_path.stat().st_mtime_ns < newest_input):
-            return "optimizer artifacts are older than the WIP or Pass-2 checkpoint"
+        shell_text = shell_path.read_text(encoding="utf-8")
     except OSError as exc:
-        return f"cannot stat optimizer artifacts: {exc}"
+        return f"cannot read shell {shell_path}: {exc}"
+    missing = sorted(_asset_refs(shell_text) - _asset_refs(text))
+    if missing:
+        return "missing shared assets: " + ", ".join(missing)
     return ""
+
+
+def _preserve_failure(wip, fail):
+    try:
+        shutil.copyfile(wip, fail)
+        return True
+    except OSError:
+        return False
 
 
 def git(*args):
@@ -137,7 +136,7 @@ def push():
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(description="Finalize a Pass-3 page.")
+    parser = argparse.ArgumentParser(description="Finalize a model-authored Pass-3 page.")
     parser.add_argument("track")
     parser.add_argument("lesson", type=int)
     parser.add_argument("--no-commit", action="store_true")
@@ -145,34 +144,46 @@ def main(argv=None):
     args = parser.parse_args(argv)
 
     paths = lesson_paths(args.track, args.lesson)
-    wip, optimized, final = paths["pass3_wip"], paths["pass3_optimized"], paths["final"]
-    already = final.exists() and not optimized.exists()
-    promoted = False
+    wip, final, fail = paths["pass3_wip"], paths["final"], paths["pass3_fail"]
+    already = final.exists() and not wip.exists()
     if already:
         print(f"pass3: {final} is already complete")
     else:
-        if not paths["pass2"].exists():
-            print(f"pass3: REFUSED — missing Pass-2 checkpoint {paths['pass2']}")
-            return 1
         if not wip.exists():
             print(f"pass3: no WIP page at {wip}")
             return 1
-        seed_problem = _seed_problem(paths)
-        if seed_problem:
-            print(f"pass3: REFUSED — {seed_problem}")
+        try:
+            text = wip.read_text(encoding="utf-8")
+        except (OSError, UnicodeError) as exc:
+            preserved = _preserve_failure(wip, fail)
+            detail = f"; preserved {wip} and wrote {fail}" if preserved else ""
+            print(f"pass3: REFUSED — cannot read WIP page: {exc}{detail}")
             return 1
-        report_problem = _report_problem(paths)
-        if report_problem:
-            print(f"pass3: REFUSED — {report_problem}")
+        problem = _shell_problem(text)
+        if problem:
+            preserved = _preserve_failure(wip, fail)
+            detail = f"; preserved {wip} and wrote {fail}" if preserved else ""
+            print(f"pass3: REFUSED — {problem}{detail}")
             return 1
-        os.replace(optimized, final)
-        promoted = True
+        try:
+            os.replace(wip, final)
+        except OSError as exc:
+            preserved = _preserve_failure(wip, fail)
+            detail = f"; preserved {wip} and wrote {fail}" if preserved else ""
+            print(f"pass3: REFUSED — cannot promote WIP page: {exc}{detail}")
+            return 1
+        try:
+            fail.unlink()
+        except FileNotFoundError:
+            pass
+        except OSError as exc:
+            print(f"pass3: warning: could not remove stale {fail}: {exc}")
         print(f"pass3: COMPLETE {final}")
 
     if not args.no_index:
         index = subprocess.run(["node", "generation/build-index.mjs"], cwd=ROOT)
         if index.returncode != 0:
-            print("pass3: index build failed; the page was finalized but not committed")
+            print("pass3: index build failed; the final page was left in place and not committed")
             return 1
 
     if args.no_commit:
@@ -200,11 +211,7 @@ def main(argv=None):
     if git("diff", "--cached", "--quiet").returncode == 0:
         print("pass3: nothing to commit")
         if not push():
-            if final.exists():
-                os.replace(final, optimized)
-                if not args.no_index:
-                    subprocess.run(["node", "generation/build-index.mjs"], cwd=ROOT)
-            print("pass3: push failed; the page was returned to the optimized artifact")
+            print("pass3: push failed; the final page was left in place")
             return 1
         print("pass3: pushed")
         return 0
@@ -212,23 +219,11 @@ def main(argv=None):
     commit = git("commit", "-m", message)
     if commit.returncode != 0:
         print(commit.stdout + commit.stderr)
-        if promoted:
-            os.replace(final, optimized)
-            if not args.no_index:
-                # The failed commit must not leave lessons.json pointing at a page
-                # that is no longer in its final location.
-                subprocess.run(["node", "generation/build-index.mjs"], cwd=ROOT)
-            print("pass3: commit failed; the page was returned to the optimized artifact")
-        else:
-            print("pass3: commit failed; the already-complete page was left in place")
+        print("pass3: commit failed; the final page was left in place")
         return 1
     print(f"pass3: committed {message}")
     if not push():
-        if final.exists():
-            os.replace(final, optimized)
-            if not args.no_index:
-                subprocess.run(["node", "generation/build-index.mjs"], cwd=ROOT)
-        print("pass3: push failed; the page was returned to the optimized artifact")
+        print("pass3: push failed; the final page and local commit were left in place")
         return 1
     print("pass3: pushed")
     return 0

@@ -91,6 +91,7 @@ def lesson_paths(track: str, number: int, slug: str = None) -> dict:
         "pass2_layout": directory / f"{stem}.pass2.layout",
         "pass2_layout_json": directory / f"{stem}.pass2.layout.json",
         "pass3_wip": directory / f"{stem}_wip.html",
+        "pass3_fail": directory / f"{stem}_FAIL.html",
         "pass3_optimized": directory / f"{stem}_optimized.html",
         "pass3_report": directory / f"{stem}.report.json",
         "final": directory / f"{stem}.html",

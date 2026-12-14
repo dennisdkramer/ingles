@@ -218,7 +218,7 @@ def remove_wip(track: str, number: int, pass_n: int) -> None:
         except FileNotFoundError:
             pass
     elif pass_n == 3:
-        for key in ("pass3_optimized", "pass3_report"):
+        for key in ("pass3_fail", "pass3_optimized", "pass3_report"):
             try:
                 paths[key].unlink()
             except FileNotFoundError:

@@ -13,7 +13,6 @@ sys.path.insert(0, str(ROOT / "generation" / "checks"))
 
 import topology_seed as seed_tool
 import complete_pass2
-import finalize_pass3
 
 
 def assign(source):
@@ -381,15 +380,6 @@ class CompletionTests(unittest.TestCase):
         self.assertFalse(self.paths["pass2_layout"].exists())
         self.assertFalse(self.paths["pass2_layout_json"].exists())
         self.assertFalse((self.track_dir / "track_ledger.json").exists())
-
-    def test_pass3_checks_the_promoted_seed_pair(self):
-        self.assertEqual(complete_pass2.main(
-            [self.track_dir.name, "1", "--words-file", str(self.words)]), 0)
-        self.assertEqual(finalize_pass3._seed_problem(self.paths), "")
-        self.paths["pass2_layout"].write_text(
-            "section\n  topology: n99\n", encoding="utf-8")
-        self.assertIn("topology seed failed", finalize_pass3._seed_problem(self.paths))
-
 
 class CommandTests(unittest.TestCase):
     def setUp(self):
