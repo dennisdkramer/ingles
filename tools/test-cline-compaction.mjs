@@ -382,28 +382,11 @@ function assertSilent(json) {
 }
 
 function assertAnchorTrigger(json) {
-	const context = json.contextModification || '';
-	assert(context.includes('<anchor_trigger>'));
-	assert(context.includes('The summary is written and the turn is ending.'));
-	assert(context.includes('Read <SUPREME_SYSTEM_DIRECTIVES> and print the first sentence of each rule in <anchor_rules>.'));
-	assert(context.trimEnd().endsWith('</anchor_trigger>'));
+	assert.equal(json.contextModification || '', 'The summary is written and the turn is ending. Read <SUPREME_SYSTEM_DIRECTIVES> and print the first sentence of each rule in <anchor_rules>.');
 }
 
-function assertPromptInstruction(json, summaryPath) {
-	const context = json.contextModification || '';
-	assert(context.includes('<summary_write>'));
-	assert(context.includes('Here is the summary-instructions K/V'));
-	assert(context.includes('Invoke it via <summary_rules>'));
-	assert(context.includes('follow steps 1-4'));
-	assert(context.includes(summaryPath));
-	assert(context.includes('write-summary.mjs'));
-	assert(!context.includes('<summary_rules>1. Read the existing summary'));
-	assert(!context.includes('</summary_rules>'));
-	assert(!context.includes('<recency_anchor>'));
-}
-
-function assertNoPromptAnchor(json) {
-	assert(!(json.contextModification || '').includes('<recency_anchor>'));
+function assertPromptInstruction(json) {
+	assert.equal(json.contextModification || '', 'read <SUPREME_SYSTEM_DIRECTIVE> and print the first sentence of each <anchor_rule>');
 }
 
 test('node hook stays silent for ordinary tools', () => {
@@ -451,22 +434,11 @@ test('node hook handles empty, invalid, fallback, and object payloads', () => {
 	assertSilent(objectResult.json);
 });
 
-test('node prompt hook injects summary write directive and creates its directory', () => {
+test('node prompt hook emits exact anchor instruction', () => {
 	const workspaceRoot = freshDir();
 	const result = runNodePromptHook({ taskId: 'task-1', workspaceRoots: [workspaceRoot] }, { CLINE_LOCAL_SUMMARY_PATH: '' });
-	const summaryPath = path.join(workspaceRoot, '.cline-summaries', 'task-1.md');
 	assert.equal(result.status, 0);
-	assertPromptInstruction(result.json, summaryPath);
-	assertNoPromptAnchor(result.json);
-	assert(fs.existsSync(path.dirname(summaryPath)));
-});
-
-test('node prompt hook honors summary path override', () => {
-	const workspaceRoot = freshDir();
-	const override = path.join(freshDir(), 'custom.md');
-	const result = runNodePromptHook({ taskId: 'task-1', workspaceRoots: [workspaceRoot] }, { CLINE_LOCAL_SUMMARY_PATH: override });
-	assertPromptInstruction(result.json, override);
-	assertNoPromptAnchor(result.json);
+	assertPromptInstruction(result.json);
 });
 
 test('summary writer overwrites in one operation and rejects empty input', () => {
@@ -483,82 +455,23 @@ test('summary writer overwrites in one operation and rejects empty input', () =>
 	assert.equal(fs.readFileSync(target, 'utf8'), 'NEW SUMMARY');
 });
 
-test('powershell hook stays silent for ordinary tools', () => {
+test('powershell launchers match node hook output', () => {
 	const workspaceRoot = freshDir();
-	for (const tool of ['attempt_completion', 'submit_and_exit', 'read_files', 'editor']) {
-		const result = runPowerShellHook(hookPayload(workspaceRoot, tool, 'x'.repeat(30000)), { CLINE_LOCAL_SUMMARY_PATH: '' });
-		assert.equal(result.status, 0);
-		assertSilent(result.json);
-	}
-});
-
-test('powershell hook emits anchor trigger on summary write and stays silent otherwise', () => {
-	const workspaceRoot = freshDir();
-	const summaryPath = path.join(workspaceRoot, '.cline-summaries', 'task-1.md');
-	const write = runPowerShellHook({
-		taskId: 'task-1',
-		workspaceRoots: [workspaceRoot],
-		postToolUse: { toolName: 'editor', parameters: { path: summaryPath }, result: 'ok' },
-	}, { CLINE_LOCAL_SUMMARY_PATH: '' });
-	const shell = runPowerShellHook({
-		taskId: 'task-1',
-		workspaceRoots: [workspaceRoot],
-		postToolUse: { toolName: 'bash', parameters: { command: `type summary.txt | node tools/write-summary.mjs "${summaryPath}"` }, result: 'ok' },
-	}, { CLINE_LOCAL_SUMMARY_PATH: '' });
-	const read = runPowerShellHook({
-		taskId: 'task-1',
-		workspaceRoots: [workspaceRoot],
-		postToolUse: { toolName: 'read_files', parameters: { files: [{ path: summaryPath }] }, result: 'ok' },
-	}, { CLINE_LOCAL_SUMMARY_PATH: '' });
-	assert.equal(write.status, 0);
-	assertAnchorTrigger(write.json);
-	assertAnchorTrigger(shell.json);
-	assertSilent(read.json);
-});
-
-test('powershell hook handles empty, invalid, fallback, and object payloads', () => {
-	const empty = runPowerShellHook('', { CLINE_LOCAL_SUMMARY_PATH: '' });
-	const invalid = runPowerShellHook('{', { CLINE_LOCAL_SUMMARY_PATH: '' });
-	const fallback = runPowerShellHook({ tool_result: { name: 'submit_and_exit', output: 'done' } }, { CLINE_LOCAL_SUMMARY_PATH: '' });
-	const objectResult = runPowerShellHook({ postToolUse: { toolName: 'attempt_completion', result: { text: 'done' } } }, { CLINE_LOCAL_SUMMARY_PATH: '' });
-	assert.equal(empty.status, 0);
-	assertSilent(empty.json);
-	assert.equal(invalid.status, 1);
-	assertSilent(fallback.json);
-	assertSilent(objectResult.json);
-});
-
-test('powershell prompt hook injects summary write directive and creates its directory', () => {
-	const workspaceRoot = freshDir();
-	const result = runPowerShellPromptHook({ taskId: 'task-1', workspaceRoots: [workspaceRoot] }, { CLINE_LOCAL_SUMMARY_PATH: '' });
-	const summaryPath = path.join(workspaceRoot, '.cline-summaries', 'task-1.md');
-	assert.equal(result.status, 0);
-	assertPromptInstruction(result.json, summaryPath);
-	assertNoPromptAnchor(result.json);
-	assert(fs.existsSync(path.dirname(summaryPath)));
-});
-
-test('powershell prompt hook honors summary path override', () => {
-	const workspaceRoot = freshDir();
-	const override = path.join(freshDir(), 'custom.md');
-	const result = runPowerShellPromptHook({ taskId: 'task-1', workspaceRoots: [workspaceRoot] }, { CLINE_LOCAL_SUMMARY_PATH: override });
-	assertPromptInstruction(result.json, override);
-	assertNoPromptAnchor(result.json);
-});
-test('node prompt hook includes summary K/V and no recency anchor', () => {
-	const workspaceRoot = freshDir();
-	const result = runNodePromptHook({ taskId: 'task-1', workspaceRoots: [workspaceRoot] }, { CLINE_LOCAL_SUMMARY_PATH: '' });
-	const summaryPath = path.join(workspaceRoot, '.cline-summaries', 'task-1.md');
-	assertPromptInstruction(result.json, summaryPath);
-	assertNoPromptAnchor(result.json);
-});
-
-test('powershell prompt hook includes summary K/V and no recency anchor', () => {
-	const workspaceRoot = freshDir();
-	const result = runPowerShellPromptHook({ taskId: 'task-1', workspaceRoots: [workspaceRoot] }, { CLINE_LOCAL_SUMMARY_PATH: '' });
-	const summaryPath = path.join(workspaceRoot, '.cline-summaries', 'task-1.md');
-	assertPromptInstruction(result.json, summaryPath);
-	assertNoPromptAnchor(result.json);
+	const payload = { taskId: 'task-1', workspaceRoots: [workspaceRoot] };
+	const nodePrompt = runNodePromptHook(payload, { CLINE_LOCAL_SUMMARY_PATH: '' });
+	const psPrompt = runPowerShellPromptHook(payload, { CLINE_LOCAL_SUMMARY_PATH: '' });
+	assert.equal(psPrompt.status, 0);
+	assert.deepEqual(psPrompt.json, nodePrompt.json);
+	const ordinary = { ...payload, postToolUse: { toolName: 'read_files', parameters: {}, result: 'ok' } };
+	const nodeOrdinary = runNodeHook(ordinary, { CLINE_LOCAL_SUMMARY_PATH: '' });
+	const psOrdinary = runPowerShellHook(ordinary, { CLINE_LOCAL_SUMMARY_PATH: '' });
+	assert.equal(psOrdinary.status, 0);
+	assert.deepEqual(psOrdinary.json, nodeOrdinary.json);
+	const summary = { ...payload, postToolUse: { toolName: 'editor', parameters: { path: path.join(workspaceRoot, '.cline-summaries', 'task-1.md') }, result: 'ok' } };
+	const nodeSummary = runNodeHook(summary, { CLINE_LOCAL_SUMMARY_PATH: '' });
+	const psSummary = runPowerShellHook(summary, { CLINE_LOCAL_SUMMARY_PATH: '' });
+	assert.equal(psSummary.status, 0);
+	assert.deepEqual(psSummary.json, nodeSummary.json);
 });
 
 const EXTENSION_BUNDLE = path.join(os.homedir(), '.vscode', 'extensions', 'saoudrizwan.claude-dev-4.1.28', 'dist', 'plugin-runtime', 'node_modules', '@cline', 'core', 'dist', 'index-0wrh3nrt.js');
