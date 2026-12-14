@@ -18,7 +18,7 @@
   "elements": [
     {
       "common_name": "Chronological timeline",
-      "usage": "Use for events, steps, or dated entries that must be read in chronological order. No version is needed; use tense-axis when the point is a verb form relative to now. Field map: parent=3-4.",
+      "usage": "Use when chronology itself is the teaching point: dated events, stages, or steps whose order must be read. Do not use for a verb form's position relative to now (use tense-axis) or for a generic list. No version is needed. Field map: parent=3-4.",
       "id": "timeline-sequence",
       "number": 1,
       "entry_type": "element",
@@ -107,7 +107,7 @@
     },
     {
       "common_name": "Interactive time-relation axis",
-      "usage": "Use as the any-language fallback when the English-labelled tense-axis cannot serve. The parent is a static axis; versions a/b add word- or shape-selection practice, and optional subelements provide a legend or additional marker shapes. Formerly the stale tlx experiment. Field map: parent=3-4, a=5-6, b=7-8, E1=9-10, E2=11-12.",
+      "usage": "Use for a verb form's position relative to now when the target language is not English and lesson-language labels are needed. The parent is a static axis; versions a/b add word- or shape-selection practice, and optional subelements provide a legend or additional marker shapes. Field map: parent=3-4, a=5-6, b=7-8, E1=9-10, E2=11-12.",
       "id": "interactive-time-relation-axis",
       "number": 3,
       "entry_type": "element",
@@ -282,7 +282,7 @@
     },
     {
       "common_name": "Dialog",
-      "usage": "Use when a two-sided exchange carries the teaching point. The parent is an authored display conversation; version a is an inert transcript linked to a clip. Optional E1 is only the legacy wrapper. Field map: parent=3-4, a=5-6, E1=7-8.",
+      "usage": "Use when a conversation carries the teaching point and the prose before it says what to notice and the prose after uses it. The parent is an authored display conversation; version a is an inert transcript linked to a clip. Optional E1 is only the legacy wrapper. Field map: parent=3-4, a=5-6, E1=7-8.",
       "id": "dialog",
       "number": 7,
       "entry_type": "element",
@@ -387,7 +387,7 @@
           "marker": "[Vb]",
           "label": "b",
           "full_instructions": "Use only when no usable recording exists. Keep the same figure shape, replace the player and controls with a source link that includes the quoted line's start time, and write the lyrics untimed with no data-t. Credit the recording source under the link and never invent a local audio path.",
-          "markup": "<figure class=\"vz-play viz\" id=\"music-[[SLUG]]\">\n  <h4>[[SONG_TITLE]]</h4>\n  <p class=\"dim\">[[PERFORMER_AND_CREDIT]]</h4>\n  <p><a href=\"[[SOURCE_URL_WITH_START]]\">hear it online — the quoted line starts at [[START_TIME]]</a></p>\n  <ol class=\"vz-lyrics\">\n    <li>[[EXACT_LYRIC_LINE]]</li>\n    <li>[[NEXT_EXACT_LYRIC_LINE]]</li>\n  </ol>\n  <p>[[WHAT_THE_WORDS_DO]]</p>\n</figure>"
+          "markup": "<figure class=\"vz-play viz\" id=\"music-[[SLUG]]\">\n  <h4>[[SONG_TITLE]]</h4>\n  <p class=\"dim\">[[PERFORMER_AND_CREDIT]]</p>\n  <p><a href=\"[[SOURCE_URL_WITH_START]]\">hear it online — the quoted line starts at [[START_TIME]]</a></p>\n  <ol class=\"vz-lyrics\">\n    <li>[[EXACT_LYRIC_LINE]]</li>\n    <li>[[NEXT_EXACT_LYRIC_LINE]]</li>\n  </ol>\n  <p>[[WHAT_THE_WORDS_DO]]</p>\n</figure>"
         }
       ],
       "optional_subelements": [],
@@ -577,7 +577,7 @@
     },
     {
       "common_name": "Bar chart",
-      "usage": "Use to display proportionality or known statistics with a label, proportional bar, and exact value. Do not use for arbitrary decoration or when a chart/table would teach the relationship better. Field map: parent=3-4.",
+      "usage": "Use when relative size is the point: parts of one whole or comparisons of known quantities, with a proportional bar and exact value for each. Do not use for decoration or when a chart/table would teach the relationship better. Field map: parent=3-4.",
       "id": "bar-chart",
       "number": 15,
       "entry_type": "element",
@@ -712,7 +712,7 @@
       "inclusion_possibility": true,
       "parent": {
         "marker": "[P]",
-        "full_inclusion_instructions": "Use .chips with one span per word or piece, and keep the item number outside the chips on the same line. Chips must not include order numbers or sentence-initial capitals. Shuffle the whole set so no piece stays in its answer position and the result is not a cyclic shift. The answer line is a .gap or .write carrying the full sentence in data-answer; keep the chips and answer field in one .qitem, with the number on the chips line.",
+        "full_inclusion_instructions": "Use .chips with one span per word or piece, and keep the item number outside the chips on the same line. Chips must not include order numbers. Do not capitalize a word merely because it begins the answer; preserve capitals required by the language. Shuffle the whole set so no piece stays in its answer position and the result is not a cyclic shift. The answer line is a .gap or .write carrying the full sentence in data-answer; keep the chips and answer field in one .qitem, with the number on the chips line.",
         "markup": "<div class=\"qitem\">\n  <p class=\"chips\"><span class=\"qnum\">[[ITEM_NUMBER]]</span><span>[[WORD_OR_PIECE_1]]</span><span>[[WORD_OR_PIECE_2]]</span><span>[[WORD_OR_PIECE_3]]</span></p>\n  <p><input class=\"gap\" data-answer=\"[[FULL_SENTENCE]]\" style=\"--gap-w:[[GAP_WIDTH]]\"></p>\n</div>"
       },
       "versions": [],
@@ -757,7 +757,7 @@
       "inclusion_possibility": true,
       "parent": {
         "marker": "[P]",
-        "full_inclusion_instructions": "Use a native-language prompt and a target-language answer in .gap or .write. The answer must express the taught meaning and use language the lesson has taught; accepted alternatives go in data-answer separated by |. This is a translation activity, not correction or dictation. Use the correction markup when a single-line target answer is enough.",
+        "full_inclusion_instructions": "Use a native-language prompt and a target-language answer in .gap or .write. The answer must express the taught meaning and use language the lesson has taught; accepted alternatives go in data-answer separated by |. This is a translation activity, not correction or dictation. Use a gap for a one-line answer and the write markup item for a longer answer.",
         "markup": "<div class=\"qitem\">\n  <p><span class=\"qnum\">[[ITEM_NUMBER]]</span> [[NATIVE_LANGUAGE_PROMPT]]</p>\n  <input class=\"gap\" data-answer=\"[[TARGET_LANGUAGE_ANSWER]]\" style=\"--gap-w:[[GAP_WIDTH]]\">\n</div>"
       },
       "versions": [
@@ -795,7 +795,7 @@
           "number": "23.b",
           "marker": "[Vb]",
           "label": "b",
-          "full_instructions": "Use an acquired video clip or song as the audio source and follow it with the same .write field. The audio's transcript is the answer, but it must not be visible to the student as a prompt. Keep the media id and answer text identical to the acquired asset. Do not use a .listen button unless an actual recording is not needed.",
+          "full_instructions": "Use an acquired video clip or song as the audio source and follow it with the same .write field. The audio's transcript is the answer, but it must not be visible to the student as a prompt. Keep the media id and answer text identical to the acquired asset. Do not substitute a .listen button for the acquired recording.",
           "markup": "[[ACQUIRED_CLIP_OR_SONG_MARKUP]]\n<div class=\"qitem\">\n  <p class=\"dim\"><span class=\"qnum\">[[ITEM_NUMBER]]</span> [[LISTEN_AND_WRITE_INSTRUCTION]]</p>\n  <textarea class=\"write\" rows=\"[[LINE_COUNT]]\" style=\"--lines:[[LINE_COUNT]]\" data-answer=\"[[EXACT_TRANSCRIPT]]\" placeholder=\"[[ANSWER_PLACEHOLDER]]\"></textarea>\n</div>"
         }
       ],
@@ -855,14 +855,14 @@
     },
     {
       "common_name": "Chart-answer activity",
-      "usage": "Legacy named activity restored from existing lessons: the chart is the answer surface, with one prompt and keyed gap per row. Prompt cells may use text or .listen audio; preserve the legacy chartwrap wrapper only on an existing block. Field map: parent=3-4.",
+      "usage": "Use when the chart itself organizes a set of answers, with one prompt and keyed gap per row. It is a legacy-named activity, but the direct table.chart markup is valid for new lessons; use chartwrap only when preserving an existing block. Prompt cells may use text or .listen audio. Field map: parent=3-4.",
       "id": "chartanswer",
       "number": 26,
       "entry_type": "element",
       "inclusion_possibility": true,
       "parent": {
         "marker": "[P]",
-        "full_inclusion_instructions": "Use only when the chart itself organizes a set of answers: one row per item, with the prompt or clue in the first cell and a keyed .gap in the answer cell. data-answer on each gap holds the expected value. Keep the rows as one coupled activity surface and do not separate prompts from answers into independent atoms. Use a normal table.chart for a new lesson; add .chartwrap only when preserving existing markup that already has it. A prompt cell may instead contain a .listen button with the exact data-say text and the same text in the row's data-answer; do not display the answer elsewhere in that row. For an existing chart-answer block that already has figure.chartwrap, preserve it; otherwise use the table directly.",
+        "full_inclusion_instructions": "Use only when the chart itself organizes a set of answers: one row per item, with the prompt or clue in the first cell and a keyed .gap in the answer cell. data-answer on each gap holds the expected value. Keep the rows as one coupled activity surface and do not separate prompts from answers into independent atoms. Use the direct table.chart markup shown here for new lessons; use .chartwrap only when preserving an existing block that already has it. A prompt cell may instead contain a .listen button with the exact data-say text and the same text in the row's data-answer; do not display the answer elsewhere in that row.",
         "markup": "<table class=\"chart\">\n  <tbody>\n    <tr><td>[[ROW_PROMPT_OR_CLUE]]</td><td><span class=\"qnum\">[[ITEM_NUMBER]]</span> <input class=\"gap\" data-answer=\"[[EXPECTED_ANSWER]]\" style=\"--gap-w:[[GAP_WIDTH]]\"></td></tr>\n    <tr><td><button class=\"listen\" type=\"button\" data-say=\"[[SPOKEN_PROMPT]]\">▶</button> [[OPTIONAL_VISIBLE_CLUE]]</td><td><span class=\"qnum\">[[NEXT_ITEM_NUMBER]]</span> <input class=\"gap\" data-answer=\"[[NEXT_EXPECTED_ANSWER]]\" style=\"--gap-w:[[GAP_WIDTH]]\"></td></tr>\n  </tbody>\n</table>"
       },
       "versions": [],
@@ -1092,7 +1092,7 @@
     },
     {
       "common_name": "Catch Basket",
-      "usage": "Game presentation for sorting each prompt into a labeled bucket; it is not new content. Buckets come from each item's option labels by default; set data-buckets when the same bucket labels apply to every item. Field map: parent=3-4.",
+      "usage": "Use when sorting prompts into labeled buckets is the operation and the bucket labels should stay visible. Buckets come from each item's option labels by default; set data-buckets when the same labels apply to every item. Not a separate content type. Field map: parent=3-4.",
       "id": "game-catch-basket",
       "number": 35,
       "entry_type": "game",
@@ -1114,7 +1114,7 @@
     },
     {
       "common_name": "Whack-a-Mole",
-      "usage": "Game presentation for recognition under a clock; each option surfaces on its own mole. Use substantial option sets because two options make a thin garden. Not a separate content type. Field map: parent=3-4.",
+      "usage": "Use when recognition under time pressure benefits from each option appearing on its own mole. Use substantial option sets; two options make a thin garden. data-time sets each hit's deadline. Not a separate content type. Field map: parent=3-4.",
       "id": "game-whack-mole",
       "number": 36,
       "entry_type": "game",
@@ -1136,7 +1136,7 @@
     },
     {
       "common_name": "Stack Drop",
-      "usage": "Game presentation where each right answer adds a block to a visible tower. Use a coherent run of roughly six to ten questions so the climb matters; not a separate content type. Field map: parent=3-4.",
+      "usage": "Use when a coherent run of roughly six to ten questions should build a visible tower, with each right answer adding a block. Not a separate content type. Field map: parent=3-4.",
       "id": "game-stack-drop",
       "number": 37,
       "entry_type": "game",
@@ -1158,7 +1158,7 @@
     },
     {
       "common_name": "Flap Gate",
-      "usage": "Game presentation where the wall itself is the clock: the student flies through the gap labeled with the right answer. Do not set data-time. Not a separate content type. Field map: parent=3-4.",
+      "usage": "Use when choosing the right labeled gap should be the movement through a wall; the wall itself is the clock, so do not set data-time. Not a separate content type. Field map: parent=3-4.",
       "id": "game-flap-gate",
       "number": 38,
       "entry_type": "game",
@@ -1181,7 +1181,7 @@
     },
     {
       "common_name": "Skeet Range",
-      "usage": "Game presentation of discrimination under time pressure, with each option on a flying disc. Use two to four options per item; data-time is both deadline and flight time and runs 30% slower than written. Not a separate content type. Field map: parent=3-4.",
+      "usage": "Use when discrimination under time pressure benefits from each option appearing on a flying disc. Use two to four options; data-time is both deadline and flight time and runs 30% slower than written. Not a separate content type. Field map: parent=3-4.",
       "id": "game-skeet-range",
       "number": 39,
       "entry_type": "game",
@@ -1203,7 +1203,7 @@
     },
     {
       "common_name": "Mine Grid",
-      "usage": "Game presentation where the student opens the door carrying the right answer and avoids three snakes. Exactly four options are required; not a separate content type. Field map: parent=3-4.",
+      "usage": "Use when exactly four options should become four doors, with the student opening the one carrying the right answer and avoiding three snakes. Not a separate content type. Field map: parent=3-4.",
       "id": "game-mine-grid",
       "number": 40,
       "entry_type": "game",
@@ -1225,7 +1225,7 @@
     },
     {
       "common_name": "Wordle Board",
-      "usage": "Game presentation of spelling a word from a clue, with lives instead of options. Every word in one block must have the same length because the board is built once. Not a separate content type. Field map: parent=3-4.",
+      "usage": "Use when spelling a word from a clue is the operation and a block of same-length words can share one board. Lives replace options; every word in one block must have the same length. Not a separate content type. Field map: parent=3-4.",
       "id": "game-wordle-board",
       "number": 41,
       "entry_type": "game",
@@ -1248,7 +1248,7 @@
     },
     {
       "common_name": "Crossword Board",
-      "usage": "Game presentation of a set of clued words crossing on a shared board. It uses data-answer words and clues, no radio options, and rewards words with shared letters. Not a separate content type. Field map: parent=3-4.",
+      "usage": "Use when a set of clued words with shared letters should cross on one board; words that cannot cross drop to their own row. Not a separate content type. Field map: parent=3-4.",
       "id": "game-crossword-board",
       "number": 42,
       "entry_type": "game",
@@ -1270,7 +1270,7 @@
     },
     {
       "common_name": "Echo Pads",
-      "usage": "Game presentation for building one sentence word by word from a given opening. Each item is the next word with four single-word choices, one plausible continuation and three tested near misses. Not a separate content type. Field map: parent=3-4.",
+      "usage": "Use when one sentence should be built word by word from a given opening, with four single-word choices per step and three tested near misses. Not a separate content type. Field map: parent=3-4.",
       "id": "game-echo-pads",
       "number": 43,
       "entry_type": "game",
@@ -1292,7 +1292,7 @@
     },
     {
       "common_name": "Bingo Card",
-      "usage": "Game presentation for hearing a word once and finding it on a board. The listen button in .qstem supplies the audio and data-a keys the answer; an exact data-say/option-text match is the fallback when data-a is omitted. Do not set data-time. Field map: parent=3-4.",
+      "usage": "Use when the student should hear a word once and find it on a board. The listen button supplies the audio and data-a keys the answer; an exact data-say/option-text match is the fallback when data-a is omitted. Do not set data-time. Field map: parent=3-4.",
       "id": "game-bingo-card",
       "number": 44,
       "entry_type": "game",
@@ -1314,7 +1314,7 @@
     },
     {
       "common_name": "Ladder Run",
-      "usage": "Game presentation where each right answer is a rung and a miss returns the climber to the previous checkpoint. Use one item per rung and a question that remains the goal. Not a separate content type. Field map: parent=3-4.",
+      "usage": "Use when a coherent question set should become a climb, with one item per rung and a miss returning the climber to the previous checkpoint. Not a separate content type. Field map: parent=3-4.",
       "id": "game-ladder-run",
       "number": 45,
       "entry_type": "game",
@@ -1336,7 +1336,7 @@
     },
     {
       "common_name": "Boss Raid",
-      "usage": "Game presentation of a long drill as a fight: each right answer attacks and a wrong answer gives the boss a turn. Three hits taken end the run. The fighter choice is runtime presentation, not authored content. Field map: parent=3-4.",
+      "usage": "Use for a long drill that benefits from a fight frame: each right answer attacks, a wrong answer gives the boss a turn, and three hits end the run. Fighter choice is runtime presentation, not authored content. Field map: parent=3-4.",
       "id": "game-boss-raid",
       "number": 46,
       "entry_type": "game",
@@ -1358,7 +1358,7 @@
     },
     {
       "common_name": "Train Order",
-      "usage": "Game presentation of adjective order on a train: one item per word, grouped by data-train and keyed to its slot. Use data-noun for the frame and data-slots/data-labels for the slot scaffolding. Not a separate content type. Field map: parent=3-4.",
+      "usage": "Use when adjective order should be assembled on a train: one item per word, grouped by data-train and keyed to its slot. data-noun supplies the frame and data-slots/data-labels the scaffolding. Not a separate content type. Field map: parent=3-4.",
       "id": "game-train-order",
       "number": 47,
       "entry_type": "game",
