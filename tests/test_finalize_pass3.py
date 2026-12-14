@@ -58,10 +58,8 @@ class FinalizePass3Tests(unittest.TestCase):
                 result = finalize_pass3.main([self.track_dir.name, "1", "--no-index"])
         return result, output.getvalue()
 
-    def test_valid_wip_promotes_without_optimizer_artifacts(self):
+    def test_valid_wip_promotes_without_checkpoints(self):
         self.assertFalse(self.paths["pass2"].exists())
-        self.assertFalse(self.paths["pass3_optimized"].exists())
-        self.assertFalse(self.paths["pass3_report"].exists())
         self.assertEqual(self.run_finalizer(), 0)
         self.assertIn("Body", self.paths["final"].read_text(encoding="utf-8"))
         self.assertFalse(self.paths["pass3_wip"].exists())

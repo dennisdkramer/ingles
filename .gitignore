@@ -28,9 +28,6 @@ generation/checks/_*.txt
 **/lessons/*.pass2.*
 **/lessons/*.pass3.*
 **/lessons/*_wip.html
-**/lessons/*_optimized.html
-**/lessons/*.report.json
 **/lessons/*.go
 **/lessons/*.words.json
-**/lessons/.pass2-layout-*.json
 **/lessons/.pass2-complete-*/

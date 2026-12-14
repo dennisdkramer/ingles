@@ -61,12 +61,10 @@ Read only:
 - `generation/media/clip.mjs`, `generation/media/audio.mjs`, and `generation/media/AUDIO.md` when acquiring or registering media. Pass `clip.mjs` the canonical `--track=<track>` for asset identity and `--target-locale=<[TARGET LOCALE]>` so captions, audio, and transcript matching use the track's language; `audio.mjs` needs no language flag;
 - `generation/elements/index.json` and `generation/elements/element.mjs`. At the start of Pass 2, run `node generation/elements/element.mjs --list` and read `id`, `common_name`, and `usage` for every registry entry, including the field map appended to each usage string. Do not read full entries for unchosen items. After the selection gate below, run `node generation/elements/element.mjs --id=<id>` to read only the chosen entry's `parent`, `versions`, and `optional_subelements` fields and obtain its complete markup. The index is the only element/markup source;
 - Registry mechanics: `entry_type: "markup_item"` and `inclusion_possibility: false` are not lesson elements. Do not select `percentage-ring`; it is registered only as a DO NOT USE reminder;
-- `generation/layout-topology.md` only at the topology handoff, after the fragment's content is complete.
 
 Write:
 
 - the WIP HTML: `tracks/<track>/lessons/lesson_<NN>.pass2.wip.html` for a track lesson, or `tracks/Track Templates/lessons/lesson_00_<slug>.pass2.wip.html` for lesson 00, leaving the Pass-1 checkpoint untouched;
-- at handoff, the topology seed beside the WIP: `lesson_<NN>.pass2.layout.wip` or `lesson_00_<slug>.pass2.layout.wip`;
 - at handoff, the words file beside the WIP: `lesson_<NN>.pass2.words.json` or `lesson_00_<slug>.pass2.words.json`, written with the editor (UTF-8, no BOM);
 - new media and their manifest entries, through the media tools.
 
@@ -99,7 +97,7 @@ Use this order:
 3. **Author Quiz A and Quiz B after the main prose is stable.** Derive them from what the finished lesson actually teaches.
    Apply the same selection gate to Quiz A's presentation and Quiz B's standard activity and markup.
 4. **Audit language and assessment before structure.** Confirm that the chosen presentation has not changed the construct, operation, difficulty, dialect, vocabulary load, or answer requirements, except for the explicit Quiz B presentation transformations above.
-5. **Do the topology handoff last.** Pass 3 owns the surrounding layout.
+5. **Assign atom IDs last.** Pass 3 owns the surrounding layout.
 
 ### Selection gate: lock content and operation before presentation
 
@@ -181,44 +179,31 @@ Pass 3 decides the surrounding block, rows, cells, grids, and looks. Write the a
 
 An item uses only language the lesson has taught. It never asks the student to copy a sentence already printed on the page; a meaning question about a printed line is valid, and so is an exercise whose purpose is to find something in the text.
 
-## Topology handoff
+## Atom IDs
 
 Do this after the fragment's content is stable, and before the completion command.
 
-1. Read `generation/layout-topology.md`.
-2. Leave `h1`, `h2`, and `h3` unmarked. Mark atoms with an empty `data-atom`
-   according to the registry atom boundaries in `generation/layout-topology.md`:
-   the whole timeline, the comic wrapper, each whole game, each pair, matching,
-   chart-answer, chart/table, dialog, flip, map, and tense figure is one atom;
-   an ordinary `.qitem` activity is one atom per item; a bar chart uses one atom
-   per `.bar-row`; and media/transcript groupings follow their entry. Never mark
-   individual game qitems, comic SVGs, or other composite internals, and never
-   nest atoms. A grouping wrapper that must move as one object carries the only
-   `data-atom`; otherwise leave the wrapper unmarked and mark its children.
+1. Leave `h1`, `h2`, and `h3` unmarked. Mark atoms with an empty `data-atom`
+   according to these boundaries:
+   - the whole timeline, comic wrapper, each whole game, each pair, matching,
+     chart-answer, chart/table, dialog, flip, map, and tense figure is one atom;
+   - an ordinary `.qitem` activity is one atom per item;
+   - a bar chart uses one atom per `.bar-row`;
+   - media/transcript groupings follow their registry entry;
+   - an inline gloss's button and card share one atom, and prose with ruby or
+     inline marks stays inside its containing prose atom;
+   - never mark individual game qitems, comic SVGs, or other composite internals,
+     and never nest atoms;
+   - a grouping wrapper that must move as one object carries the only `data-atom`;
+     otherwise leave the wrapper unmarked and mark its children.
    Every atom inside Quiz B also carries `data-quiz-b`.
-3. Run `python generation/topology_seed.py ids <the WIP HTML>`. It replaces the
-   markers with `data-lid` and prints the ID/text crosswalk. If it reports a
-   boundary error, repair the HTML and rerun it. Existing IDs are preserved; do not
+2. Run `python generation/atom_ids.py ids <the WIP HTML>`. It replaces the markers
+   with `data-lid` and prints the ID/text crosswalk. If it reports a boundary
+   error, repair the HTML and rerun it. Existing IDs are preserved; do not
    renumber them by hand.
-4. Write the WIP seed using that crosswalk and the section-order and relationship
-   notation in `generation/layout-topology.md`: `lesson_<NN>.pass2.layout.wip`
-   for a track lesson or `lesson_00_<slug>.pass2.layout.wip` for lesson 00.
-   A section with no atoms gets no block. Constrain only relationships that are
-   pedagogically necessary: linguistic relationships and referential language
-   whose meaning depends on relative position (for example this/that,
-   above/below, former/latter, left/right). Use topology for hard row/stack/order
-   and relation lines for softer adjacency/proximity. Do not add relationships
-   merely to preserve source order or fill the seed; an atom omitted from the
-   seed is intentionally free. Use topology groups for row/stack/sequence
-   structure and relation lines for adjacency, proximity, or sequence constraints.
-   Numbered sequences and any order the student must read must be expressed.
-5. Run `python generation/topology_seed.py build --check --html <WIP HTML> --seed <WIP seed>`
-   to check the pair. Repair any reported reference, section, or nesting error
-   before continuing.
 
-The completion helper repeats the atom and seed checks and writes the JSON record
-as part of a successful promotion. A missing or invalid seed leaves the WIP files
-unpromoted.
+The completion helper repeats the atom checks. Missing or invalid IDs leave the
+WIP file unpromoted.
 
 ## End-of-pass audit
 
@@ -230,7 +215,7 @@ python generation/checks/complete_pass2.py <track-directory> <lesson-number> --w
 
 Use `tracks/Track Templates 00` as the track directory for lesson 00, with the lesson-00 words file. For a track lesson, use that track's directory and normal lesson number.
 
-The helper audits `lesson_<NN>.pass2.wip.html` for answer keys, self-answering items, and shell/layout constructs, and it compiles the WIP topology seed against the WIP atom IDs. It does not re-check media: the acquisition tools validate a clip or recording when it is added, and the page verification checks that referenced local files exist. After both checks pass, the helper attempts the vocabulary ledger update, then promotes the HTML and seed and writes `lesson_<NN>.pass2.layout.json`. It deletes the temporary words file only after that promotion. PowerShell receives only a file path, so it never parses the JSON. A failure leaves the WIP and words files in place for repair. For its Pass-2 inputs, Pass 3 reads only the promoted files.
+The helper audits `lesson_<NN>.pass2.wip.html` for answer keys, self-answering items, and shell/layout constructs, and it validates the stable `data-lid` atom IDs. It does not re-check media: the acquisition tools validate a clip or recording when it is added, and the page verification checks that referenced local files exist. After both checks pass, the helper attempts the vocabulary ledger update, then promotes the HTML. It deletes the temporary words file only after that promotion. PowerShell receives only a file path, so it never parses the JSON. A failure leaves the WIP and words files in place for repair. Pass 3 reads only the promoted `.pass2.html`.
 
 Then confirm by reading what a script cannot judge: every activity preserves its locked operation, difficulty, locale/dialect, and answer requirements, except for the explicit Quiz B presentation transformations above; every game or visual treatment passes the selection gate; every element is set up and used; every item uses language the lesson taught; lyric quotations match their source; and the prose matches `generation/language-rules.md` and the track voice. Every selected registry element was emitted from its entry; all `[[...]]` placeholders were replaced with lesson-specific values.
 
@@ -238,4 +223,4 @@ If the draft is weak, rebuild it from the Pass-1 checkpoint rather than layering
 
 ## Handoff
 
-Write the WIP fragment beside the Pass-1 checkpoint (`lesson_<NN>.pass2.wip.html` or `lesson_00_<slug>.pass2.wip.html`) and its matching `.layout.wip` seed at handoff. Report the elements added, any media registered, and any substantial prose changes. Pass 3 reads the promoted `.pass2.html` and `.pass2.layout.json`, wraps the fragment in the shell, and produces the final page.
+Write the WIP fragment beside the Pass-1 checkpoint (`lesson_<NN>.pass2.wip.html` or `lesson_00_<slug>.pass2.wip.html`) at handoff. Report the elements added, any media registered, and any substantial prose changes. Pass 3 reads the promoted `.pass2.html`, wraps the fragment in the shell, and produces the final page.

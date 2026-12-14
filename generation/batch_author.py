@@ -198,10 +198,7 @@ def checkpoint(track: str, number: int, pass_n: int) -> bool:
     if pass_n == 1:
         return paths["pass1"].exists()
     if pass_n == 2:
-        if paths["final"].exists():
-            return True
-        return (paths["pass2"].exists() and paths["pass2_layout"].exists()
-                and paths["pass2_layout_json"].exists())
+        return paths["final"].exists() or paths["pass2"].exists()
     return paths["final"].exists()
 
 
@@ -212,17 +209,11 @@ def remove_wip(track: str, number: int, pass_n: int) -> None:
         paths[key].unlink()
     except FileNotFoundError:
         pass
-    if pass_n == 2:
+    if pass_n == 3:
         try:
-            paths["pass2_layout_wip"].unlink()
+            paths["pass3_fail"].unlink()
         except FileNotFoundError:
             pass
-    elif pass_n == 3:
-        for key in ("pass3_fail", "pass3_optimized", "pass3_report"):
-            try:
-                paths[key].unlink()
-            except FileNotFoundError:
-                pass
 
 
 def refresh(status: dict, track: str, number: int) -> dict:
@@ -239,9 +230,7 @@ def refresh(status: dict, track: str, number: int) -> dict:
         st["pass0"] = True
         st["pass1"] = True
     if paths["pass2"].exists():
-        st["pass0"] = st["pass1"] = True
-        st["pass2"] = (paths["pass2_layout"].exists()
-                       and paths["pass2_layout_json"].exists())
+        st["pass0"] = st["pass1"] = st["pass2"] = True
     if paths["final"].exists():
         st["pass0"] = st["pass1"] = st["pass2"] = st["pass3"] = True
     if before != (st.get("pass0"), st.get("pass1"), st.get("pass2"), st.get("pass3")):

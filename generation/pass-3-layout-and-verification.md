@@ -2,7 +2,7 @@
 
 ## Job
 
-Turn the Pass-2 checkpoint into the final lesson page. Own the shell, section and block structure, rows and cells, visual looks, and verification. Author the layout directly; do not call, emulate, or recreate the retired optimizer.
+Turn the Pass-2 checkpoint into the final lesson page. Own the shell, section and block structure, rows and cells, visual looks, and verification. Author the layout directly; do not delegate it to an external layout tool.
 Do not modify the Pass-1 or Pass-2 checkpoints.
 Never repair a teaching defect to solve a layout problem. Record the concern in `PENDING.md`, naming the lesson and the content, then continue formatting as well as the content permits. If the resulting page is broken, follow the broken-page rule below.
 No planning artifact is required. Plan internally only as needed and let the structure evolve while authoring.
@@ -15,7 +15,7 @@ Read only:
 - `_shell.html`;
 - `tracks/<track>/voice.md` to get `[TARGET LOCALE]` for `TARGET_LOCALE` in the shell.
 
-Do not read `style.css`, `*.pass2.layout`, `*.pass2.layout.json`, `generation/layout-topology.md`, optimizer files or reports, engines, other lessons, or repository precedent. The visual facts needed from the stylesheet are stated below.
+Do not read `style.css`, engines, other lessons, or repository precedent. The visual facts needed from the stylesheet are stated below.
 Before finalization, write only the WIP page and any required `PENDING.md` entry. The completion helper owns the final rename, derived indexes, commit, and push.
 
 ## Shell and placeholders
@@ -95,7 +95,7 @@ Run the completion helper:
 python generation/checks/finalize_pass3.py tracks/<track> NN
 ```
 
-The helper consumes `lesson_<NN>_wip.html`. It requires no optimizer page, report, topology seed, or layout JSON. Its only content check is shell integrity: exactly one lesson `<h1>` inside `.content-area`, all placeholders filled, and shared script/stylesheet references present.
+The helper consumes `lesson_<NN>_wip.html` and no Pass-2 sidecar file. Its only content check is shell integrity: exactly one lesson `<h1>` inside `.content-area`, all placeholders filled, and shared script/stylesheet references present.
 - On success, it renames the WIP page to `lesson_<NN>.html`, runs the index build, commits the page with the derived indexes, track ledger, and referenced media, and pushes the commit.
 - If the lesson file itself is defective, it preserves the WIP file and copies the defective artifact to `lesson_<NN>_FAIL.html`; it does not commit or push that artifact.
 - A commit or push failure leaves the normal `lesson_<NN>.html` filename. A push failure leaves the local commit in place. Report the failure.
