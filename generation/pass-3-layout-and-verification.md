@@ -16,6 +16,7 @@ Read only:
 - `tracks/<track>/voice.md` to get `[TARGET LOCALE]` for `TARGET_LOCALE` in the shell.
 
 Do not read `style.css`, engines, other lessons, or repository precedent. The visual facts needed from the stylesheet are stated below.
+Read the checkpoint directly as text. Do not write or run a helper that parses the checkpoint into an intermediate representation or generates layout, and do not substitute such a helper for reading the checkpoint. If a read is truncated, read the remaining line ranges before authoring.
 Before finalization, write only the WIP page and any required `PENDING.md` entry. The completion helper owns the final rename, derived indexes, commit, and push.
 
 ## Shell and placeholders
@@ -50,7 +51,7 @@ These are the only stylesheet facts needed for authoring; do not read `style.css
 
 ## Atoms and content integrity
 
-- Keep every `data-lid` attribute. A `data-lid` element is an indivisible atom: move, wrap, and group whole atoms, but never split one or distribute its interior across cells or rows.
+- Keep every `data-lid` attribute. Pass 2 owns atom IDs; do not run `atom_ids.py` or renumber/reassign them. A `data-lid` element is an indivisible atom: move, wrap, and group whole atoms, but never split one or distribute its interior across cells or rows.
 - Atoms may share a cell or block, but do not fuse them into a new element or remove their atom boundaries.
 - Except for Quiz B, whole atoms may be reordered and moved freely throughout the lesson, including across `<h2>` boundaries, when teaching dependencies, explanations, examples, and exercises remain coherent.
 - Minor wording adjustments for flow are allowed only in unkeyed prose. They must not change teaching meaning, component behavior, or anything that could cue, change, or invalidate an answer. Keyed-answer atoms are text-immutable.
@@ -95,10 +96,12 @@ Run the completion helper:
 python generation/checks/finalize_pass3.py tracks/<track> NN
 ```
 
-The helper consumes `lesson_<NN>_wip.html` and no Pass-2 sidecar file. Its only content check is shell integrity: exactly one lesson `<h1>` inside `.content-area`, all placeholders filled, and shared script/stylesheet references present.
+The helper consumes `lesson_<NN>_wip.html` and no Pass-2 sidecar file. Its only content check is shell integrity: exactly one lesson `<h1>` inside `.content-area`, all placeholders filled, and shared script/stylesheet references present. Its HTML parsing is limited to that check; it does not interpret lesson content or participate in layout.
 - On success, it renames the WIP page to `lesson_<NN>.html`, runs the index build, commits the page with the derived indexes, track ledger, and referenced media, and pushes the commit.
 - If the lesson file itself is defective, it preserves the WIP file and copies the defective artifact to `lesson_<NN>_FAIL.html`; it does not commit or push that artifact.
 - A commit or push failure leaves the normal `lesson_<NN>.html` filename. A push failure leaves the local commit in place. Report the failure.
+
+For a cautious first test, run `python generation/checks/finalize_pass3.py tracks/<track> NN --no-index --no-commit`, inspect `lesson_<NN>.html`, then rerun the helper with no flags to build indexes, commit, and push. The first command still performs the WIP-to-final rename.
 
 `engines/content-equalizer.js` remains the live runtime solver and is not edited here.
 
