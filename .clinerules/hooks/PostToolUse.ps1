@@ -25,7 +25,7 @@ $writerPath = Join-Path $workspace 'tools\write-summary.mjs'
 $finalActions = @(
 	'<final_actions>',
 	'As your last tool action before ending the turn:',
-	"1. Read the existing summary only to judge the current context against it and identify stale or inaccurate content. Draft the complete replacement in memory, then write it in one whole-file operation by piping the full summary to node `"$writerPath`" `"$summaryPath`". Do not use editor replace/insert on the existing summary, do not delete old lines, and do not split the write into chunks. The summary is derived from the existing directives and goals and state of the project, never instructions for what those should be.",
+	"1. Follow <summary_rules.summary_instruction>: read the existing summary and decide whether a write is needed. If it is needed, draft the complete replacement in memory, then write it in one whole-file operation by piping the full summary to node `"$writerPath`" `"$summaryPath`". Do not use editor replace/insert on the existing summary, do not delete old lines, and do not split the write into chunks. If step 2 says no write is needed, do not call the writer. The summary is derived from the existing directives and goals and state of the project, never instructions for what those should be.",
 	'2. In your final response, print the selected clauses: <scope>, <turn_gate.question_and_uncertainty_gate>, <turn_gate.action_authorization.core>, <output_contract>.',
 	'</final_actions>'
 ) -join "`n"

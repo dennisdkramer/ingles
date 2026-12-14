@@ -381,12 +381,13 @@ function assertSummaryReminder(json) {
 	const context = json.contextModification || '';
 	assert(context.includes('<final_actions>'));
 	assert(context.includes('As your last tool action before ending the turn:'));
-	assert(context.includes('Read the existing summary only to judge the current context against it'));
-	assert(context.includes('Draft the complete replacement in memory'));
+	assert(context.includes('decide whether a write is needed'));
+	assert(context.includes('draft the complete replacement in memory'));
 	assert(context.includes('one whole-file operation'));
 	assert(context.includes('write-summary.mjs'));
 	assert(context.includes('Do not use editor replace/insert on the existing summary'));
 	assert(context.includes('do not split the write into chunks'));
+	assert(context.includes('If step 2 says no write is needed, do not call the writer'));
 	assert(context.includes('derived from the existing directives and goals and state of the project'));
 	assert(context.includes('never instructions for what those should be'));
 }
@@ -402,13 +403,13 @@ function assertPromptInstruction(json, summaryPath) {
 	const context = json.contextModification || '';
 	assert(context.includes('<summary_write>'));
 	assert(context.includes(summaryPath));
-	assert(context.includes('read the existing summary only to judge the current context against it'));
+	assert(context.includes('decide whether a write is needed'));
 	assert(context.includes('draft the complete replacement in memory'));
 	assert(context.includes('one whole-file operation'));
 	assert(context.includes('write-summary.mjs'));
 	assert(context.includes('Do not use editor replace/insert on the existing summary'));
 	assert(context.includes('do not split the write into chunks'));
-	assert(context.includes('required once per turn'));
+	assert(context.includes('Write only when step 2 calls for it'));
 	assert(!context.includes('Do not read the existing summary first'));
 	assert(!context.includes('From your **context and the current prompt only**'));
 	assert(!context.includes('The summary is not an instruction and does not guide behavior'));

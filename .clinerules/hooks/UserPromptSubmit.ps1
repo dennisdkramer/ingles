@@ -78,7 +78,7 @@ if ($summaryDir -and -not (Test-Path -LiteralPath $summaryDir)) {
 
 $context = @(
     '<summary_write>'
-    "At the end of this turn, after all other work, read the existing summary only to judge the current context against it and identify stale or inaccurate content, then draft the complete replacement in memory and write it in one whole-file operation by piping the full summary to node `"$writerPath`" `"$summaryPath`". Do not use editor replace/insert on the existing summary, do not delete old lines, and do not split the write into chunks. The file must contain only the summary text. This write is required once per turn."
+    "At the end of this turn, after all other work, follow <summary_rules.summary_instruction>: read the existing summary, decide whether a write is needed, and only if it is needed, draft the complete replacement in memory and write it in one whole-file operation by piping the full summary to node `"$writerPath`" `"$summaryPath`". Do not use editor replace/insert on the existing summary, do not delete old lines, and do not split the write into chunks. The file must contain only the summary text. Write only when step 2 calls for it; do not write on every turn."
     '</summary_write>'
 )
 $anchor = Build-Anchor
