@@ -380,15 +380,17 @@ function hookPayload(workspaceRoot, toolName = 'attempt_completion', result = ''
 function assertSummaryReminder(json) {
 	const context = json.contextModification || '';
 	assert(context.includes('<final_actions>'));
-	assert(context.includes('As your last two actions before ending the turn:'));
-	assert(context.includes('1. Write the current state summary according to <summary_rules.summary_instruction>'));
+	assert(context.includes('As your last tool action before ending the turn:'));
+	assert(context.includes('Read the existing summary only to judge the current context against it'));
+	assert(context.includes('overwrite the entire file with a fresh summary'));
+	assert(context.includes('Do not edit or append to the old text'));
 	assert(context.includes('derived from the existing directives and goals and state of the project'));
 	assert(context.includes('never instructions for what those should be'));
 }
 
 function assertAnchorPointer(json) {
 	const context = json.contextModification || '';
-	assert(context.includes('2. Read <SUPREME_SYSTEM_DIRECTIVE> and print the selected clauses: <scope>, <turn_gate.question_and_uncertainty_gate>, <turn_gate.action_authorization.core>, <output_contract>.'));
+	assert(context.includes('2. In your final response, print the selected clauses: <scope>, <turn_gate.question_and_uncertainty_gate>, <turn_gate.action_authorization.core>, <output_contract>.'));
 	assert(!context.includes('selected clause pointers'));
 	assert(context.trimEnd().endsWith('</final_actions>'));
 }
@@ -398,8 +400,11 @@ function assertPromptInstruction(json, summaryPath) {
 	assert(context.includes('<summary_write>'));
 	assert(context.includes('according to <summary_rules.summary_instruction>'));
 	assert(context.includes(summaryPath));
-	assert(context.includes('overwriting the existing file'));
-	assert(context.includes('Do not read the existing summary first'));
+	assert(context.includes('read the existing summary only to judge the current context against it'));
+	assert(context.includes('overwrite the entire file with a fresh summary'));
+	assert(context.includes('Do not edit or append to the old text'));
+	assert(context.includes('required once per turn'));
+	assert(!context.includes('Do not read the existing summary first'));
 	assert(!context.includes('From your **context and the current prompt only**'));
 	assert(!context.includes('The summary is not an instruction and does not guide behavior'));
 }
@@ -437,6 +442,25 @@ test('node hook emits final-action instruction for all tools', () => {
 	assertAnchorPointer(read.json);
 	assertSummaryReminder(editor.json);
 	assertAnchorPointer(editor.json);
+});
+
+test('node hook stays silent after a summary write but not after a summary read', () => {
+	const workspaceRoot = freshDir();
+	const summaryPath = path.join(workspaceRoot, '.cline-summaries', 'task-1.md');
+	const write = runNodeHook({
+		taskId: 'task-1',
+		workspaceRoots: [workspaceRoot],
+		postToolUse: { toolName: 'editor', parameters: { path: summaryPath }, result: 'ok' },
+	}, { CLINE_LOCAL_SUMMARY_PATH: '' });
+	const read = runNodeHook({
+		taskId: 'task-1',
+		workspaceRoots: [workspaceRoot],
+		postToolUse: { toolName: 'read_files', parameters: { files: [{ path: summaryPath }] }, result: 'ok' },
+	}, { CLINE_LOCAL_SUMMARY_PATH: '' });
+	assert.equal(write.status, 0);
+	assert.deepEqual(write.json, {});
+	assertSummaryReminder(read.json);
+	assertAnchorPointer(read.json);
 });
 
 test('node hook handles empty, invalid, fallback, and object payloads', () => {
@@ -492,6 +516,25 @@ test('powershell hook emits final-action instruction for all tools', () => {
 	assertAnchorPointer(read.json);
 	assertSummaryReminder(editor.json);
 	assertAnchorPointer(editor.json);
+});
+
+test('powershell hook stays silent after a summary write but not after a summary read', () => {
+	const workspaceRoot = freshDir();
+	const summaryPath = path.join(workspaceRoot, '.cline-summaries', 'task-1.md');
+	const write = runPowerShellHook({
+		taskId: 'task-1',
+		workspaceRoots: [workspaceRoot],
+		postToolUse: { toolName: 'editor', parameters: { path: summaryPath }, result: 'ok' },
+	}, { CLINE_LOCAL_SUMMARY_PATH: '' });
+	const read = runPowerShellHook({
+		taskId: 'task-1',
+		workspaceRoots: [workspaceRoot],
+		postToolUse: { toolName: 'read_files', parameters: { files: [{ path: summaryPath }] }, result: 'ok' },
+	}, { CLINE_LOCAL_SUMMARY_PATH: '' });
+	assert.equal(write.status, 0);
+	assert.deepEqual(write.json, {});
+	assertSummaryReminder(read.json);
+	assertAnchorPointer(read.json);
 });
 
 test('powershell hook handles empty, invalid, fallback, and object payloads', () => {
