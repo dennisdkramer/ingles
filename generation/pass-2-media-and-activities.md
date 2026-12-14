@@ -9,7 +9,7 @@ Every lesson requires two end-of-lesson assessments (**Quiz A** and **Quiz B**) 
 
 - Write both quizzes as sections in the Pass 2 fragment: `<section id="quiz-a">` followed by `<section id="quiz-b">`. They remain in normal lesson flow; Quiz B immediately follows Quiz A. Mark Quiz B's `<h2>` and every atom inside Quiz B with `data-quiz-b`.
 - Each quiz is exactly one canonical keyed activity. Quiz A may use any registered activity type, including a game or media-backed activity. Quiz B uses an unskinned standard activity, except that it may include the canonical street map or a text dialog as described below.
-- **Item count and difficulty.** There is no fixed numerical target. Choose the count and difficulty from the coverage needed to demonstrate learning. Ten easy items are not enough; a 10-item quiz is acceptable only when its items are demanding enough that getting most of them right is evidence that the student has learned the material.
+- **Item count and difficulty.** There is no fixed numerical target. Choose the count and difficulty from the coverage needed to demonstrate learning. A 10-item quiz is allowed only when its breadth and difficulty are sufficient that answering every question correctly requires mastery of all the lesson's taught concepts.
 - Leave Quiz B's visibility to the shared CSS and engine; do not add the `hidden` attribute, reveal controls, persistence logic, or Complete-related behavior to the fragment.
 
 ### 1. Question Mix & Structure
