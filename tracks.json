@@ -1,5 +1,11 @@
 [
   {
+    "name": "tracks/Track Templates",
+    "label": " ",
+    "icon": " ",
+    "order": 0
+  },
+  {
     "name": "tracks/Kids",
     "label": "Kids",
     "icon": "🛹",

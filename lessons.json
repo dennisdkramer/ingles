@@ -1,4 +1,12 @@
 {
+  "tracks/Track Templates": [
+    {
+      "n": 0,
+      "title": "Hospitality: ofertas, pedidos e convites",
+      "file": "lessons/lesson_00_Hospitality.pass1.html",
+      "i": 1
+    }
+  ],
   "tracks/Kids": [
     {
       "n": 1,
@@ -70,6 +78,12 @@
       "n": 13,
       "title": "in, on, at, to, for: lugar, tempo e destino",
       "file": "lessons/lesson_13.html",
+      "i": 12
+    },
+    {
+      "n": 15,
+      "title": "Can e could: habilidade, permissão, pedidos e possibilidade",
+      "file": "lessons/lesson_15.html",
       "i": 13
     }
   ],
