@@ -386,7 +386,7 @@ function assertAnchorTrigger(json) {
 }
 
 function assertPromptInstruction(json) {
-	assert.equal(json.contextModification || '', 'read <SUPREME_SYSTEM_DIRECTIVE> and print the first sentence of each <anchor_rule>');
+	assert.equal(json.contextModification || '', 'Consider the user prompt and the work you do  going forward in this turn. As your last action before emitting your response, follow <summary_rules> to assess the existing persistent task summary - any substantive difference between the current direction, goals, or details of the task triggers a rewrite so that the summary best reflects the current state. Do not copy the prior summary or any clause within it  if it would not be independently generated as such based on the summary writing instructions for THIS turn.');
 }
 
 test('node hook stays silent for ordinary tools', () => {
