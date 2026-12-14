@@ -95,7 +95,7 @@ Run the completion helper:
 python generation/checks/finalize_pass3.py tracks/<track> NN
 ```
 
-The helper consumes `lesson_<NN>_wip.html`. It requires no optimizer page, report, topology seed, or layout JSON. Its only content check is shell integrity: exactly one lesson `<h1>`, all placeholders filled, and shared script/stylesheet references present.
+The helper consumes `lesson_<NN>_wip.html`. It requires no optimizer page, report, topology seed, or layout JSON. Its only content check is shell integrity: exactly one lesson `<h1>` inside `.content-area`, all placeholders filled, and shared script/stylesheet references present.
 - On success, it renames the WIP page to `lesson_<NN>.html`, runs the index build, commits the page with the derived indexes, track ledger, and referenced media, and pushes the commit.
 - If the lesson file itself is defective, it preserves the WIP file and copies the defective artifact to `lesson_<NN>_FAIL.html`; it does not commit or push that artifact.
 - A commit or push failure leaves the normal `lesson_<NN>.html` filename. A push failure leaves the local commit in place. Report the failure.
