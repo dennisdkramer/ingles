@@ -35,14 +35,7 @@ function Get-WorkspaceRoot {
     return (Get-Location).Path
 }
 
-function Get-SummaryRules {
-    param([string]$Path)
-    if (-not (Test-Path -LiteralPath $Path)) { return '' }
-    $text = Get-Content -LiteralPath $Path -Raw
-    $match = [regex]::Match($text, '(?ms)^<summary_rules>.*?</summary_rules>')
-    if ($match.Success) { return $match.Value }
-    return ''
-}
+
 
 $workspace = Get-WorkspaceRoot
 $override = if ($env:CLINE_LOCAL_SUMMARY_PATH) { $env:CLINE_LOCAL_SUMMARY_PATH.Trim() } else { '' }
@@ -53,15 +46,10 @@ if ($summaryDir -and -not (Test-Path -LiteralPath $summaryDir)) {
     New-Item -ItemType Directory -Path $summaryDir -Force | Out-Null
 }
 
-$summaryRules = Get-SummaryRules -Path (Join-Path $PSScriptRoot '..\..\generation\cline-rules-vscode.md')
 $context = @(
     '<summary_write>'
     "Here is the summary-instructions K/V. Invoke it via <summary_rules> at the end of this turn, after all other work. It is a durable instruction: follow steps 1-4, including deciding whether a summary write is needed and using the single whole-file write in step 4. Summary path: $summaryPath. Whole-file writer: node `"$writerPath`" `"$summaryPath`"."
     '</summary_write>'
-)
-if ($summaryRules) {
-    $context += $summaryRules
-}
-$context = $context -join "`n`n"
+) -join "`n`n"
 
 [Console]::Out.WriteLine((ConvertTo-Json -InputObject @{ cancel = $false; contextModification = $context } -Compress))

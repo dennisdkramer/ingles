@@ -5,7 +5,7 @@ import path from 'node:path';
 const FALLBACK_TASK_ID = 'unknown-task';
 const SUMMARY_DIR = '.cline-summaries';
 const MAX_ID_LENGTH = 100;
-const RULES_URL = new URL('../../generation/cline-rules-vscode.md', import.meta.url);
+
 
 function safeTaskId(value) {
   const text = typeof value === 'string' ? value.trim() : '';
@@ -27,15 +27,7 @@ function summaryPathFor(payload, workspace) {
   return path.join(workspace, SUMMARY_DIR, `${safeTaskId(payload?.taskId)}.md`);
 }
 
-function buildSummaryRules() {
-  try {
-    const text = fs.readFileSync(RULES_URL, 'utf8');
-    const match = /^<summary_rules>[\s\S]*?<\/summary_rules>/m.exec(text);
-    return match ? match[0] : '';
-  } catch {
-    return '';
-  }
-}
+
 
 function output(payload) {
   return { cancel: false, contextModification: payload };
@@ -65,12 +57,10 @@ const workspace = workspaceRoot(payload);
 const summaryPath = summaryPathFor(payload, workspace);
 const writerPath = path.join(workspace, 'tools', 'write-summary.mjs');
 fs.mkdirSync(path.dirname(summaryPath), { recursive: true });
-const summaryRules = buildSummaryRules();
 const context = [
   '<summary_write>',
   `Here is the summary-instructions K/V. Invoke it via <summary_rules> at the end of this turn, after all other work. It is a durable instruction: follow steps 1-4, including deciding whether a summary write is needed and using the single whole-file write in step 4. Summary path: ${summaryPath}. Whole-file writer: node "${writerPath}" "${summaryPath}".`,
   '</summary_write>',
-  summaryRules,
-].filter(Boolean).join('\n\n');
+].join('\n\n');
 
 process.stdout.write(`${JSON.stringify(output(context))}\n`);

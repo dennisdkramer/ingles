@@ -397,11 +397,8 @@ function assertPromptInstruction(json, summaryPath) {
 	assert(context.includes('follow steps 1-4'));
 	assert(context.includes(summaryPath));
 	assert(context.includes('write-summary.mjs'));
-	assert(context.includes('<summary_rules>1. Read the existing summary'));
-	assert(!context.includes('<rule key="summary_instruction">'));
-	assert(context.includes('2. Decide whether a summary write is needed'));
-	assert(context.includes('4. Write it with a single whole-file overwrite'));
-	assert(context.includes('A user explanation that guides or directs the task is always durable'));
+	assert(!context.includes('<summary_rules>1. Read the existing summary'));
+	assert(!context.includes('</summary_rules>'));
 	assert(!context.includes('<recency_anchor>'));
 }
 
