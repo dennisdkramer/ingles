@@ -377,80 +377,46 @@ function hookPayload(workspaceRoot, toolName = 'attempt_completion', result = ''
 	return { taskId: 'task-1', workspaceRoots: [workspaceRoot], postToolUse: { toolName, result } };
 }
 
-function assertSummaryReminder(json) {
-	const context = json.contextModification || '';
-	assert(context.includes('<final_actions>'));
-	assert(context.includes('As your last tool action before ending the turn:'));
-	assert(context.includes('decide whether a write is needed'));
-	assert(context.includes('draft the complete replacement in memory'));
-	assert(context.includes('one whole-file operation'));
-	assert(context.includes('write-summary.mjs'));
-	assert(context.includes('Do not use editor replace/insert on the existing summary'));
-	assert(context.includes('do not split the write into chunks'));
-	assert(context.includes('If step 2 says no write is needed, do not call the writer'));
-	assert(context.includes('derived from the existing directives and goals and state of the project'));
-	assert(context.includes('never instructions for what those should be'));
+function assertSilent(json) {
+	assert.deepEqual(json, {});
 }
 
-function assertAnchorPointer(json) {
+function assertAnchorTrigger(json) {
 	const context = json.contextModification || '';
-	assert(context.includes('2. In your final response, print the selected clauses: <scope>, <turn_gate.question_and_uncertainty_gate>, <turn_gate.action_authorization.core>, <output_contract>.'));
-	assert(!context.includes('selected clause pointers'));
-	assert(context.trimEnd().endsWith('</final_actions>'));
+	assert(context.includes('<anchor_trigger>'));
+	assert(context.includes('The summary is written and the turn is ending.'));
+	assert(context.includes('Read <SUPREME_SYSTEM_DIRECTIVES> and print the first sentence of each rule in <anchor_rules>.'));
+	assert(context.trimEnd().endsWith('</anchor_trigger>'));
 }
 
 function assertPromptInstruction(json, summaryPath) {
 	const context = json.contextModification || '';
 	assert(context.includes('<summary_write>'));
+	assert(context.includes('Here is the summary-instructions K/V'));
+	assert(context.includes('Invoke it via <summary_rules.summary_instruction>'));
 	assert(context.includes(summaryPath));
-	assert(context.includes('decide whether a write is needed'));
-	assert(context.includes('draft the complete replacement in memory'));
-	assert(context.includes('one whole-file operation'));
 	assert(context.includes('write-summary.mjs'));
-	assert(context.includes('Do not use editor replace/insert on the existing summary'));
-	assert(context.includes('do not split the write into chunks'));
-	assert(context.includes('Write only when step 2 calls for it'));
-	assert(!context.includes('Do not read the existing summary first'));
-	assert(!context.includes('From your **context and the current prompt only**'));
-	assert(!context.includes('The summary is not an instruction and does not guide behavior'));
+	assert(context.includes('<summary_rules>'));
+	assert(context.includes('<rule key="summary_instruction">'));
+	assert(context.includes('2. Decide whether a summary write is needed'));
+	assert(context.includes('A user explanation that guides or directs the task is always durable'));
+	assert(!context.includes('<recency_anchor>'));
 }
 
-function assertPromptAnchor(json) {
-	const context = json.contextModification || '';
-	assert(context.includes('<recency_anchor>'));
-	assert(context.includes('<rule key="scope">'));
-	assert(context.includes('Execute ONLY the explicit user request'));
-	assert(context.includes('<rule key="turn_gate.question_and_uncertainty_gate">'));
-	assert(context.includes('<rule key="turn_gate.action_authorization.core">'));
-	assert(context.includes('<rule key="output_contract">'));
-	assert(!context.includes('key="working_tree"'));
-	assert(!context.includes('key="scoped_qa"'));
-	assert(context.includes('The current user prompt supersedes the summary'));
+function assertNoPromptAnchor(json) {
+	assert(!(json.contextModification || '').includes('<recency_anchor>'));
 }
 
-test('node hook emits final-action instruction for attempt_completion', () => {
+test('node hook stays silent for ordinary tools', () => {
 	const workspaceRoot = freshDir();
-	const result = runNodeHook(hookPayload(workspaceRoot), { CLINE_LOCAL_SUMMARY_PATH: '' });
-	assert.equal(result.status, 0);
-	assertSummaryReminder(result.json);
-	assertAnchorPointer(result.json);
+	for (const tool of ['attempt_completion', 'submit_and_exit', 'read_files', 'editor']) {
+		const result = runNodeHook(hookPayload(workspaceRoot, tool, 'x'.repeat(30000)), { CLINE_LOCAL_SUMMARY_PATH: '' });
+		assert.equal(result.status, 0);
+		assertSilent(result.json);
+	}
 });
 
-test('node hook emits final-action instruction for all tools', () => {
-	const workspaceRoot = freshDir();
-	const cli = runNodeHook(hookPayload(workspaceRoot, 'submit_and_exit'), { CLINE_LOCAL_SUMMARY_PATH: '' });
-	const read = runNodeHook(hookPayload(workspaceRoot, 'read_files', 'x'.repeat(30000)), { CLINE_LOCAL_SUMMARY_PATH: '' });
-	const editor = runNodeHook(hookPayload(workspaceRoot, 'editor', 'x'.repeat(30000)), { CLINE_LOCAL_SUMMARY_PATH: '' });
-	assertSummaryReminder(cli.json);
-	assertAnchorPointer(cli.json);
-	assert(!cli.json.contextModification.includes('unattended_stop'));
-	assertSummaryReminder(read.json);
-	assertAnchorPointer(read.json);
-	assertSummaryReminder(editor.json);
-	assertAnchorPointer(editor.json);
-});
-
-test('node hook stays silent after a summary write but not after a summary read', () => {
+test('node hook emits anchor trigger on summary write and stays silent otherwise', () => {
 	const workspaceRoot = freshDir();
 	const summaryPath = path.join(workspaceRoot, '.cline-summaries', 'task-1.md');
 	const write = runNodeHook({
@@ -469,25 +435,21 @@ test('node hook stays silent after a summary write but not after a summary read'
 		postToolUse: { toolName: 'read_files', parameters: { files: [{ path: summaryPath }] }, result: 'ok' },
 	}, { CLINE_LOCAL_SUMMARY_PATH: '' });
 	assert.equal(write.status, 0);
-	assert.deepEqual(write.json, {});
-	assert.deepEqual(shell.json, {});
-	assertSummaryReminder(read.json);
-	assertAnchorPointer(read.json);
+	assertAnchorTrigger(write.json);
+	assertAnchorTrigger(shell.json);
+	assertSilent(read.json);
 });
 
 test('node hook handles empty, invalid, fallback, and object payloads', () => {
-	const workspaceRoot = freshDir();
 	const empty = runNodeHook('', { CLINE_LOCAL_SUMMARY_PATH: '' });
 	const invalid = runNodeHook('{', { CLINE_LOCAL_SUMMARY_PATH: '' });
 	const fallback = runNodeHook({ tool_result: { name: 'submit_and_exit', output: 'done' } }, { CLINE_LOCAL_SUMMARY_PATH: '' });
 	const objectResult = runNodeHook({ postToolUse: { toolName: 'attempt_completion', result: { text: 'done' } } }, { CLINE_LOCAL_SUMMARY_PATH: '' });
 	assert.equal(empty.status, 0);
-	assert.deepEqual(empty.json, {});
+	assertSilent(empty.json);
 	assert.equal(invalid.status, 1);
-	assertSummaryReminder(fallback.json);
-	assertAnchorPointer(fallback.json);
-	assertSummaryReminder(objectResult.json);
-	assertAnchorPointer(objectResult.json);
+	assertSilent(fallback.json);
+	assertSilent(objectResult.json);
 });
 
 test('node prompt hook injects summary write directive and creates its directory', () => {
@@ -496,7 +458,7 @@ test('node prompt hook injects summary write directive and creates its directory
 	const summaryPath = path.join(workspaceRoot, '.cline-summaries', 'task-1.md');
 	assert.equal(result.status, 0);
 	assertPromptInstruction(result.json, summaryPath);
-	assertPromptAnchor(result.json);
+	assertNoPromptAnchor(result.json);
 	assert(fs.existsSync(path.dirname(summaryPath)));
 });
 
@@ -505,7 +467,7 @@ test('node prompt hook honors summary path override', () => {
 	const override = path.join(freshDir(), 'custom.md');
 	const result = runNodePromptHook({ taskId: 'task-1', workspaceRoots: [workspaceRoot] }, { CLINE_LOCAL_SUMMARY_PATH: override });
 	assertPromptInstruction(result.json, override);
-	assertPromptAnchor(result.json);
+	assertNoPromptAnchor(result.json);
 });
 
 test('summary writer overwrites in one operation and rejects empty input', () => {
@@ -522,29 +484,16 @@ test('summary writer overwrites in one operation and rejects empty input', () =>
 	assert.equal(fs.readFileSync(target, 'utf8'), 'NEW SUMMARY');
 });
 
-test('powershell hook emits final-action instruction for attempt_completion', () => {
+test('powershell hook stays silent for ordinary tools', () => {
 	const workspaceRoot = freshDir();
-	const result = runPowerShellHook(hookPayload(workspaceRoot), { CLINE_LOCAL_SUMMARY_PATH: '' });
-	assert.equal(result.status, 0);
-	assertSummaryReminder(result.json);
-	assertAnchorPointer(result.json);
+	for (const tool of ['attempt_completion', 'submit_and_exit', 'read_files', 'editor']) {
+		const result = runPowerShellHook(hookPayload(workspaceRoot, tool, 'x'.repeat(30000)), { CLINE_LOCAL_SUMMARY_PATH: '' });
+		assert.equal(result.status, 0);
+		assertSilent(result.json);
+	}
 });
 
-test('powershell hook emits final-action instruction for all tools', () => {
-	const workspaceRoot = freshDir();
-	const cli = runPowerShellHook(hookPayload(workspaceRoot, 'submit_and_exit'), { CLINE_LOCAL_SUMMARY_PATH: '' });
-	const read = runPowerShellHook(hookPayload(workspaceRoot, 'read_files', 'x'.repeat(30000)), { CLINE_LOCAL_SUMMARY_PATH: '' });
-	const editor = runPowerShellHook(hookPayload(workspaceRoot, 'editor', 'x'.repeat(30000)), { CLINE_LOCAL_SUMMARY_PATH: '' });
-	assertSummaryReminder(cli.json);
-	assertAnchorPointer(cli.json);
-	assert(!cli.json.contextModification.includes('unattended_stop'));
-	assertSummaryReminder(read.json);
-	assertAnchorPointer(read.json);
-	assertSummaryReminder(editor.json);
-	assertAnchorPointer(editor.json);
-});
-
-test('powershell hook stays silent after a summary write but not after a summary read', () => {
+test('powershell hook emits anchor trigger on summary write and stays silent otherwise', () => {
 	const workspaceRoot = freshDir();
 	const summaryPath = path.join(workspaceRoot, '.cline-summaries', 'task-1.md');
 	const write = runPowerShellHook({
@@ -563,25 +512,21 @@ test('powershell hook stays silent after a summary write but not after a summary
 		postToolUse: { toolName: 'read_files', parameters: { files: [{ path: summaryPath }] }, result: 'ok' },
 	}, { CLINE_LOCAL_SUMMARY_PATH: '' });
 	assert.equal(write.status, 0);
-	assert.deepEqual(write.json, {});
-	assert.deepEqual(shell.json, {});
-	assertSummaryReminder(read.json);
-	assertAnchorPointer(read.json);
+	assertAnchorTrigger(write.json);
+	assertAnchorTrigger(shell.json);
+	assertSilent(read.json);
 });
 
 test('powershell hook handles empty, invalid, fallback, and object payloads', () => {
-	const workspaceRoot = freshDir();
 	const empty = runPowerShellHook('', { CLINE_LOCAL_SUMMARY_PATH: '' });
 	const invalid = runPowerShellHook('{', { CLINE_LOCAL_SUMMARY_PATH: '' });
 	const fallback = runPowerShellHook({ tool_result: { name: 'submit_and_exit', output: 'done' } }, { CLINE_LOCAL_SUMMARY_PATH: '' });
 	const objectResult = runPowerShellHook({ postToolUse: { toolName: 'attempt_completion', result: { text: 'done' } } }, { CLINE_LOCAL_SUMMARY_PATH: '' });
 	assert.equal(empty.status, 0);
-	assert.deepEqual(empty.json, {});
+	assertSilent(empty.json);
 	assert.equal(invalid.status, 1);
-	assertSummaryReminder(fallback.json);
-	assertAnchorPointer(fallback.json);
-	assertSummaryReminder(objectResult.json);
-	assertAnchorPointer(objectResult.json);
+	assertSilent(fallback.json);
+	assertSilent(objectResult.json);
 });
 
 test('powershell prompt hook injects summary write directive and creates its directory', () => {
@@ -590,7 +535,7 @@ test('powershell prompt hook injects summary write directive and creates its dir
 	const summaryPath = path.join(workspaceRoot, '.cline-summaries', 'task-1.md');
 	assert.equal(result.status, 0);
 	assertPromptInstruction(result.json, summaryPath);
-	assertPromptAnchor(result.json);
+	assertNoPromptAnchor(result.json);
 	assert(fs.existsSync(path.dirname(summaryPath)));
 });
 
@@ -599,36 +544,22 @@ test('powershell prompt hook honors summary path override', () => {
 	const override = path.join(freshDir(), 'custom.md');
 	const result = runPowerShellPromptHook({ taskId: 'task-1', workspaceRoots: [workspaceRoot] }, { CLINE_LOCAL_SUMMARY_PATH: override });
 	assertPromptInstruction(result.json, override);
-	assertPromptAnchor(result.json);
+	assertNoPromptAnchor(result.json);
 });
-test('node prompt hook emits K/V anchor from VS Code rules', () => {
+test('node prompt hook includes summary K/V and no recency anchor', () => {
 	const workspaceRoot = freshDir();
 	const result = runNodePromptHook({ taskId: 'task-1', workspaceRoots: [workspaceRoot] }, { CLINE_LOCAL_SUMMARY_PATH: '' });
-	const context = result.json.contextModification;
-	assert(context.includes('<recency_anchor>'));
-	assert(context.includes('<rule key="scope">'));
-	assert(context.includes('Execute ONLY the explicit user request'));
-	assert(context.includes('<rule key="turn_gate.question_and_uncertainty_gate">'));
-	assert(context.includes('<rule key="turn_gate.action_authorization.core">'));
-	assert(context.includes('<rule key="output_contract">'));
-	assert(!context.includes('key="working_tree"'));
-	assert(!context.includes('key="scoped_qa"'));
-	assert(!context.includes('Lesson-generation exception'));
-	assert(!context.includes('**Direct:**'));
-	assert(context.includes('The current user prompt supersedes the summary'));
+	const summaryPath = path.join(workspaceRoot, '.cline-summaries', 'task-1.md');
+	assertPromptInstruction(result.json, summaryPath);
+	assertNoPromptAnchor(result.json);
 });
 
-test('powershell prompt hook emits K/V anchor from VS Code rules', () => {
+test('powershell prompt hook includes summary K/V and no recency anchor', () => {
 	const workspaceRoot = freshDir();
 	const result = runPowerShellPromptHook({ taskId: 'task-1', workspaceRoots: [workspaceRoot] }, { CLINE_LOCAL_SUMMARY_PATH: '' });
-	const context = result.json.contextModification;
-	assert(context.includes('<recency_anchor>'));
-	assert(context.includes('<rule key="scope">'));
-	assert(context.includes('<rule key="turn_gate.question_and_uncertainty_gate">'));
-	assert(context.includes('<rule key="turn_gate.action_authorization.core">'));
-	assert(context.includes('<rule key="output_contract">'));
-	assert(!context.includes('key="working_tree"'));
-	assert(!context.includes('**Direct:**'));
+	const summaryPath = path.join(workspaceRoot, '.cline-summaries', 'task-1.md');
+	assertPromptInstruction(result.json, summaryPath);
+	assertNoPromptAnchor(result.json);
 });
 
 const EXTENSION_BUNDLE = path.join(os.homedir(), '.vscode', 'extensions', 'saoudrizwan.claude-dev-4.1.28', 'dist', 'plugin-runtime', 'node_modules', '@cline', 'core', 'dist', 'index-0wrh3nrt.js');

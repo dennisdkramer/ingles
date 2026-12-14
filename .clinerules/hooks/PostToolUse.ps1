@@ -9,25 +9,11 @@ if ($inputJson.Trim()) {
 	}
 }
 
-$workspace = if ($payload.workspaceRoots -and $payload.workspaceRoots.Count -gt 0 -and [string]$payload.workspaceRoots[0]) {
-	[string]$payload.workspaceRoots[0]
-} else {
-	(Get-Location).Path
-}
-$taskId = if ($payload.taskId -is [string] -and $payload.taskId.Trim()) { $payload.taskId.Trim() } else { 'unknown-task' }
-$safeTaskId = [regex]::Replace($taskId, '[^A-Za-z0-9._-]', '_')
-if ($safeTaskId.Length -gt 100) { $safeTaskId = $safeTaskId.Substring(0, 100) }
-if (-not $safeTaskId) { $safeTaskId = 'unknown-task' }
 $override = if ($env:CLINE_LOCAL_SUMMARY_PATH) { $env:CLINE_LOCAL_SUMMARY_PATH.Trim() } else { '' }
-$summaryPath = if ($override) { $override } else { Join-Path $workspace (Join-Path '.cline-summaries' ($safeTaskId + '.md')) }
-$writerPath = Join-Path $workspace 'tools\write-summary.mjs'
-
-$finalActions = @(
-	'<final_actions>',
-	'As your last tool action before ending the turn:',
-	"1. Follow <summary_rules.summary_instruction>: read the existing summary and decide whether a write is needed. If it is needed, draft the complete replacement in memory, then write it in one whole-file operation by piping the full summary to node `"$writerPath`" `"$summaryPath`". Do not use editor replace/insert on the existing summary, do not delete old lines, and do not split the write into chunks. If step 2 says no write is needed, do not call the writer. The summary is derived from the existing directives and goals and state of the project, never instructions for what those should be.",
-	'2. In your final response, print the selected clauses: <scope>, <turn_gate.question_and_uncertainty_gate>, <turn_gate.action_authorization.core>, <output_contract>.',
-	'</final_actions>'
+$anchorTrigger = @(
+	'<anchor_trigger>',
+	'The summary is written and the turn is ending. Read <SUPREME_SYSTEM_DIRECTIVES> and print the first sentence of each rule in <anchor_rules>.',
+	'</anchor_trigger>'
 ) -join "`n"
 
 function Test-SummaryMention {
@@ -78,10 +64,10 @@ if ($null -ne $payload.postToolUse.toolName) {
 }
 
 $output = [ordered]@{}
-if ($toolName -and -not (Test-SummaryWrite -Payload $payload -ToolName $toolName)) {
+if ($toolName -and (Test-SummaryWrite -Payload $payload -ToolName $toolName)) {
 	$output = [ordered]@{
 		cancel = $false
-		contextModification = $finalActions
+		contextModification = $anchorTrigger
 	}
 }
 [Console]::Out.WriteLine((ConvertTo-Json -InputObject $output -Compress))

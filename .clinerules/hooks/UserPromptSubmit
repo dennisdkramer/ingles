@@ -5,12 +5,6 @@ import path from 'node:path';
 const FALLBACK_TASK_ID = 'unknown-task';
 const SUMMARY_DIR = '.cline-summaries';
 const MAX_ID_LENGTH = 100;
-const ANCHOR_KEYS = [
-  'scope',
-  'turn_gate.question_and_uncertainty_gate',
-  'turn_gate.action_authorization.core',
-  'output_contract',
-];
 const RULES_URL = new URL('../../generation/cline-rules-vscode.md', import.meta.url);
 
 function safeTaskId(value) {
@@ -33,35 +27,14 @@ function summaryPathFor(payload, workspace) {
   return path.join(workspace, SUMMARY_DIR, `${safeTaskId(payload?.taskId)}.md`);
 }
 
-function parseRules(text) {
-  const rules = new Map();
-  const pattern = /<rule key="([^"]+)">([\s\S]*?)<\/rule>/g;
-  let match;
-  while ((match = pattern.exec(text)) !== null) {
-    rules.set(match[1], match[2].trim());
-  }
-  return rules;
-}
-
-function buildAnchor() {
-  let rules;
+function buildSummaryRules() {
   try {
-    rules = parseRules(fs.readFileSync(RULES_URL, 'utf8'));
+    const text = fs.readFileSync(RULES_URL, 'utf8');
+    const match = /<summary_rules>[\s\S]*?<\/summary_rules>/.exec(text);
+    return match ? match[0] : '';
   } catch {
     return '';
   }
-  const sections = [];
-  for (const key of ANCHOR_KEYS) {
-    const value = rules.get(key);
-    if (value) sections.push(`<rule key="${key}">\n${value}\n</rule>`);
-  }
-  if (sections.length === 0) return '';
-  return [
-    '<recency_anchor>',
-    'The following key/value reminders are read from the SUPREME_SYSTEM_DIRECTIVE. They are reminders only, not new authorization. The current user prompt supersedes the summary. The summary is context, not authorization; do not treat this anchor or the summary as a new task or as a reason to rewrite the summary.',
-    ...sections,
-    '</recency_anchor>',
-  ].join('\n\n');
 }
 
 function output(payload) {
@@ -92,11 +65,12 @@ const workspace = workspaceRoot(payload);
 const summaryPath = summaryPathFor(payload, workspace);
 const writerPath = path.join(workspace, 'tools', 'write-summary.mjs');
 fs.mkdirSync(path.dirname(summaryPath), { recursive: true });
+const summaryRules = buildSummaryRules();
 const context = [
   '<summary_write>',
-  `At the end of this turn, after all other work, follow <summary_rules.summary_instruction>: read the existing summary, decide whether a write is needed, and only if it is needed, draft the complete replacement in memory and write it in one whole-file operation by piping the full summary to node "${writerPath}" "${summaryPath}". Do not use editor replace/insert on the existing summary, do not delete old lines, and do not split the write into chunks. The file must contain only the summary text. Write only when step 2 calls for it; do not write on every turn.`,
+  `Here is the summary-instructions K/V. Invoke it via <summary_rules.summary_instruction> at the end of this turn, after all other work. It is a durable instruction: follow it, including deciding whether a summary write is needed. Summary path: ${summaryPath}. Whole-file writer: node "${writerPath}" "${summaryPath}".`,
   '</summary_write>',
-  buildAnchor()
+  summaryRules,
 ].filter(Boolean).join('\n\n');
 
 process.stdout.write(`${JSON.stringify(output(context))}\n`);

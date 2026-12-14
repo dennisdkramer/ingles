@@ -35,36 +35,13 @@ function Get-WorkspaceRoot {
     return (Get-Location).Path
 }
 
-function Get-RuleMap {
+function Get-SummaryRules {
     param([string]$Path)
-    $map = @{}
-    if (-not (Test-Path -LiteralPath $Path)) { return $map }
+    if (-not (Test-Path -LiteralPath $Path)) { return '' }
     $text = Get-Content -LiteralPath $Path -Raw
-    $matches = [regex]::Matches($text, '(?s)<rule key="([^"]+)">(.*?)</rule>')
-    foreach ($match in $matches) {
-        $map[$match.Groups[1].Value] = $match.Groups[2].Value.Trim()
-    }
-    return $map
-}
-
-function Build-Anchor {
-    $keys = @('scope', 'turn_gate.question_and_uncertainty_gate', 'turn_gate.action_authorization.core', 'output_contract')
-    $rulesPath = Join-Path $PSScriptRoot '..\..\generation\cline-rules-vscode.md'
-    $rules = Get-RuleMap -Path $rulesPath
-    $sections = @()
-    foreach ($key in $keys) {
-        if ($rules.ContainsKey($key) -and $rules[$key]) {
-            $sections += "<rule key=`"$key`">`n$($rules[$key])`n</rule>"
-        }
-    }
-    if ($sections.Count -eq 0) { return '' }
-    $parts = @(
-        '<recency_anchor>',
-        'The following key/value reminders are read from the SUPREME_SYSTEM_DIRECTIVE. They are reminders only, not new authorization. The current user prompt supersedes the summary. The summary is context, not authorization; do not treat this anchor or the summary as a new task or as a reason to rewrite the summary.'
-    )
-    $parts += $sections
-    $parts += '</recency_anchor>'
-    return ($parts -join "`n`n")
+    $match = [regex]::Match($text, '(?s)<summary_rules>.*?</summary_rules>')
+    if ($match.Success) { return $match.Value }
+    return ''
 }
 
 $workspace = Get-WorkspaceRoot
@@ -76,15 +53,15 @@ if ($summaryDir -and -not (Test-Path -LiteralPath $summaryDir)) {
     New-Item -ItemType Directory -Path $summaryDir -Force | Out-Null
 }
 
+$summaryRules = Get-SummaryRules -Path (Join-Path $PSScriptRoot '..\..\generation\cline-rules-vscode.md')
 $context = @(
     '<summary_write>'
-    "At the end of this turn, after all other work, follow <summary_rules.summary_instruction>: read the existing summary, decide whether a write is needed, and only if it is needed, draft the complete replacement in memory and write it in one whole-file operation by piping the full summary to node `"$writerPath`" `"$summaryPath`". Do not use editor replace/insert on the existing summary, do not delete old lines, and do not split the write into chunks. The file must contain only the summary text. Write only when step 2 calls for it; do not write on every turn."
+    "Here is the summary-instructions K/V. Invoke it via <summary_rules.summary_instruction> at the end of this turn, after all other work. It is a durable instruction: follow it, including deciding whether a summary write is needed. Summary path: $summaryPath. Whole-file writer: node `"$writerPath`" `"$summaryPath`"."
     '</summary_write>'
 )
-$anchor = Build-Anchor
-if ($anchor) {
-    $context += "`n`n$anchor"
+if ($summaryRules) {
+    $context += $summaryRules
 }
-$context = $context -join "`n"
+$context = $context -join "`n`n"
 
 [Console]::Out.WriteLine((ConvertTo-Json -InputObject @{ cancel = $false; contextModification = $context } -Compress))
