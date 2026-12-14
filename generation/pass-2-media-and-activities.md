@@ -186,14 +186,16 @@ An item uses only language the lesson has taught. It never asks the student to c
 Do this after the fragment's content is stable, and before the completion command.
 
 1. Read `generation/layout-topology.md`.
-2. Leave `h1`, `h2`, and `h3` unmarked: `h1` is the title, `h2` starts a
-   section, and `h3` starts a block. Give each independently movable content
-   element an empty `data-atom` attribute. To keep several sibling elements near
-   each other while letting Pass 3 put them in different cells, leave the
-   grouping wrapper unmarked, mark each child, and express the needed proximity
-   or order in the seed. If a group must travel as one indivisible object, wrap
-   it in one element carrying the group's only `data-atom`; its internals cannot
-   then be rearranged. The helper rejects nested atom markers.
+2. Leave `h1`, `h2`, and `h3` unmarked. Mark atoms with an empty `data-atom`
+   according to the registry atom boundaries in `generation/layout-topology.md`:
+   the whole timeline, the comic wrapper, each whole game, each pair, matching,
+   chart-answer, chart/table, dialog, flip, map, and tense figure is one atom;
+   an ordinary `.qitem` activity is one atom per item; a bar chart uses one atom
+   per `.bar-row`; and media/transcript groupings follow their entry. Never mark
+   individual game qitems, comic SVGs, or other composite internals, and never
+   nest atoms. A grouping wrapper that must move as one object carries the only
+   `data-atom`; otherwise leave the wrapper unmarked and mark its children.
+   Every atom inside Quiz B also carries `data-quiz-b`.
 3. Run `python generation/topology_seed.py ids <the WIP HTML>`. It replaces the
    markers with `data-lid` and prints the ID/text crosswalk. If it reports a
    boundary error, repair the HTML and rerun it. Existing IDs are preserved; do not
@@ -201,7 +203,15 @@ Do this after the fragment's content is stable, and before the completion comman
 4. Write the WIP seed using that crosswalk and the section-order and relationship
    notation in `generation/layout-topology.md`: `lesson_<NN>.pass2.layout.wip`
    for a track lesson or `lesson_00_<slug>.pass2.layout.wip` for lesson 00.
-   A section with no atoms gets no block.
+   A section with no atoms gets no block. Constrain only relationships that are
+   pedagogically necessary: linguistic relationships and referential language
+   whose meaning depends on relative position (for example this/that,
+   above/below, former/latter, left/right). Use topology for hard row/stack/order
+   and relation lines for softer adjacency/proximity. Do not add relationships
+   merely to preserve source order or fill the seed; an atom omitted from the
+   seed is intentionally free. Use topology groups for row/stack/sequence
+   structure and relation lines for adjacency, proximity, or sequence constraints.
+   Numbered sequences and any order the student must read must be expressed.
 5. Run `python generation/topology_seed.py build --check --html <WIP HTML> --seed <WIP seed>`
    to check the pair. Repair any reported reference, section, or nesting error
    before continuing.

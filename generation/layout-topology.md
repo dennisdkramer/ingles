@@ -41,6 +41,32 @@ element whose ID has not yet been assigned. The `ids` command replaces an empty
   elements must also be inside an atom; see `CONTENT_TAGS` in the helper.
 - An atom with neither text nor one of those content elements is rejected.
 
+### Registry atom boundaries
+
+Use these boundaries unless the registry entry itself says otherwise. They keep
+answer controls and composite elements intact while leaving layout free to arrange
+whole atoms.
+
+| content | atom boundary |
+|---|---|
+| Timeline | the whole `ol.seq[data-mode="timeline"]`; individual `li` elements are not atoms |
+| Comic/strip panels | one wrapper containing all four SVGs; individual SVGs are not atoms |
+| Game | the whole `.game` wrapper, including `.game-how`, `.game-list`, and `.game-start`; individual `.qitem` elements are not atoms |
+| Pair contrast | the whole `.pair-stack` or `.sides` |
+| Matching, chart-answer, chart/table | the whole table |
+| Dialog and dialog-gap | the whole `.seq` conversation |
+| Flip cards | the whole `[data-activity="flip"]` wrapper |
+| Tense/time-relation figure | the whole `.tlw` or `.tlx` figure |
+| Street map | the whole `.vz-map` wrapper |
+| Bar chart | each complete `.bar-row` |
+| Media and transcript/lyrics | follow the entry: one atom when they must travel together, or separate atoms with a `proximal` relation when they must stay together |
+| Ordinary `.qitem` activities | one atom per `.qitem`, including its prompt and answer surface |
+| Inline gloss | the button and its card share one atom |
+| Prose with ruby or inline marks | the containing prose element |
+
+Do not mark individual game qitems, comic SVGs, or other internals of a composite
+atom. Do not nest atoms.
+
 `h2` starts a section; `h3` starts a block within the current section. Neither is
 an atom.
 
@@ -129,7 +155,11 @@ The membership list is written once; the helper does not require pairwise duplic
 marks on every atom.
 
 There is no `free` marker. An atom omitted from the seed has no relationship
-recorded for it. The helper does not require every atom to appear.
+recorded for it. The helper does not require every atom to appear. Pass 2
+constrains only pedagogically necessary relationships: linguistic relationships
+and referential language whose meaning depends on relative position. Do not add
+relationships merely to preserve source order or fill the seed. Numbered
+sequences and any order the student must read must be expressed.
 
 ## Pass-3 interpretation
 

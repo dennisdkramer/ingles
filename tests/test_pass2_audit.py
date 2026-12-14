@@ -79,6 +79,22 @@ class QuizSectionTests(unittest.TestCase):
         html = QUIZ_A + QUIZ_B.replace('data-atom data-quiz-b', 'data-atom')
         self.assertTrue(any("atom inside quiz-b" in item for item in pass2_audit.check_quiz_sections(quiz_soup(html))))
 
+    def test_quiz_b_data_lid_atom_marker_is_required(self):
+        html = QUIZ_A + QUIZ_B.replace('data-atom data-quiz-b', 'data-lid="n2"')
+        self.assertTrue(any("atom inside quiz-b" in item for item in pass2_audit.check_quiz_sections(quiz_soup(html))))
+
+    def test_quiz_b_data_lid_atom_with_marker_is_valid(self):
+        html = QUIZ_A + QUIZ_B.replace('data-atom data-quiz-b', 'data-lid="n2" data-quiz-b')
+        self.assertEqual(pass2_audit.check_quiz_sections(quiz_soup(html)), [])
+
+    def test_chart_content_fit_is_allowed(self):
+        html = QUIZ_A + QUIZ_B + '<table class="chart" data-fit="content"><tr><td>x</td></tr></table>'
+        self.assertEqual(pass2_audit.check_fragment(quiz_soup(html)), [])
+
+    def test_other_data_fit_is_rejected(self):
+        html = QUIZ_A + QUIZ_B + '<div data-fit="content"></div>'
+        self.assertTrue(any("data-fit" in item for item in pass2_audit.check_fragment(quiz_soup(html))))
+
     def test_quiz_a_marker_is_rejected(self):
         html = QUIZ_A.replace('<section id="quiz-a">', '<section id="quiz-a" data-quiz-b>') + QUIZ_B
         self.assertTrue(any("quiz-a must not" in item for item in pass2_audit.check_quiz_sections(quiz_soup(html))))

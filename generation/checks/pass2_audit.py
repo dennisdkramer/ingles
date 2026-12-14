@@ -177,8 +177,13 @@ def check_fragment(soup):
         if bad_classes:
             found.append(f"line {el.sourceline}: layout class {' '.join(sorted(bad_classes))}")
         for attr in LAYOUT_ATTRS:
-            if el.has_attr(attr):
-                found.append(f"line {el.sourceline}: {attr} is a Pass-3 concern")
+            if not el.has_attr(attr):
+                continue
+            if (attr == "data-fit" and el.name == "table"
+                    and "chart" in (el.get("class") or [])
+                    and el.get("data-fit") == "content"):
+                continue
+            found.append(f"line {el.sourceline}: {attr} is a Pass-3 concern")
         style = el.get("style")
         if style and LAYOUT_STYLE.search(style):
             found.append(f"line {el.sourceline}: inline layout style")
@@ -222,7 +227,7 @@ def check_quiz_sections(soup):
         if sid == "quiz-b":
             if heading is not None and not heading.has_attr("data-quiz-b"):
                 problems.append("quiz-b h2 is missing data-quiz-b")
-            for atom in section.select("[data-atom]"):
+            for atom in section.select("[data-atom], [data-lid]"):
                 if not atom.has_attr("data-quiz-b"):
                     problems.append(f"line {atom.sourceline}: atom inside quiz-b is missing data-quiz-b")
         elif section.has_attr("data-quiz-b") or section.select("[data-quiz-b]"):

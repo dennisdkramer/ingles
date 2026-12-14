@@ -70,6 +70,44 @@ class AtomIdTests(unittest.TestCase):
         self.assertTrue(any("unmarked text" in m for m in messages), messages)
         self.assertTrue(any("<img> is outside an atom" in m for m in messages), messages)
 
+    def test_timeline_is_one_atom(self):
+        source = ('<ol class="seq" data-mode="timeline" data-atom>'
+                  '<li><span class="at">2020</span><p>Event</p></li>'
+                  '<li><span class="at">2021</span><p>Next</p></li></ol>')
+        updated, inventory, errors = seed_tool.analyze_ids(source, write=True)
+        self.assertEqual(errors, [])
+        self.assertEqual(len(inventory["atoms"]), 1)
+        self.assertIn('data-lid="n1"', updated)
+        self.assertNotIn('<li data-lid', updated)
+
+    def test_comic_wrapper_is_one_atom(self):
+        source = ('<div data-atom><svg viewBox="0 0 10 10"><text>A</text></svg>'
+                  '<svg viewBox="0 0 10 10"><text>B</text></svg></div>')
+        updated, inventory, errors = seed_tool.analyze_ids(source, write=True)
+        self.assertEqual(errors, [])
+        self.assertEqual(len(inventory["atoms"]), 1)
+        self.assertIn('<div data-lid="n1">', updated)
+
+    def test_game_wrapper_is_one_atom(self):
+        source = ('<div class="game" data-atom><p class="game-how">How</p>'
+                  '<div class="game-list"><div class="qitem" data-a="a"><p class="qstem">Q</p>'
+                  '<input class="gap" data-answer="x"></div></div>'
+                  '<button class="game-start">Play</button></div>')
+        updated, inventory, errors = seed_tool.analyze_ids(source, write=True)
+        self.assertEqual(errors, [])
+        self.assertEqual(len(inventory["atoms"]), 1)
+        self.assertIn('<div class="game" data-lid="n1">', updated)
+
+    def test_game_qitem_atom_leaves_controls_outside(self):
+        source = ('<div class="game"><p class="game-how">How</p>'
+                  '<div class="game-list"><div class="qitem" data-atom data-a="a"><p class="qstem">Q</p>'
+                  '<input class="gap" data-answer="x"></div></div>'
+                  '<button class="game-start">Play</button></div>')
+        _, _, errors = seed_tool.analyze_ids(source, write=True)
+        messages = [str(error) for error in errors]
+        self.assertTrue(any('unmarked text' in message for message in messages), messages)
+        self.assertTrue(any('outside an atom' in message for message in messages), messages)
+
     def test_h1_and_h2_headings_do_not_need_atoms(self):
         source = '<h1>Title</h1><h2>Heading</h2><p data-atom>Content</p>'
         updated, _, errors = seed_tool.analyze_ids(source, write=True)

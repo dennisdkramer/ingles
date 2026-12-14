@@ -105,9 +105,18 @@ assert.doesNotMatch(list, /full_inclusion_instructions|\[\[/);
 
 const timeline = run(['--id=timeline-sequence']);
 assert.match(timeline, /data-mode="timeline"/);
-assert.match(timeline, /<li data-atom><span class="at">/);
+assert.match(timeline, /<ol class="seq" data-mode="timeline" data-atom>/);
+assert.doesNotMatch(timeline, /<li data-atom>/);
 assert.match(timeline, /\[\[DATE_OR_STEP_LABEL\]\]/);
 assert.doesNotMatch(timeline, /1990|First event/);
+
+const comic = run(['--id=comic-strip-panels']);
+assert.match(comic, /<div data-atom>/);
+assert.doesNotMatch(comic, /<svg[^>]*data-atom/);
+const stripGaps = run(['--id=strip-panel-gaps']);
+assert.match(stripGaps, /\[\[COMIC_STRIP_PANELS_ATOM\]\]/);
+const stripGapsA = JSON.parse(run(['--id=strip-panel-gaps', '--version=a', '--json']));
+assert.match(stripGapsA.markup, /\[\[COMIC_STRIP_PANELS_ATOM\]\]\n<div class="qitem">/);
 const past = JSON.parse(run(['--id=tense-axis', '--tense=simple-past', '--sentence=I wrote it.', '--json']));
 assert.match(past.markup, /data-tense="simple-past"/);
 assert.match(past.markup, /I wrote it\./);
