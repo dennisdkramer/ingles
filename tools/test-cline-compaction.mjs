@@ -382,8 +382,11 @@ function assertSummaryReminder(json) {
 	assert(context.includes('<final_actions>'));
 	assert(context.includes('As your last tool action before ending the turn:'));
 	assert(context.includes('Read the existing summary only to judge the current context against it'));
-	assert(context.includes('overwrite the entire file with a fresh summary'));
-	assert(context.includes('Do not edit or append to the old text'));
+	assert(context.includes('Draft the complete replacement in memory'));
+	assert(context.includes('one whole-file operation'));
+	assert(context.includes('write-summary.mjs'));
+	assert(context.includes('Do not use editor replace/insert on the existing summary'));
+	assert(context.includes('do not split the write into chunks'));
 	assert(context.includes('derived from the existing directives and goals and state of the project'));
 	assert(context.includes('never instructions for what those should be'));
 }
@@ -398,11 +401,13 @@ function assertAnchorPointer(json) {
 function assertPromptInstruction(json, summaryPath) {
 	const context = json.contextModification || '';
 	assert(context.includes('<summary_write>'));
-	assert(context.includes('according to <summary_rules.summary_instruction>'));
 	assert(context.includes(summaryPath));
 	assert(context.includes('read the existing summary only to judge the current context against it'));
-	assert(context.includes('overwrite the entire file with a fresh summary'));
-	assert(context.includes('Do not edit or append to the old text'));
+	assert(context.includes('draft the complete replacement in memory'));
+	assert(context.includes('one whole-file operation'));
+	assert(context.includes('write-summary.mjs'));
+	assert(context.includes('Do not use editor replace/insert on the existing summary'));
+	assert(context.includes('do not split the write into chunks'));
 	assert(context.includes('required once per turn'));
 	assert(!context.includes('Do not read the existing summary first'));
 	assert(!context.includes('From your **context and the current prompt only**'));
@@ -452,6 +457,11 @@ test('node hook stays silent after a summary write but not after a summary read'
 		workspaceRoots: [workspaceRoot],
 		postToolUse: { toolName: 'editor', parameters: { path: summaryPath }, result: 'ok' },
 	}, { CLINE_LOCAL_SUMMARY_PATH: '' });
+	const shell = runNodeHook({
+		taskId: 'task-1',
+		workspaceRoots: [workspaceRoot],
+		postToolUse: { toolName: 'bash', parameters: { command: `type summary.txt | node tools/write-summary.mjs "${summaryPath}"` }, result: 'ok' },
+	}, { CLINE_LOCAL_SUMMARY_PATH: '' });
 	const read = runNodeHook({
 		taskId: 'task-1',
 		workspaceRoots: [workspaceRoot],
@@ -459,6 +469,7 @@ test('node hook stays silent after a summary write but not after a summary read'
 	}, { CLINE_LOCAL_SUMMARY_PATH: '' });
 	assert.equal(write.status, 0);
 	assert.deepEqual(write.json, {});
+	assert.deepEqual(shell.json, {});
 	assertSummaryReminder(read.json);
 	assertAnchorPointer(read.json);
 });
@@ -496,6 +507,20 @@ test('node prompt hook honors summary path override', () => {
 	assertPromptAnchor(result.json);
 });
 
+test('summary writer overwrites in one operation and rejects empty input', () => {
+	const dir = freshDir();
+	const target = path.join(dir, 'nested', 'summary.md');
+	fs.mkdirSync(path.dirname(target), { recursive: true });
+	fs.writeFileSync(target, 'OLD');
+	const writer = path.join(ROOT, 'tools', 'write-summary.mjs');
+	const ok = spawnSync(process.execPath, [writer, target], { input: 'NEW SUMMARY', encoding: 'utf8' });
+	assert.equal(ok.status, 0);
+	assert.equal(fs.readFileSync(target, 'utf8'), 'NEW SUMMARY');
+	const empty = spawnSync(process.execPath, [writer, target], { input: '   ', encoding: 'utf8' });
+	assert.notEqual(empty.status, 0);
+	assert.equal(fs.readFileSync(target, 'utf8'), 'NEW SUMMARY');
+});
+
 test('powershell hook emits final-action instruction for attempt_completion', () => {
 	const workspaceRoot = freshDir();
 	const result = runPowerShellHook(hookPayload(workspaceRoot), { CLINE_LOCAL_SUMMARY_PATH: '' });
@@ -526,6 +551,11 @@ test('powershell hook stays silent after a summary write but not after a summary
 		workspaceRoots: [workspaceRoot],
 		postToolUse: { toolName: 'editor', parameters: { path: summaryPath }, result: 'ok' },
 	}, { CLINE_LOCAL_SUMMARY_PATH: '' });
+	const shell = runPowerShellHook({
+		taskId: 'task-1',
+		workspaceRoots: [workspaceRoot],
+		postToolUse: { toolName: 'bash', parameters: { command: `type summary.txt | node tools/write-summary.mjs "${summaryPath}"` }, result: 'ok' },
+	}, { CLINE_LOCAL_SUMMARY_PATH: '' });
 	const read = runPowerShellHook({
 		taskId: 'task-1',
 		workspaceRoots: [workspaceRoot],
@@ -533,6 +563,7 @@ test('powershell hook stays silent after a summary write but not after a summary
 	}, { CLINE_LOCAL_SUMMARY_PATH: '' });
 	assert.equal(write.status, 0);
 	assert.deepEqual(write.json, {});
+	assert.deepEqual(shell.json, {});
 	assertSummaryReminder(read.json);
 	assertAnchorPointer(read.json);
 });

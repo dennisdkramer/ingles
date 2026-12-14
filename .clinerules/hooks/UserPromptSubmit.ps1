@@ -70,6 +70,7 @@ function Build-Anchor {
 $workspace = Get-WorkspaceRoot
 $override = if ($env:CLINE_LOCAL_SUMMARY_PATH) { $env:CLINE_LOCAL_SUMMARY_PATH.Trim() } else { '' }
 $summaryPath = if ($override) { $override } else { Join-Path $workspace (Join-Path '.cline-summaries' ((Get-SafeTaskId $payload.taskId) + '.md')) }
+$writerPath = Join-Path $workspace 'tools\write-summary.mjs'
 $summaryDir = Split-Path -Parent $summaryPath
 if ($summaryDir -and -not (Test-Path -LiteralPath $summaryDir)) {
     New-Item -ItemType Directory -Path $summaryDir -Force | Out-Null
@@ -77,7 +78,7 @@ if ($summaryDir -and -not (Test-Path -LiteralPath $summaryDir)) {
 
 $context = @(
     '<summary_write>'
-    "At the end of this turn, after all other work, read the existing summary only to judge the current context against it and identify stale or inaccurate content, then use the editor tool to overwrite the entire file with a fresh summary according to <summary_rules.summary_instruction> at $summaryPath. Do not edit or append to the old text; replace it completely. The file must contain only the summary text. This write is required once per turn."
+    "At the end of this turn, after all other work, read the existing summary only to judge the current context against it and identify stale or inaccurate content, then draft the complete replacement in memory and write it in one whole-file operation by piping the full summary to node `"$writerPath`" `"$summaryPath`". Do not use editor replace/insert on the existing summary, do not delete old lines, and do not split the write into chunks. The file must contain only the summary text. This write is required once per turn."
     '</summary_write>'
 )
 $anchor = Build-Anchor

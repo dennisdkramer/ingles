@@ -88,11 +88,13 @@ try {
   process.exit(1);
 }
 
-const summaryPath = summaryPathFor(payload, workspaceRoot(payload));
+const workspace = workspaceRoot(payload);
+const summaryPath = summaryPathFor(payload, workspace);
+const writerPath = path.join(workspace, 'tools', 'write-summary.mjs');
 fs.mkdirSync(path.dirname(summaryPath), { recursive: true });
 const context = [
   '<summary_write>',
-  `At the end of this turn, after all other work, read the existing summary only to judge the current context against it and identify stale or inaccurate content, then use the editor tool to overwrite the entire file with a fresh summary according to <summary_rules.summary_instruction> at ${summaryPath}. Do not edit or append to the old text; replace it completely. The file must contain only the summary text. This write is required once per turn.`,
+  `At the end of this turn, after all other work, read the existing summary only to judge the current context against it and identify stale or inaccurate content, then draft the complete replacement in memory and write it in one whole-file operation by piping the full summary to node "${writerPath}" "${summaryPath}". Do not use editor replace/insert on the existing summary, do not delete old lines, and do not split the write into chunks. The file must contain only the summary text. This write is required once per turn.`,
   '</summary_write>',
   buildAnchor()
 ].filter(Boolean).join('\n\n');

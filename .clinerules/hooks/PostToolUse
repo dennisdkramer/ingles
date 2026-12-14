@@ -14,29 +14,50 @@ if (input.trim()) {
 }
 
 const NL = String.fromCharCode(10);
+const workspace = Array.isArray(payload?.workspaceRoots) && typeof payload.workspaceRoots[0] === 'string'
+	? payload.workspaceRoots[0]
+	: process.cwd();
+const safeTaskId = (typeof payload?.taskId === 'string' ? payload.taskId.trim() : 'unknown-task')
+	.replace(/[^A-Za-z0-9._-]/g, '_')
+	.slice(0, 100) || 'unknown-task';
+const summaryPath = process.env.CLINE_LOCAL_SUMMARY_PATH?.trim()
+	|| path.join(workspace, '.cline-summaries', `${safeTaskId}.md`);
+const writerPath = path.join(workspace, 'tools', 'write-summary.mjs');
 const FINAL_ACTIONS = [
 	'<final_actions>',
 	'As your last tool action before ending the turn:',
-	'1. Read the existing summary only to judge the current context against it and identify stale or inaccurate content, then overwrite the entire file with a fresh summary according to <summary_rules.summary_instruction>. Do not edit or append to the old text. The summary is derived from the existing directives and goals and state of the project, never instructions for what those should be.',
+	`1. Read the existing summary only to judge the current context against it and identify stale or inaccurate content. Draft the complete replacement in memory, then write it in one whole-file operation by piping the full summary to node "${writerPath}" "${summaryPath}". Do not use editor replace/insert on the existing summary, do not delete old lines, and do not split the write into chunks. The summary is derived from the existing directives and goals and state of the project, never instructions for what those should be.`,
 	'2. In your final response, print the selected clauses: <scope>, <turn_gate.question_and_uncertainty_gate>, <turn_gate.action_authorization.core>, <output_contract>.',
 	'</final_actions>',
 ].join(NL);
 const toolName = payload?.postToolUse?.toolName ?? payload?.tool_result?.name ?? '';
+const WRITE_TOOLS = ['editor', 'applyPatch', 'apply_patch', 'write_to_file'];
+const SHELL_TOOLS = ['bash', 'run_commands', 'execute_command', 'shell'];
+const override = process.env.CLINE_LOCAL_SUMMARY_PATH?.trim();
+
+function mentionsSummary(text) {
+	if (typeof text !== 'string') return false;
+	const normalized = text.replace(/\\\\/g, '\\');
+	return /(^|[\\/])\.cline-summaries[\\/]+[^\\/]+\.md\b/i.test(text)
+		|| Boolean(override && (text.includes(override) || normalized.includes(override)));
+}
 
 function isSummaryWrite(payload) {
-	if (!['editor', 'applyPatch', 'apply_patch', 'write_to_file'].includes(toolName)) return false;
 	const params = payload?.postToolUse?.parameters
 		?? payload?.tool_result?.parameters
 		?? payload?.tool_call?.input
 		?? {};
+	const serialized = JSON.stringify(params);
+	if (SHELL_TOOLS.includes(toolName)) {
+		return serialized.includes('write-summary.mjs') && mentionsSummary(serialized);
+	}
+	if (!WRITE_TOOLS.includes(toolName)) return false;
 	const paths = [];
 	const add = (value) => { if (typeof value === 'string') paths.push(value); };
 	for (const key of ['path', 'file_path', 'target_file', 'new_file_path', 'old_file_path']) add(params[key]);
 	if (Array.isArray(params.files)) for (const file of params.files) add(file?.path);
 	if (Array.isArray(params.file_paths)) for (const file of params.file_paths) add(file);
-	const override = process.env.CLINE_LOCAL_SUMMARY_PATH?.trim();
-	return paths.some((file) => /(^|[\\/])\.cline-summaries[\\/][^\\/]+\.md$/i.test(file)
-		|| (override && path.resolve(file) === path.resolve(override)));
+	return paths.some(mentionsSummary) || mentionsSummary(serialized);
 }
 
 const output = toolName && !isSummaryWrite(payload)
