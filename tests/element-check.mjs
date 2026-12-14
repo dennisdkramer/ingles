@@ -61,6 +61,10 @@ for (const element of index.elements) {
 }
 
 const byId = Object.fromEntries(index.elements.map(entry => [entry.id, entry]));
+assert.doesNotMatch(byId['quiz-sections'].parent.full_inclusion_instructions, /mirrors Quiz A/);
+assert.match(byId['quiz-sections'].parent.full_inclusion_instructions, /intelligently authored unskinned/);
+assert.match(byId['quiz-sections'].parent.full_inclusion_instructions, /need not use the same activity type, item count, order, or one-to-one item mapping/);
+assert.match(byId['quiz-sections'].parent.markup, /QUIZ_B_UNSKINNED_ACTIVITY_MARKUP/);
 assert.equal(byId['parts-of-speech'].active, true);
 assert.match(byId['parts-of-speech'].versions[0].markup, /pos-i-arr/);
 assert.equal(byId['percentage-ring'].inclusion_possibility, false);

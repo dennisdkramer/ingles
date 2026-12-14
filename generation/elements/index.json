@@ -1070,15 +1070,15 @@
     },
     {
       "common_name": "Quiz section pair",
-      "usage": "Required markup item, not an optional inclusion possibility. Use exactly two sections at the end of every lesson: quiz-a then quiz-b, each with one canonical keyed activity. Quiz B uses data-quiz-b on its heading and every atom and remains one-way revealable. Field map: parent=3-4.",
+      "usage": "Required markup item, not an optional inclusion possibility. Use exactly two sections at the end of every lesson: quiz-a then quiz-b, each with one canonical keyed activity. Quiz A may use any registered activity; Quiz B uses an unskinned standard activity covering the same concepts at a similar difficulty. Quiz B uses data-quiz-b on its heading and every atom and remains one-way revealable. Field map: parent=3-4.",
       "id": "quiz-sections",
       "number": 34,
       "entry_type": "markup_item",
       "inclusion_possibility": false,
       "parent": {
         "marker": "[P]",
-        "full_inclusion_instructions": "Use section#quiz-a followed immediately by section#quiz-b in normal lesson flow, with an h2 and exactly one canonical keyed activity in each. Quiz B mirrors Quiz A's activity type and item count one-to-one: same primary rule, spaced-review rule, and trap per aligned item with a different carrier context. Mark Quiz B's h2 and every atom inside Quiz B with data-quiz-b; leave Quiz A unmarked. Do not add hidden, reveal controls, persistence logic, or Complete-related behavior. Do not use any other section elements in a Pass 2 fragment.",
-        "markup": "<section id=\"quiz-a\">\n  <h2>[[QUIZ_A_TITLE]]</h2>\n  [[QUIZ_A_CANONICAL_KEYED_ACTIVITY_MARKUP]]\n</section>\n<section id=\"quiz-b\">\n  <h2 data-quiz-b>[[QUIZ_B_TITLE]]</h2>\n  [[QUIZ_B_MATCHING_ACTIVITY_MARKUP_WITH_DATA_QUIZ_B_ON_EVERY_ATOM]]\n</section>"
+        "full_inclusion_instructions": "Use section#quiz-a followed immediately by section#quiz-b in normal lesson flow, with an h2 and exactly one canonical keyed activity in each. Quiz A may use any registered activity type, including a game or media-backed activity. Quiz B uses an intelligently authored unskinned standard activity covering the same concepts at a similar difficulty; it need not use the same activity type, item count, order, or one-to-one item mapping. Do not copy Quiz A's game or media and merely remove its skin or change its questions: a Quiz A game calls for a different standard activity on the same concepts; a Quiz A song, audio clip, or video clip calls for standard text question/answer on the same concepts with no media; a Quiz A map may be repeated as the canonical map with new questions; a Quiz A text dialog may become a new dialog with different lines preserving the concepts and difficulty. Mark Quiz B's h2 and every atom inside Quiz B with data-quiz-b; leave Quiz A unmarked. Do not add hidden, reveal controls, persistence logic, or Complete-related behavior. Do not use any other section elements in a Pass 2 fragment.",
+        "markup": "<section id=\"quiz-a\">\n  <h2>[[QUIZ_A_TITLE]]</h2>\n  [[QUIZ_A_CANONICAL_KEYED_ACTIVITY_MARKUP]]\n</section>\n<section id=\"quiz-b\">\n  <h2 data-quiz-b>[[QUIZ_B_TITLE]]</h2>\n  [[QUIZ_B_UNSKINNED_ACTIVITY_MARKUP_WITH_DATA_QUIZ_B_ON_EVERY_ATOM]]\n</section>"
       },
       "versions": [],
       "optional_subelements": [],

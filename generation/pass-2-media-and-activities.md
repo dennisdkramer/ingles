@@ -3,12 +3,13 @@
 *********************
 ## End-of-Lesson Quiz Generation (Quiz A & Quiz B)
 
-Every lesson requires two parallel end-of-lesson assessments (**Quiz A** and **Quiz B**) testing the concepts taught in Lesson `[LESSON_NUMBER]`. Generate them after the main lesson prose is finalized; do not alter or add tangents to the main lesson explanations.
+Every lesson requires two end-of-lesson assessments (**Quiz A** and **Quiz B**) covering the concepts taught in Lesson `[LESSON_NUMBER]` at a similar difficulty. Generate them after the main lesson prose is finalized; do not alter or add tangents to the main lesson explanations.
 
 ### Quiz artifact
 
 - Write both quizzes as sections in the Pass 2 fragment: `<section id="quiz-a">` followed by `<section id="quiz-b">`. They remain in normal lesson flow; Quiz B immediately follows Quiz A. Mark Quiz B's `<h2>` and every atom inside Quiz B with `data-quiz-b`.
-- Each quiz is exactly one canonical keyed activity. Quiz B uses the same activity type and item count as Quiz A.
+- Each quiz is exactly one canonical keyed activity. Quiz A may use any registered activity type, including a game or media-backed activity. Quiz B uses an unskinned standard activity, except that it may include the canonical street map or a text dialog as described below.
+- **Item count and difficulty.** There is no fixed numerical target. Choose the count and difficulty from the coverage needed to demonstrate learning. Ten easy items are not enough; a 10-item quiz is acceptable only when its items are demanding enough that getting most of them right is evidence that the student has learned the material.
 - Leave Quiz B's visibility to the shared CSS and engine; do not add the `hidden` attribute, reveal controls, persistence logic, or Complete-related behavior to the fragment.
 
 ### 1. Question Mix & Structure
@@ -26,14 +27,19 @@ Every lesson requires two parallel end-of-lesson assessments (**Quiz A** and **Q
       `Hidden Trap: [trap id / brief note]`
   </if_traps_provided>
   <else>
-    * Proceed with standard quiz generation using only Section 1 (Question Mix & Structure) and Section 3 (Parallel Mirroring), with no L1 trap injection or diagnostic trap tags.
+    * Proceed with standard quiz generation using only Section 1 (Question Mix & Structure) and Section 3 (Concept and Difficulty Alignment), with no L1 trap injection or diagnostic trap tags.
   </else>
 </trap_injection_logic>
 
-### 3. Parallel Mirroring (Quiz A vs. Quiz B)
-* Generate **Quiz A** (for initial post-lesson completion) and **Quiz B** (for live teacher-led remediation of missed items).
-* Maintain **strict 1-to-1 item alignment**: Question `X` in Quiz B must test the exact same primary lesson rule, spaced-review rule, and embedded L1 trap (if applicable) as Question `X` in Quiz A.
-* **Carrier Frame Swap:** Retain any mandatory target vocabulary or target collocations from Quiz A, but change the scenario, subjects, and surrounding context in Quiz B so the student cannot rely on surface memorization.
+### 3. Concept and Difficulty Alignment (Quiz A vs. Quiz B)
+* Generate **Quiz A** for initial post-lesson completion and **Quiz B** as a second assessment of the same ideas for live teacher-led remediation. Quiz B must cover the same concepts as Quiz A at a similar difficulty; it need not use the same activity type, item count, item order, or a one-to-one item mapping.
+* **Quiz A presentation.** Quiz A may use any registered activity type, including a game, map, song, audio clip, video clip, or dialog, provided the activity remains a valid keyed assessment.
+* **Quiz B presentation.** Quiz B uses an intelligently authored unskinned standard activity. Do not copy Quiz A's game or media and merely remove its skin or change its questions.
+  * If Quiz A uses a game, author a different standard activity that assesses the same concepts at a similar difficulty. Do not reproduce the game's items with the skin removed.
+  * If Quiz A uses a song, audio clip, or video clip, author a standard text question/answer activity on the same concepts. Do not fetch or reuse media in Quiz B.
+  * If Quiz A uses the canonical street map, Quiz B may include its own copy of the same canonical map with new questions.
+  * If Quiz A uses a text dialog, Quiz B may use a new dialog with different lines that preserve the same concepts and difficulty.
+* **Carrier frame.** Retain mandatory target vocabulary or collocations when they are part of the concept, but change the scenario, subjects, and surrounding context so Quiz B is not a surface copy of Quiz A.
 ****************************
 ## Job
 
@@ -87,12 +93,12 @@ Use this order:
 
 1. **Establish the teaching and assessment contract.** Read the allowed lesson inputs and the registry catalog first.
    Fix the target constructs, intended student operation, difficulty, target locale/dialect, vocabulary, traps, and item counts before choosing presentation.
-   Sketch the Quiz A/B blueprint now, but do not author quiz items yet.
+   Sketch the Quiz A/B concept-and-difficulty blueprint now, but do not author quiz items yet.
 2. **Build the main teaching and training content.** Revise the Pass-1 prose and integrate the media and activities the teaching needs.
    Complete the selection gate below before reading any selected entry's full markup.
 3. **Author Quiz A and Quiz B after the main prose is stable.** Derive them from what the finished lesson actually teaches.
-   Apply the same selection gate to their activity type and markup.
-4. **Audit language and assessment before structure.** Confirm that the chosen presentation has not changed the construct, operation, difficulty, dialect, vocabulary load, or answer requirements.
+   Apply the same selection gate to Quiz A's presentation and Quiz B's standard activity and markup.
+4. **Audit language and assessment before structure.** Confirm that the chosen presentation has not changed the construct, operation, difficulty, dialect, vocabulary load, or answer requirements, except for the explicit Quiz B presentation transformations above.
 5. **Do the topology handoff last.** Pass 3 owns the surrounding layout.
 
 ### Selection gate: lock content and operation before presentation
@@ -103,7 +109,7 @@ Before selecting an activity type, game, version, or visual treatment, make an i
 - the item count and intended difficulty;
 - the target locale/dialect and permitted vocabulary;
 - trap and spaced-retrieval requirements;
-- accepted answers and, for quizzes, the Quiz A/B mirror mapping;
+- accepted answers and, for Quiz B, the Quiz A concepts and difficulty it must cover;
 - the teaching reason for considering the presentation.
 
 Only after that brief is complete may you run `node generation/elements/element.mjs --id=<id>` and read the selected entry's full instructions and markup.
@@ -111,7 +117,7 @@ The registry supplies presentation options; it never sets the lesson's teaching 
 
 A game or visual treatment is allowed only when removing the skin would leave the same items, student operation, answers, and difficulty.
 If it would not, use the plain activity or element.
-A game must never turn production into recognition, add untaught language or instructions, or weaken Quiz A/B mirroring merely because the skin supports a different interaction.
+A game must never turn production into recognition, add untaught language or instructions, or change the assessed concepts or difficulty merely because the skin supports a different interaction.
 
 ## Media and elements
 
@@ -216,7 +222,7 @@ Use `tracks/Track Templates 00` as the track directory for lesson 00, with the l
 
 The helper audits `lesson_<NN>.pass2.wip.html` for answer keys, self-answering items, and shell/layout constructs, and it compiles the WIP topology seed against the WIP atom IDs. It does not re-check media: the acquisition tools validate a clip or recording when it is added, and the page verification checks that referenced local files exist. After both checks pass, the helper attempts the vocabulary ledger update, then promotes the HTML and seed and writes `lesson_<NN>.pass2.layout.json`. It deletes the temporary words file only after that promotion. PowerShell receives only a file path, so it never parses the JSON. A failure leaves the WIP and words files in place for repair. For its Pass-2 inputs, Pass 3 reads only the promoted files.
 
-Then confirm by reading what a script cannot judge: every activity preserves its locked operation, difficulty, locale/dialect, and answer requirements; every game or visual treatment passes the selection gate; every element is set up and used; every item uses language the lesson taught; lyric quotations match their source; and the prose matches `generation/language-rules.md` and the track voice. Every selected registry element was emitted from its entry; all `[[...]]` placeholders were replaced with lesson-specific values.
+Then confirm by reading what a script cannot judge: every activity preserves its locked operation, difficulty, locale/dialect, and answer requirements, except for the explicit Quiz B presentation transformations above; every game or visual treatment passes the selection gate; every element is set up and used; every item uses language the lesson taught; lyric quotations match their source; and the prose matches `generation/language-rules.md` and the track voice. Every selected registry element was emitted from its entry; all `[[...]]` placeholders were replaced with lesson-specific values.
 
 If the draft is weak, rebuild it from the Pass-1 checkpoint rather than layering repairs on repairs.
 
