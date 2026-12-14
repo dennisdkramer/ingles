@@ -20,7 +20,7 @@ Before finalization, write only the WIP page and any required `PENDING.md` entry
 
 ## Shell and placeholders
 
-Pass 2 hands you an HTML fragment. Use the shell's `<h1>{{LESSON_TITLE}}</h1>` as the only lesson title: take the lesson title from the Pass-2 fragment's leading `<h1>`, remove that fragment `<h1>`, put the remaining content into `.content-area` after the shell's `<h1>`, and write `lesson_<NN>_wip.html` in the task's lesson folder.
+Pass 2 hands you an HTML fragment. Use the shell's lesson-title `<h1>` as the only lesson title: take the lesson title from the Pass-2 fragment's leading `<h1>`, remove that fragment `<h1>`, put the remaining content into `.content-area` after the shell's `<h1>`, and write `lesson_<NN>_wip.html` in the task's lesson folder.
 - fill `TRACK_LABEL` placeholders with `<track>`, `TRACK` with `tracks/<track>`, `L` with the lesson number, and `LESSON_TITLE` with the lesson title;
 - fill `TARGET_LOCALE` from `voice.md`'s `[TARGET LOCALE]` value, keeping the shell's `lang` and `data-native-role` attributes intact;
 - confirm that the shared scripts and stylesheet references are intact.
