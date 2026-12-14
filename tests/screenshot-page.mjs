@@ -1,121 +1,123 @@
 /* =====================================================================================
-   [SHOT] — LOOK AT THE PAGE YOU BUILT.
+   [SHOT] — Capture .content-area in model-readable slices.
 
-   The static rules read the source and `check2` boots the engines, and neither has a width: a page
-   whose teaching section had collapsed into a 218px ribbon passed both, printed no uneven row, and
-   was committed. Nothing on this site can tell you what a page looks like except a screenshot of it,
-   so this writes one.
+   node tests/screenshot-page.mjs <page> [--out=.cache/screenshots] [--width=1200] [--height=1300]
 
-   node tests/screenshot-page.mjs <page> [--widths=1440] [--slice=1500] [--label=<name>] [--out=logs] [--open=0]
-
-   THE SHEET IS A FIXED 1400px WIDE (style.css:890, `.page-container{width:1400px}`), so 1440 is the
-   one width at which the whole page is seen: a narrower width crops the sheet's right edge instead of
-   reflowing it, and a shot taken at one reads as a defect in the page. A wider width only adds margin.
-
-   It serves the repo root, opens the page in Chrome at each width, and RELOADS between widths — a
-   device-metrics override alone reflows nothing, which is how a set of 390px screenshots came out
-   identical to the 1280px ones — then writes full-page slices to the output folder.
-   A track page is opened with the login gate lifted (`window.OPEN`), because a screenshot of a
-   locked page shows the lock. The page itself is never edited: the copy is temporary and is deleted.
+   Opens the page in headless Chrome through Puppeteer, lifts the login gate, waits
+   for fonts and layout, then captures the .content-area from its top-left edge
+   in vertical slices. Prints one absolute PNG path per line so a CLI agent or
+   this workspace can read the images directly.
    ===================================================================================== */
-import http from 'http';
-import fs from 'fs';
-import path from 'path';
-import { spawn } from 'child_process';
-import { fileURLToPath } from 'url';
-import { chromePath } from '../generation/checks/lesson-page-check.mjs';
+import http from 'node:http';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import puppeteer from 'puppeteer-core';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const sleep = ms => new Promise(r => setTimeout(r, ms));
 const argv = process.argv.slice(2);
-const flag = (n, d) => { const a = argv.find(s => s.startsWith('--' + n + '=')); return a ? a.slice(n.length + 3) : d; };
+const flag = (name, fallback) => {
+  const arg = argv.find(item => item.startsWith('--' + name + '='));
+  return arg ? arg.slice(name.length + 3) : fallback;
+};
 
-const page = argv.find(a => !a.startsWith('--'));
-if (!page) {
-  console.error('shot: name a page.  node tests/screenshot-page.mjs kids/lessons/lesson_06.html');
+const pageArg = argv.find(arg => !arg.startsWith('--'));
+if (!pageArg) {
+  console.error('shot: name a page. node tests/screenshot-page.mjs tracks/Kids/lessons/lesson_15.html');
   process.exit(1);
 }
-const rel = page.replace(/\\/g, '/').replace(/^\.?\//, '');
+const rel = pageArg.replace(/\\/g, '/').replace(/^\.?\//, '');
 const src = path.join(ROOT, rel);
-if (!fs.existsSync(src)) { console.error('shot: no such page: ' + rel); process.exit(1); }
+if (!fs.existsSync(src)) {
+  console.error('shot: no such page: ' + rel);
+  process.exit(1);
+}
 
-const WIDTHS = flag('widths', '1440').split(',').map(Number).filter(Boolean);
-const SLICE = Number(flag('slice', '1500')) || 1500;
-const OUT = path.join(ROOT, flag('out', '.cache/screenshots'));
+const WIDTH = Number(flag('width', '1200')) || 1200;
+const HEIGHT = Number(flag('height', '1300')) || 1300;
+const OUT = path.resolve(ROOT, flag('out', '.cache/screenshots'));
 const LABEL = flag('label', path.basename(rel).replace(/\.html?$/i, ''));
-const OPEN = flag('open', '1') !== '0';
+const CHROME = process.env.CHROME || 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
 fs.mkdirSync(OUT, { recursive: true });
 
-/* the copy that is opened: same folder, so every relative asset still resolves */
-const tmpRel = path.posix.join(path.posix.dirname(rel), '_shot_' + path.basename(rel));
-const tmp = path.join(ROOT, tmpRel);
-let html = fs.readFileSync(src, 'utf8');
-if (OPEN) {
-  if (/const BACKPACK=/.test(html)) html = html.replace('const BACKPACK=', 'window.OPEN=true;\nconst BACKPACK=');
-  else console.log('shot: no login gate in this page — opened as it stands');
-}
-fs.writeFileSync(tmp, html);
-
-const TYPES = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.png': 'image/png',
-  '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.mp4': 'video/mp4', '.webm': 'video/webm', '.json': 'application/json' };
-const srv = http.createServer((req, res) => {
-  const fp = path.join(ROOT, decodeURIComponent(req.url.split('?')[0]));
-  fs.stat(fp, (e, st) => {
-    if (e || !st.isFile()) { res.writeHead(404); res.end(); return; }
-    res.writeHead(200, { 'Content-Type': TYPES[path.extname(fp)] || 'application/octet-stream', 'Content-Length': st.size, 'Accept-Ranges': 'bytes' });
-    fs.createReadStream(fp).pipe(res);
+const TYPES = {
+  '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript',
+  '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg',
+  '.svg': 'image/svg+xml', '.webp': 'image/webp', '.mp4': 'video/mp4',
+  '.webm': 'video/webm', '.json': 'application/json', '.woff2': 'font/woff2',
+};
+const server = http.createServer((req, res) => {
+  const file = path.join(ROOT, decodeURIComponent(req.url.split('?')[0]));
+  fs.stat(file, (error, stat) => {
+    if (error || !stat.isFile()) { res.writeHead(404); res.end(); return; }
+    res.writeHead(200, {
+      'Content-Type': TYPES[path.extname(file)] || 'application/octet-stream',
+      'Content-Length': stat.size,
+    });
+    fs.createReadStream(file).pipe(res);
   });
 });
-const port = await new Promise(r => srv.listen(0, '127.0.0.1', () => r(srv.address().port)));
+await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
 
-const profile = path.join(process.env.TEMP || '/tmp', 'shot-' + Date.now());
-const chrome = spawn(chromePath(), ['--headless=new', '--disable-gpu', '--no-sandbox', '--mute-audio',
-  '--hide-scrollbars', '--force-device-scale-factor=1', '--remote-debugging-port=0',
-  '--user-data-dir=' + profile, 'about:blank'], { stdio: 'ignore' });
+let browser;
+try {
+  browser = await puppeteer.launch({
+    executablePath: CHROME,
+    headless: true,
+    args: ['--no-sandbox', '--disable-gpu', '--mute-audio', '--hide-scrollbars', '--force-device-scale-factor=1'],
+  });
+  const page = await browser.newPage();
+  await page.setViewport({ width: 1440, height: 900, deviceScaleFactor: 1 });
+  await page.evaluateOnNewDocument(() => { window.OPEN = true; });
+  const url = `http://127.0.0.1:${server.address().port}/${encodeURI(rel)}?v=${Date.now()}`;
+  await page.goto(url, { waitUntil: 'load', timeout: 30000 });
+  await page.evaluate(async () => {
+    if (document.fonts) await document.fonts.ready;
+    if (window.EqualizeRows && typeof window.EqualizeRows.run === 'function') window.EqualizeRows.run();
+  });
+  await new Promise(resolve => setTimeout(resolve, 2000));
 
-let wsUrl = null;
-for (let i = 0; i < 80 && !wsUrl; i++) {
-  await sleep(250);
-  try {
-    const f = path.join(profile, 'DevToolsActivePort');
-    if (!fs.existsSync(f)) continue;
-    const p = fs.readFileSync(f, 'utf8').split('\n')[0].trim();
-    const list = await (await fetch('http://127.0.0.1:' + p + '/json/list')).json();
-    const pg = list.find(t => t.type === 'page');
-    if (pg) wsUrl = pg.webSocketDebuggerUrl;
-  } catch { /* not up yet */ }
-}
-const done = () => { try { ws.close(); } catch { } chrome.kill(); srv.close(); try { fs.unlinkSync(tmp); } catch { } };
-if (!wsUrl) { console.error('shot: chrome did not open a DevTools endpoint'); done(); process.exit(1); }
-
-const ws = new WebSocket(wsUrl);
-await new Promise(r => ws.addEventListener('open', r));
-let id = 0;
-const waiting = new Map();
-ws.addEventListener('message', ev => { const m = JSON.parse(ev.data); if (m.id && waiting.has(m.id)) { waiting.get(m.id)(m); waiting.delete(m.id); } });
-const send = (method, params = {}) => new Promise(r => { const i = ++id; waiting.set(i, r); ws.send(JSON.stringify({ id: i, method, params })); });
-
-await send('Page.enable');
-await send('Runtime.enable');
-
-const url = 'http://127.0.0.1:' + port + '/' + tmpRel + '?v=' + Date.now();
-for (const w of WIDTHS) {
-  await send('Emulation.setDeviceMetricsOverride', { width: w, height: 900, deviceScaleFactor: 1, mobile: w < 600 });
-  /* a fresh navigate per width, and the page measured after it: the override alone does not reflow */
-  await send('Page.navigate', { url: url + '&w=' + w });
-  await sleep(3000);
-  const r = await send('Runtime.evaluate', {
-    expression: 'JSON.stringify({h:Math.max(document.documentElement.scrollHeight,document.body.scrollHeight)})',
-    returnByValue: true });
-  const h = JSON.parse(r.result.result.value).h;
-  const n = Math.max(1, Math.ceil(h / SLICE));
-  for (let i = 0; i < n; i++) {
-    const y = i * SLICE, ch = Math.min(SLICE, h - y);
-    const c = await send('Page.captureScreenshot', { format: 'png', clip: { x: 0, y: y, width: w, height: ch, scale: 1 }, captureBeyondViewport: true });
-    const file = path.join(OUT, LABEL + '-w' + w + '-' + (i + 1) + '.png');
-    fs.writeFileSync(file, Buffer.from(c.result.data, 'base64'));
-    console.log('  ' + path.relative(ROOT, file).replace(/\\/g, '/') + '  ' + w + 'x' + Math.round(ch) + '  (' + (i + 1) + '/' + n + ')');
+  const box = await page.evaluate(() => {
+    const element = document.querySelector('.content-area');
+    if (!element) return null;
+    const rect = element.getBoundingClientRect();
+    return {
+      x: rect.left + window.scrollX,
+      y: rect.top + window.scrollY,
+      width: rect.width,
+      height: rect.height,
+    };
+  });
+  if (!box || box.width <= 0 || box.height <= 0) {
+    throw new Error('no measurable .content-area');
   }
+
+  for (const name of fs.readdirSync(OUT)) {
+    if (name.startsWith(LABEL + '-') && name.endsWith('.png')) {
+      fs.unlinkSync(path.join(OUT, name));
+    }
+  }
+
+  const width = Math.min(WIDTH, Math.floor(box.width));
+  const count = Math.max(1, Math.ceil(box.height / HEIGHT));
+  const client = await page.createCDPSession();
+  await client.send('Page.enable');
+  for (let index = 0; index < count; index++) {
+    const y = box.y + index * HEIGHT;
+    const height = Math.min(HEIGHT, box.y + box.height - y);
+    const file = path.join(OUT, `${LABEL}-${index + 1}.png`);
+    const shot = await client.send('Page.captureScreenshot', {
+      format: 'png',
+      clip: { x: box.x, y, width, height, scale: 1 },
+      captureBeyondViewport: true,
+    });
+    fs.writeFileSync(file, Buffer.from(shot.data, 'base64'));
+    console.log(file);
+  }
+} catch (error) {
+  console.error('shot: ' + error.message);
+  process.exitCode = 1;
+} finally {
+  if (browser) await browser.close();
+  server.close();
 }
-console.log('shot: ' + rel + ' at ' + WIDTHS.join(' and ') + 'px');
-done();
