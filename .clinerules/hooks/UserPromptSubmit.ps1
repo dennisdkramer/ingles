@@ -39,7 +39,7 @@ function Get-SummaryRules {
     param([string]$Path)
     if (-not (Test-Path -LiteralPath $Path)) { return '' }
     $text = Get-Content -LiteralPath $Path -Raw
-    $match = [regex]::Match($text, '(?s)<summary_rules>.*?</summary_rules>')
+    $match = [regex]::Match($text, '(?ms)^<summary_rules>.*?</summary_rules>')
     if ($match.Success) { return $match.Value }
     return ''
 }
@@ -56,7 +56,7 @@ if ($summaryDir -and -not (Test-Path -LiteralPath $summaryDir)) {
 $summaryRules = Get-SummaryRules -Path (Join-Path $PSScriptRoot '..\..\generation\cline-rules-vscode.md')
 $context = @(
     '<summary_write>'
-    "Here is the summary-instructions K/V. Invoke it via <summary_rules.summary_instruction> at the end of this turn, after all other work. It is a durable instruction: follow it, including deciding whether a summary write is needed. Summary path: $summaryPath. Whole-file writer: node `"$writerPath`" `"$summaryPath`"."
+    "Here is the summary-instructions K/V. Invoke it via <summary_rules> at the end of this turn, after all other work. It is a durable instruction: follow steps 1-4, including deciding whether a summary write is needed and using the single whole-file write in step 4. Summary path: $summaryPath. Whole-file writer: node `"$writerPath`" `"$summaryPath`"."
     '</summary_write>'
 )
 if ($summaryRules) {

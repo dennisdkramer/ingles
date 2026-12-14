@@ -30,7 +30,7 @@ function summaryPathFor(payload, workspace) {
 function buildSummaryRules() {
   try {
     const text = fs.readFileSync(RULES_URL, 'utf8');
-    const match = /<summary_rules>[\s\S]*?<\/summary_rules>/.exec(text);
+    const match = /^<summary_rules>[\s\S]*?<\/summary_rules>/m.exec(text);
     return match ? match[0] : '';
   } catch {
     return '';
@@ -68,7 +68,7 @@ fs.mkdirSync(path.dirname(summaryPath), { recursive: true });
 const summaryRules = buildSummaryRules();
 const context = [
   '<summary_write>',
-  `Here is the summary-instructions K/V. Invoke it via <summary_rules.summary_instruction> at the end of this turn, after all other work. It is a durable instruction: follow it, including deciding whether a summary write is needed. Summary path: ${summaryPath}. Whole-file writer: node "${writerPath}" "${summaryPath}".`,
+  `Here is the summary-instructions K/V. Invoke it via <summary_rules> at the end of this turn, after all other work. It is a durable instruction: follow steps 1-4, including deciding whether a summary write is needed and using the single whole-file write in step 4. Summary path: ${summaryPath}. Whole-file writer: node "${writerPath}" "${summaryPath}".`,
   '</summary_write>',
   summaryRules,
 ].filter(Boolean).join('\n\n');
