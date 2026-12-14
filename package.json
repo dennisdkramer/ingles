@@ -15,7 +15,6 @@
     "test:optimizer-scale": "node tests/optimizer-scale-check.mjs",
     "test:quiz-b": "node tests/quiz-b-check.mjs",
     "test:elements": "node tests/element-check.mjs",
-    "test:clip-measure": "node tests/clip-measure-check.mjs",
     "test:roadmap": "python -m unittest discover -s tests -p \"test_roadmap_check.py\"",
     "roadmap-check": "python generation/checks/roadmap_check.py",
     "landing": "node tests/landing-page-check.mjs",

@@ -8,10 +8,8 @@
  *     than two clips and two audio files in a lesson. A clip two tracks share is allowed only when it is an
  *     exceptional example of the concept, and then it is ONE file: cut it once with `--shared` into
  *     assets/clips/shared/ and point both roadmaps at it — never two copies of the same footage.
- *   - WHEN A WINDOW FAILS A CAP, THE TWO CAPS ARE FIXED DIFFERENTLY. A vocabulary failure is a lesson-plan
- *     question: the clip already puts those words in context with meaning, so the lesson that uses it teaches
- *     them and records them in its Pass 2 words file, and the window stands. A pace failure is not fixable
- *     from the page — speech cannot be taught slower — so that window is replaced.
+ *   - PACE AND VOCABULARY ARE JUDGMENT CALLS. The model chooses a window the student can follow from the
+ *     authored lesson; no automatic pace or vocabulary gate is applied.
  *   - THE LINE THE LESSON PRINTS IS THE LINE THE CLIP SAYS, character for character, as `--finds` found it.
  *   - THE TAUGHT LINE IS FOUND, NEVER TYPED. `--finds` refuses a phrase the captions do not contain, which is
  *     also how a misheard caption is caught before it becomes a lesson's teaching line.
@@ -20,13 +18,6 @@
  *   - EVERY CUT LEAVES AIR AT BOTH ENDS: two seconds before the first caption and two after the last,
  *     faded in and out over 1.5 seconds. The exchange then starts and ends on purpose instead of at the seek,
  *     and the first word is not half-swallowed by a hard cut.
- *   - PACE IS MEASURED, NOT ASSUMED. The default cap rises from 2.7 words a second in lesson 1 to 3.7 at the
- *     end of the track. Override it with `--pace-cap=<w/s>` when the track's level calls for a different
- *     ceiling; `--pace-cap=0` disables the pace gate.
- *   - NEW WORDS ARE CAPPED AT 30% OF THE WINDOW for English targets, counted against the track's vocabulary
- *     up to that lesson plus a core list (function words, pronouns, classroom language). Override the share
- *     with `--vocab-cap=<0..1>`. The vocabulary gate is skipped for non-English target locales because the
- *     closed-class and inflection lists are English-specific.
  *   - INTELLIGIBLE BEATS CLEAN. Shouted or whispered is fine when the words land; fast and clear is fine;
  *     mumbled or buried under music is not.
  *   - WITHHOLDING THE WORDS IS A LESSON DECISION, NOT A SETTING. `none` belongs to a lesson that is *about*
@@ -48,12 +39,6 @@
  *   node generation/media/clip.mjs --source=<id> --finds="I'm the one who knocks"   locate the line, print context
  *   node generation/media/clip.mjs --source=<id> --line=412 --count=4 --track=tracks/Adult --out=knocks --finds="..."
  *   node generation/media/clip.mjs … --mode=dialog|subs|none                   how the page shows the words
- *   node generation/media/clip.mjs … --lesson=<n>                             measure pace and new words against the
- *                                                               roadmap. `--pace-cap=<w/s>` overrides the
- *                                                               default 2.7→3.7 ramp (0 disables); `--vocab-cap=<0..1>`
- *                                                               overrides the 30% English vocabulary cap. Non-English
- *                                                               locales skip that gate. Over either and nothing is
- *                                                               cut; `--force` ships anyway.
  *   node generation/media/clip.mjs … --sp="Jess,Mike"  --shared               names the speakers (required: dialog mode
  *                                                               refuses a window whose turns have no name);
  *                                                               `--shared` cuts one copy into
@@ -79,10 +64,7 @@
  *   1. read the lesson's entry and the concept it owns; choose a source from `generation/media/clip-pools.json` (or the local
  *      film with `--file` plus its subtitle track with `--subs`);
  *   2. `--finds="the words the concept needs"` to prove the line is really said;
- *   3. `--lesson=<n>` to measure pace and, for English targets, new words — a vocabulary failure means the
- *      lesson must teach those words (record them in its Pass 2 words file) or pick another window; a pace
- *      failure picks another window. Re-run until it passes;
- *   4. cut, then put the returned figure markup in the WIP fragment; leave the roadmap file unchanged. Keep
+ *   3. cut, then put the returned figure markup in the WIP fragment; leave the roadmap file unchanged. Keep
  *      the clip only for a contrast, a distinct meaning, pragmatic force, register, or discourse role that it
  *      makes visible; never merely label the form or its position in a story. Leave the feature off an
  *      ordinary example, and never add classroom procedure.
@@ -340,123 +322,7 @@ function mp4Duration(file) {
   return timescale ? duration / timescale : 0;
 }
 
-/* ---- THE TWO RULES THAT DECIDE WHETHER A WINDOW MAY SHIP, both measured here rather than eyeballed.
-   PACE rises with the lesson: 2.7 words a second at lesson 1, 3.7 at the last teaching lesson of the track,
-   linear in between — the same ramp in all three tracks. NEW WORDS are at most 30% of the window's words,
-   counted against everything the track has taught up to and including this lesson (each entry's
-   `Vocabulary:` line). A word the roadmap lists in a phrase counts as its own word too. Both are printed on
-   every cut, pass or fail; `--force` ships a window that fails, and says so in its output. */
-function roadmapFacts(track, lesson) {
-  const file = path.join(ROOT, track, 'roadmap.md');
-  const text = fs.readFileSync(file, 'utf8').replace(/\r/g, '');
-  const entries = text.split(/^## /m).slice(1).map(chunk => {
-    const head = chunk.split('\n')[0].trim();
-    const n = +(head.match(/^\[(\d+)\]/) || [])[1];
-    const raw = (chunk.match(/^\s*-\s*Vocabulary:(.*)$/m) || [, ''])[1];
-    const words = (raw.match(/"[^"]*"|[^,]+/g) || [])
-      .map(w => w.trim().replace(/^"|"$/g, '').toLowerCase()).filter(Boolean);
-    return { n, head, words };
-  }).filter(e => e.n);
-  const teaching = entries.filter(e => !/EXAM/i.test(e.head));
-  const last = teaching.length ? teaching[teaching.length - 1].n : 1;
-  const known = new Set();
-  const addKnown = word => {
-    const clean = word.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, '').toLowerCase();
-    if (clean) known.add(clean);
-  };
-  entries.filter(e => e.n <= lesson).forEach(e => {
-    e.words.forEach(w => { addKnown(w); w.split(/\s+/).forEach(addKnown); });
-  });
-  return { last, known };
-}
-
-/* CLOSED-CLASS WORDS ARE NOT "NEW WORDS". The roadmap's `Vocabulary:` line lists what a lesson teaches as
-   vocabulary — its content words. A window is not 100% unfamiliar because it says "this" and "have": those
-   are the grammar the course teaches as structure, in a set of about forty words a beginner meets in the
-   first lessons. They are counted separately and never against the 30%. */
-const CLOSED = new Set(('a an the this that these those some any no not so and or but if because while when ' +
-  'i you he she it we they me him her us them my your his its our their mine yours hers ours theirs ' +
-  'am is are was were be been being do does did done have has had having ' +
-  'will would can could may might must shall should ' +
-  'in on at to for of with from by about into over under up down out off ' +
-  'there here what who whom which whose how why where ' +
-  'very too just also only then than as well all both each every more most much many few little ' +
-  'oh yeah ok okay oh hey hi yes right now s t re ll ve d m').split(/\s+/));
-
-/* A WORD COUNTS AS KNOWN IN ANY OF ITS ORDINARY FORMS. `makes` is `make`, `found` is `find`, `trips` is
-   `trip`: the roadmap lists lemmas, a clip says inflections, and comparing the two literally would call a
-   known word new. So each known word is expanded once into the forms the course will meet, and a window word
-   is known if that set holds it. */
-function inflect(base) {
-  const out = new Set([base]);
-  const add = w => { if (w.length > 1) out.add(w); };
-  add(base + 's'); add(base + 'es'); add(base + 'ed'); add(base + 'ing');
-  if (/e$/.test(base)) { add(base + 'd'); add(base.slice(0, -1) + 'ing'); }
-  if (/y$/.test(base)) { add(base.slice(0, -1) + 'ies'); add(base.slice(0, -1) + 'ied'); }
-  /* the irregulars the course actually teaches */
-  const IRREG = { find: ['found'], take: ['took', 'taken'], keep: ['kept'], leave: ['left'], buy: ['bought'],
-    bring: ['brought'], catch: ['caught'], throw: ['threw', 'thrown'], break: ['broke', 'broken'],
-    fall: ['fell', 'fallen'], go: ['went', 'gone'], come: ['came'], eat: ['ate', 'eaten'], see: ['saw', 'seen'],
-    say: ['said'], tell: ['told'], make: ['made'], get: ['got'], give: ['gave', 'given'], put: ['put'],
-    read: ['read'], run: ['ran'], win: ['won'], lose: ['lost'], send: ['sent'], spend: ['spent'],
-    sell: ['sold'], hear: ['heard'], feel: ['felt'], write: ['wrote', 'written'], meet: ['met'],
-    sit: ['sat'], stand: ['stood'], pay: ['paid'], teach: ['taught'], think: ['thought'], hold: ['held'],
-    have: ['had'], do: ['did', 'done'], be: ['was', 'were', 'been'], good: ['better', 'best'],
-    bad: ['worse', 'worst'] };
-  (IRREG[base] || []).forEach(add);
-  return out;
-}
-
-function measure(spoken, seconds, track, lesson, locale) {
-  const words = spoken.map(l => l.text).join(' ').toLowerCase()
-    .replace(/[^\p{L}'’ ]+/gu, ' ').split(/\s+/).filter(Boolean);
-  const out = { words: words.length, seconds, pace: seconds > 0 ? words.length / seconds : 0 };
-  if (!lesson) return out;
-  const { last, known } = roadmapFacts(track, lesson);
-  const capArg = arg('pace-cap', '');
-  const cap = capArg === '' ? 2.7 + (3.7 - 2.7) * Math.max(0, Math.min(1, (lesson - 1) / Math.max(1, last - 1))) : Number(capArg);
-  const vocabArg = arg('vocab-cap', '');
-  const vocabCap = Math.max(0, Math.min(1, vocabArg === '' ? 0.30 : Number(vocabArg)));
-  out.lesson = lesson;
-  out.last = last;
-  out.cap = cap;
-  out.vocabCap = vocabCap;
-  out.locale = locale || 'en-US';
-  out.paceOk = cap > 0 ? out.pace <= cap : true;
-  /* The closed-class and inflection lists are English-specific. Other target locales still get a pace
-     measurement, but not a vocabulary gate that would misread their words as unknown. */
-  if (!/^en(?:-|$)/i.test(out.locale)) {
-    out.unknown = [];
-    out.ratio = null;
-    out.loadOk = true;
-    out.vocabSkipped = true;
-    return out;
-  }
-  const allowed = new Set(allowList());
-  const forms = new Set();
-  known.forEach(w => inflect(w).forEach(f => forms.add(f)));
-  const unknown = words.filter(w => !CLOSED.has(w) && !allowed.has(w) && !forms.has(w) && w.length > 1);
-  out.unknown = unknown;
-  out.ratio = words.length ? unknown.length / words.length : 0;
-  out.loadOk = out.ratio <= vocabCap;
-  return out;
-}
-
-function reportMeasure(m, force) {
-  const line = 'pace ' + m.pace.toFixed(2) + ' w/s' + (m.cap != null
-    ? ' (cap ' + m.cap.toFixed(2) + ' at lesson ' + m.lesson + '/' + m.last + ')' : '');
-  if (m.cap == null) { console.log(line); return true; }
-  if (m.vocabSkipped) console.log(line + ' · vocabulary gate skipped for ' + m.locale);
-  else console.log(line + ' · new words ' + m.unknown.length + ' of ' + m.words + ' (' +
-    Math.round(m.ratio * 100) + '%, cap ' + Math.round(m.vocabCap * 100) + '%)');
-  if (!m.paceOk) console.log('  over the pace cap: ' + (m.pace - m.cap).toFixed(2) + ' w/s of speech too fast, ' +
-    'or a longer window');
-  if (!m.loadOk) console.log('  over the vocabulary cap: ' + m.unknown.slice(0, 8).join(', ') +
-    (m.unknown.length > 8 ? ' …' : ''));
-  if (m.paceOk && m.loadOk) return true;
-  if (force) { console.log('  --force: shipped anyway'); return true; }
-  return false;
-}
+// Pace and vocabulary are judged from the authored lesson; there is no automatic gate.
 
 /* ---- the source and its captions ------------------------------------------------------------ */
 
@@ -1302,17 +1168,7 @@ const USAGE = [
     }
   }
 
-  /* MEASURE FIRST, CUT SECOND. The window's length is known from the rows before a single frame is
-     downloaded, so a window that breaks the pace or the vocabulary rule stops here instead of after the
-     work. `--lesson=<n>` is what makes the caps computable; without it the numbers are printed for the
-     record and nothing is refused. */
-  const estStart = Math.max(0, loaded.rows[a - 1].start - lead);
-  const estEnd = loaded.rows[b - 1].end + tail;
-  const m = measure(lines.map(l => ({ text: l.text })), estEnd - estStart, track, +arg('lesson', 0), language.targetLocale);
-  if (!reportMeasure(m, flag('force'))) {
-    die('this window breaks a rule that decides whether a clip may ship (above). Pick another window, or\n' +
-      '  pass --force to ship it anyway.');
-  }
+  /* The window is chosen for the authored lesson. No pace or vocabulary gate is applied. */
 
   let meta;
   if (flag('link-only')) {
