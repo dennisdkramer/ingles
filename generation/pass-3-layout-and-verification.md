@@ -48,12 +48,13 @@ These are the only stylesheet facts needed for authoring; do not read `style.css
 - The only allowed direct children of a level-1 cell are its direct-child `<h3>`, if it has one, followed by one or more `.rows.rows2` level-2 rows. A level-1 cell with no level-2 row is an error.
 - Each direct child of a level-2 row is a level-2 cell: a `div` with `class="block"` when the block rules allow it, and a plain `div` otherwise. Level-2 cells directly contain the Pass-2 content. They must not contain `.rows1` or `.rows2`.
 - There is no third row level. Levels 1 and 2 have no semantic distinction; both are layout tools.
-- Use judgment rather than a fixed cell-count limit. Avoid cramped rows, text walls, and excessive fragmentation.
+- Plain cells and blocks are both normal editorial choices. Use plain cells where the content reads best directly on the page, and group content into a block when a framed, labeled unit makes a clearer chunk. A section may mix plain rows and blocks, or use no blocks at all.
+- Use judgment rather than a fixed cell-count limit. Avoid cramped rows, text walls, and excessive fragmentation. A single-cell level-1 row is allowed when the content clearly needs the full width, but it is not the default row shape.
 - Aim for a varied editorial rhythm, not a uniform stack of similar grids. Grouping may create visual interest even when the content has no strong semantic relationship, but it must not damage teaching coherence.
 
 ## Atoms and content integrity
 
-- Keep every `data-lid` attribute. Pass 2 owns atom IDs; do not run `atom_ids.py` or renumber/reassign them. A `data-lid` element is an indivisible atom: move, wrap, and group whole atoms, but never split one or distribute its interior across cells or rows.
+- Keep every `data-lid` attribute. Pass 2 owns atom IDs; do not run `atom_ids.py` or renumber/reassign them. A `data-lid` element is an indivisible atom: move, wrap, and group whole atoms, but never split one or distribute its interior across cells or rows. Atoms may contain other atoms inside them; the outermost atom is the indivisible unit, and nested `data-lid` elements and their boundaries must be preserved.
 - Atoms may share a cell or block, but do not fuse them into a new element or remove their atom boundaries.
 - Keep every atom in its Pass-2 section (the `<h2>` boundary it arrived under, with Section 0 meaning the content before the first lesson `<h2>`). Within one section, a whole atom may be reordered and grouped freely; an atom may never move to another section.
 - Minor wording adjustments for flow are allowed only in unkeyed prose. They must not change teaching meaning, component behavior, or anything that could cue, change, or invalidate an answer. Keyed-answer atoms are text-immutable.
@@ -67,13 +68,15 @@ An `<h3>` may title a cell at either level; choose its level as part of the layo
 
 - A level-1 cell with a direct-child `<h3>` is a block.
 - A level-2 cell with a direct-child `<h3>` is a block only when its containing level-1 cell is not a block. If the level-1 cell is a block, its level-2 cells are plain and every direct-child `<h3>` in them is deleted.
-- When a cell is eligible to be a block and has direct-child `<h3>` elements, keep the first and delete the others. If the kept heading is not the first child, move it there.
-- If heading ownership or placement is doubtful, author a new, super-concise `<h3>` as the first child, using the simplest literal reference to the block's contents, and delete every other direct-child `<h3>`.
+- You may group related content into a new block and give it a concise new `<h3>` when the grouping makes a clearer editorial unit, even if no existing heading names that unit. Use the simplest literal reference to the block's contents.
+- When a block has multiple direct-child `<h3>` elements, keep the first and delete the others. If the kept heading is not the first child, move it there.
+- You may freely delete a direct-child `<h3>` when the content reads better unboxed; the cell becomes plain and receives no `class="block"` or `data-look`. Do not preserve a heading merely because it arrived with the chunk.
+- If heading ownership or placement is doubtful and a block still seems right, author a new, super-concise `<h3>` as the first child, using the simplest literal reference to the block's contents, and delete every other direct-child `<h3>`.
 - Deleting an `<h3>` deletes only the heading. All teaching content beneath it remains.
 
 ## Styling
 
-After the structure and wording are final, style the blocks in one pass. A block with no `data-look` is the standard teaching block. Where appropriate, set `data-look="<look>"` on the block according to this table:
+After the structure and wording are final, style the blocks in one pass. A block with no `data-look` is the standard teaching block. `data-look` applies only to a block with its `<h3>`; a plain cell never receives `data-look`. Where appropriate, set `data-look="<look>"` on the block according to this table:
 
 | look | use |
 | `outline` | important or stand-out content |
@@ -106,6 +109,8 @@ node tests/screenshot-page.mjs "<repo-relative-page-path>" --section=<n>
 Section numbering follows the lesson's direct-child `<h2>` headings in the current WIP: 0 is the preamble after the lesson `<h1>` and before the first lesson `<h2>`; 1 is the first lesson `<h2>` section; and so on. The shell Remarks heading is not a lesson section. A section capture returns only that section's slices, named with `-s<n>-`, using the same width, height, and ordering rules. Work one section at a time. Use the full-page capture for the first review, the final review, and whenever a change affects overall page rhythm or a section boundary. While revising a section, capture only that section with `--section=<n>`; when a change affects the transition to a neighboring section, inspect that neighbor too by capturing it or doing a full-page capture.
 
 Use `read_files` to inspect the PNGs. They show rendered appearance only; the source remains authoritative for text, answers, and structural rules. Slices are contiguous, so a row can cross a slice boundary; read the adjacent slice before judging it.
+
+When judging a render, look for visible editorial problems such as content clipped at the right edge, cramped cells, `<h3>` headings truncated with ellipses, large dead spaces or badly mismatched row heights, and a monotonous stack of similar blocks. If a row is cramped or clipped, resolve it by changing its grouping or row composition rather than adding sizing styles. These are review cues, not a mandate to make every page look a particular way.
 
 For each visual pass:
 1. State the concrete visual issue you are checking for.
