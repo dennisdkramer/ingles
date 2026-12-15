@@ -1696,10 +1696,12 @@ p:has(>input.gap:only-child){text-align:left}
   .complete-btn.is-done{background:#0f766e;box-shadow:3px 3px 0 var(--tan)}
   .loadwrap{display:flex;align-items:center;justify-content:center;grid-column:1/-1;
     width:100%;padding:46px 0}
+  /* a chart is as wide as its own items, capped at its cell's width, instead of stretching across
+     blank paper and leaving whatever shares its row squeezed into a narrow column */
   /* the frame is the chart's border: 2px of the ink-2/paper mix, painted at 80% of that colour so the
      frame sits lighter than the grid without moving a pixel (a border would have taken 2px out of the
      table's own box) */
-  .chart{border-collapse:collapse;width:100%;max-width:100%;margin:14px 0;background:var(--paper);
+  .chart{border-collapse:collapse;width:fit-content;max-width:100%;margin:14px 0;background:var(--paper);
     border:0;border-radius:3px;overflow:hidden;translate:0 3px;
     box-shadow:0 0 0 2px color-mix(in oklab,color-mix(in oklab,var(--ink-2) 72%,var(--paper)) 80%,transparent),
       var(--shadow-3)}
@@ -1830,14 +1832,6 @@ p:has(>input.gap:only-child){text-align:left}
   /* the label column draws nothing at all: no cell, no border where it meets the data, so the chart's own
      frame is the only line at its left edge */
   .chart:has(>tbody>tr>th.vlab) tbody td:first-of-type{border-left:0}
-  /* THE VOCABULARY CHART IS AS WIDE AS ITS ITEMS. Every other chart fills its cell; this one is a thin
-     list, so it takes the width of the words in it and leaves the rest of the row to its neighbour. */
-  .chart:has(>tbody>tr>th.vlab){width:fit-content;max-width:100%}
-  /* A CHART OF WORDS IS AS WIDE AS ITS WORDS. `data-fit="content"` is the writer's declaration for a
-     chart whose columns hold a word, a form or a short example: the chart takes the width of its own
-     contents and its cell gives the rest of the row to its neighbour, instead of the columns soaking up
-     the slack as blank paper. A chart carrying sentences declares nothing and fills its cell as before. */
-  .chart[data-fit="content"]{width:fit-content;max-width:100%}
   .chart.center th,.chart.center td{text-align:center}
   .thsub{display:block;font-weight:400;font-size:.78em;letter-spacing:0;opacity:.82}
   /* alternating row tint. A chart with more than one section bands by section instead of by row: one
