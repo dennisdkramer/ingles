@@ -14,7 +14,7 @@ if (input.trim()) {
 }
 
 const NL = String.fromCharCode(10);
-const ANCHOR_TRIGGER = 'The summary is written and the turn is ending. Read <SUPREME_SYSTEM_DIRECTIVES> and print the first sentence of each rule in <anchor_rules>.';
+const ANCHOR_TRIGGER = 'End the turn. Print the first sentence of each rule in <anchor_rules> as the LAST lines of your response.';
 const toolName = payload?.postToolUse?.toolName ?? payload?.tool_result?.name ?? '';
 const WRITE_TOOLS = ['editor', 'applyPatch', 'apply_patch', 'write_to_file'];
 const SHELL_TOOLS = ['bash', 'run_commands', 'execute_command', 'shell'];
