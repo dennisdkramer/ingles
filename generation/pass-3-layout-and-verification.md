@@ -13,11 +13,13 @@ Read only:
 - the lesson's `*.pass2.html` checkpoint;
 - this file;
 - `_shell.html`;
-- `tracks/<track>/voice.md` to get `[TARGET LOCALE]` for `TARGET_LOCALE` in the shell.
+- `tracks/<track>/voice.md` to get `[TARGET LOCALE]` for `TARGET_LOCALE` in the shell;
+- PNG slices produced from your WIP page by `tests/screenshot-page.mjs`.
 
 Do not read `style.css`, engines, other lessons, or repository precedent. The visual facts needed from the stylesheet are stated below.
 Read the checkpoint directly as text. Do not write or run a helper that parses the checkpoint into an intermediate representation or generates layout, and do not substitute such a helper for reading the checkpoint. If a read is truncated, read the remaining line ranges before authoring.
-Before finalization, write only the WIP page and any required `PENDING.md` entry. The completion helper owns the final rename, derived indexes, commit, and push.
+`tests/screenshot-page.mjs` is the only authoring-time helper you may run. It renders the current WIP page and writes disposable screenshots; it does not parse the checkpoint or generate layout.
+Before finalization, write only the WIP page, its disposable screenshots under `.cache/screenshots/`, and any required `PENDING.md` entry. The completion helper owns the final rename, derived indexes, commit, and push.
 
 ## Shell and placeholders
 
@@ -53,7 +55,7 @@ These are the only stylesheet facts needed for authoring; do not read `style.css
 
 - Keep every `data-lid` attribute. Pass 2 owns atom IDs; do not run `atom_ids.py` or renumber/reassign them. A `data-lid` element is an indivisible atom: move, wrap, and group whole atoms, but never split one or distribute its interior across cells or rows.
 - Atoms may share a cell or block, but do not fuse them into a new element or remove their atom boundaries.
-- Except for Quiz B, whole atoms may be reordered and moved freely throughout the lesson, including across `<h2>` boundaries, when teaching dependencies, explanations, examples, and exercises remain coherent.
+- Keep every atom in its Pass-2 section (the `<h2>` boundary it arrived under, with Section 0 meaning the content before the first lesson `<h2>`). Within one section, a whole atom may be reordered and grouped freely; an atom may never move to another section.
 - Minor wording adjustments for flow are allowed only in unkeyed prose. They must not change teaching meaning, component behavior, or anything that could cue, change, or invalidate an answer. Keyed-answer atoms are text-immutable.
 - Completed video figures, pair contrasts, dialogue sequences, charts/tables, exercise items, and quiz-specific markup are sealed components. Move and wrap them as units; do not split them or add, remove, rebuild, or restyle their internal markup.
 - Quiz A follows the normal rules.
@@ -83,10 +85,37 @@ After the structure and wording are final, style the blocks in one pass. A block
 
 `data-look` is the only block-presentation attribute Pass 3 may author. Do not add or change `data-structure`, cell sizing, flex, width, grid, or other styling unless explicitly prompted. Sealed components receive no internal styling or skin changes.
 
-## Sanity check
+## Visual review
 
-After layout and styling, run a quick one-shot sanity read only if you already suspect a problem; otherwise skip it. These authoring rules do not require a separate structural validator, rendered-geometry gate, or measured layout score.
-- If MINOR issues are found, describe them in 1-3 sentences, author those sentences as a `<p>` directly under the `<h1>` for later review, and continue without otherwise worrying about them.
+Layout is not final until it has been rendered and inspected. The screenshot helper opens the WIP page in headless Chrome, lifts the login gate, reveals Quiz B for inspection, waits for fonts and row equalization, and captures `.content-area` as PNG slices. It prints one absolute PNG path per line and does not modify the page. Slices start at the content-area's left edge, are 1200px wide and up to 1300px tall, run top to bottom, and the final slice may be shorter. The shell header and controls are not included.
+
+After the first complete WIP draft, after every change that can affect layout or legibility, and once more before finalization, run:
+
+```
+node tests/screenshot-page.mjs "<repo-relative-page-path>"
+```
+
+`<repo-relative-page-path>` is the exact path from the repository root to the WIP HTML file, including its filename and `.html` extension—for example `tracks/Kids/lessons/lesson_15_wip.html`.
+
+For section-local work, add `--section=<n>`:
+
+```
+node tests/screenshot-page.mjs "<repo-relative-page-path>" --section=<n>
+```
+
+Section numbering follows the lesson's direct-child `<h2>` headings in the current WIP: 0 is the preamble after the lesson `<h1>` and before the first lesson `<h2>`; 1 is the first lesson `<h2>` section; and so on. The shell Remarks heading is not a lesson section. A section capture returns only that section's slices, named with `-s<n>-`, using the same width, height, and ordering rules. Work one section at a time. Use the full-page capture for the first review, the final review, and whenever a change affects overall page rhythm or a section boundary. While revising a section, capture only that section with `--section=<n>`; when a change affects the transition to a neighboring section, inspect that neighbor too by capturing it or doing a full-page capture.
+
+Use `read_files` to inspect the PNGs. They show rendered appearance only; the source remains authoritative for text, answers, and structural rules. Slices are contiguous, so a row can cross a slice boundary; read the adjacent slice before judging it.
+
+For each visual pass:
+1. State the concrete visual issue you are checking for.
+2. Read the relevant slices.
+3. Make a bounded layout change, rerun the helper, and read the new slices.
+4. Compare the new candidate with the previous one; keep the better version and revert regressions.
+5. Stop after at most five visual revision cycles, or sooner when no high-impact issue remains.
+
+Do not rerun the helper without changing the page. Do not claim a visual improvement you have not inspected. If image input is unavailable, stop and report the blocker.
+- If MINOR issues remain, describe them in 1-3 sentences, author those sentences as a `<p>` directly under the `<h1>` before the final full-page capture, and continue without otherwise worrying about them.
 - If the page is broken, add a batch to `PENDING.md` explaining what you found and a quick recommendation for the underlying problem, stop all processing, and report to the user.
 
 ## Finalization
