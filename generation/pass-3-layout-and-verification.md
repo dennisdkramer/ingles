@@ -53,6 +53,10 @@ Compose each section as an editorial design, not a uniform template. Plain cells
 - Use judgment rather than a fixed cell-count limit. Avoid cramped rows, text walls, and excessive fragmentation. A single-cell level-1 row is allowed when the content clearly needs the full width, but it is not the default row shape.
 - Aim for a varied editorial rhythm, not a uniform stack of similar grids. Grouping may create visual interest even when the content has no strong semantic relationship, but it must not damage teaching coherence.
 
+### Charts and tables
+
+Charts and tables are compact components: their natural width is the width of their own items, not the full content width. Do not park a chart or table alone in a full-width single-cell row just because the section contains one, and do not let it stretch across the page. When its items are narrower than the page, put the chart in one cell of a multi-cell row and place related prose in the neighboring cell so text fills the space beside it; keep the rest of the section's text flowing beside or around the chart instead of stacking it below in a cramped column. If one long or jagged entry inside a sealed chart inflates its width, compose around it; if trimming that entry is the only way to reach a better layout, either record the exact proposed wording cut in `PENDING.md` for explicit approval, or apply it only when the task prompt explicitly approves that exact wording change. Never edit sealed chart wording on your own.
+
 ## Atoms and content integrity
 
 - Keep every `data-lid` attribute. Pass 2 owns atom IDs; do not run `atom_ids.py` or renumber/reassign them. A `data-lid` element is an indivisible atom: move, wrap, and group whole atoms, but never split one or distribute its interior across cells or rows. Atoms may contain other atoms inside them; the outermost atom is the indivisible unit, and nested `data-lid` elements and their boundaries must be preserved.
@@ -112,12 +116,14 @@ Use `read_files` to inspect the PNGs. They show rendered appearance only; the so
 
 When judging a render, look for visible editorial problems such as content clipped at the right edge, cramped cells, `<h3>` headings truncated with ellipses, large dead spaces or badly mismatched row heights, and a monotonous stack of similar blocks. If a row is cramped or clipped, resolve it by changing its grouping or row composition rather than adding sizing styles. These are review cues, not a mandate to make every page look a particular way.
 
+The first complete render is a blind baseline, not a near-final draft. Expect it to look poor — oversized or stretched components, uniform full-width rows, cramped side columns, dead spaces, and a monotonous stack of similar blocks are normal at that stage. Revision must therefore be substantial: recompose each problem area (change row and cell groupings, move prose beside compact components such as charts, switch between blocks and plain cells, redistribute atoms within the section) rather than making cosmetic nudges. A cycle that only trims spacing or moves one item does not count as a real iteration when high-impact editorial problems remain. Keep iterating until no high-impact issue remains or the five-cycle limit is reached.
+
 For each visual pass:
 1. State the concrete visual issue you are checking for.
 2. Read the relevant slices.
-3. Make a bounded layout change, rerun the helper, and read the new slices.
+3. Make a deliberate, substantial layout change that addresses the issue (recompose the row, regroup atoms, or move content between cells), rerun the helper, and read the new slices.
 4. Compare the new candidate with the previous one; keep the better version and revert regressions.
-5. Stop after at most five visual revision cycles, or sooner when no high-impact issue remains.
+5. Stop after at most five visual revision cycles, or sooner when no high-impact issue remains. Do not stop while the page still reads as the blind baseline.
 
 Do not rerun the helper without changing the page. Do not claim a visual improvement you have not inspected. If image input is unavailable, stop and report the blocker.
 - If MINOR issues remain, describe them in 1-3 sentences, author those sentences as a `<p>` directly under the `<h1>` before the final full-page capture, and continue without otherwise worrying about them.
