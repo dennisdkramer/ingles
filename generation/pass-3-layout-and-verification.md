@@ -3,6 +3,7 @@
 ## Job
 
 Turn the Pass-2 checkpoint into the final lesson page. Own the shell, section and block structure, rows and cells, visual looks, and verification. Author the layout directly; do not delegate it to an external layout tool.
+Treat the layout as editorial design: compose each section so the teaching content is clear, readable, and visually varied. Blocks are deliberate groupings where they help, not a default wrapper.
 Do not modify the Pass-1 or Pass-2 checkpoints.
 Never repair a teaching defect to solve a layout problem. Record the concern in `PENDING.md`, naming the lesson and the content, then continue formatting as well as the content permits. If the resulting page is broken, follow the broken-page rule below.
 No planning artifact is required. Plan internally only as needed and let the structure evolve while authoring.
@@ -40,15 +41,15 @@ These are the only stylesheet facts needed for authoring; do not read `style.css
 
 ## Structure and grouping
 
+Compose each section as an editorial design, not a uniform template. Plain cells and blocks are both normal choices: use plain cells where content reads best directly on the page, and make a block—a cell with a direct-child `<h3>`—when grouping content into a labeled unit makes a clearer chunk. A section may mix plain rows and blocks, or use no blocks at all.
 - Section 0 is everything after the shell's `<h1>` and before the first `<h2>`. Keep it visually separate as a full-width introduction. It may remain as unrowed content directly inside `.content-area` unless rows clearly improve it; if rowed, it follows the normal two-level rules.
 - Every `<h2>` is a direct child of `.content-area`, outside all rows. A section is the `<h2>` and the level-1 rows following it until the next `<h2>` or the end of `.content-area`. It has no wrapper and may contain zero rows.
-- Preserve the Pass-2 `<h2>` headings and their order by default. Only a clear intuition that changing, moving, merging, splitting, or reordering them improves teaching through layout grants authority to do so.
+- Preserve the Pass-2 `<h2>` headings and their order. You may rephrase an `<h2>` when a clear intuition says it improves teaching through layout, but do not merge, split, remove, reorder, or move section boundaries. Pass-2 section membership is fixed, and section captures are numbered from the current `<h2>`s.
 - A level-1 row is a `.rows.rows1` flex row that is a direct child of `.content-area`.
 - Each direct child of a level-1 row is a level-1 cell: a `div` with `class="block"` when the block rules below make it one, and a plain `div` otherwise.
 - The only allowed direct children of a level-1 cell are its direct-child `<h3>`, if it has one, followed by one or more `.rows.rows2` level-2 rows. A level-1 cell with no level-2 row is an error.
 - Each direct child of a level-2 row is a level-2 cell: a `div` with `class="block"` when the block rules allow it, and a plain `div` otherwise. Level-2 cells directly contain the Pass-2 content. They must not contain `.rows1` or `.rows2`.
 - There is no third row level. Levels 1 and 2 have no semantic distinction; both are layout tools.
-- Plain cells and blocks are both normal editorial choices. Use plain cells where the content reads best directly on the page, and group content into a block when a framed, labeled unit makes a clearer chunk. A section may mix plain rows and blocks, or use no blocks at all.
 - Use judgment rather than a fixed cell-count limit. Avoid cramped rows, text walls, and excessive fragmentation. A single-cell level-1 row is allowed when the content clearly needs the full width, but it is not the default row shape.
 - Aim for a varied editorial rhythm, not a uniform stack of similar grids. Grouping may create visual interest even when the content has no strong semantic relationship, but it must not damage teaching coherence.
 
@@ -68,15 +69,14 @@ An `<h3>` may title a cell at either level; choose its level as part of the layo
 
 - A level-1 cell with a direct-child `<h3>` is a block.
 - A level-2 cell with a direct-child `<h3>` is a block only when its containing level-1 cell is not a block. If the level-1 cell is a block, its level-2 cells are plain and every direct-child `<h3>` in them is deleted.
-- You may group related content into a new block and give it a concise new `<h3>` when the grouping makes a clearer editorial unit, even if no existing heading names that unit. Use the simplest literal reference to the block's contents.
-- When a block has multiple direct-child `<h3>` elements, keep the first and delete the others. If the kept heading is not the first child, move it there.
-- You may freely delete a direct-child `<h3>` when the content reads better unboxed; the cell becomes plain and receives no `class="block"` or `data-look`. Do not preserve a heading merely because it arrived with the chunk.
-- If heading ownership or placement is doubtful and a block still seems right, author a new, super-concise `<h3>` as the first child, using the simplest literal reference to the block's contents, and delete every other direct-child `<h3>`.
+- You may group related content within a section into a new block and give it a concise new `<h3>` when the grouping makes a clearer editorial unit, even if no existing heading names that unit. Use the simplest literal reference to the grouped content.
+- You may freely delete any direct-child `<h3>` when the content reads better unboxed; the cell becomes plain, with no `class="block"` and no `data-look`. Do not preserve a heading merely because it arrived with the chunk.
+- If you keep a block, it must have exactly one heading: keep the direct-child `<h3>` that best labels the block, or author a concise new one if no existing heading fits; delete the other direct-child `<h3>` elements and place the kept heading first. If no single heading clearly labels the block, delete the headings and leave the content unboxed instead.
 - Deleting an `<h3>` deletes only the heading. All teaching content beneath it remains.
 
 ## Styling
 
-After the structure and wording are final, style the blocks in one pass. A block with no `data-look` is the standard teaching block. `data-look` applies only to a block with its `<h3>`; a plain cell never receives `data-look`. Where appropriate, set `data-look="<look>"` on the block according to this table:
+Style only blocks—level-1 or level-2 cells with a direct-child `<h3>`. Plain cells never receive `class="block"` or `data-look`. After the structure and wording are final, style the blocks in one pass. A block with no `data-look` is the standard teaching block. Where appropriate, set `data-look="<look>"` on the block according to this table:
 
 | look | use |
 | `outline` | important or stand-out content |
@@ -106,7 +106,7 @@ For section-local work, add `--section=<n>`:
 node tests/screenshot-page.mjs "<repo-relative-page-path>" --section=<n>
 ```
 
-Section numbering follows the lesson's direct-child `<h2>` headings in the current WIP: 0 is the preamble after the lesson `<h1>` and before the first lesson `<h2>`; 1 is the first lesson `<h2>` section; and so on. The shell Remarks heading is not a lesson section. A section capture returns only that section's slices, named with `-s<n>-`, using the same width, height, and ordering rules. Work one section at a time. Use the full-page capture for the first review, the final review, and whenever a change affects overall page rhythm or a section boundary. While revising a section, capture only that section with `--section=<n>`; when a change affects the transition to a neighboring section, inspect that neighbor too by capturing it or doing a full-page capture.
+Section numbering follows the lesson's direct-child `<h2>` headings in the current WIP: 0 is the preamble after the lesson `<h1>` and before the first lesson `<h2>`; 1 is the first lesson `<h2>` section; and so on. The shell Remarks heading is not a lesson section. A section capture returns only that section's slices, named with `-s<n>-`, using the same width, height, and ordering rules. Work one section at a time. Use the full-page capture for the first review, the final review, and whenever a change affects overall page rhythm or how one section flows into the next. While revising a section, capture only that section with `--section=<n>`; when a change affects the transition to a neighboring section, inspect that neighbor too by capturing it or doing a full-page capture.
 
 Use `read_files` to inspect the PNGs. They show rendered appearance only; the source remains authoritative for text, answers, and structural rules. Slices are contiguous, so a row can cross a slice boundary; read the adjacent slice before judging it.
 
