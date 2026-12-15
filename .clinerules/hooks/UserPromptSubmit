@@ -1,4 +1,7 @@
 #!/usr/bin/env node
+import fs from 'node:fs';
+import path from 'node:path';
+
 const NL = String.fromCharCode(10);
 const MESSAGE = 'Consider the user prompt and the work you do  going forward in this turn. As your last action before emitting your response, follow <summary_rules> to assess the existing persistent task summary - any substantive difference between the current direction, goals, or details of the task triggers a rewrite so that the summary best reflects the current state. Do not copy the prior summary or any clause within it  if it would not be independently generated as such based on the summary writing instructions for THIS turn.';
 
@@ -14,11 +17,37 @@ if (!raw.trim()) {
   process.exit(0);
 }
 
+let payload = {};
 try {
-  JSON.parse(raw);
+  payload = JSON.parse(raw);
 } catch (error) {
   process.stderr.write(`UserPromptSubmit hook: invalid JSON payload: ${error.message}\n`);
   process.exit(1);
 }
 
-process.stdout.write(`${JSON.stringify({ cancel: false, contextModification: MESSAGE })}${NL}`);
+function resolveSummaryPath(payload) {
+  const override = process.env.CLINE_LOCAL_SUMMARY_PATH?.trim();
+  if (override) return path.resolve(override);
+  const taskId = typeof payload?.taskId === 'string' && payload.taskId.trim() ? payload.taskId.trim() : 'unknown-task';
+  const safeTaskId = taskId.replace(/[^A-Za-z0-9._-]/g, '_');
+  const roots = Array.isArray(payload?.workspaceRoots) ? payload.workspaceRoots : [];
+  const root = typeof roots[0] === 'string' && roots[0].trim() ? roots[0].trim() : '';
+  return root
+    ? path.join(root, '.cline-summaries', `${safeTaskId}.md`)
+    : path.join('.cline-summaries', `${safeTaskId}.md`);
+}
+
+let contextModification = MESSAGE;
+try {
+  const summaryPath = resolveSummaryPath(payload);
+  if (fs.existsSync(summaryPath)) {
+    contextModification += `${NL}${NL}Read the existing persistent task summary at ${summaryPath} before acting; use that same path if you rewrite it with tools/write-summary.mjs.`;
+  } else {
+    fs.mkdirSync(path.dirname(summaryPath), { recursive: true });
+    fs.writeFileSync(summaryPath, '', 'utf8');
+  }
+} catch {
+  // Keep the base reminder if summary setup fails.
+}
+
+process.stdout.write(`${JSON.stringify({ cancel: false, contextModification })}${NL}`);
