@@ -29,14 +29,7 @@
         "markup": "<ol class=\"seq\" data-mode=\"timeline\" data-atom>\n  <li><span class=\"at\">[[DATE_OR_STEP_LABEL]]</span><p>[[EVENT_TEXT]]</p></li>\n  <li><span class=\"at\">[[NEXT_DATE_OR_STEP_LABEL]]</span><p>[[NEXT_EVENT_TEXT]]</p></li>\n</ol>"
       },
       "versions": [],
-      "optional_subelements": [],
-      "aliases": [
-        "timeline",
-        "chronology",
-        "sequence of events",
-        "dates",
-        "chronological order"
-      ]
+      "optional_subelements": []
     },
     {
       "common_name": "Tense/time-relation diagram",
@@ -81,13 +74,6 @@
           "instructions": "Use an under-word connector only inside the tense figure to point from a word to the axis. data-to must be before, now, or then. The host must carry the anchor and the connector must not be used independently.",
           "markup": "<span class=\"uw\" data-to=\"[[before_OR_now_OR_then]]\">[[WORD]]</span>"
         }
-      ],
-      "aliases": [
-        "axis",
-        "tense timeline",
-        "time relation",
-        "tense diagram",
-        "verb timeline"
       ],
       "language_scope": {
         "parent": "English target only; no Portuguese text.",
@@ -149,13 +135,6 @@
           "markup": "<span class=\"tlx-band\" style=\"--a:[[START_PERCENT]];--b:[[END_PERCENT]]\"><i>[[BAND_LABEL]]</i></span>\n<span class=\"tlx-dot\" style=\"--at:[[POINT_PERCENT]]\"></span>\n<span class=\"tlx-tick\" style=\"--at:[[POINT_PERCENT]]\"><b>[[TICK_LABEL]]</b></span>\n<span class=\"tlx-wall\" style=\"--at:[[BOUNDARY_PERCENT]]\"><b>[[BOUNDARY_LABEL]]</b></span>"
         }
       ],
-      "aliases": [
-        "tlx",
-        "interactive time relation",
-        "any-language timeline",
-        "multilingual tense axis",
-        "language-neutral axis"
-      ],
       "language_scope": "Any target/native language pair; all visible labels come from the lesson.",
       "status": "evolved_any_language_fallback"
     },
@@ -172,15 +151,7 @@
         "markup": "<div class=\"vz-map\">\n<svg viewBox=\"0 0 360 240\" role=\"img\" aria-label=\"a street map: High Street and Low Street crossed by Mill Lane and Park Lane, with nine places, each named on a sign in the drawing — a station with a canopy and a platform clock, a café with a striped awning and two tables outside, a park with trees behind railings, a bank with a columned front and steps, a library with tall windows, a post office with a mailbox on the sidewalk, a bus stop with a shelter and a bench, a market with two stalls, and a hotel with a door canopy\">\r\n                            <!-- MAP GEOMETRY — THE ONE TABLE. Every number in this drawing is read from this table.         canvas      360 x 240         columns     left x 4-112 · Mill Lane x 116-128 · middle x 132-244 · Park Lane x 248-260 · right x 264-356         rows        top y 6-76 · High Street y 80-92 · middle y 96-160 · Low Street y 164-176 · bottom y 180-234       THE NINE PLACES, by column and row:         top     station (left)   café (middle)     park (right)         middle  bank (left)      library (middle)  post office (right)         bottom  bus stop (left)  market (middle)   hotel (right)       A lesson copies this drawing verbatim — viewBox, streets, nine places, signs, labels and the table above — and writes only its own question. No page draws its own map or adds a tick/response overlay. -->\r\n                            <rect x=\"0\" y=\"0\" width=\"360\" height=\"240\" style=\"fill:var(--paper)\"></rect>\r\n                            <g style=\"fill:var(--tan);opacity:.45\"> <rect x=\"0\" y=\"80\" width=\"360\" height=\"12\"></rect> <rect x=\"0\" y=\"164\" width=\"360\" height=\"12\"></rect> <rect x=\"116\" y=\"0\" width=\"12\" height=\"240\"></rect> <rect x=\"248\" y=\"0\" width=\"12\" height=\"240\"></rect> </g>\r\n                            <g style=\"stroke:var(--ink);stroke-width:.8;opacity:.4;fill:none\"> <path d=\"M0 80h360M0 92h360M0 164h360M0 176h360M116 0v240M128 0v240M248 0v240M260 0v240\"></path> </g>\r\n                            <g style=\"stroke:var(--paper);stroke-width:1.4;stroke-dasharray:6 7;opacity:.95;fill:none\"> <path d=\"M0 86h138M196 86h56M0 170h360M122 0v70M122 104v136M254 0v70M254 104v136\"></path> </g>\r\n                            <g style=\"fill:var(--paper);opacity:.95\"> <rect x=\"152\" y=\"81\" width=\"4\" height=\"10\"></rect> <rect x=\"160\" y=\"81\" width=\"4\" height=\"10\"></rect> <rect x=\"168\" y=\"81\" width=\"4\" height=\"10\"></rect> <rect x=\"176\" y=\"81\" width=\"4\" height=\"10\"></rect> <rect x=\"184\" y=\"81\" width=\"4\" height=\"10\"></rect> </g>\r\n                            <g style=\"fill:var(--ink);opacity:.07\"> <rect x=\"12.5\" y=\"32.5\" width=\"94\" height=\"44\"></rect> <rect x=\"140.5\" y=\"36.5\" width=\"100\" height=\"40\"></rect> <rect x=\"16.5\" y=\"114.5\" width=\"88\" height=\"34\"></rect> <rect x=\"138.5\" y=\"102.5\" width=\"80\" height=\"52\"></rect> <rect x=\"272.5\" y=\"104.5\" width=\"80\" height=\"46\"></rect> <rect x=\"272.5\" y=\"186.5\" width=\"82\" height=\"44\"></rect> </g>\r\n                            <!-- STATION — left, top -->\r\n                            <g style=\"fill:var(--paper);stroke:var(--ink);stroke-width:1.6\"> <rect x=\"10\" y=\"30\" width=\"94\" height=\"44\"></rect> <path d=\"M6 30h102v-7H6z\"></path> </g>\r\n                            <g style=\"fill:var(--ink);opacity:.55\"> <path d=\"M8 25h20v2H8zM34 25h20v2H34zM60 25h20v2H60zM86 25h20v2H86z\"></path> </g>\r\n                            <g style=\"stroke:var(--ink);stroke-width:1.3;fill:none\"> <circle cx=\"92\" cy=\"42\" r=\"5.5\"></circle> <path d=\"M92 42v-3M92 42h2.2\"></path> <path d=\"M16 42h12v10H16zM34 42h12v10H34zM52 42h12v10H52z\"></path> <path d=\"M20 74v-9h12v9\"></path> <path d=\"M10 74h94\"></path> </g>\r\n                            <g style=\"fill:var(--tan);stroke:var(--ink);stroke-width:1\"><rect x=\"21.3\" y=\"30\" width=\"71.4\" height=\"18\" rx=\"1\"></rect></g>\r\n                            <g style=\"fill:var(--ink);font-size:12px;font-weight:300;font-family:var(--sans);letter-spacing:1px;text-anchor:middle;paint-order:stroke;stroke:var(--ink);stroke-width:1;stroke-linejoin:round\">\r\n                            <text x=\"57\" y=\"43\">STATION</text> </g>\r\n                            <!-- CAFÉ — middle, top -->\r\n                            <g style=\"fill:var(--paper);stroke:var(--ink);stroke-width:1.6\"> <rect x=\"138\" y=\"34\" width=\"100\" height=\"40\"></rect> </g>\r\n                            <g style=\"fill:var(--tan);stroke:var(--ink);stroke-width:1.4\"> <path d=\"M134 34h108l-5-9h-98z\"></path> </g>\r\n                            <g style=\"stroke:var(--ink);stroke-width:.9;opacity:.5;fill:none\"> <path d=\"M146 25v9M158 25v9M170 25v9M182 25v9M194 25v9M206 25v9M218 25v9M230 25v9\"></path> </g>\r\n                            <g style=\"stroke:var(--ink);stroke-width:1.3;fill:none\"> <path d=\"M146 48h20v12h-20z\"></path> <path d=\"M176 48h28v10h-28z\"></path> <path d=\"M216 48v26M216 48h14v18h-14\"></path> <path d=\"M148 74h84\"></path> </g>\r\n                            <g style=\"fill:var(--tan);stroke:var(--ink);stroke-width:1\"><rect x=\"173.2\" y=\"34\" width=\"47.7\" height=\"18\" rx=\"1\"></rect></g>\r\n                            <g style=\"fill:var(--ink);font-size:12px;font-weight:300;font-family:var(--sans);letter-spacing:1px;text-anchor:middle;paint-order:stroke;stroke:var(--ink);stroke-width:1;stroke-linejoin:round\">\r\n                            <text x=\"197\" y=\"47\">CAFÉ</text> </g>\r\n                            <!-- PARK — right, top -->\r\n                            <g style=\"fill:var(--green);opacity:.2\"> <rect x=\"266\" y=\"10\" width=\"88\" height=\"58\"></rect> </g>\r\n                            <g style=\"fill:var(--green);opacity:.5;stroke:var(--ink);stroke-width:1.2\"> <circle cx=\"286\" cy=\"44\" r=\"9\"></circle> <circle cx=\"306\" cy=\"50\" r=\"8\"></circle> <circle cx=\"330\" cy=\"42\" r=\"10\"></circle> </g>\r\n                            <g style=\"stroke:var(--ink);stroke-width:1.5;fill:none\"> <path d=\"M286 53v8M306 58v5M330 52v9\"></path> <path d=\"M266 66h88\"></path> <path d=\"M270 66v8M278 66v8M286 66v8M294 66v8M302 66v8M310 66v8M318 66v8M326 66v8M334 66v8M342 66v8M350 66v8\"></path> </g>\r\n                            <g style=\"fill:var(--paper);stroke:var(--ink);stroke-width:1\"> <rect x=\"258.5\" y=\"6\" width=\"47\" height=\"14\" rx=\"1\"></rect> <path d=\"M282 20v6\"></path> </g>\r\n                            <g style=\"fill:var(--ink);font-size:12px;font-weight:300;font-family:var(--sans);letter-spacing:1px;text-anchor:middle;paint-order:stroke;stroke:var(--ink);stroke-width:1;stroke-linejoin:round\">\r\n                            <text x=\"282\" y=\"16.8\">PARK</text> </g>\r\n                            <!-- BANK — left, middle -->\r\n                            <g style=\"fill:var(--paper);stroke:var(--ink);stroke-width:1.6\"> <path d=\"M12 112l46-12 46 12z\"></path> <rect x=\"14\" y=\"112\" width=\"88\" height=\"34\"></rect> </g>\r\n                            <g style=\"stroke:var(--ink);stroke-width:2;fill:none\"> <path d=\"M26 118v22M44 118v22M62 118v22M80 118v22M92 118v22\"></path> </g>\r\n                            <g style=\"stroke:var(--ink);stroke-width:1.4;fill:none\"> <path d=\"M10 146h96M6 152h104\"></path> </g>\r\n                            <g style=\"fill:var(--tan);stroke:var(--ink);stroke-width:1\"><rect x=\"19.2\" y=\"98\" width=\"47.7\" height=\"18\" rx=\"1\"></rect></g>\r\n                            <g style=\"fill:var(--ink);font-size:12px;font-weight:300;font-family:var(--sans);letter-spacing:1px;text-anchor:middle;paint-order:stroke;stroke:var(--ink);stroke-width:1;stroke-linejoin:round\">\r\n                            <text x=\"43\" y=\"111\">BANK</text> </g>\r\n                            <!-- LIBRARY — middle, middle -->\r\n                            <g style=\"fill:var(--paper);stroke:var(--ink);stroke-width:1.6\"> <rect x=\"136\" y=\"100\" width=\"80\" height=\"52\"></rect> </g>\r\n                            <g style=\"stroke:var(--ink);stroke-width:1.2;fill:var(--paper)\"> <rect x=\"144\" y=\"118\" width=\"10\" height=\"30\"></rect> <rect x=\"160\" y=\"118\" width=\"10\" height=\"30\"></rect> <rect x=\"176\" y=\"118\" width=\"10\" height=\"30\"></rect> <rect x=\"192\" y=\"118\" width=\"10\" height=\"30\"></rect> </g>\r\n                            <g style=\"stroke:var(--ink);stroke-width:1.4;fill:none\"> <path d=\"M136 152h80M132 157h88\"></path> </g>\r\n                            <g style=\"fill:var(--tan);stroke:var(--ink);stroke-width:1\"><rect x=\"140.3\" y=\"102\" width=\"71.4\" height=\"18\" rx=\"1\"></rect></g>\r\n                            <g style=\"fill:var(--ink);font-size:12px;font-weight:300;font-family:var(--sans);letter-spacing:1px;text-anchor:middle;paint-order:stroke;stroke:var(--ink);stroke-width:1;stroke-linejoin:round\">\r\n                            <text x=\"176\" y=\"115\">LIBRARY</text> </g>\r\n                            <!-- POST OFFICE — right, middle -->\r\n                            <g style=\"fill:var(--paper);stroke:var(--ink);stroke-width:1.6\"> <rect x=\"270\" y=\"102\" width=\"80\" height=\"46\"></rect> </g>\r\n                            <g style=\"stroke:var(--ink);stroke-width:1.2;fill:var(--paper)\"> <rect x=\"278\" y=\"120\" width=\"16\" height=\"12\"></rect> <rect x=\"300\" y=\"120\" width=\"16\" height=\"12\"></rect> <path d=\"M320 134v14h12v-14\"></path> </g>\r\n                            <g style=\"fill:var(--blue);stroke:var(--ink);stroke-width:1.3\"> <rect x=\"340\" y=\"126\" width=\"12\" height=\"22\" rx=\"2\"></rect> </g>\r\n                            <g style=\"stroke:var(--ink);stroke-width:1;fill:none\"> <path d=\"M342 133h8M340 130h12\"></path> </g>\r\n                            <g style=\"fill:var(--tan);stroke:var(--ink);stroke-width:1\"><rect x=\"260.5\" y=\"102\" width=\"87\" height=\"18\" rx=\"1\"></rect></g>\r\n                            <g style=\"fill:var(--ink);font-size:11px;font-weight:300;font-family:var(--sans);letter-spacing:0.4px;text-anchor:middle;paint-order:stroke;stroke:var(--ink);stroke-width:1;stroke-linejoin:round\">\r\n                            <text x=\"304\" y=\"115\">POST OFFICE</text> </g>\r\n                            <!-- BUS STOP — left, bottom -->\r\n                            <g style=\"stroke:var(--ink);stroke-width:1.6;fill:none\"> <path d=\"M10 190h56\"></path> <path d=\"M14 190v40M62 190v40\"></path> <path d=\"M22 208h34v5H22z\"></path> <path d=\"M26 213v8M52 213v8\"></path> </g>\r\n                            <g style=\"fill:var(--paper);stroke:var(--ink);stroke-width:1.4\"> <rect x=\"74\" y=\"194\" width=\"18\" height=\"22\" rx=\"2\"></rect> </g>\r\n                            <g style=\"stroke:var(--ink);stroke-width:.9;opacity:.6;fill:none\"> <path d=\"M78 200h10M78 205h10M78 210h10\"></path> </g>\r\n                            <g style=\"fill:var(--tan);stroke:var(--ink);stroke-width:1\"><rect x=\"15.4\" y=\"180\" width=\"71.3\" height=\"18\" rx=\"1\"></rect></g>\r\n                            <g style=\"fill:var(--ink);font-size:11px;font-weight:300;font-family:var(--sans);letter-spacing:0.4px;text-anchor:middle;paint-order:stroke;stroke:var(--ink);stroke-width:1;stroke-linejoin:round\">\r\n                            <text x=\"51\" y=\"193\">BUS STOP</text> </g>\r\n                            <!-- MARKET — middle, bottom -->\r\n                            <g style=\"fill:var(--tan);stroke:var(--ink);stroke-width:1.4\"> <path d=\"M134 196l24-10 24 10z\"></path> <path d=\"M186 196l24-10 24 10z\"></path> </g>\r\n                            <g style=\"stroke:var(--ink);stroke-width:1.3;fill:none\"> <path d=\"M140 196v30M176 196v30M192 196v30M228 196v30\"></path> <path d=\"M140 214h36M192 214h36\"></path> </g>\r\n                            <g style=\"fill:var(--paper);stroke:var(--ink);stroke-width:1\"> <circle cx=\"150\" cy=\"205\" r=\"3\"></circle> <circle cx=\"164\" cy=\"205\" r=\"3\"></circle> <circle cx=\"202\" cy=\"205\" r=\"3\"></circle> <circle cx=\"216\" cy=\"205\" r=\"3\"></circle> </g>\r\n                            <g style=\"fill:var(--tan);stroke:var(--ink);stroke-width:1\"><rect x=\"143.3\" y=\"182\" width=\"63.5\" height=\"18\" rx=\"1\"></rect></g>\r\n                            <g style=\"fill:var(--ink);font-size:12px;font-weight:300;font-family:var(--sans);letter-spacing:1px;text-anchor:middle;paint-order:stroke;stroke:var(--ink);stroke-width:1;stroke-linejoin:round\">\r\n                            <text x=\"175\" y=\"195\">MARKET</text> </g>\r\n                            <!-- HOTEL — right, bottom -->\r\n                            <g style=\"fill:var(--paper);stroke:var(--ink);stroke-width:1.6\"> <rect x=\"270\" y=\"184\" width=\"82\" height=\"44\"></rect> </g>\r\n                            <g style=\"stroke:var(--ink);stroke-width:1.2;fill:var(--paper)\"> <rect x=\"276\" y=\"202\" width=\"12\" height=\"10\"></rect> <rect x=\"294\" y=\"202\" width=\"12\" height=\"10\"></rect> <rect x=\"330\" y=\"202\" width=\"12\" height=\"10\"></rect> <path d=\"M310 210v18h14v-18\"></path> </g>\r\n                            <g style=\"fill:var(--tan);stroke:var(--ink);stroke-width:1.3\"> <path d=\"M306 210h22l-4-7h-14z\"></path> </g>\r\n                            <g style=\"fill:var(--tan);stroke:var(--ink);stroke-width:1\"><rect x=\"267.2\" y=\"184\" width=\"55.6\" height=\"18\" rx=\"1\"></rect></g>\r\n                            <g style=\"fill:var(--ink);font-size:12px;font-weight:300;font-family:var(--sans);letter-spacing:1px;text-anchor:middle;paint-order:stroke;stroke:var(--ink);stroke-width:1;stroke-linejoin:round\">\r\n                            <text x=\"295\" y=\"197\">HOTEL</text> </g>\r\n                            <g style=\"fill:var(--ink);font-size:13px;font-weight:500;font-style:italic;font-family:var(--serif);text-anchor:middle;filter:drop-shadow(0 0 2.4px var(--paper)) drop-shadow(0 0 2px var(--paper)) drop-shadow(0 0 1.2px var(--paper)) drop-shadow(0 0 0.6px var(--paper))\">\r\n                            <text x=\"180\" y=\"89.6\">High Street</text>\r\n                            <text x=\"180\" y=\"173.6\">Low Street</text>\r\n                            <text transform=\"translate(124.7,120) rotate(-90)\">Mill Lane</text>\r\n                            <text transform=\"translate(256.7,120) rotate(-90)\">Park Lane</text> </g>\r\n                          </svg>\n</div>"
       },
       "versions": [],
-      "optional_subelements": [],
-      "aliases": [
-        "map",
-        "town map",
-        "street map",
-        "directions",
-        "places",
-        "routes"
-      ]
+      "optional_subelements": []
     },
     {
       "common_name": "Chart/table",
@@ -239,13 +210,6 @@
           "number": "5.E5",
           "marker": "[E5]"
         }
-      ],
-      "aliases": [
-        "chart",
-        "table",
-        "grid",
-        "reference table",
-        "split chart"
       ]
     },
     {
@@ -269,14 +233,6 @@
           "instructions": "Use a short label only for a sign, sound, or time jump that cannot be shown clearly by emoji alone. Keep it to 1–3 words and font-size 12–14. Omit the label text element entirely when no label is needed; do not add commentary or extra drawing elements.",
           "markup": "<text x=\"[[LABEL_X]]\" y=\"[[LABEL_Y]]\" font-size=\"[[LABEL_SIZE_12_TO_14]]\" font-family=\"sans-serif\" text-anchor=\"middle\">[[SHORT_LABEL]]</text>"
         }
-      ],
-      "aliases": [
-        "comic",
-        "strip",
-        "panels",
-        "visual sequence",
-        "four panels",
-        "comic strip"
       ],
       "status": "strict_svg_protocol"
     },
@@ -309,12 +265,6 @@
           "instructions": "The .dialog wrapper is legacy. Use it only to preserve an existing legacy page that already has it; do not add it to new dialog markup and do not confuse it with the required .seq list.",
           "markup": "<div class=\"dialog\">[[DIALOG_LIST_MARKUP]]</div>"
         }
-      ],
-      "aliases": [
-        "dialogue",
-        "conversation",
-        "turns",
-        "dialog display"
       ]
     },
     {
@@ -352,15 +302,7 @@
           "markup": "<figure class=\"vz-play viz\" id=\"clip-[[SLUG]]\">\n  <p><a class=\"vz-link\" href=\"[[SOURCE_URL_WITH_START]]\">Watch the clip</a></p>\n</figure>"
         }
       ],
-      "optional_subelements": [],
-      "aliases": [
-        "clip",
-        "video",
-        "scene",
-        "subs",
-        "dialog clip",
-        "film clip"
-      ]
+      "optional_subelements": []
     },
     {
       "common_name": "Song/audio",
@@ -390,15 +332,7 @@
           "markup": "<figure class=\"vz-play viz\" id=\"music-[[SLUG]]\">\n  <h4>[[SONG_TITLE]]</h4>\n  <p class=\"dim\">[[PERFORMER_AND_CREDIT]]</p>\n  <p><a href=\"[[SOURCE_URL_WITH_START]]\">hear it online — the quoted line starts at [[START_TIME]]</a></p>\n  <ol class=\"vz-lyrics\">\n    <li>[[EXACT_LYRIC_LINE]]</li>\n    <li>[[NEXT_EXACT_LYRIC_LINE]]</li>\n  </ol>\n  <p>[[WHAT_THE_WORDS_DO]]</p>\n</figure>"
         }
       ],
-      "optional_subelements": [],
-      "aliases": [
-        "song",
-        "audio",
-        "music",
-        "lyrics",
-        "recording",
-        "lyric sheet"
-      ]
+      "optional_subelements": []
     },
     {
       "common_name": "Pair contrast",
@@ -421,15 +355,7 @@
           "markup": "<div class=\"sides\">\n  <div class=\"side\"><p>[[FIRST_LANGUAGE_OR_VERSION_LINE_1]]</p><p>[[FIRST_LANGUAGE_OR_VERSION_LINE_2]]</p></div>\n  <div class=\"side\"><p>[[SECOND_LANGUAGE_OR_VERSION_LINE_1]]</p><p>[[SECOND_LANGUAGE_OR_VERSION_LINE_2]]</p></div>\n</div>"
         }
       ],
-      "optional_subelements": [],
-      "aliases": [
-        "pair",
-        "contrast",
-        "correct incorrect",
-        "wrong right",
-        "sides",
-        "parallel versions"
-      ]
+      "optional_subelements": []
     },
     {
       "common_name": "Parts of speech",
@@ -482,17 +408,7 @@
           "markup": "<span class=\"pos-join\" data-rel=\"[[RELATION]]\">[[CONNECTOR]]</span>"
         }
       ],
-      "active": true,
-      "aliases": [
-        "pos",
-        "parts of speech",
-        "grammar marks",
-        "word classes",
-        "recipient",
-        "recipient arrow",
-        "direct object",
-        "indirect object"
-      ]
+      "active": true
     },
     {
       "common_name": "Inline gloss",
@@ -507,14 +423,7 @@
         "markup": "<button class=\"glossbtn\" popovertarget=\"[[GLOSS_ID]]\">[[WORD_OR_PHRASE]]</button>\n<div class=\"defcard\" popover id=\"[[GLOSS_ID]]\"><b>[[HEADWORD]]</b>[[LOCAL_DEFINITION_OR_CONTRAST]]</div>"
       },
       "versions": [],
-      "optional_subelements": [],
-      "aliases": [
-        "gloss",
-        "definition",
-        "popover",
-        "gloss button",
-        "defcard"
-      ]
+      "optional_subelements": []
     },
     {
       "common_name": "Ruby translation",
@@ -530,12 +439,6 @@
       },
       "versions": [],
       "optional_subelements": [],
-      "aliases": [
-        "ruby translation",
-        "translation above word",
-        "inline translation",
-        "ruby"
-      ],
       "language_scope": "Any target/native language pair; write the translation in the native language."
     },
     {
@@ -566,13 +469,6 @@
           "instructions": "Use b around a stressed syllable and a middle dot between syllables exactly as the pronunciation key requires. Do not add stress marks beyond the key.",
           "markup": "<b>[[STRESSED_SYLLABLE]]</b>·[[UNSTRESSED_SYLLABLE]]"
         }
-      ],
-      "aliases": [
-        "ruby pronunciation",
-        "pronunciation ruby",
-        "sound above word",
-        "syllable key",
-        "pr-g"
       ]
     },
     {
@@ -588,14 +484,7 @@
         "markup": "<div class=\"bar-row\">\n  <span>[[CATEGORY_LABEL]]</span>\n  <div class=\"bar\"><i style=\"--w:[[PERCENT_NUMBER]]%\"></i></div>\n  <b>[[EXACT_VALUE]]</b>\n</div>"
       },
       "versions": [],
-      "optional_subelements": [],
-      "aliases": [
-        "bar",
-        "proportion bar",
-        "statistics bars",
-        "bar-row",
-        "percentage bar"
-      ]
+      "optional_subelements": []
     },
     {
       "common_name": "Percentage ring",
@@ -619,15 +508,7 @@
         }
       ],
       "optional_subelements": [],
-      "do_not_use": true,
-      "aliases": [
-        "progress ring",
-        "completion ring",
-        "percentage completion",
-        "score ring",
-        "reactive score meter",
-        "meter"
-      ]
+      "do_not_use": true
     },
     {
       "common_name": "Fill in the blank",
@@ -650,14 +531,7 @@
           "markup": "<div class=\"qitem\" data-a=\"[[CORRECT_VALUE]]\">\n  <p class=\"qstem\"><span class=\"qnum\">[[ITEM_NUMBER]]</span> [[SENTENCE_BEFORE_BLANK]] <b>___</b> [[SENTENCE_AFTER_BLANK]]</p>\n  <div class=\"qopts\">\n    <label class=\"opt\"><input type=\"radio\" name=\"[[GROUP_NAME]]\" value=\"[[VALUE_1]]\"><span>[[OPTION_1]]</span></label>\n    <label class=\"opt\"><input type=\"radio\" name=\"[[GROUP_NAME]]\" value=\"[[VALUE_2]]\"><span>[[OPTION_2]]</span></label>\n    <label class=\"opt\"><input type=\"radio\" name=\"[[GROUP_NAME]]\" value=\"[[VALUE_3]]\"><span>[[OPTION_3]]</span></label>\n  </div>\n</div>"
         }
       ],
-      "optional_subelements": [],
-      "data_activity": "fill",
-      "aliases": [
-        "fill",
-        "fill in the blank",
-        "typed blank",
-        "option blank"
-      ]
+      "optional_subelements": []
     },
     {
       "common_name": "Multiple choice",
@@ -672,14 +546,7 @@
         "markup": "<div class=\"qitem\" data-a=\"[[CORRECT_VALUE]]\">\n  <div class=\"qline\"><span class=\"qnum\">[[ITEM_NUMBER]]</span><span class=\"qstem\">[[QUESTION_STEM]]</span></div>\n  <div class=\"qopts\">\n    <label class=\"opt\"><input type=\"radio\" name=\"[[GROUP_NAME]]\" value=\"[[VALUE_1]]\"><span>[[OPTION_1]]</span></label>\n    <label class=\"opt\"><input type=\"radio\" name=\"[[GROUP_NAME]]\" value=\"[[VALUE_2]]\"><span>[[OPTION_2]]</span></label>\n    <label class=\"opt\"><input type=\"radio\" name=\"[[GROUP_NAME]]\" value=\"[[VALUE_3]]\"><span>[[OPTION_3]]</span></label>\n    <label class=\"opt\"><input type=\"radio\" name=\"[[GROUP_NAME]]\" value=\"[[VALUE_4]]\"><span>[[OPTION_4]]</span></label>\n  </div>\n</div>"
       },
       "versions": [],
-      "optional_subelements": [],
-      "data_activity": "mc",
-      "aliases": [
-        "mc",
-        "multiple choice",
-        "choose the answer",
-        "radio question"
-      ]
+      "optional_subelements": []
     },
     {
       "common_name": "Matching",
@@ -694,14 +561,7 @@
         "markup": "<table class=\"chart\">\n  <tr>\n    <td><b>[[POOL_LETTER_1]]</b> [[POOL_MEANING_1]]</td>\n    <td class=\"gcol\"><span class=\"qnum\">[[ITEM_NUMBER]]</span> <input class=\"gap\" data-answer=\"[[POOL_LETTER_FOR_TARGET]]\" style=\"--gap-w:3em\"></td>\n    <td><b>[[TARGET_WORD]]</b></td>\n  </tr>\n  <tr>\n    <td><b>[[POOL_LETTER_2]]</b> [[POOL_MEANING_2]]</td>\n    <td class=\"gcol\"><span class=\"qnum\">[[NEXT_ITEM_NUMBER]]</span> <input class=\"gap\" data-answer=\"[[POOL_LETTER_FOR_TARGET]]\" style=\"--gap-w:3em\"></td>\n    <td><b>[[NEXT_TARGET_WORD]]</b></td>\n  </tr>\n</table>"
       },
       "versions": [],
-      "optional_subelements": [],
-      "data_activity": "matching",
-      "aliases": [
-        "matching",
-        "match meanings",
-        "shared pool",
-        "letter matching"
-      ]
+      "optional_subelements": []
     },
     {
       "common_name": "Sentence reconstruction",
@@ -716,15 +576,7 @@
         "markup": "<div class=\"qitem\">\n  <p class=\"chips\"><span class=\"qnum\">[[ITEM_NUMBER]]</span><span>[[WORD_OR_PIECE_1]]</span><span>[[WORD_OR_PIECE_2]]</span><span>[[WORD_OR_PIECE_3]]</span></p>\n  <p><input class=\"gap\" data-answer=\"[[FULL_SENTENCE]]\" style=\"--gap-w:[[GAP_WIDTH]]\"></p>\n</div>"
       },
       "versions": [],
-      "optional_subelements": [],
-      "data_activity": "chunks",
-      "aliases": [
-        "chunks",
-        "unscramble",
-        "word order",
-        "sentence pieces",
-        "chips"
-      ]
+      "optional_subelements": []
     },
     {
       "common_name": "Error correction",
@@ -739,14 +591,7 @@
         "markup": "<div class=\"qitem\">\n  <p><span class=\"qnum\">[[ITEM_NUMBER]]</span> [[SENTENCE_WITH_ONE_WRONG_WORD_MARKED]]</p>\n  <input class=\"gap\" data-answer=\"[[CORRECTED_SENTENCE]]\" style=\"--gap-w:[[GAP_WIDTH]]\">\n</div>"
       },
       "versions": [],
-      "optional_subelements": [],
-      "data_activity": "correction",
-      "aliases": [
-        "correction",
-        "error correction",
-        "fix the sentence",
-        "rewrite"
-      ]
+      "optional_subelements": []
     },
     {
       "common_name": "Translation",
@@ -769,14 +614,7 @@
           "markup": "<div class=\"qitem\">\n  <p class=\"dim\"><span class=\"qnum\">[[ITEM_NUMBER]]</span> <button class=\"listen\" type=\"button\" data-say=\"[[SOURCE_LANGUAGE_LINE]]\">▶</button> <span>[[TRANSLATION_INSTRUCTION]]</span></p>\n  <textarea class=\"write\" rows=\"[[LINE_COUNT]]\" style=\"--lines:[[LINE_COUNT]]\" data-answer=\"[[TARGET_LANGUAGE_ANSWER]]\" placeholder=\"[[ANSWER_PLACEHOLDER]]\"></textarea>\n</div>"
         }
       ],
-      "optional_subelements": [],
-      "data_activity": "translation",
-      "aliases": [
-        "translation",
-        "translate",
-        "L1 to L2",
-        "L2 to L1"
-      ]
+      "optional_subelements": []
     },
     {
       "common_name": "Dictation",
@@ -799,14 +637,7 @@
           "markup": "[[ACQUIRED_CLIP_OR_SONG_MARKUP]]\n<div class=\"qitem\">\n  <p class=\"dim\"><span class=\"qnum\">[[ITEM_NUMBER]]</span> [[LISTEN_AND_WRITE_INSTRUCTION]]</p>\n  <textarea class=\"write\" rows=\"[[LINE_COUNT]]\" style=\"--lines:[[LINE_COUNT]]\" data-answer=\"[[EXACT_TRANSCRIPT]]\" placeholder=\"[[ANSWER_PLACEHOLDER]]\"></textarea>\n</div>"
         }
       ],
-      "optional_subelements": [],
-      "data_activity": "dictation",
-      "aliases": [
-        "dictation",
-        "listen and write",
-        "hear and write",
-        "transcription"
-      ]
+      "optional_subelements": []
     },
     {
       "common_name": "Dialog-gap activity",
@@ -821,14 +652,7 @@
         "markup": "<ol class=\"seq\" data-mode=\"turns\">\n  <li data-side=\"right\"><span class=\"who\">[[SPEAKER_1]]</span><span class=\"say\"><span class=\"qnum\">[[ITEM_NUMBER]]</span> [[TURN_BEFORE_GAP]] <input class=\"gap\" data-answer=\"[[ACCEPTED_ANSWER]]\" style=\"--gap-w:[[GAP_WIDTH]]\"> [[TURN_AFTER_GAP]]</span></li>\n  <li data-side=\"left\"><span class=\"who\">[[SPEAKER_2]]</span><span class=\"say\"><span class=\"qnum\">[[NEXT_ITEM_NUMBER]]</span> [[NEXT_TURN_BEFORE_GAP]] <input class=\"gap\" data-answer=\"[[NEXT_ACCEPTED_ANSWER]]\" style=\"--gap-w:[[GAP_WIDTH]]\"> [[NEXT_TURN_AFTER_GAP]]</span></li>\n</ol>"
       },
       "versions": [],
-      "optional_subelements": [],
-      "data_activity": "dialoggap",
-      "aliases": [
-        "dialoggap",
-        "dialog gap",
-        "conversation gap",
-        "missing turns"
-      ]
+      "optional_subelements": []
     },
     {
       "common_name": "Flash cards",
@@ -843,15 +667,7 @@
         "markup": "<div data-activity=\"flip\">\n  <h4 class=\"flip-ask\" aria-live=\"polite\">[[PROMPT_MEANING]]</h4>\n  <div class=\"flip-grid\">\n    <label class=\"flip\" style=\"--flip-h:[[CARD_HEIGHT]]\">\n      <input type=\"checkbox\">\n      <span class=\"card3d\">\n        <span class=\"face\"><b>[[FRONT_WORD_OR_PHRASE]]</b><span class=\"dim\">[[FRONT_SUPPORT]]</span></span>\n        <span class=\"face back\"><b>[[BACK_MEANING]]</b></span>\n      </span>\n    </label>\n  </div>\n</div>"
       },
       "versions": [],
-      "optional_subelements": [],
-      "data_activity": "flip",
-      "aliases": [
-        "flip",
-        "flash cards",
-        "flashcards",
-        "card recall",
-        "flip grid"
-      ]
+      "optional_subelements": []
     },
     {
       "common_name": "Chart-answer activity",
@@ -867,13 +683,6 @@
       },
       "versions": [],
       "optional_subelements": [],
-      "data_activity": "chartanswer",
-      "aliases": [
-        "chartanswer",
-        "chart answer",
-        "answer each row",
-        "chart gaps"
-      ],
       "status": "restored_legacy_activity"
     },
     {
@@ -905,14 +714,7 @@
         }
       ],
       "optional_subelements": [],
-      "data_activity": "stripgaps",
       "target": "comic-strip-panels",
-      "aliases": [
-        "stripgaps",
-        "strip-panel gaps",
-        "panel questions",
-        "comic questions"
-      ],
       "status": "pointer_to_comic_strip_panels"
     },
     {
@@ -928,13 +730,7 @@
         "markup": "<input class=\"gap\" data-answer=\"[[ACCEPTED_ANSWER_OR_ALTERNATIVES]]\" style=\"--gap-w:[[GAP_WIDTH]]\">"
       },
       "versions": [],
-      "optional_subelements": [],
-      "aliases": [
-        "gap",
-        "typed blank",
-        "answer field",
-        "data-answer"
-      ]
+      "optional_subelements": []
     },
     {
       "common_name": "Written-answer field",
@@ -949,13 +745,7 @@
         "markup": "<textarea class=\"write\" rows=\"[[LINE_COUNT]]\" style=\"--lines:[[LINE_COUNT]]\" data-answer=\"[[ACCEPTED_ANSWER_OR_ALTERNATIVES]]\" placeholder=\"[[ANSWER_PLACEHOLDER]]\"></textarea>"
       },
       "versions": [],
-      "optional_subelements": [],
-      "aliases": [
-        "write",
-        "textarea",
-        "written answer",
-        "multiline answer"
-      ]
+      "optional_subelements": []
     },
     {
       "common_name": "Choice option",
@@ -978,14 +768,7 @@
           "markup": "<div class=\"qopts\">\n  <label class=\"opt\"><input type=\"checkbox\" name=\"[[GROUP_NAME]]\" value=\"[[VALUE]]\"><span>[[OPTION_LABEL]]</span></label>\n  <label class=\"opt\"><input type=\"checkbox\" name=\"[[GROUP_NAME]]\" value=\"[[OTHER_VALUE]]\"><span>[[OTHER_OPTION_LABEL]]</span></label>\n</div>"
         }
       ],
-      "optional_subelements": [],
-      "aliases": [
-        "opt",
-        "option",
-        "radio",
-        "checkbox",
-        "qopts"
-      ]
+      "optional_subelements": []
     },
     {
       "common_name": "Question-item shell",
@@ -1015,14 +798,6 @@
           "instructions": "Use .qstem for the actual prompt text so the answer engine can anchor the item. It can sit inside .qline or directly before .qopts, but it must remain associated with the item's controls.",
           "markup": "<span class=\"qstem\">[[PROMPT]]</span>"
         }
-      ],
-      "aliases": [
-        "qitem",
-        "question item",
-        "qnum",
-        "qstem",
-        "qline",
-        "item shell"
       ]
     },
     {
@@ -1038,13 +813,7 @@
         "markup": "<button class=\"listen\" type=\"button\" data-say=\"[[SPOKEN_TEXT]]\">▶</button>"
       },
       "versions": [],
-      "optional_subelements": [],
-      "aliases": [
-        "listen",
-        "listen button",
-        "data-say",
-        "audio prompt"
-      ]
+      "optional_subelements": []
     },
     {
       "common_name": "State mark",
@@ -1059,14 +828,7 @@
         "markup": "<span data-state=\"[[STATE]]\"><i class=\"mark\"></i>[[CONTENT]]</span>"
       },
       "versions": [],
-      "optional_subelements": [],
-      "aliases": [
-        "mark",
-        "state glyph",
-        "correct mark",
-        "wrong mark",
-        "odd mark"
-      ]
+      "optional_subelements": []
     },
     {
       "common_name": "Quiz section pair",
@@ -1081,14 +843,7 @@
         "markup": "<section id=\"quiz-a\">\n  <h2>[[QUIZ_A_TITLE]]</h2>\n  [[QUIZ_A_CANONICAL_KEYED_ACTIVITY_MARKUP]]\n</section>\n<section id=\"quiz-b\">\n  <h2 data-quiz-b>[[QUIZ_B_TITLE]]</h2>\n  [[QUIZ_B_UNSKINNED_ACTIVITY_MARKUP_WITH_DATA_QUIZ_B_ON_EVERY_ATOM]]\n</section>"
       },
       "versions": [],
-      "optional_subelements": [],
-      "aliases": [
-        "quiz",
-        "quiz-a",
-        "quiz-b",
-        "quiz sections",
-        "end of lesson quiz"
-      ]
+      "optional_subelements": []
     },
     {
       "common_name": "Catch Basket",
@@ -1104,13 +859,7 @@
       },
       "versions": [],
       "optional_subelements": [],
-      "game_id": "catchBasket",
-      "aliases": [
-        "catchBasket",
-        "catch basket",
-        "bucket sort",
-        "flowers"
-      ]
+      "game_id": "catchBasket"
     },
     {
       "common_name": "Whack-a-Mole",
@@ -1126,13 +875,7 @@
       },
       "versions": [],
       "optional_subelements": [],
-      "game_id": "whackMole",
-      "aliases": [
-        "whackMole",
-        "whack-a-mole",
-        "mole",
-        "timed recognition"
-      ]
+      "game_id": "whackMole"
     },
     {
       "common_name": "Stack Drop",
@@ -1148,13 +891,7 @@
       },
       "versions": [],
       "optional_subelements": [],
-      "game_id": "stackDrop",
-      "aliases": [
-        "stackDrop",
-        "stack drop",
-        "tower",
-        "climb"
-      ]
+      "game_id": "stackDrop"
     },
     {
       "common_name": "Flap Gate",
@@ -1170,14 +907,7 @@
       },
       "versions": [],
       "optional_subelements": [],
-      "game_id": "flapGate",
-      "aliases": [
-        "flapGate",
-        "flap gate",
-        "bird",
-        "wall gaps",
-        "no timer"
-      ]
+      "game_id": "flapGate"
     },
     {
       "common_name": "Skeet Range",
@@ -1193,13 +923,7 @@
       },
       "versions": [],
       "optional_subelements": [],
-      "game_id": "skeetRange",
-      "aliases": [
-        "skeetRange",
-        "skeet range",
-        "discs",
-        "shooting"
-      ]
+      "game_id": "skeetRange"
     },
     {
       "common_name": "Mine Grid",
@@ -1215,13 +939,7 @@
       },
       "versions": [],
       "optional_subelements": [],
-      "game_id": "mineGrid",
-      "aliases": [
-        "mineGrid",
-        "mine grid",
-        "doors",
-        "snakes"
-      ]
+      "game_id": "mineGrid"
     },
     {
       "common_name": "Wordle Board",
@@ -1237,14 +955,7 @@
       },
       "versions": [],
       "optional_subelements": [],
-      "game_id": "wordleBoard",
-      "aliases": [
-        "wordleBoard",
-        "wordle",
-        "spelling",
-        "tiles",
-        "lives"
-      ]
+      "game_id": "wordleBoard"
     },
     {
       "common_name": "Crossword Board",
@@ -1260,13 +971,7 @@
       },
       "versions": [],
       "optional_subelements": [],
-      "game_id": "crosswordBoard",
-      "aliases": [
-        "crosswordBoard",
-        "crossword",
-        "crossword grid",
-        "clues"
-      ]
+      "game_id": "crosswordBoard"
     },
     {
       "common_name": "Echo Pads",
@@ -1282,13 +987,7 @@
       },
       "versions": [],
       "optional_subelements": [],
-      "game_id": "echoPads",
-      "aliases": [
-        "echoPads",
-        "echo pads",
-        "sentence builder",
-        "next word"
-      ]
+      "game_id": "echoPads"
     },
     {
       "common_name": "Bingo Card",
@@ -1304,13 +1003,7 @@
       },
       "versions": [],
       "optional_subelements": [],
-      "game_id": "bingoCard",
-      "aliases": [
-        "bingoCard",
-        "bingo",
-        "listening bingo",
-        "caller"
-      ]
+      "game_id": "bingoCard"
     },
     {
       "common_name": "Ladder Run",
@@ -1326,13 +1019,7 @@
       },
       "versions": [],
       "optional_subelements": [],
-      "game_id": "ladderRun",
-      "aliases": [
-        "ladderRun",
-        "ladder run",
-        "rungs",
-        "climb"
-      ]
+      "game_id": "ladderRun"
     },
     {
       "common_name": "Boss Raid",
@@ -1348,13 +1035,7 @@
       },
       "versions": [],
       "optional_subelements": [],
-      "game_id": "bossRaid",
-      "aliases": [
-        "bossRaid",
-        "boss raid",
-        "boss fight",
-        "long drill"
-      ]
+      "game_id": "bossRaid"
     },
     {
       "common_name": "Train Order",
@@ -1370,14 +1051,7 @@
       },
       "versions": [],
       "optional_subelements": [],
-      "game_id": "trainOrder",
-      "aliases": [
-        "trainOrder",
-        "train order",
-        "adjective order",
-        "yard",
-        "slots"
-      ]
+      "game_id": "trainOrder"
     }
   ]
 }
