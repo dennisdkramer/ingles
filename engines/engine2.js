@@ -875,6 +875,34 @@ function sizeGaps(){
   el.style.setProperty('--gap-w','calc('+Math.max(3,longest+1)+'ch + 1.2em)');
  });
 }
+/* ENGINE2 SYNC: this item walk mirrors the qn counter increments and h2 reset in the
+   NEW ANSWER / NUMBERING CONTRACT block of style.css. If those selectors change, change
+   isAnswerItem/buildItemMap with them so the backend anchor matches the visible number. */
+let ANS_ITEM_MAP=null;
+function ansHasDirect(el,sel){for(let c=el.firstElementChild;c;c=c.nextElementSibling){if(c.matches&&c.matches(sel))return true}return false}
+function ansIsItem(el){
+ if(el.matches&&el.matches('table.qtable>tbody[data-group]'))return true;
+ const tag=el.tagName;
+ if((/^(P|LI|TD|TH)$/.test(tag)||(el.classList&&el.classList.contains('say')))&&ansHasDirect(el,'input[data-answer]'))return true;
+ if(/^(P|LI|TD|TH|DIV)$/.test(tag)&&ansHasDirect(el,'textarea[data-answer]'))return true;
+ return false;
+}
+function buildItemMap(){
+ const map=new WeakMap();let sec=0,item=0;
+ document.body.querySelectorAll('*').forEach(function(el){
+  if(el.tagName==='H2'){sec++;item=0;return;}
+  if(ansIsItem(el)){item++;map.set(el,'s'+sec+'i'+item);}
+ });
+ return map;
+}
+function itemMap(){if(!ANS_ITEM_MAP)ANS_ITEM_MAP=buildItemMap();return ANS_ITEM_MAP;}
+function ansItemKeyOf(el){
+ const box=el&&el.parentElement;if(!box)return null;
+ const key=itemMap().get(box);if(!key)return null;
+ const ct=[];for(let c=box.firstElementChild;c;c=c.nextElementSibling){if(c.matches&&c.matches(ANS_TYPED))ct.push(c);}
+ if(ct.length>1){const i=ct.indexOf(el);if(i>=0)return key+'g'+(i+1);}
+ return key;
+}
 stampGroups();sizeGaps();
 /* THE TEXT A GAP ANSWERS = the nearest ancestor that carries text: its own parent for a normal prompt
    ("a ___ locker"), the ROW for a gap alone in a table cell (<td><input class="gap"></td>), the BLOCK for a
@@ -925,15 +953,23 @@ function ansGap(el,w){
 function ansPosOf(o){if(!o)return null;if(o.pos)return o.pos;return o.posEl?ansPos(o.posEl):null}
 function ansOf(el){
  if(el.matches&&el.matches('input[type="radio"]')){
-  /* a choice group is identified by its authored data-group token; the chosen option is saved by its own text */
-  const g=ansGroup(el);if(!g)return null;const tok=(g.getAttribute("data-group")||"").trim();if(!tok)return null;
+  /* a choice group is keyed by its numbered item (section+item) when it is a numbered item;
+     an unnumbered group (tlx/game) falls back to its authored data-group token. */
+  const g=ansGroup(el);if(!g)return null;
+  const key=itemMap().get(g);
+  if(key)return{anchor:key,posEl:null,pos:null};
+  const tok=(g.getAttribute("data-group")||"").trim();if(!tok)return null;
   return{anchor:"group:"+tok,posEl:null,pos:null}}
+ if(el.matches&&el.matches("input[data-answer]")){
+  const key=ansItemKeyOf(el);if(key)return{anchor:key,posEl:null,pos:null};
+  const w=el.parentElement;if(!w)return null;return ansWithAlt(el,ansGap(el,w))}
+ if(el.matches&&el.matches("textarea[data-answer]")){
+  const key=ansItemKeyOf(el);if(key)return{anchor:key,posEl:null,pos:null};
+  const w=el.parentElement;if(!w)return null;
+  return ansWithAlt(el,ansGap(el,w)||{anchor:ansNorm(w.textContent),posEl:w})}
  /* a numbered control is its own identity — see the header comment above. */
  const num=(typeof el.name==="string"&&/^a\d+[a-z]\d+(g\d+)?$/.test(el.name))?el.name:null;
  if(num)return{anchor:num,posEl:null,pos:null};
- if(el.matches&&el.matches("input[data-answer]")){const w=el.parentElement;if(!w)return null;return ansWithAlt(el,ansGap(el,w))}
- if(el.matches&&el.matches("textarea[data-answer]")){const w=el.parentElement;if(!w)return null;
-  return ansWithAlt(el,ansGap(el,w)||{anchor:ansNorm(w.textContent),posEl:w})}
  return null}
 /* the same control's PREVIOUS anchor (its nearest text ancestor, item number and all) is carried beside the
    stable one so a row saved under the old key is still found — see ansRowFor */
@@ -1061,6 +1097,7 @@ function ansResend(o,v,pos){
  ansSet(o.anchor,v,pos,o.alt);
 }
 function renderAnswers(){
+ ANS_ITEM_MAP=null;
  const pending=new Set(ansRows().filter(r=>pendingFor(r.id)).map(r=>r.id));
  document.querySelectorAll("input[data-answer], textarea[data-answer]").forEach(el=>{
   const o=ansOf(el);if(!o||!o.anchor)return;

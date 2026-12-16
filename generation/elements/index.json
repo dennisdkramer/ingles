@@ -44,7 +44,7 @@
           },
           "qtable.h": {
             "when": "stem + options much too long for given portion of row width",
-            "change": "the prompt spans the header row, then one tr.qopts row per option descends; one tbody[data-group] per item. 4 cells fit per row if the average of each of their longest options is <26 chars, else 3 per row up to 35, else 2 per row up to 56, else do not use"
+            "change": "the prompt is the first column and the options follow across one row; one tbody[data-group] per item. The first column takes width:auto; option columns keep the default table-cell width and never wrap."
           }
         }
       },
@@ -70,8 +70,8 @@
     "types": {
       "chart-table": {
         "common_name": "Chart/table",
-        "usage": "Use for a set read as rows or columns.",
-        "instructions": "Use only when the set's rows and columns do teaching work. A chart may have any number of columns, including one. Keep it beside the prose that reads it; do not park explanations inside cells. The sentence above names the chart and does not add a separate title. chart headings are earned when the student gains understanding from them existing - one, spanned across the chart if it is that chart/s title, or one per column when all or most of the chart's columns benefit from indivitual labels. Do not stretch the chart. For gcol, use the matching entry.",
+        "usage": "Use for a set read as rows or columns. Non-choice exercises (gap or write responses) may also be placed in chart cells; the sheet numbers the line or cell that holds the response automatically.",
+        "instructions": "Use only when the set's rows and columns do teaching work. A chart may have any number of columns, including one. Keep it beside the prose that reads it; do not park explanations inside cells. The sentence above names the chart and does not add a separate title. chart headings are earned when the student gains understanding from them existing - one, spanned across the chart if it is that chart/s title, or one per column when all or most of the chart's columns benefit from indivitual labels. Do not stretch the chart. For gcol, use the matching entry. Gap and written-answer items may sit in chart cells; they need no wrapper or number and are numbered on the cell or line holding the response control. Multiple-choice items never use this chart; use qtable, qtable.v, or qtable.h.",
         "markup": "<table class=\"chart\">\n  <thead><tr class=\"bare\"><th colspan=\"[[COLUMN_COUNT]]\"></th></tr></thead>\n  <tbody>\n    <tr><td>[[CELL_VALUE]]</td><td>[[CELL_VALUE]]</td></tr>\n    <tr><td>[[CELL_VALUE]]</td><td>[[CELL_VALUE]]</td></tr>\n  </tbody>\n</table>",
         "optional_subelements": []
       },
@@ -86,9 +86,9 @@
         "markup": "<table class=\"qtable v\">\n  <tbody data-group=\"[[GROUP_TOKEN]]\">\n    <tr><td>[[QUESTION_STEM]]</td></tr>\n    <tr class=\"qopts\"><td><label><input type=\"radio\"><span>[[OPTION_1]]</span></label></td></tr>\n    <tr class=\"qopts\"><td><label><input type=\"radio\" data-correct><span>[[OPTION_2]]</span></label></td></tr>\n    <tr class=\"qopts\"><td><label><input type=\"radio\"><span>[[OPTION_3]]</span></label></td></tr>\n    <tr class=\"qopts\"><td><label><input type=\"radio\"><span>[[OPTION_4]]</span></label></td></tr>\n  </tbody>\n  [[ADDITIONAL_ITEM_TBODY_BLOCKS]]\n</table>"
       },
       "qtable.h": {
-        "usage": "Multiple-choice table with the prompt as a header and one option per column row.",
-        "instructions": "One item is one tbody[data-group] carrying a short random token; additional items are more tbody[data-group] blocks. The first row holds the prompt; option rows hold label>input+span choices. Put data-correct on the correct option's input and nowhere else. Author no option value, radio name, item number, option letter, or label class. Options may be in any order.",
-        "markup": "<table class=\"qtable h\">\n  <tbody data-group=\"[[GROUP_TOKEN]]\">\n    <tr><td colspan=\"2\">[[QUESTION_STEM]]</td></tr>\n    <tr class=\"qopts\"><td><label><input type=\"radio\"><span>[[OPTION_1]]</span></label></td><td></td></tr>\n    <tr class=\"qopts\"><td><label><input type=\"radio\" data-correct><span>[[OPTION_2]]</span></label></td><td></td></tr>\n    <tr class=\"qopts\"><td><label><input type=\"radio\"><span>[[OPTION_3]]</span></label></td><td></td></tr>\n    <tr class=\"qopts\"><td><label><input type=\"radio\"><span>[[OPTION_4]]</span></label></td><td></td></tr>\n  </tbody>\n</table>"
+        "usage": "Multiple-choice table with the prompt in the first column and the options across the same row.",
+        "instructions": "One item is one tbody[data-group] carrying a short random token; additional items are more tbody[data-group] blocks. The prompt is the first cell (first column) of the single tr.qopts row and the options follow across the columns. Put data-correct on the correct option's input and nowhere else. Author no option value, radio name, item number, option letter, or label class. Options may be in any order.",
+        "markup": "<table class=\"qtable h\">\n  <tbody data-group=\"[[GROUP_TOKEN]]\">\n    <tr class=\"qopts\">\n      <td>[[QUESTION_STEM]]</td>\n      <td><label><input type=\"radio\"><span>[[OPTION_1]]</span></label></td>\n      <td><label><input type=\"radio\" data-correct><span>[[OPTION_2]]</span></label></td>\n      <td><label><input type=\"radio\"><span>[[OPTION_3]]</span></label></td>\n      <td><label><input type=\"radio\"><span>[[OPTION_4]]</span></label></td>\n    </tr>\n  </tbody>\n</table>"
       }
     }
   },

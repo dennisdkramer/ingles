@@ -3536,7 +3536,10 @@ body.is-completed [data-quiz-b] .gap{background:transparent}
    by the sheet; prompts carry no marker, key, or number. Resets per section (h2).
    ========================================================================== */
 
-/* Item numbers: one qn counter per section, incremented by the item itself. */
+/* Item numbers: one qn counter per section, incremented by the item itself.
+   ENGINE2 SYNC: the increment selectors below and the h2 qn reset are mirrored by
+   the item-key walk in engines/engine2.js (ITEM_SEL / buildItemMap) so the backend
+   answer anchor matches the displayed number. Change both together. */
 table.qtable>tbody[data-group]{counter-increment:qn;counter-reset:opt}
 table.qtable>tbody[data-group]>tr:first-child>td:first-child::before,
 :is(p,li,td,th,.say):has(>input[data-answer])::before,
@@ -3547,14 +3550,14 @@ table.qtable>tbody[data-group]>tr:first-child>td:first-child::before,
 :is(p,li,td,th,div):has(>textarea[data-answer]){counter-increment:qn}
 p:has(>input[data-answer]:only-child){text-align:left}
 
-/* Choice tables: prompt row is bold; option rows are card labels lettered a., b., ... */
-table.qtable>tbody>tr:first-child{font-weight:700}
-table.qtable>tbody>tr:first-child>td{text-wrap:pretty}
-table.qtable th{text-wrap:pretty}
+/* Choice tables: prompt cell is bold; option rows are card labels lettered a., b., ... */
+table.qtable>tbody>tr:first-child>td:first-child{font-weight:700}
 table.qtable tr.qopts label{
   display:flex;align-items:center;justify-content:flex-start;gap:5px;padding:7px 11px;cursor:pointer;
   border:1.5px solid var(--line);border-radius:var(--r1);background:var(--surface-2);
+  white-space:nowrap;text-wrap:nowrap;
   transition:border-color .15s,background .15s,box-shadow .15s}
+table.qtable tr.qopts label span{white-space:nowrap}
 table.qtable tr.qopts label:hover{background-image:linear-gradient(180deg,
   color-mix(in oklab,var(--accent) 15%,transparent),transparent 62%)}
 table.qtable tr.qopts label input[type="radio"]{display:none}
@@ -3605,8 +3608,15 @@ textarea[data-answer]:not(:placeholder-shown){border-color:var(--accent-line)}
 .seq[data-mode="turns"]>li[data-side="right"] .say:has(>input[data-answer])::before{
   right:calc(100% + 8px);left:auto}
 
-/* qtable.v keeps its pretty-wrapped prompt cell without a .stem class. */
-table.qtable.v>tbody>tr:first-child>td{text-wrap:pretty;width:auto}
+/* qtable.h: prompt is the first column; only that column takes auto width, option
+   columns keep the default table-cell width, and no option text wraps. */
+table.qtable.h>tbody>tr:first-child>td:first-child{width:auto}
+table.qtable.h tr.qopts>td{white-space:nowrap;text-wrap:nowrap}
+table.qtable.h tr.qopts>td:first-child{white-space:nowrap;text-wrap:nowrap}
+
+/* qtable.v: only the prompt/header stem cell is pretty-wrapped. */
+table.qtable.v>tbody>tr:first-child>th,
+table.qtable.v>tbody>tr:first-child>td:first-child{text-wrap:pretty;width:auto}
 
 /* Completed state for the contract controls. */
 body.is-completed input[data-answer]{background:var(--sunken)}
