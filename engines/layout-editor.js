@@ -35,7 +35,7 @@ var ON = false, CA = null, drag = null, hist = [], moved = 0, line = null, chipE
      text mode, not a drag. So a press walks up to the nearest grain and drags THAT. */
   var GRAIN = 'p,ul,ol,dl,figure,table,pre,blockquote,div,section,article,aside,header,footer,form,fieldset,details,hr';
   var COMPOSITE = '.qitem,label.flip,figure,table,.seq,.tlgrid,.flip-grid,.chartwrap,.viz';
-  var PARTS = '.qopts,.qstem,.qline,.qnum,input,textarea,button,select,option,td,th,.gap,.write,.listen,.glossbtn,.ans';
+  var PARTS = '.qopts,.qline,input,textarea,button,select,option,td,th,.listen,.glossbtn,.ans';
   /* a container that cannot hold an item, because the browser would not have parsed it there */
   var NOCONTAINER = 'p,span,b,i,u,em,strong,a,small,sup,sub,code,ruby,rt,rp,summary,label,button,input,textarea,select,option,h1,h2,h3,h4,h5,h6,br,img,svg';
   /* a node that only parses inside one kind of parent */

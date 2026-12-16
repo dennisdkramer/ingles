@@ -135,7 +135,7 @@ c-g{color:lightgrey}
      signal that the block is too thin. */
   .block>h3{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
-  h2{counter-reset:blk}
+  h2{counter-reset:blk qn}
   h3{counter-increment:blk}
   /* the section is numbered by the sheet too: one counter per content area, incremented by every <h2>,
      so a section heading carries no number of its own and a margin note above it shifts nothing.
@@ -928,6 +928,8 @@ c-g{color:lightgrey}
   .content-area>*[data-rows="3"]{grid-row:span 3}
   /* #41 ROW — one flex line, and its cells are equal shares. Vary: --flex-gap (length) */
   .rows>*{flex:1;min-width:0;display:flex;flex-direction:column}
+  .rows.rows1>*{min-width:280.5px}
+  .rows.rows2>*{min-width:267px}
   .rows{display:flex;gap:var(--flex-gap,26px);align-items:stretch}
   .rows{flex-direction:row;flex-wrap:nowrap}
   /* #41 MEDIA — a row's drawing. CALL img, svg[width="100%"]; USE a visual beside prose;
@@ -1054,37 +1056,47 @@ c-g{color:lightgrey}
   .seq[data-mode="timeline"]>li>.at{grid-column:1;grid-row:1}
 
   /* a turns dialog is one object on the page, so it takes its width and its centring here, never from a
-     style attribute on the list */
-  .seq[data-mode="turns"]{gap:12px;text-align:center;margin-inline:auto;width:100%}
-  .seq[data-mode="turns"]>li{display:grid;gap:3px;justify-items:start}
+     style attribute on the list. The cell holding it keeps the row's own minimum and may grow to the
+     emoji activity's 554px width. */
+  .rows>div:has(> .seq[data-mode="turns"]){max-width:554px}
+  .seq[data-mode="turns"]{gap:12px;text-align:center;margin-inline:auto;width:100%;min-width:0}
+  .seq[data-mode="turns"]>li{display:grid;gap:3px;justify-items:start;min-width:0;text-wrap:wrap}
+  .seq[data-mode="turns"]>li[data-side="left"]{padding-right:30px}
   .seq[data-mode="turns"] .who{display:block;font:600 .88rem/1.4 var(--sans);
     text-transform:uppercase;letter-spacing:.08em;color:var(--ink-2)}
   /* a turn on the left is the plain bubble, set on a 10% grey rather than on the page's paper: against paper a
      white bubble all but disappears, and the two speakers have to be told apart at a glance. Its edge is a 40%
      grey; the right-hand bubble replaces both with the accent */
-  .seq[data-mode="turns"] .say{display:block;width:fit-content;max-width:80%;padding:9px 13px;
+  .seq[data-mode="turns"] .say{display:block;width:fit-content;min-width:0;padding:9px 13px;
     position:relative;
     border-radius:16px 16px 16px 5px;background:color-mix(in srgb,#000 10%,#fff);
     border:1px solid color-mix(in srgb,#000 40%,#fff);
     box-shadow:var(--shadow-1)}
-  /* the item number of a gap inside a bubble stands outside the bubble, at its top left, so it never
-     covers the words and never moves the bubble's edge: the badge is the sheet's, not the page's */
+  /* the item number of an input inside a bubble stands outside the bubble, on the side facing the
+     middle of the dialog: a left speaker's number sits to the right of its bubble, a right speaker's to
+     the left. It never covers the words and never moves the bubble's edge. */
   .seq[data-mode="turns"] .say>.qnum{position:absolute;right:calc(100% + 8px);top:2px}
+  .seq[data-mode="turns"]>li[data-side="left"] .say:has(input)>.qnum{right:auto;left:calc(100% + 8px)}
+  .seq[data-mode="turns"]>li[data-side="right"] .say:has(input)>.qnum{right:calc(100% + 8px);left:auto}
   /* a turn's side comes from WHO speaks, never from its place in the list: every turn of a turns dialog
      carries data-side="left" or data-side="right", the speaker who opens the dialog takes the left, the
      second speaker takes the right, and any further speaker joins the first on the left. A speaker keeps
      that side for the whole dialog — so a speaker who answers twice stays where they were instead of
-     flipping over */
-  .seq[data-mode="turns"]>li[data-side="right"]{justify-items:end;text-align:right}
+     flipping over. Every turn keeps its speaker's name visible: a third speaker shares the first
+     speaker's side, so side alone cannot tell a repeated name from a new one. */
+  .seq[data-mode="turns"]>li[data-side="left"]{text-align:left}
+  .seq[data-mode="turns"]>li[data-side="right"]{justify-items:end;text-align:right;padding-left:30px}
   .seq[data-mode="turns"]>li[data-side="right"] .say{border-radius:16px 16px 5px 16px;
     background:var(--accent-soft);border-color:var(--accent-line)}
-  /* one name per run: a turn that follows another turn by the SAME speaker keeps its .who in the markup and
-     the sheet takes it out of the page, so a speaker answering twice reads as one person continuing. Same
-     side is same speaker — a turn's side is its speaker's — so the test is the data-side that precedes it.
-     The name is hidden visually, never deleted: a screen reader still hears who speaks */
-  .seq[data-mode="turns"]>li[data-side="left"]+li[data-side="left"] .who,
-  .seq[data-mode="turns"]>li[data-side="right"]+li[data-side="right"] .who{position:absolute;width:1px;
-    height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+  /* a typing indicator is a bottom-right row of the same dialog, not a turn: it has no speaker or side */
+  .seq[data-mode="turns"]>li.typing-row{display:flex;justify-content:flex-end;min-width:0;padding:0}
+  .typing-bubble{display:inline-flex;align-items:center;gap:5px;flex:0 0 auto;
+    margin-right:6px;padding:10px 14px;border-radius:16px;background:#eceef2}
+  .typing-bubble .dot{width:7px;height:7px;border-radius:50%;background:#6b7280;
+    animation:typing-bounce 2.414s infinite ease-in-out}
+  .typing-bubble .dot:nth-child(2){animation-delay:.286s}
+  .typing-bubble .dot:nth-child(3){animation-delay:.571s}
 
   .seq[data-mode="numbered"]{counter-reset:n}
   .seq[data-mode="numbered"]>li{counter-increment:n;grid-template-columns:30px minmax(0,1fr)}
@@ -1194,6 +1206,8 @@ p:has(>input.gap:only-child){text-align:left}
   .opt{display:flex;align-items:center;gap:9px;padding:7px 11px;cursor:pointer;
     border:1.5px solid var(--line);border-radius:var(--r1);background:var(--surface-2);
     transition:border-color .15s,background .15s,box-shadow .15s}
+  table.qtable .opt{gap:5px}
+  table.qtable tr.qopts{display:table-row}
   .opt input[type="radio"]{appearance:none;flex:0 0 auto;width:18px;height:18px;margin:0;
     border:2px solid var(--line);border-radius:50%;background:transparent;
     transition:--grad 1s ease,border-color .15s,background .15s,box-shadow .15s}
@@ -1244,11 +1258,14 @@ p:has(>input.gap:only-child){text-align:left}
       color-mix(in oklab,var(--accent) 15%,transparent),transparent 62%)}
 }
 
-/* #63 WRITE — <textarea class="write" rows="n">; grows with content. Vary: --lines (integer, 4) */
+/* #63 WRITE — <textarea class="write" rows="n">; fixed size, wraps and scrolls. Vary: --lines (integer, 4) */
 @layer control{
-  .write{display:block;width:100%;min-height:calc(var(--lines,4) * 1.75em);max-height:24em;
-    resize:none;field-sizing:content;border:1.5px solid var(--line);border-radius:var(--r1);
-    background:var(--surface-2);padding:10px 12px;font:inherit;line-height:1.55;
+  .write{display:block;width:100%;min-width:0;max-width:100%;
+    height:calc(var(--lines,4) * 1.75em + 7px);min-height:calc(var(--lines,4) * 1.75em + 7px);
+    max-height:calc(var(--lines,4) * 1.75em + 7px);resize:none;field-sizing:fixed;
+    overflow-x:hidden;overflow-y:auto;white-space:pre-wrap;overflow-wrap:anywhere;
+    border:1.5px solid var(--line);border-radius:var(--r1);
+    background:var(--surface-2);padding:2px 12px;font:inherit;line-height:1.55;
     transition:border-color .15s,box-shadow .15s}
   .write:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
   .write:not(:placeholder-shown){border-color:var(--accent-line)}
@@ -1544,6 +1561,17 @@ p:has(>input.gap:only-child){text-align:left}
   .control-bar button,.welcome-bar #logout{border:1px solid var(--line);background-color:var(--surface-2);color:var(--ink);
     border-radius:99px;padding:7px 15px;font:600 .82rem var(--sans);cursor:pointer;
     transition:--grad 1s ease,border-color .15s,background-color .15s,translate .15s}
+  /* THE PROGRESS SLOT — the ring and the meter occupy the same fixed box between Last and Next, so swapping
+     them never moves the controls. The meter is hidden until the ring is full or Complete is on. */
+  .lesson-progress{display:inline-grid;place-items:center;flex:0 0 48px;width:48px;height:48px}
+  .lesson-progress>.ring,.lesson-progress>.meter{grid-area:1/1}
+  .lesson-progress>.ring{--ring-w:48px}
+  .lesson-progress>.ring>b{font-size:.78rem}
+  .lesson-progress>.meter{display:none;width:48px;margin:0}
+  .lesson-progress.show-meter>.ring{display:none}
+  .lesson-progress.show-meter>.meter{display:block}
+  .lesson-progress>.meter.is-pending>i{width:100%;background:#9ca3af;
+    animation:meter-pulse 1.2s infinite ease-in-out}
   footer{text-align:center;font:600 .68rem var(--sans);letter-spacing:.22em;
     color:var(--ink-2);padding:30px 0 34px;text-transform:uppercase;
     user-select:none;-webkit-user-select:none}
@@ -1696,6 +1724,49 @@ p:has(>input.gap:only-child){text-align:left}
   .complete-btn.is-done{background:#0f766e;box-shadow:3px 3px 0 var(--tan)}
   .loadwrap{display:flex;align-items:center;justify-content:center;grid-column:1/-1;
     width:100%;padding:46px 0}
+  table{width:1%;min-width:100%;max-width:100%}
+  td,th{width:1%;white-space:nowrap}
+  table.qtable{max-width:100%;margin-inline:auto;border-collapse:collapse}
+  table.qtable.h{width:100%;text-wrap:nowrap}
+  table.qtable.match{counter-reset:match-num match-letter}
+  table.qtable.match tr>td:first-child{counter-increment:match-num}
+  table.qtable.match tr>td:first-child::before{content:counter(match-num) ".\00a0";
+    font-weight:700;font-variant-numeric:tabular-nums}
+  table.qtable.match tr>td:last-child{counter-increment:match-letter}
+  table.qtable.match tr>td:last-child::before{content:counter(match-letter,lower-alpha) ".\00a0";
+    font-weight:700}
+  table.qtable.match td{padding-bottom:0;padding-top:8px;vertical-align:bottom}
+  table.qtable.match td.gcol{padding-left:10px;padding-right:40px}
+  table.qtable.match td:last-child{width:auto}
+  .block.visual-fill{width:fit-content}
+  table.vf-table{width:554px;min-width:554px;max-width:554px;border-collapse:collapse}
+  .vf-table :is(th,td){padding:8px;vertical-align:middle}
+  .vf-table .qnum{margin-right:6px}
+  .vf-table .vf-head{width:auto;text-align:center;white-space:normal}
+  .vf-table .vf-head span{display:block;line-height:1.3}
+  .vf-table .vf-pic{width:120px;text-align:center;white-space:normal}
+  .vf-table .vf-pic svg{width:120px;height:82px}
+  .vf-table .vf-answer{width:auto;white-space:normal}
+  .vf-table .write{margin-top:6px}
+  table.qtable.h td.expand{width:100%}
+  table.qtable .opt input[type="radio"]{display:none}
+  table.qtable.h tbody tr>td{padding-top:7px;padding-bottom:7px;border-bottom:1px solid rgba(128,128,128,.7)}
+  table.qtable.h tbody.qitem{counter-reset:opt}
+  table.qtable.h tbody.qitem .opt{counter-increment:opt}
+  table.qtable.h tbody.qitem .opt::before{content:counter(opt,lower-alpha) ".";font-weight:700;font-size:calc(1em - 2pt)}
+  table.qtable .qnum{margin-right:2px}
+  table.qtable.v .stem{text-wrap:pretty}
+  table.qtable.v th{text-wrap:pretty}
+  table.qtable.v{width:1%;min-width:100%;padding-top:7px;padding-bottom:7px;border-bottom:1px solid rgba(128,128,128,.7)}
+  table.qtable.v tbody{counter-reset:opt}
+  table.qtable.v tr.qopts{counter-increment:opt}
+  table.qtable.v tbody tr>td{padding:1px 9px;border-bottom:0}
+  table.qtable.v tbody tr.qopts>td{padding-left:8px}
+  table.qtable.v tbody tr:last-child>td{padding-bottom:7px}
+  table.qtable.v tbody tr>td.fill{width:auto}
+  table.qtable.v tbody tr:first-child>td+td,
+  table.qtable.v tbody tr.qopts>td:nth-child(2n+1):not(:first-child){border-left:1px solid rgba(128,128,128,.7)}
+  table.qtable.v .opt::before{content:counter(opt,lower-alpha) ".";font-weight:700;font-size:calc(1em - 2pt)}
   /* a chart is as wide as its own items, capped at its cell's width, instead of stretching across
      blank paper and leaving whatever shares its row squeezed into a narrow column */
   /* the frame is the chart's border: 2px of the ink-2/paper mix, painted at 80% of that colour so the
@@ -1913,7 +1984,7 @@ p:has(>input.gap:only-child){text-align:left}
      every side: the rule has to be `!important` because an unlayered `.rows>div>:is(ul,ol)` sets a
      1.2em list indent on the box, and a conversation is a box, not an indented list. A clip's transcript
      is the exception below: the same box in the house dialog's rose, with the padding that box wants. */
-  .seq[data-mode="turns"]{padding:5px!important;border:2px solid var(--tan);border-radius:3px;
+  .seq[data-mode="turns"]{padding:5px 5px 16px!important;border:2px solid var(--tan);border-radius:3px;
     box-shadow:var(--shadow-3)}
   /* THE WORDS SIT IN A BOX, and it is the same box the sheet already draws a conversation in: `.dialog`'s
      border colour (`--rose`), background, radius, padding and 14px block margin. Two things are its own: it
@@ -3441,10 +3512,102 @@ html.kbd .g4-tcard:focus-visible{outline:3px solid var(--tan);outline-offset:2px
 .chips>.qnum{border:0;padding:0;margin-right:2px;text-transform:none}
 
 /* Quiz B visibility and Complete independence. Unlayered so they beat the layered .rows display. */
+section[data-quiz-b]{display:none}
 h2[data-quiz-b]{display:none}
 .rows1:has([data-quiz-b]){display:none}
+body.quiz-b-revealed section[data-quiz-b]{display:block}
 body.quiz-b-revealed h2[data-quiz-b]{display:block}
 body.quiz-b-revealed .rows1:has([data-quiz-b]){display:flex}
 body.is-completed [data-quiz-b] .gap{background:transparent}
 
 
+@keyframes typing-bounce{
+  0%,42.6%,100%{transform:translateY(0);opacity:.45}
+  21.3%{transform:translateY(-4px);opacity:1}
+}
+@keyframes meter-pulse{
+  0%,100%{opacity:.45}
+  50%{opacity:1}
+}
+
+/* ============================================================================
+   NEW ANSWER / NUMBERING CONTRACT
+   Items are numbered by the sheet from the answer controls; options are lettered
+   by the sheet; prompts carry no marker, key, or number. Resets per section (h2).
+   ========================================================================== */
+
+/* Item numbers: one qn counter per section, incremented by the item itself. */
+table.qtable>tbody[data-group]{counter-increment:qn;counter-reset:opt}
+table.qtable>tbody[data-group]>tr:first-child>td:first-child::before,
+:is(p,li,td,th,.say):has(>input[data-answer])::before,
+:is(p,li,td,th,div):has(>textarea[data-answer])>p:first-child::before,
+:is(p,li,td,th,div):has(>textarea[data-answer]):not(:has(>p:first-child))::before{
+  content:counter(qn) ".";font-weight:700;font-variant-numeric:tabular-nums;margin-right:.25em}
+:is(p,li,td,th,.say):has(>input[data-answer]){counter-increment:qn}
+:is(p,li,td,th,div):has(>textarea[data-answer]){counter-increment:qn}
+p:has(>input[data-answer]:only-child){text-align:left}
+
+/* Choice tables: prompt row is bold; option rows are card labels lettered a., b., ... */
+table.qtable>tbody>tr:first-child{font-weight:700}
+table.qtable>tbody>tr:first-child>td{text-wrap:pretty}
+table.qtable th{text-wrap:pretty}
+table.qtable tr.qopts label{
+  display:flex;align-items:center;justify-content:flex-start;gap:5px;padding:7px 11px;cursor:pointer;
+  border:1.5px solid var(--line);border-radius:var(--r1);background:var(--surface-2);
+  transition:border-color .15s,background .15s,box-shadow .15s}
+table.qtable tr.qopts label:hover{background-image:linear-gradient(180deg,
+  color-mix(in oklab,var(--accent) 15%,transparent),transparent 62%)}
+table.qtable tr.qopts label input[type="radio"]{display:none}
+table.qtable tr.qopts label input[type="checkbox"]{display:none}
+table.qtable tr.qopts label:has(input:checked){border-color:var(--accent);
+  background-color:var(--accent-soft);box-shadow:var(--shadow-1)}
+table.qtable tr.qopts label{counter-increment:opt}
+table.qtable tr.qopts label::before{content:counter(opt,lower-alpha) ".";
+  font-weight:700;font-size:calc(1em - 2pt);font-variant-numeric:tabular-nums}
+.qopts label.correct{border-color:var(--ok);
+  background-color:color-mix(in oklab,var(--ok) 10%,var(--surface-2))}
+.qopts label.correct::after{content:"";margin-left:auto;width:6px;height:11px;rotate:45deg;
+  border:2.5px solid var(--ok);border-top:0;border-left:0}
+.qopts label.wrong{border-color:var(--err);
+  background-color:color-mix(in oklab,var(--err) 9%,var(--surface-2))}
+.qopts label.wrong::after{content:"\00d7";margin-left:auto;font:700 1rem/1 var(--sans);color:var(--err)}
+
+/* Typed gaps: the control is the key; the sheet sizes it and numbers its line. */
+input[data-answer]{display:inline-block;width:var(--gap-w,9em);max-width:100%;border:0;
+  border-bottom:2px solid var(--accent-line);border-radius:0;background:transparent;padding:0 .2em;
+  font:inherit;line-height:1.35;height:1.5em;vertical-align:-.22em;text-align:left;
+  transition:border-color .15s,background .15s,box-shadow .15s}
+input[data-answer]:focus{outline:none;border-bottom-color:var(--accent);
+  background:var(--accent-soft);box-shadow:0 2px 0 0 var(--accent)}
+input[data-answer]:not(:placeholder-shown){font-weight:600;border-bottom-color:var(--accent)}
+input[data-answer]:user-invalid{border-bottom-color:var(--err);
+  background:color-mix(in oklab,var(--err) 7%,transparent)}
+
+/* Written answers: the textarea keeps its box; the line/cell holding it takes the number. */
+textarea[data-answer]{display:block;width:100%;min-width:0;max-width:100%;
+  height:calc(var(--lines,4) * 1.75em + 7px);min-height:calc(var(--lines,4) * 1.75em + 7px);
+  max-height:calc(var(--lines,4) * 1.75em + 7px);resize:none;field-sizing:fixed;
+  overflow-x:hidden;overflow-y:auto;white-space:pre-wrap;overflow-wrap:anywhere;
+  border:1.5px solid var(--line);border-radius:var(--r1);background:var(--surface-2);
+  padding:2px 12px;font:inherit;line-height:1.55;transition:border-color .15s,box-shadow .15s}
+textarea[data-answer]:focus{outline:none;border-color:var(--accent);
+  box-shadow:0 0 0 4px var(--accent-soft)}
+textarea[data-answer]:not(:placeholder-shown){border-color:var(--accent-line)}
+.vf-table textarea[data-answer]{margin-top:6px}
+
+
+
+/* Dialog turns with a gap: number sits outside the bubble, facing the middle. */
+.seq[data-mode="turns"] .say:has(>input[data-answer])::before{
+  position:absolute;right:calc(100% + 8px);top:2px;margin-right:0}
+.seq[data-mode="turns"]>li[data-side="left"] .say:has(>input[data-answer])::before{
+  right:auto;left:calc(100% + 8px)}
+.seq[data-mode="turns"]>li[data-side="right"] .say:has(>input[data-answer])::before{
+  right:calc(100% + 8px);left:auto}
+
+/* qtable.v keeps its pretty-wrapped prompt cell without a .stem class. */
+table.qtable.v>tbody>tr:first-child>td{text-wrap:pretty;width:auto}
+
+/* Completed state for the contract controls. */
+body.is-completed input[data-answer]{background:var(--sunken)}
+body.is-completed [data-quiz-b] input[data-answer]{background:transparent}

@@ -11,18 +11,22 @@ import pass2_audit
 
 
 OPTION_BLANK_ITEM = (
-    '<div class="qitem" data-a="a">'
-    '<div class="qstem"><span class="qnum">1.</span> The ___ is blue.</div>'
-    '<label class="opt"><input type="radio" name="q01" value="a"> sky</label>'
-    '<label class="opt"><input type="radio" name="q01" value="b"> green</label>'
+    '<div data-group="g1">'
+    '<p>The ___ is blue.</p>'
+    '<div class="qopts">'
+    '<label><input type="radio" data-correct><span>sky</span></label>'
+    '<label><input type="radio"><span>green</span></label>'
+    '</div>'
     '</div>'
 )
 
 SHORT_OPTION_BLANK_ITEM = (
-    '<div class="qitem" data-a="a">'
-    '<div class="qstem"><span class="qnum">1.</span> It is ___.</div>'
-    '<label class="opt"><input type="radio" name="q01" value="a"> red</label>'
-    '<label class="opt"><input type="radio" name="q01" value="b"> blue</label>'
+    '<div data-group="g2">'
+    '<p>It is ___.</p>'
+    '<div class="qopts">'
+    '<label><input type="radio" data-correct><span>red</span></label>'
+    '<label><input type="radio"><span>blue</span></label>'
+    '</div>'
     '</div>'
 )
 
@@ -51,8 +55,8 @@ class OptionBlankSelfAnswerTests(unittest.TestCase):
         self.assertEqual(self_answers(html), [])
 
 
-QUIZ_A = '<section id="quiz-a"><h2>Quiz A</h2><div class="qitem" data-atom><input class="gap" data-answer="went"></div></section>'
-QUIZ_B = '<section id="quiz-b"><h2 data-quiz-b>Quiz B</h2><div class="qitem" data-atom data-quiz-b><input class="gap" data-answer="gone"></div></section>'
+QUIZ_A = '<section id="quiz-a"><h2>Quiz A</h2><div><input data-answer="went"></div></section>'
+QUIZ_B = '<section id="quiz-b" data-quiz-b><h2>Quiz B</h2><div><input data-answer="gone"></div></section>'
 
 
 def quiz_soup(html):
@@ -71,25 +75,13 @@ class QuizSectionTests(unittest.TestCase):
     def test_order_is_enforced(self):
         self.assertTrue(any("in order" in item for item in pass2_audit.check_quiz_sections(quiz_soup(QUIZ_B + QUIZ_A))))
 
-    def test_quiz_b_heading_marker_is_required(self):
-        html = QUIZ_A + QUIZ_B.replace('<h2 data-quiz-b>', '<h2>')
-        self.assertTrue(any("h2 is missing" in item for item in pass2_audit.check_quiz_sections(quiz_soup(html))))
+    def test_quiz_b_section_marker_is_required(self):
+        html = QUIZ_A + QUIZ_B.replace('<section id="quiz-b" data-quiz-b>', '<section id="quiz-b">')
+        self.assertTrue(any("quiz-b section is missing" in item for item in pass2_audit.check_quiz_sections(quiz_soup(html))))
 
-    def test_quiz_b_atom_marker_is_required(self):
-        html = QUIZ_A + QUIZ_B.replace('data-atom data-quiz-b', 'data-atom')
-        self.assertTrue(any("atom inside quiz-b" in item for item in pass2_audit.check_quiz_sections(quiz_soup(html))))
-
-    def test_quiz_b_data_lid_atom_marker_is_required(self):
-        html = QUIZ_A + QUIZ_B.replace('data-atom data-quiz-b', 'data-lid="n2"')
-        self.assertTrue(any("atom inside quiz-b" in item for item in pass2_audit.check_quiz_sections(quiz_soup(html))))
-
-    def test_quiz_b_data_lid_atom_with_marker_is_valid(self):
-        html = QUIZ_A + QUIZ_B.replace('data-atom data-quiz-b', 'data-lid="n2" data-quiz-b')
-        self.assertEqual(pass2_audit.check_quiz_sections(quiz_soup(html)), [])
-
-    def test_chart_content_fit_is_allowed(self):
+    def test_chart_content_fit_is_rejected(self):
         html = QUIZ_A + QUIZ_B + '<table class="chart" data-fit="content"><tr><td>x</td></tr></table>'
-        self.assertEqual(pass2_audit.check_fragment(quiz_soup(html)), [])
+        self.assertTrue(any("data-fit is a Pass-3 concern" in item for item in pass2_audit.check_fragment(quiz_soup(html))))
 
     def test_other_data_fit_is_rejected(self):
         html = QUIZ_A + QUIZ_B + '<div data-fit="content"></div>'
@@ -104,18 +96,26 @@ class QuizSectionTests(unittest.TestCase):
         self.assertTrue(any("exceed" in item for item in pass2_audit.check_quiz_sections(quiz_soup(html))))
 
 
-class ListenKeyTests(unittest.TestCase):
-    def test_listen_text_can_name_the_correct_option(self):
-        html = ('<div class="qitem"><button class="listen" data-say="Hello">▶</button>'
-                '<div class="qopts"><label><input type="radio" name="q" value="a">Hello</label>'
-                '<label><input type="radio" name="q" value="b">Goodbye</label></div></div>')
+class ChoiceKeyTests(unittest.TestCase):
+    def test_marked_option_satisfies_the_key(self):
+        html = ('<div data-group="g1"><p>Greeting</p>'
+                '<div class="qopts"><label><input type="radio" data-correct><span>Hello</span></label>'
+                '<label><input type="radio"><span>Goodbye</span></label></div></div>')
         asked, answered, missing = pass2_audit.check_answer_keys(quiz_soup(html))
         self.assertEqual((asked, answered, missing), (1, 1, []))
 
-    def test_listen_text_must_match_an_option(self):
-        html = ('<div class="qitem"><button class="listen" data-say="Hello">▶</button>'
-                '<div class="qopts"><label><input type="radio" name="q" value="a">Hi</label>'
-                '<label><input type="radio" name="q" value="b">Goodbye</label></div></div>')
+    def test_group_without_marked_option_is_missing(self):
+        html = ('<div data-group="g1"><p>Greeting</p>'
+                '<div class="qopts"><label><input type="radio"><span>Hi</span></label>'
+                '<label><input type="radio"><span>Goodbye</span></label></div></div>')
+        asked, answered, missing = pass2_audit.check_answer_keys(quiz_soup(html))
+        self.assertEqual(answered, 0)
+        self.assertEqual(len(missing), 1)
+
+    def test_radio_group_with_two_marks_is_missing(self):
+        html = ('<div data-group="g1"><p>Greeting</p>'
+                '<div class="qopts"><label><input type="radio" data-correct><span>Hi</span></label>'
+                '<label><input type="radio" data-correct><span>Goodbye</span></label></div></div>')
         asked, answered, missing = pass2_audit.check_answer_keys(quiz_soup(html))
         self.assertEqual(answered, 0)
         self.assertEqual(len(missing), 1)

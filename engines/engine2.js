@@ -68,6 +68,13 @@ window.playSay=playSay;window.saySpeak=saySpeak;
 try{speechSynthesis.onvoiceschanged=()=>{};}catch(e){}
 function wireListen(){document.querySelectorAll(".listen").forEach(b=>{b.onclick=()=>{if(editing)return;playSay(b.dataset.say)}})}
 wireListen();
+/* A `.write` BOX HAS A DEFAULT CHARACTER BUDGET, NOT A ROW LIMIT. `rows`/`--lines` fixes the box;
+   this approximates two lines at the default width. A textarea that authors its own maxlength keeps it,
+   and a textarea without the `.write` class (the remarks feed, for one) is not touched. */
+const WRITE_MAX_CHARS=90;
+document.querySelectorAll("textarea[data-answer]:not([maxlength])").forEach(function(t){
+  t.setAttribute("maxlength",String(WRITE_MAX_CHARS));
+});
 document.querySelectorAll("[contenteditable]").forEach(function(n){n.removeAttribute("contenteditable");});
 /* ---- content edit mode (teacher): a separate editable copy; live page + marks stay untouched ---- */
 const contentId=()=>"content_"+TRACK+"_"+L;
@@ -418,8 +425,7 @@ async function clearInk() {
   layer = layer.filter(function (r) { return !gone[r.type]; });
   sig = layer.map(function (r) { return r.id; }).join(",");
   document.querySelectorAll("mark.nb").forEach(function (m) { m.remove(); });
-  document.querySelectorAll("input.gap, textarea").forEach(function (el) {
-    if (el.tagName === "TEXTAREA" && el.id === "feed") return;
+  document.querySelectorAll("input[data-answer], textarea[data-answer]").forEach(function (el) {
     el.value = "";
   });
   document.querySelectorAll('input[type="radio"]').forEach(function (el) { el.checked = false; });
@@ -850,19 +856,26 @@ document.addEventListener("input",e=>{if(e.target&&e.target.id==="feed"){clearTi
    DELETES its row (no empty-row bloat); restore skips a control the student is currently typing in
    plus any row whose local write is still in flight. */
 const ansNorm=s=>lineNorm(String(s==null?"":s)).replace(/\s+/g," ").trim();
-function ansQstem(radio){let el=radio&&radio.closest?radio.closest("label"):null;if(!el)return null;
- const opts=el.closest(".qopts");
- if(opts){const line=opts.previousElementSibling;
-  /* THE STEM MAY *BE* THAT SIBLING. The documented item is `.qitem > .qstem + .qopts`, so the line before
-     the options is the `<p class="qstem">` itself — and `querySelector(".qstem")` never matches the
-     element it is called on, so the branch below found nothing and every radio in that shape returned
-     null: no anchor, no save, and a chosen option that came back unselected after a refresh. A line that
-     IS the stem is now taken as one; the `.qline` wrapper (a game's own markup) still resolves by
-     searching inside it. */
-  const st=line?((line.classList&&line.classList.contains("qstem"))?line:line.querySelector(".qstem")):null;
-  if(st)return st;}
- let p=el.previousElementSibling;while(p){if(p.classList.contains("qstem"))return p;if(p.classList.contains("qnum"))return null;p=p.previousElementSibling;}
- return null}
+const ANS_TYPED='input[data-answer], textarea[data-answer]';
+function ansGroup(el){return el&&el.closest?el.closest('[data-group]'):null}
+function ansOptText(el){const lab=el&&el.closest?el.closest('label'):null;return ansNorm(lab?lab.textContent:'')}
+/* one authored data-group token per option group: stamp it onto every radio so the browser groups them */
+function stampGroups(){
+ document.querySelectorAll('[data-group]').forEach(function(g){
+  const tok=(g.getAttribute('data-group')||'').trim();if(!tok)return;
+  g.querySelectorAll('input[type="radio"]').forEach(function(r){r.setAttribute('name',tok)});
+ });
+}
+/* the sheet sizes each gap from its own answer; an authored --gap-w still wins */
+function sizeGaps(){
+ document.querySelectorAll('input[data-answer]').forEach(function(el){
+  if(el.style.getPropertyValue('--gap-w'))return;
+  const longest=String(el.getAttribute('data-answer')||'').split('|')
+   .reduce(function(m,s){return Math.max(m,s.trim().length)},0);
+  el.style.setProperty('--gap-w','calc('+Math.max(3,longest+1)+'ch + 1.2em)');
+ });
+}
+stampGroups();sizeGaps();
 /* THE TEXT A GAP ANSWERS = the nearest ancestor that carries text: its own parent for a normal prompt
    ("a ___ locker"), the ROW for a gap alone in a table cell (<td><input class="gap"></td>), the BLOCK for a
    lone .blanks line whose only text is the sibling native-role (`data-native`) gloss. (hlBlockOf is no help: a <div> IS a text
@@ -893,7 +906,7 @@ function ansAnchorLegacy(el){let p=el.parentElement;
  return""}
 function ansCellPos(el,a){const blk=hlBlockOf(el);if(!blk)return null;
  const b=hlBlocks().indexOf(blk);if(b<0)return null;
- let k=0;const gs=blk.querySelectorAll("input.gap, textarea");
+ let k=0;const gs=blk.querySelectorAll("input[data-answer], textarea[data-answer]");
  for(let i=0;i<gs.length;i++){const g=gs[i];
   if(g.id==="feed")continue;                     /* the notebook is not an item, so it is not counted */
   if(g===el)break;
@@ -906,24 +919,20 @@ function ansCellPos(el,a){const blk=hlBlockOf(el);if(!blk)return null;
    always had, so nothing already saved is re-keyed. */
 function ansGap(el,w){
  const a=ansAnchorOf(el);if(!a)return null;
- const many=w.querySelectorAll&&w.querySelectorAll("input.gap, textarea").length>1;
+ const many=w.querySelectorAll&&w.querySelectorAll("input[data-answer], textarea[data-answer]").length>1;
  if(!many&&ansNorm(w.textContent))return{anchor:a,posEl:w};
  return{anchor:a,posEl:w,pos:ansCellPos(el,a)}}
-function ansPosOf(o){return(o&&o.pos)?o.pos:ansPos(o&&o.posEl)}
+function ansPosOf(o){if(!o)return null;if(o.pos)return o.pos;return o.posEl?ansPos(o.posEl):null}
 function ansOf(el){
- /* a numbered control is its own identity — see the header comment above. The shape is the one
-    FUNCTION.md [CONTENT] documents, `a<section>c<block letter><item>` with an optional `g<n>` for a gap, so a
-    page that never adopted the convention keeps the legacy text anchor and nothing it saved moves. */
+ if(el.matches&&el.matches('input[type="radio"]')){
+  /* a choice group is identified by its authored data-group token; the chosen option is saved by its own text */
+  const g=ansGroup(el);if(!g)return null;const tok=(g.getAttribute("data-group")||"").trim();if(!tok)return null;
+  return{anchor:"group:"+tok,posEl:null,pos:null}}
+ /* a numbered control is its own identity — see the header comment above. */
  const num=(typeof el.name==="string"&&/^a\d+[a-z]\d+(g\d+)?$/.test(el.name))?el.name:null;
  if(num)return{anchor:num,posEl:null,pos:null};
- if(el.matches&&el.matches("input.gap")){const w=el.parentElement;if(!w)return null;return ansWithAlt(el,ansGap(el,w))}
- if(el.matches&&el.matches('input[type="radio"]')){const st=ansQstem(el);if(!st)return null;
-  /* a choice is keyed by the words of its own question, which are unique on the page and never move */
-  return{anchor:ansNorm(st.textContent),posEl:st}}
- if(el.tagName==="TEXTAREA"&&el.id!=="feed"){const w=el.parentElement;if(!w)return null;
-  /* a translation/dictation box follows the same rule as a gap: one control in its cell keeps the
-     offset it always had, two of them in the same cell take the ordinal so they cannot overwrite
-     each other's row */
+ if(el.matches&&el.matches("input[data-answer]")){const w=el.parentElement;if(!w)return null;return ansWithAlt(el,ansGap(el,w))}
+ if(el.matches&&el.matches("textarea[data-answer]")){const w=el.parentElement;if(!w)return null;
   return ansWithAlt(el,ansGap(el,w)||{anchor:ansNorm(w.textContent),posEl:w})}
  return null}
 /* the same control's PREVIOUS anchor (its nearest text ancestor, item number and all) is carried beside the
@@ -978,7 +987,9 @@ function ansSet(t,v,pos,alt){
  ansLocal=ansLocal.filter(r=>r.id!==id);ansLocal.push(merged);
  send({action:cur?"set":"add",id:id,type:"answer",anchor:t,data:data});
 }
-function ansSaveEl(el){const o=ansOf(el);if(!o||!o.anchor)return;ansSet(o.anchor,el.value,ansPosOf(o),o.alt);}
+function ansSaveEl(el){const o=ansOf(el);if(!o||!o.anchor)return;
+ const v=(el.matches&&el.matches('input[type="radio"]'))?ansOptText(el):el.value;
+ ansSet(o.anchor,v,ansPosOf(o),o.alt);}
 /* AN EMPTY FIELD IS NOT AN ERASED ANSWER. `ansSaveAll` (the unload flush) used to write EVERY field's
    current value, so a field the page had simply not restored yet — its row saved under a drifted offset,
    or read before the page finished building itself — was written back as "" and its row DELETED on the
@@ -993,7 +1004,7 @@ function ansMarkDirty(el){if(el&&el.nodeType===1)ansDirty.add(el)}
    first never did. Each field now carries its own timer, so nothing can cancel anything else. */
 const ansTimers=new WeakMap();
 document.addEventListener("input",e=>{const t=e.target;
- if(t&&t.matches&&(t.matches("input.gap")||(t.tagName==="TEXTAREA"&&t.id!=="feed"))){
+ if(t&&t.matches&&t.matches(ANS_TYPED)){
   if(OPENPAGE){guestCry();return;}                /* a guest's words stay on the screen and go no further */
   ansMarkDirty(t);
   clearTimeout(ansTimers.get(t));
@@ -1001,7 +1012,7 @@ document.addEventListener("input",e=>{const t=e.target;
 /* a gap or a choice finishes its answer when the field is LEFT (blur / Tab / Enter) — a radio saves on
    its own change, and the notebook keeps its own debounce below */
 document.addEventListener("change",e=>{const t=e.target;
- if(t&&t.matches&&(t.matches("input.gap")||t.matches('input[type="radio"]')||(t.tagName==="TEXTAREA"&&t.id!=="feed"))){
+ if(t&&t.matches&&(t.matches(ANS_TYPED)||t.matches('input[type="radio"]'))){
   if(OPENPAGE){guestCry();return;}                /* the choice shows on the page; it is not saved */
   ansMarkDirty(t);ansSaveEl(t);}
  else if(t&&t.id==="feed")nbSave();});
@@ -1031,8 +1042,7 @@ document.addEventListener("click",e=>{const t=ansRadioTarget(e.target);if(!t)ret
   const o=ansOf(t);if(o&&o.anchor)ansSet(o.anchor,"",ansPosOf(o));},0);
 });
 /* the leftover global timer and its listener are gone: the per-field debounce above replaced them */
-function ansSaveAll(){document.querySelectorAll("input.gap, textarea").forEach(el=>{
- if(el.tagName==="TEXTAREA"&&el.id==="feed")return;
+function ansSaveAll(){document.querySelectorAll("input[data-answer], textarea[data-answer]").forEach(el=>{
  if(!ansDirty.has(el))return;                    /* untouched: it must never erase a row the page could not restore */
  ansSaveEl(el)});}
 function flushNow(){ansSaveAll();nbSave();scheduleFlush()}
@@ -1052,8 +1062,7 @@ function ansResend(o,v,pos){
 }
 function renderAnswers(){
  const pending=new Set(ansRows().filter(r=>pendingFor(r.id)).map(r=>r.id));
- document.querySelectorAll("input.gap, textarea").forEach(el=>{
-  if(el.tagName==="TEXTAREA"&&el.id==="feed")return;
+ document.querySelectorAll("input[data-answer], textarea[data-answer]").forEach(el=>{
   const o=ansOf(el);if(!o||!o.anchor)return;
   const pos=ansPosOf(o);
   const row=ansRowFor(o.anchor,pos,o.alt);
@@ -1069,14 +1078,15 @@ function renderAnswers(){
  document.querySelectorAll('input[type="radio"]').forEach(el=>{
   const o=ansOf(el);if(!o||!o.anchor)return;
   const pos=ansPosOf(o);
+  const mine=ansOptText(el);
   const row=ansRowFor(o.anchor,pos,o.alt);
   if(row&&pending.has(row.id))return;
   if(!row){                                        /* the same rule for a choice: a checked one is re-sent */
-   if(el.checked)ansResend(o,el.value,pos);
+   if(el.checked)ansResend(o,mine,pos);
    return;
   }
   const want=ansValueOf(row);
-  const should=(want!=null&&el.value===want);
+  const should=(want!=null&&mine===want);
   if(el.checked!==should)el.checked=should;
  });
  doneBlocks();
@@ -1095,20 +1105,23 @@ function renderAnswers(){
 const doneAuthored=new WeakMap();
 function doneUsed(el){
   if(el.type==="radio"){
+    const grp=el.closest&&el.closest("[data-group]");
+    if(grp)return [].some.call(grp.querySelectorAll('input[type="radio"]'),function(x){return x.checked;});
     const n=el.getAttribute("name");
     const g=n?el.ownerDocument.querySelectorAll('input[type="radio"][name="'+n.replace(/(["\\])/g,"\\$1")+'"]'):[el];
     return [].some.call(g,function(x){return x.checked;});
   }
   if(el.type==="checkbox"){
-    const box=el.closest(".qopts,.qitem,.opts")||el.parentElement;
+    const box=el.closest("[data-group],.qopts,.qitem,.opts")||el.parentElement;
     return [].some.call(box.querySelectorAll('input[type="checkbox"]'),function(x){return x.checked;});
   }
   return String(el.value||"").trim()!=="";
 }
 function doneBlocks(){
+  renderProgress();
   if(!document.documentElement.hasAttribute("data-done"))return;
   document.querySelectorAll(".content-area .block").forEach(function(b){
-    const ctrls=[].filter.call(b.querySelectorAll('input.gap,textarea,input[type="radio"],input[type="checkbox"]'),
+    const ctrls=[].filter.call(b.querySelectorAll('input[data-answer],textarea[data-answer],input[type="radio"],input[type="checkbox"]'),
       function(el){return !(el.tagName==="TEXTAREA"&&el.id==="feed");});
     if(!ctrls.length)return;
     if(!doneAuthored.has(b))doneAuthored.set(b,b.getAttribute("data-state"));
@@ -1122,6 +1135,47 @@ function doneBlocks(){
 /* a re-click de-selects a radio after the browser's own activation, so the report is taken once the
    whole click (and that timeout) has run */
 document.addEventListener("click",function(){setTimeout(doneBlocks,0);});
+
+/* ---- lesson progress: keyed answer units, not correctness ---------------------------------
+   The ring counts one unit per typed gap/write, one per radio .qitem[data-a], and one per checkbox
+   .qitem[data-a]. Quiz B is excluded. The ring shows the answered percentage; at 100%, or while the
+   Complete tag is on, the meter replaces it. The meter stays grey/pulsing until a later teacher-correction
+   flow supplies a score. */
+function progressUnits(){
+  const units=[];
+  const skip=el=>el.closest&&el.closest('[data-quiz-b]');
+  document.querySelectorAll('.content-area input[data-answer], .content-area textarea[data-answer]').forEach(el=>{
+    if(skip(el))return;
+    units.push({kind:'value',el:el});
+  });
+  document.querySelectorAll('.content-area [data-group]').forEach(q=>{
+    if(skip(q))return;
+    const radios=q.querySelectorAll('input[type="radio"]');
+    if(radios.length){units.push({kind:'choice',els:radios});return;}
+    const boxes=q.querySelectorAll('input[type="checkbox"]');
+    if(boxes.length)units.push({kind:'choice',els:boxes});
+  });
+  return units;
+}
+function progressDone(u){
+  if(u.kind==='value')return String(u.el.value||'').trim()!=='';
+  return Array.prototype.some.call(u.els,x=>x.checked);
+}
+function renderProgress(){
+  const host=document.getElementById('lessonprogress');
+  if(!host)return;
+  const units=progressUnits();
+  const total=units.length;
+  let done=0;
+  for(const u of units)if(progressDone(u))done++;
+  const pct=total?Math.round(done/total*100):0;
+  const ring=host.querySelector('.ring');
+  if(ring)ring.style.setProperty('--pct',pct);
+  const show=!!completeNow||pct>=100;
+  host.classList.toggle('show-meter',show);
+  host.setAttribute('aria-label',show?(completeNow?'Lesson completed':'All activities answered'):'Lesson progress: '+pct+'%');
+}
+
 /* "Complete?" tag button (2026-10-22): a per-student+track+lesson tag with no other effect.
    Rendered for BOTH students and teachers; for a teacher it tags the currently selected student. */
 function completeId(){return "complete_"+STUDENT+"_"+TRACK+"_"+L;}
@@ -1197,7 +1251,7 @@ function ansKeyText(el){
 function applyCompleted(on){
  document.body.classList.toggle("is-completed",!!on);
  const inQuizB=el=>!!(el&&el.closest&&el.closest("[data-quiz-b]"));
- document.querySelectorAll("[data-answer]").forEach(el=>{
+ document.querySelectorAll("input[data-answer], textarea[data-answer]").forEach(el=>{
   if(inQuizB(el))return;                              /* Quiz B is independent of Complete */
   const host=el.parentElement;if(!host)return;
   /* THE PILL IS THE CONTROL'S, NOT THE CELL'S. A cell can hold two fields — a gap and a written field, or
@@ -1216,23 +1270,22 @@ function applyCompleted(on){
   host.classList.add("has-ans");
   const v=ansKeyText(el);if(sp.textContent!==v)sp.textContent=v;
  });
- document.querySelectorAll(".qitem[data-a]").forEach(q=>{
+ document.querySelectorAll("[data-group]").forEach(q=>{
   if(inQuizB(q))return;                              /* Quiz B keeps its own key/answer state */
-  const right=q.getAttribute("data-a"), rights=right.split("|").map(t=>t.trim());
-  q.querySelectorAll(".qopts label").forEach(lab=>{
-   const inp=lab.querySelector('input[type="radio"],input[type="checkbox"]');
-   lab.classList.toggle("correct",!!on&&!!inp&&rights.includes(inp.value));
-   /* THE KEY IS GREEN, THE STUDENT'S MISTAKE IS RED: an option the student ticked that the key does not
-      name is marked wrong, so an extra tick in a multi-place answer is visible rather than silent. */
-   lab.classList.toggle("wrong",!!on&&!!inp&&!!inp.checked&&!rights.includes(inp.value));
+  q.querySelectorAll('input[type="radio"],input[type="checkbox"]').forEach(inp=>{
+   const lab=inp.closest&&inp.closest("label");if(!lab)return;
+   const isKey=inp.hasAttribute("data-correct");
+   lab.classList.toggle("correct",!!on&&isKey);
+   /* THE KEY IS GREEN, THE STUDENT'S MISTAKE IS RED: an option the student ticked that is not the key
+      is marked wrong, so an extra tick in a multi-place answer is visible rather than silent. */
+   lab.classList.toggle("wrong",!!on&&!!inp.checked&&!isKey);
   });
  });
- document.querySelectorAll("input.gap, textarea").forEach(el=>{
-  if(el.tagName==="TEXTAREA"&&el.id==="feed")return;
+ document.querySelectorAll("input[data-answer], textarea[data-answer]").forEach(el=>{
   if(inQuizB(el))return;                             /* Complete never locks Quiz B */
   if(on)el.setAttribute("readonly","readonly");else el.removeAttribute("readonly");
  });
- document.querySelectorAll('input[type="radio"], .qitem[data-a] input[type="checkbox"]').forEach(el=>{
+ document.querySelectorAll('input[type="radio"], [data-group] input[type="checkbox"]').forEach(el=>{
   if(inQuizB(el))return;                             /* nor disables its choices */
   el.disabled=!!on;
  });
@@ -1246,6 +1299,7 @@ function renderCompleteBtn(){
  btn.classList.toggle("is-done",completeNow);
  applyCompleted(completeNow);
  renderQuizB();
+  renderProgress();
 }
 (async()=>{try{
  const bar=document.getElementById("controlbar");
@@ -1261,6 +1315,7 @@ function renderCompleteBtn(){
   +'<div class="bookmenu" id="barselmenu" hidden></div></div>'
   +extra
   +' <button type="button" id="prevlesson"'+(L>1?'':' disabled')+' title="Lesson '+(L-1)+'">&#8592; Last</button>'
+  +' <span id="lessonprogress" class="lesson-progress" role="img" aria-label="Lesson progress: 0%"><span class="ring"><b></b></span><span class="meter is-pending"><i></i></span></span>'
   +' <button type="button" id="nextlesson" title="Lesson '+(L+1)+'">Next &#8594;</button>';
  const ib=document.getElementById("idxbtn");if(ib)ib.onclick=()=>location.href=SITE+"index.html";
  /* the book's lessons, built on FIRST OPEN so a lesson page pays nothing for a list it may never open; the
@@ -1312,7 +1367,7 @@ function renderCompleteBtn(){
   hlReflow();ntReflow();
   /* Clear empties the page as well as the records: the typed answers, the reveal and the lock are this
      page's own state, and the wipe row has just deleted every answer row they were rendered from. */
-  document.querySelectorAll("input.gap, textarea").forEach(el=>{if(el.tagName==="TEXTAREA"&&el.id==="feed")return;el.value=""});
+  document.querySelectorAll("input[data-answer], textarea[data-answer]").forEach(el=>{el.value=""});
   document.querySelectorAll('input[type="radio"]').forEach(el=>{el.checked=false});
   completeNow=false;renderCompleteBtn();
  };
@@ -1321,7 +1376,7 @@ function renderCompleteBtn(){
  bar.appendChild(ppb);
  /* Clear page sits to the RIGHT of Print (owner instruction 2026-11-09). It is created here rather than
     written into the innerHTML above because the bar's order is Index · book selector · [extra] · Last ·
-    Next · Print · Clear page — a node appended after Print is what puts it in that place. */
+    progress · Next · Print · Clear page — a node appended after Print is what puts it in that place. */
  bar.appendChild(cp);
  if(gate.teacher){
   const eb=document.createElement("button");eb.type="button";eb.id="editpage";eb.textContent="✏️ Edit";eb.onclick=()=>toggleEditMode();bar.appendChild(eb);

@@ -64,40 +64,29 @@ def completed_sentence(stem, answer):
 def check_answer_keys(soup):
     asked = answered = 0
     missing = []
-    for el in soup.select("input, textarea.write"):
+    for el in soup.select("input, textarea"):
         if el.name == "input" and (el.get("type") or "text").lower() in OPTION_TYPES:
+            continue
+        if el.name == "textarea" and el.get("id") == "feed":
             continue
         asked += 1
         if answer_of(el):
             answered += 1
             continue
-        for parent in el.parents:
-            if answer_of(parent):
-                answered += 1
-                break
-        else:
-            label = el.get("name") or el.get("id") or el.get("class") or el.get("placeholder") or "input"
-            missing.append(f"line {el.sourceline}: <input> {label}")
-    for q in soup.select(".qitem"):
-        opts = q.select("input[type=radio], input[type=checkbox]")
+        label = el.get("name") or el.get("id") or el.get("class") or el.get("placeholder") or "input"
+        missing.append(f"line {el.sourceline}: <{el.name}> {label} carries no data-answer")
+    for grp in soup.select("[data-group]"):
+        opts = grp.select("input[type=radio], input[type=checkbox]")
         if not opts:
             continue
         asked += 1
-        key = (q.get("data-a") or "").strip()
-        if not key:
-            listen = q.select_one(".listen[data-say]")
-            say = norm_text(listen.get("data-say") if listen else "").lower()
-            if say and any(
-                norm_text(o.parent.get_text(" ", strip=True)).lower() == say
-                for o in opts if o.parent is not None
-            ):
-                answered += 1
-            else:
-                missing.append(f"line {q.sourceline}: .qitem holds options but no data-a")
-        elif any(o.get("value") == key for o in opts):
+        marked = [o for o in opts if o.has_attr("data-correct")]
+        if not marked:
+            missing.append(f"line {grp.sourceline}: [data-group] holds options but no option carries data-correct")
+        elif all((o.get("type") or "").lower() == "checkbox" for o in opts) or len(marked) == 1:
             answered += 1
         else:
-            missing.append(f"line {q.sourceline}: data-a=\"{key}\" names no option's value")
+            missing.append(f"line {grp.sourceline}: radio [data-group] has {len(marked)} data-correct options")
     return asked, answered, missing
 
 
@@ -105,46 +94,77 @@ def check_self_answers(soup):
     page_text = as_sentence(soup.get_text(" ", strip=True))
     printed = []
 
-    for q in soup.select(".qitem[data-a]"):
-        stem_el = q.select_one(".qstem")
-        key = (q.get("data-a") or "").strip()
-        chosen = next((o for o in q.select("input[type=radio], input[type=checkbox]")
-                       if o.get("value") == key), None)
-        if stem_el is None or chosen is None:
+    for grp in soup.select("[data-group]"):
+        inputs = grp.select('input[type="radio"], input[type="checkbox"]')
+        if not inputs:
             continue
-        stem = stem_el.get_text(" ", strip=True)
-        for marker in stem_el.select(".qnum"):
+        chosen = next((o for o in inputs if o.has_attr("data-correct")), None)
+        if chosen is None:
+            continue
+        prompt_el = None
+        if grp.name == "tbody":
+            for tr in grp.find_all("tr", recursive=False):
+                if "qopts" not in (tr.get("class") or []):
+                    prompt_el = tr
+                    break
+        if prompt_el is None:
+            for child in grp.find_all(recursive=False):
+                classes = child.get("class") or []
+                if child.name == "label" or "qopts" in classes or "opts" in classes:
+                    continue
+                if child.find("input"):
+                    continue
+                prompt_el = child
+                break
+        if prompt_el is None and grp.name == "div" and any(
+            c in (grp.get("class") or []) for c in ("qopts", "opts")
+        ):
+            prompt_el = grp.find_previous_sibling()
+        if prompt_el is None:
+            continue
+        stem = prompt_el.get_text(" ", strip=True)
+        for marker in prompt_el.select(".qnum"):
             stem = stem.replace(marker.get_text(" ", strip=True), " ", 1)
         if "___" not in stem:
             continue
-        label = chosen.parent.get_text(" ", strip=True) if chosen.parent else ""
+        label_el = chosen.find_parent("label")
+        label = label_el.get_text(" ", strip=True) if label_el else ""
         sentence = completed_sentence(stem, label)
         if sentence and sentence in page_text:
-            printed.append(f"line {q.sourceline}: {sentence.strip()[:90]}")
+            printed.append(f"line {grp.sourceline}: {sentence.strip()[:90]}")
 
-    for q in soup.select(".qitem"):
-        if q.select("input[type=radio], input[type=checkbox]"):
+    typed = [
+        el for el in soup.select("input[data-answer], textarea[data-answer]")
+        if not (el.name == "input" and (el.get("type") or "text").lower() in OPTION_TYPES)
+        and not (el.name == "textarea" and el.get("id") == "feed")
+    ]
+    seen = set()
+    for el in typed:
+        box = el.parent
+        if box is None or id(box) in seen:
             continue
-        gaps = [g for g in q.select("input, textarea.write")
-                if not (g.name == "input" and (g.get("type") or "text").lower() in OPTION_TYPES)]
+        seen.add(id(box))
+        gaps = [
+            g for g in box.select("input[data-answer], textarea[data-answer]")
+            if not (g.name == "input" and (g.get("type") or "text").lower() in OPTION_TYPES)
+        ]
         if not gaps:
             continue
         answers = []
         for gap in gaps:
             value = answer_of(gap)
             if not value:
-                for parent in gap.parents:
-                    value = answer_of(parent)
-                    if value:
-                        break
-            if not value:
                 break
             answers.append(value.split("|")[0].strip())
         if len(answers) != len(gaps) or not all(answers):
             continue
-        clone = BeautifulSoup(str(q), "html.parser")
-        clone_gaps = [g for g in clone.select("input, textarea.write")
-                      if not (g.name == "input" and (g.get("type") or "text").lower() in OPTION_TYPES)]
+        clone = BeautifulSoup(str(box), "html.parser")
+        clone_gaps = [
+            g for g in clone.select("input[data-answer], textarea[data-answer]")
+            if not (g.name == "input" and (g.get("type") or "text").lower() in OPTION_TYPES)
+        ]
+        if len(clone_gaps) != len(answers):
+            continue
         has_blank = "___" in clone.get_text(" ", strip=True)
         for gap, text in zip(clone_gaps, answers):
             gap.replace_with(NavigableString("" if has_blank else " " + text + " "))
@@ -178,10 +198,6 @@ def check_fragment(soup):
             found.append(f"line {el.sourceline}: layout class {' '.join(sorted(bad_classes))}")
         for attr in LAYOUT_ATTRS:
             if not el.has_attr(attr):
-                continue
-            if (attr == "data-fit" and el.name == "table"
-                    and "chart" in (el.get("class") or [])
-                    and el.get("data-fit") == "content"):
                 continue
             found.append(f"line {el.sourceline}: {attr} is a Pass-3 concern")
         style = el.get("style")
@@ -225,11 +241,8 @@ def check_quiz_sections(soup):
         else:
             heading = headings[0]
         if sid == "quiz-b":
-            if heading is not None and not heading.has_attr("data-quiz-b"):
-                problems.append("quiz-b h2 is missing data-quiz-b")
-            for atom in section.select("[data-atom], [data-lid]"):
-                if not atom.has_attr("data-quiz-b"):
-                    problems.append(f"line {atom.sourceline}: atom inside quiz-b is missing data-quiz-b")
+            if not section.has_attr("data-quiz-b"):
+                problems.append("quiz-b section is missing data-quiz-b")
         elif section.has_attr("data-quiz-b") or section.select("[data-quiz-b]"):
             problems.append("quiz-a must not carry data-quiz-b")
         if section.has_attr("hidden") or section.select("[hidden]"):

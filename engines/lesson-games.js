@@ -581,19 +581,29 @@ window.GAMES4 = (function () {
       + '</svg>',
   };
 
-  /* one item = one authored `.qitem`. The right answer is `data-a` when the author pinned it, else
-     the option matching the clip's `data-say` (when the spoken word IS the question, no answer key
-     has to be written into the page). */
+  /* one item = one authored `.game-list` child (`[data-group]` for choices; `data-answer` for typed games).
+     Choice options are identified by their own text;
+     the right answer is the option whose input carries data-correct, or (listening fallback) the
+     option matching the clip's `data-say`. */
   function readItems(root) {
-    return [].slice.call(root.querySelectorAll('.game-list .qitem')).map(function (it) {
-      var stem = it.querySelector('.qstem');
+    return [].slice.call(root.querySelectorAll('.game-list > *')).map(function (it) {
+      var stem = it.querySelector('p');
       var listen = it.querySelector('.listen');
       var say = listen ? norm(listen.getAttribute('data-say')) : '';
-      var opts = radios(it).map(function (r) {
-        var lab = r.parentElement;
-        return { value: r.value, text: lab ? lab.textContent.trim() : '', radio: r, label: lab };
+      var rs = radios(it);
+      var opts = rs.map(function (r, i) {
+        var lab = r.closest ? r.closest('label') : r.parentElement;
+        var text = lab ? lab.textContent.trim() : '';
+        return { value: text || ('opt' + i), text: text, radio: r, label: lab };
       });
-      var key = it.getAttribute('data-a');
+      var key = '';
+      rs.forEach(function (r, i) {
+        if (r.hasAttribute && r.hasAttribute('data-correct')) key = opts[i].value;
+      });
+      if (!key) {
+        var da = it.getAttribute('data-a');
+        if (da) opts.forEach(function (o) { if (!key && (o.value === da || o.text === da)) key = o.value; });
+      }
       if (!key) {
         var m = null;
         opts.forEach(function (o) { if (!m && say && norm(o.text) === say) m = o; });

@@ -158,10 +158,10 @@
      marker, never the test — not every question is a <p>, and a numbered row in a table is not
      a question the cell can space. */
   function isItem(el, next) {
-    if (!el.querySelector || !el.querySelector(".qnum")) return false;
+    if (!el.querySelector) return false;
     if (el.querySelector("table, .seq, .chips, img, svg")) return false;
-    if (el.querySelector("input, textarea, select, .opts, .qopts")) return true;
-    return !!(next && next.matches && next.matches("input.gap, .opts, .qopts"));
+    if (el.querySelector("[data-answer], [data-group], input, textarea, select, .opts, .qopts")) return true;
+    return !!(next && next.matches && next.matches("input[data-answer], [data-group], .opts, .qopts"));
   }
 
   /* a cell the solver may space, with the elements that take the gap: a question cell is one whose
@@ -457,13 +457,13 @@
   function balanceSets(root) {
     var r = root || document;
     Array.prototype.forEach.call(r.querySelectorAll(".opts, .qopts"), function (set) {
-      balanceGroup(set, function (el) { return el.classList.contains("opt"); }, BALANCE_MAX);
+      balanceGroup(set, function (el) { return el.tagName === "LABEL"; }, BALANCE_MAX);
     });
     /* A SET OF QUESTIONS FLOWS THE SAME WAY. `.qgrid.flow` holds its `.qitem` side by side at their
        own widths, so the same measurement applies: a question alone on the last line is squared off
        by the same equal share. */
     Array.prototype.forEach.call(r.querySelectorAll(".qgrid.flow"), function (set) {
-      balanceGroup(set, function (el) { return el.classList.contains("qitem"); }, BALANCE_MAX);
+      balanceGroup(set, function (el) { return el.hasAttribute && el.hasAttribute("data-group"); }, BALANCE_MAX);
     });
   }
 

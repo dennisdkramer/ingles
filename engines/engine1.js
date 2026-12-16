@@ -1266,7 +1266,7 @@ function printLesson(){
   layer.appendChild(d)})});
  clone.appendChild(layer);
  /* bake the student's typed answers + selections into the snapshot so they always print */
- clone.querySelectorAll("input.gap, input[type=text]").forEach(inp=>{
+ clone.querySelectorAll("input[data-answer], input[type=text]").forEach(inp=>{
   const sp=document.createElement("span");sp.className="pr-gap";sp.textContent=inp.value||"\u00A0";inp.replaceWith(sp)});
  clone.querySelectorAll("textarea").forEach(tx=>{
   const d=document.createElement("div");d.className="pr-trw";d.textContent=tx.value||"";tx.replaceWith(d)});

@@ -14,12 +14,12 @@ function page({ rows = [], student = 'student@example' } = {}) {
     <main><div class="page-container"><div class="content-area">
       <h1>Test</h1>
       <section id="quiz-a"><div class="block">
-        <p><input class="gap" data-answer="A"></p>
-        <div class="qitem" data-a="x"><div class="qopts"><label><input type="radio" value="x"></label></div></div>
+        <p><input data-answer="A"></p>
+        <div data-group="gx"><div class="qopts"><label><input type="radio" data-correct><span>X</span></label></div></div>
       </div></section>
-      <section id="quiz-b"><h2 data-quiz-b>Quiz B</h2><div class="rows1"><div><div class="rows2"><div><div class="block" data-quiz-b>
-        <p><input class="gap" data-answer="B"></p>
-        <div class="qitem" data-a="y"><div class="qopts"><label><input type="radio" value="y"></label></div></div>
+      <section id="quiz-b" data-quiz-b><h2>Quiz B</h2><div class="rows1"><div><div class="rows2"><div><div class="block">
+        <p><input data-answer="B"></p>
+        <div data-group="gy"><div class="qopts"><label><input type="radio" data-correct><span>Y</span></label></div></div>
       </div></div></div></div></section>
     </div>
     <h2>Remarks</h2><textarea id="feed" rows="8"></textarea>
@@ -55,8 +55,7 @@ function page({ rows = [], student = 'student@example' } = {}) {
   const { w } = page();
   const doc = w.document;
   assert.equal(doc.body.classList.contains('quiz-b-revealed'), false);
-  assert.equal(w.getComputedStyle(doc.querySelector('h2[data-quiz-b]')).display, 'none');
-  assert.equal(w.getComputedStyle(doc.querySelector('.rows1:has([data-quiz-b])')).display, 'none');
+  assert.equal(w.getComputedStyle(doc.querySelector('section[data-quiz-b]')).display, 'none');
   const btn = doc.getElementById('quizbbtn');
   assert.ok(btn, 'reveal button exists beside Complete');
   assert.equal(btn.hidden, false);
@@ -70,8 +69,7 @@ function page({ rows = [], student = 'student@example' } = {}) {
   const btn = doc.getElementById('quizbbtn');
   btn.click();
   assert.equal(doc.body.classList.contains('quiz-b-revealed'), true);
-  assert.equal(w.getComputedStyle(doc.querySelector('h2[data-quiz-b]')).display, 'block');
-  assert.equal(w.getComputedStyle(doc.querySelector('.rows1:has([data-quiz-b])')).display, 'flex');
+  assert.equal(w.getComputedStyle(doc.querySelector('section[data-quiz-b]')).display, 'block');
   assert.equal(btn.hidden, true);
   assert.equal(w.__sent.length, 1);
   assert.deepEqual(
@@ -95,14 +93,14 @@ function page({ rows = [], student = 'student@example' } = {}) {
   const { w } = page({ rows: [{ id: 'quiz_b_student@example_Test_1', type: 'quiz_b', anchor: '', data: '1' }] });
   const doc = w.document;
   doc.getElementById('completebtn').click();
-  const a = doc.querySelector('#quiz-a input.gap');
-  const b = doc.querySelector('#quiz-b input.gap');
+  const a = doc.querySelector('#quiz-a input[data-answer]');
+  const b = doc.querySelector('#quiz-b input[data-answer]');
   assert.equal(a.readOnly, true, 'Quiz A is locked by Complete');
   assert.ok(a.parentElement.querySelector('.ans'), 'Quiz A shows its key');
   assert.equal(b.readOnly, false, 'Quiz B is not locked by Complete');
   assert.equal(b.parentElement.querySelector('.ans'), null, 'Quiz B does not show its key');
   assert.equal(doc.querySelector('#quiz-b input[type="radio"]').disabled, false);
-  assert.equal(doc.querySelector('#quiz-b .qitem').classList.contains('correct'), false);
+  assert.equal(doc.querySelector('#quiz-b [data-group] label').classList.contains('correct'), false);
   assert.equal(doc.body.classList.contains('quiz-b-revealed'), true, 'Complete does not re-hide Quiz B');
 }
 
@@ -128,10 +126,8 @@ function page({ rows = [], student = 'student@example' } = {}) {
 }
 
 // Shared CSS hides the markers until reveal and keeps Complete's style off Quiz B.
-assert.match(css, /h2\[data-quiz-b\]\{display:none\}/);
-assert.match(css, /\.rows1:has\(\[data-quiz-b\]\)\{display:none\}/);
-assert.match(css, /body\.quiz-b-revealed h2\[data-quiz-b\]\{display:block\}/);
-assert.match(css, /body\.quiz-b-revealed \.rows1:has\(\[data-quiz-b\]\)\{display:flex\}/);
+assert.match(css, /section\[data-quiz-b\]\{display:none\}/);
+assert.match(css, /body\.quiz-b-revealed section\[data-quiz-b\]\{display:block\}/);
 assert.match(css, /body\.is-completed \[data-quiz-b\] \.gap\{background:transparent\}/);
 
 console.log('quiz-b checks: OK');
