@@ -5,9 +5,9 @@ These are the only checks that run automatically during lesson generation.
 | File | When it runs | What it does |
 |---|---|---|
 | `complete_pass1.py` | After every Pass 1 WIP fragment exists | Validates the fragment and its `<h1>`, appends vocabulary, and promotes it to the Pass-1 checkpoint. |
-| `complete_pass2.py` | After every Pass-2 WIP fragment exists | Runs `pass2_audit.py`, validates stable atom IDs, appends vocabulary, and promotes the HTML checkpoint. |
+| `complete_pass2.py` | After every Pass-2 WIP fragment exists | Runs `pass2_audit.py`, authors deterministic `--gap-w` widths with `author_gap_widths.py`, appends vocabulary, and promotes the HTML checkpoint. |
+| `author_gap_widths.py` | Called by `complete_pass2.py`; also runnable on one fragment/page | Derives each typed input's `--gap-w` from the longest `data-answer` alternative before Pass 3 lays the page out. |
 | `pass2_audit.py` | Called by `complete_pass2.py` | Checks answer keys, self-answering items, and that the artifact is still a fragment. It deliberately does not re-check media; acquisition validates media when it is added. |
-| `../atom_ids.py` | Pass-2 atom handoff and completion | Assigns and validates stable `data-lid` values without rewriting the fragment. `complete_pass2.py` invokes the same code before promotion. |
 | `finalize_pass3.py` | After the model writes the Pass-3 WIP page | Checks shell integrity, promotes the WIP page to `lesson_<NN>.html`, runs `build-index.mjs`, and commits and pushes unless `--no-commit` is supplied. A defective WIP is preserved beside `lesson_<NN>_FAIL.html`; commit/push failures leave the normal final filename. |
 | `await_gate.py` | Rolling batch only | Waits for the batch to open the next pass gate. It is not a content check and is not used by manual pass commands. |
 

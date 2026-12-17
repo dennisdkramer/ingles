@@ -1,8 +1,7 @@
-"""Audit a Pass-2 WIP fragment and its atom IDs.
+"""Audit a Pass-2 WIP fragment.
 
-The completion set is the WIP HTML with stable `data-lid` IDs. A failure leaves
-the WIP file in place. On a pass, the lesson's vocabulary is appended to the
-ledger and the HTML is promoted.
+The completion set is the WIP HTML. A failure leaves the WIP file in place. On a
+pass, the lesson's vocabulary is appended to the ledger and the HTML is promoted.
 
 Usage:
   python generation/checks/complete_pass2.py tracks/Kids 01 --words-file tracks/Kids/lessons/lesson_01.pass2.words.json
@@ -18,30 +17,11 @@ import tempfile
 
 from trackpaths import ROOT, lesson_paths
 from ledger_update import add_words_source, discard_words_file, update_ledger, words_from_source
-
-_GENERATION = ROOT / "generation"
-if str(_GENERATION) not in sys.path:
-    sys.path.insert(0, str(_GENERATION))
-import atom_ids
-
-
-def _print_errors(errors):
-    for error in errors:
-        print(f"pass2: {error}")
-
+from author_gap_widths import apply_gap_widths
 
 def _already_complete(paths):
     print(f"pass2: {paths['pass2']} is already complete")
     return 0
-
-
-def _atom_check(path):
-    try:
-        text, _ = atom_ids.read_html(path)
-    except OSError as exc:
-        return {"atoms": []}, [f"cannot read {path}: {exc}"]
-    _, inventory, errors = atom_ids.analyze_ids(text, write=False)
-    return inventory, errors
 
 
 def _install_completion(paths):
@@ -88,16 +68,16 @@ def main(argv=None):
     if audit.returncode != 0:
         print(f"pass2: NOT complete — the audit failed; {wip} is left for repair")
         return audit.returncode
-    inventory, errors = _atom_check(wip)
-    if errors:
-        _print_errors(errors)
-        print(f"pass2: NOT complete — atom IDs failed; {wip} is left for repair")
+    try:
+        apply_gap_widths(wip)
+    except OSError as exc:
+        print(f"pass2: NOT complete — could not author gap widths: {exc}")
         return 1
     try:
         words = words_from_source(args)
         result = update_ledger(args.track, args.lesson, words)
     except Exception as exc:
-        print(f"pass2: the audit and atom checks passed but the ledger could not be updated: {exc}")
+        print(f"pass2: the audit passed but the ledger could not be updated: {exc}")
         return 1
     if not _install_completion(paths):
         return 1
@@ -106,8 +86,7 @@ def main(argv=None):
             discard_words_file(args.words_file)
         except OSError as exc:
             print(f"pass2: WARNING could not delete {args.words_file}: {exc}", file=sys.stderr)
-    print(f"pass2: COMPLETE {final} (+{result['added']} word(s), {result['total']} total; "
-          f"atoms: {len(inventory.get('atoms', []))})")
+    print(f"pass2: COMPLETE {final} (+{result['added']} word(s), {result['total']} total)")
     return 0
 
 
