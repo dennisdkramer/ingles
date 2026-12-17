@@ -8,7 +8,7 @@
  *   node generation/elements/element.mjs --id=containers
  *   node generation/elements/element.mjs --id=standalone
  *   node generation/elements/element.mjs --id=elements
- *   node generation/elements/element.mjs --id=prompt,response,qtable
+ *   node generation/elements/element.mjs --id=prompt,response,containers
  *   node generation/elements/element.mjs --id=games
  *   node generation/elements/element.mjs --id=options
  *   node generation/elements/element.mjs --id=timeline-sequence
@@ -42,7 +42,7 @@ const fill = (text, token, value) => text.split('[[' + token + ']]').join(value)
 function usage() {
   console.log('usage: node generation/elements/element.mjs --list');
   console.log('       node generation/elements/element.mjs --id=<prompt|response|containers|standalone|elements|id>');
-  console.log('       node generation/elements/element.mjs --id=prompt,response,qtable');
+  console.log('       node generation/elements/element.mjs --id=prompt,response,containers');
   console.log('       node generation/elements/element.mjs --id=games');
   console.log('       node generation/elements/element.mjs --id=options');
   console.log('       node generation/elements/element.mjs --id=tense-axis --tense=<tense> --sentence="..." [--gloss-before="..."] [--gloss-now="..."]');
@@ -92,9 +92,6 @@ function gameCatalog() {
 }
 function optionsCatalog() {
   const options = {};
-  for (const [id, entry] of Object.entries(entryTypes(catalogs.containers))) {
-    if (id !== 'qtable') options[id] = summaryOf(id, entry);
-  }
   for (const [id, entry] of Object.entries(entryTypes(catalogs.standalone))) {
     options[id] = summaryOf(id, entry);
   }
@@ -103,7 +100,7 @@ function optionsCatalog() {
     options[id] = summaryOf(id, entry);
   }
   return {
-    usage: 'Remaining activity and element options not already consumed (no prompt, response, qtable, or games). Read a chosen entry with --id=<id>.',
+    usage: 'Remaining activity and element options not already consumed (no prompt, response, containers, or games). Read a chosen entry with --id=<id>.',
     types: options,
   };
 }
