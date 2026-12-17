@@ -17,7 +17,6 @@ import tempfile
 
 from trackpaths import ROOT, lesson_paths
 from ledger_update import add_words_source, discard_words_file, update_ledger, words_from_source
-from author_gap_widths import apply_gap_widths
 
 def _already_complete(paths):
     print(f"pass2: {paths['pass2']} is already complete")
@@ -68,11 +67,6 @@ def main(argv=None):
     if audit.returncode != 0:
         print(f"pass2: NOT complete — the audit failed; {wip} is left for repair")
         return audit.returncode
-    try:
-        apply_gap_widths(wip)
-    except OSError as exc:
-        print(f"pass2: NOT complete — could not author gap widths: {exc}")
-        return 1
     try:
         words = words_from_source(args)
         result = update_ledger(args.track, args.lesson, words)
