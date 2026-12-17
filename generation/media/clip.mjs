@@ -38,10 +38,9 @@
  *   node generation/media/clip.mjs --source=<id|url> --index                  fetch captions, cache them, print the count
  *   node generation/media/clip.mjs --source=<id> --finds="I'm the one who knocks"   locate the line, print context
  *   node generation/media/clip.mjs --source=<id> --line=412 --count=4 --track=tracks/Adult --out=knocks --finds="..."
- *   node generation/media/clip.mjs … --mode=dialog|subs|none                   how the page shows the words
- *   node generation/media/clip.mjs … --sp="Jess,Mike"  --shared               names the speakers (required: dialog mode
- *                                                               refuses a window whose turns have no name);
- *                                                               `--shared` cuts one copy into
+ *   node generation/media/clip.mjs … --mode=subs|none                          how the page shows the words
+ *   node generation/media/clip.mjs … --sp="Jess,Mike"                          names the speakers in manifest metadata (optional)
+ *   node generation/media/clip.mjs … --shared                                 cuts one copy into
  *                                                               assets/clips/shared/ for two tracks
  *   node generation/media/clip.mjs … --link-only                              print the figure, cut nothing
  *   node generation/media/clip.mjs --recut=<slug|all> --track=tracks/Kids --file=<movie.mkv>
@@ -745,7 +744,7 @@ function figure(track, slug, mode, meta, lines, opts) {
       dur + '" playsinline preload="metadata"></video>');
   }
   if (!opts.linkOnly) {
-    out.push('  <div class="vz-controls"><button class="vz-btn">▶</button>');
+    out.push('  <div class="vz-controls"><button class="vz-btn" type="button" aria-label="play" aria-pressed="false">▶</button>');
     out.push('    <span class="vz-time" data-now>0:00</span>');
     out.push('    <div class="vz-bar" role="slider" tabindex="0" aria-label="seek" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="vz-fill"></span><span class="vz-knob"></span></div>');
     out.push('    <span class="vz-time" data-dur>0:00</span></div>');
@@ -760,37 +759,10 @@ function figure(track, slug, mode, meta, lines, opts) {
   }
   out.push('</figure>');
 
-  /* THE WORDS ARE A SEPARATE ELEMENT, AFTER THE PLAYER. They name the player they belong to with
-     `data-play="clip-<slug>"`, so a lesson can put the exchange in a cell of its own — beside the paragraph
-     that reads it, or under the picture in the same cell — and pass 2 never has to guess where they go.
-     THE DIALOG FORM IS THE HOUSE DIALOG BOX, drawn by the same markup as a lesson's own conversation:
-     `.seq` with `li[data-side]`, `.who` naming the speaker and `.say` for the words. THE SIDE IS THE
-     SPEAKER'S, never the line's place in the list — the speaker who opens takes the left, the second takes
-     the right, and any third joins the first on the left. A line whose speaker is unknown keeps its words
-     and carries no side, rather than being given a label nobody said. */
-  if (mode === 'dialog' || mode === 'subs' || mode === 'lines') {
-    /* THE DIALOG FORM: the house `.seq` box, INERT. One `li` per turn, `data-side` for the speaker's side
-       and `.who` for the name; no `data-t`, no keys, no highlight — this is a transcript to read, and the
-       transport is the picture's. THE SIDE IS THE SPEAKER'S, never the line's place in the list: the speaker
-       who opens takes the left, the second the right, any third joins the first on the left. A line whose
-       speaker is unknown keeps its words and carries no side, rather than being given a label nobody said. */
-    if (mode === 'dialog') {
-      const voices = [];
-      for (const l of lines) if (l.sp && !voices.includes(l.sp)) voices.push(l.sp);
-      const sideOf = sp => (voices.indexOf(sp) === 1 ? 'right' : 'left');
-      out.push('<!-- one <li> per turn; `data-side` is the speaker\'s side and `.who` the speaker as the');
-      out.push('     captions named it or as --sp declared it. The box is inert: no data-t, nothing to press -->');
-      out.push('<ol class="seq" data-mode="turns" data-play="' + id + '">');
-      for (const l of lines) {
-        const side = l.sp ? ' data-side="' + sideOf(l.sp) + '"' : '';
-        const who = l.sp ? '<span class="who">' + esc(l.sp) + '</span>' : '';
-        out.push('  <li' + side + '>' + who + '<span class="say">' + esc(l.text) + '</span></li>');
-      }
-      out.push('</ol>');
-    } else {
-      /* the subtitle list was printed inside the frame above; nothing to add here */
-    }
-  } else {
+  /* SUBTITLES GO INSIDE THE FRAME, where they can be laid over the picture. One `li` per line, each with
+     the moment it is said; the player shows only the line the clock is inside. `none` withholds the
+     transcript because the lesson asks about these words in its own activity. */
+  if (mode !== 'subs' && mode !== 'lines') {
     out.push('<!-- transcript withheld: the lesson asks about these words in its own activity -->');
   }
   return out.join('\n');
@@ -1033,7 +1005,7 @@ const USAGE = [
   'node generation/media/clip.mjs --source=<id> --finds="<words>" --track=tracks/Adult --out=<slug> --mode=subs',
   '      --count=3  lines in the first window (grows to --min=15 s, never across a pause over 2.5 s)',
   '      --from=<line>  where the exchange starts, when the anchor sits inside a spoken run',
-  '      --mode=subs (one line at a time, on the picture) | dialog (inert dialog box, speakers named) | none',
+  '      --mode=subs (one line at a time, on the picture) | none',
   '      --link-only ships no file; --shared puts the file in assets/clips/shared/',
   '      --allow="Aang,Appa" names the words auto-captions mangle, so --finds still finds the phrase',
   '      --fill="word,word" puts back the words the captions blanked, in the order the blanks appear',
@@ -1081,7 +1053,7 @@ const USAGE = [
       if (shown >= limit) break;
     }
     if (!shown) console.log('nothing in this pool matches — widen the pattern, or add sources to the pool');
-    else console.log('cut one with: --source=<id> --line=<n> --track=tracks/Kids --out=<slug> --mode=<subs|dialog|none>');
+    else console.log('cut one with: --source=<id> --line=<n> --track=tracks/Kids --out=<slug> --mode=<subs|none>');
     return;
   }
 
@@ -1118,6 +1090,7 @@ const USAGE = [
   const min = +arg('min', 15);
   const height = +arg('height', 240);
   const mode = arg('mode', 'subs');
+  if (!['subs', 'lines', 'none'].includes(mode)) die('--mode must be subs or none');
   const lead = +arg('lead', 2);
   const tail = +arg('tail', 2);
   const fade = +arg('fade', 1.5);
@@ -1156,17 +1129,6 @@ const USAGE = [
   const dir = flag('shared') ? 'shared' : clipAssetDir(track);
   const rel = 'assets/clips/' + dir + '/' + slug + '.mp4';
   const abs = path.join(ROOT, rel);
-
-  /* THE DIALOG FORM NEEDS NAMES. A caption that names nobody leaves `A` and `B`, and a lesson does not read
-     a roman-letter script: so the mode is refused before anything is cut, with the two ways to fix it. */
-  if (mode === 'dialog') {
-    const nameless = lines.filter(l => !l.sp || /^[A-Z]$/.test(l.sp));
-    if (nameless.length) {
-      die('--mode=dialog needs a name on every turn, and this window has ' + nameless.length + ' without one.\n' +
-        '  name them with --sp="Jess,Mike" (the speakers in the order they first talk), or let the captions name\n' +
-        '  them, or ship it as --mode=subs. A clip with no names never becomes a dialog.');
-    }
-  }
 
   /* The window is chosen for the authored lesson. No pace or vocabulary gate is applied. */
 

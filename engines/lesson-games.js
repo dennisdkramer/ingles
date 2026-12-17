@@ -1,8 +1,9 @@
 /* ---- engines/lesson-games.js — Tier-1 games: ONE runner, games as presentations ----------------------------
    Contract (FUNCTION.md owns behaviour, the style.css `## ` headers own the block):
-   - The PAGE carries the real answers: `.game > .game-list > .qitem` (a `.qstem` prompt, optional
-     `.listen` chip, `input[type=radio]` options). That markup persists, prints, and is what a
-     student sees if this file never runs.
+   - The PAGE carries the real answers: `.game > .game-list > *` (each item carries data-group for
+     choice items with a prompt `<p>`, optional `.listen` chip and `.qopts` labels holding
+     `input[type=radio]` with `data-correct` on the right one; typed games carry `data-answer`).
+     That markup persists, prints, and is what a student sees if this file never runs.
    - The engine only PRESENTS those items and MARKS the radios: a correct pick checks the option it
      stands for and dispatches `change`, so engine1/engine2 save it like any answer. A wrong pick
      leaves the radio blank — the blank is the teacher's evidence.
@@ -583,7 +584,7 @@ window.GAMES4 = (function () {
 
   /* one item = one authored `.game-list` child (`[data-group]` for choices; `data-answer` for typed games).
      Choice options are identified by their own text;
-     the right answer is the option whose input carries data-correct, or (listening fallback) the
+     the right answer is the option whose input carries `data-correct`, or (listening fallback) the
      option matching the clip's `data-say`. */
   function readItems(root) {
     return [].slice.call(root.querySelectorAll('.game-list > *')).map(function (it) {
@@ -600,10 +601,6 @@ window.GAMES4 = (function () {
       rs.forEach(function (r, i) {
         if (r.hasAttribute && r.hasAttribute('data-correct')) key = opts[i].value;
       });
-      if (!key) {
-        var da = it.getAttribute('data-a');
-        if (da) opts.forEach(function (o) { if (!key && (o.value === da || o.text === da)) key = o.value; });
-      }
       if (!key) {
         var m = null;
         opts.forEach(function (o) { if (!m && say && norm(o.text) === say) m = o; });

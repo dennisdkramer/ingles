@@ -9,6 +9,7 @@
  *   node generation/elements/element.mjs --id=standalone
  *   node generation/elements/element.mjs --id=elements
  *   node generation/elements/element.mjs --id=prompt,response,qtable
+ *   node generation/elements/element.mjs --id=games
  *   node generation/elements/element.mjs --id=timeline-sequence
  *   node generation/elements/element.mjs --id=tense-axis --tense=simple-past --sentence="I wrote it."
  *
@@ -39,6 +40,7 @@ function usage() {
   console.log('usage: node generation/elements/element.mjs --list');
   console.log('       node generation/elements/element.mjs --id=<prompt|response|containers|standalone|elements|id>');
   console.log('       node generation/elements/element.mjs --id=prompt,response,qtable');
+  console.log('       node generation/elements/element.mjs --id=games');
   console.log('       node generation/elements/element.mjs --id=tense-axis --tense=<tense> --sentence="..." [--gloss-before="..."] [--gloss-now="..."]');
 }
 
@@ -73,10 +75,20 @@ if (!idArg) {
   process.exit(2);
 }
 const ids = idArg.split(',').map(part => part.trim()).filter(Boolean);
-const lookup = id => catalogs[id] || allTypes[id];
+function gameCatalog() {
+  const games = {};
+  for (const [id, entry] of Object.entries(entryTypes(catalogs.elements))) {
+    if (entry.game === true) games[id] = { common_name: entry.common_name, usage: entry.usage };
+  }
+  return {
+    usage: 'Game presentations for a lesson training section. Choose at most one; read the chosen entry with --id=<id>.',
+    types: games,
+  };
+}
+const lookup = id => (id === 'games' ? gameCatalog() : catalogs[id] || allTypes[id]);
 const missing = ids.filter(id => !lookup(id));
 if (missing.length) {
-  const available = [...Object.keys(catalogs), ...Object.keys(allTypes)].join(', ');
+  const available = [...Object.keys(catalogs), 'games', ...Object.keys(allTypes)].join(', ');
   console.error(`unknown element "${missing.join(', ')}". Available: ${available}`);
   process.exit(2);
 }

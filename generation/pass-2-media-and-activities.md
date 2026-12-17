@@ -6,7 +6,7 @@ Read and understand the taught concepts of the lesson - consider the difficultie
 
 
 ## Quiz - Every lesson requires a comprehensive quiz
-Write an exhaustive quiz which truly tests the understanding and ability of the student. Each quiz contains at least 16 keyed answers. Quiz A may include one game segment of about four keyed answers; Quiz B contains no game.
+Write an exhaustive quiz which truly tests the understanding and ability of the student. Each quiz contains at least 16 keyed answers. Quiz A and Quiz B contain no games.
 - For each activity/block that you author which tests a given idea or ability, author it into a penultimate section that this pass adds to the page called "Quiz B"(h2 title) and label it`<section id="quiz-b">`. Author a sister version of each quiz A item - which tests the same concept or core vocabulary item, but with an independently generated phrase/question/options (never a copy) - into a section which this pass also adds to the page directly above Quiz B `<section id="quiz-a">`and label the section "Quiz A". 
 Retain mandatory target vocabulary or collocations when they are part of the concept, but change the scenario, subjects, and surrounding context so Quiz B is not a surface copy of Quiz A
 - Mark Quiz B on the section element itself: `<section id="quiz-b" data-quiz-b>`. Do not mark its children.
@@ -32,8 +32,8 @@ Retain mandatory target vocabulary or collocations when they are part of the con
 
 ### 1. 70/30 Spaced Retrieval :** Include 30% of the quiz questions as retrieval items that combine today's target rule with structures from the previous three lessons (`N-1`, `N-2`, `N-3`).
 * Generate **Quiz A** for initial post-lesson completion and **Quiz B** as a second assessment of the same ideas for live teacher-led remediation. Quiz B must cover the same concepts as Quiz A at a similar difficulty; it need not use the same activity type, item count, item order, or a one-to-one item mapping.
-* **Quiz A presentation.** Quiz A may use any registered activity type, including a map, song, audio clip, video clip, or dialog, provided the activity remains a valid keyed assessment. It may include one game segment, but the quiz as a whole is not a game and must contain at least 16 keyed answers.
-  * If Quiz A contains a game segment, Quiz B uses a different standard activity that assesses the same concepts at a similar difficulty and contains no game. Do not reproduce the game's items with the skin removed. If Quiz A uses a song, audio clip, or video clip, author a standard text question/answer activity on the same concepts. Do not fetch or reuse media in Quiz B.
+* **Quiz A presentation.** Quiz A may use any registered activity type, including a map, song, audio clip, video clip, or dialog, provided the activity remains a valid keyed assessment. It never contains a game and must contain at least 16 keyed answers.
+  * If Quiz A uses a song, audio clip, or video clip, author a standard text question/answer activity on the same concepts. Do not fetch or reuse media in Quiz B.
   * If Quiz A uses the canonical street map, Quiz B may include its own copy of the same canonical map with new questions.
   * If Quiz A uses a text dialog, Quiz B may use a new dialog with different lines that preserve the same concepts and difficulty.
 
@@ -56,7 +56,7 @@ Read only:
 - Only when adding more displayed pronunciation: `## [TARGET LANGUAGE] - [NATIVE LANGUAGE]` section of `generation/pronunciation-rules.md` (for example, `## [American English - Brazilian Portuguese]`); if no matching section exists, write no pronunciation markup.
 - `generation/media/clip.mjs`, `generation/media/audio.mjs`, and `generation/media/AUDIO.md` when acquiring or registering media. Pass `clip.mjs` the canonical `--track=<track>` for asset identity and `--target-locale=<[TARGET LOCALE]>` so captions, audio, and transcript matching use the track's language; `audio.mjs` needs no language flag;
 - `generation/elements/element.mjs` (the registry reader; `generation/elements/index.json` is its data file). After the blueprint in the authoring order below, run `node generation/elements/element.mjs --id=prompt,response,qtable` and read those objects before authoring Quiz A and Quiz B items. When choosing a presentation later, run `node generation/elements/element.mjs --list` and read `id` and `usage` for the registry catalogs and every entry. Do not read full entries for unchosen items. After the selection gate below, run `node generation/elements/element.mjs --id=prompt`, `--id=response`, `--id=containers`, `--id=standalone`, `--id=elements`, or `--id=<id>` to receive the whole catalog or entry object. For `tense-axis`, add `--tense=<tense> --sentence="..."` and optional `--gloss-before`/`--gloss-now` to resolve every top-level form's markup. The helper is the only element/markup source;
-- Registry mechanics: `prompt`, `response`, `containers`, `standalone`, and `elements` are top-level catalogs. `listen-button` is a markup item, not a lesson element. Do not select `bar-chart`, `question-item`, or `state-mark`; they are DEPRECATED. The `checkbox` answer type is DEPRECATED. Entries with `game: true` are games; use at most one per lesson and only when it fits;
+- Registry mechanics: `prompt`, `response`, `containers`, `standalone`, and `elements` are top-level catalogs. `listen-button` is a markup item, not a lesson element. Do not select `bar-chart`, `question-item`, or `state-mark`; they are DEPRECATED. The `checkbox` answer type is DEPRECATED. Entries with `game: true` are games; run `node generation/elements/element.mjs --id=games` for the compact list, use at most one per lesson only in a training section (never Quiz A or Quiz B), and read its full entry with `--id=<id>` after the selection gate;
 
 
 ## Fragment boundaries
@@ -82,11 +82,12 @@ Use this order:
    Fix the target constructs, intended student operation, difficulty, target locale/dialect, vocabulary, traps, and item counts before choosing presentation.
    Sketch the Quiz A/B concept-and-difficulty blueprint now, but do not author quiz items yet.
 2. **Consume the core registry objects.** Run `node generation/elements/element.mjs --id=prompt,response,qtable` and read those objects before authoring Quiz A and Quiz B items.
-3. **Author Quiz A and Quiz B items** from the blueprint and the core registry markup.
+3. **Choose and author the lesson's game, if any, before the quiz.** Run `node generation/elements/element.mjs --id=games` to read the game presentations. After the selection gate below, read the chosen game's full entry with `--id=<id>` and author it into a training section as a complete `.game` block with ordinary items. Do not put a game in Quiz A or Quiz B.
+4. **Author Quiz A and Quiz B items** from the blueprint and the core registry markup (no games).
    Apply the same selection gate to Quiz A's presentation and Quiz B's standard activity and markup.
-4. **Build the main teaching and training content.** Acquire and integrate the lesson's clip and/or song and the media and activities the teaching needs, then revise the Pass-1 prose around them.
+5. **Build the main teaching and training content.** Acquire and integrate the lesson's clip and/or song and the media and activities the teaching needs, then revise the Pass-1 prose around them.
    Complete the selection gate below before reading any selected entry's full markup.
-5. **Audit language and assessment before structure.** Confirm that the chosen presentation has not changed the construct, operation, difficulty, dialect, vocabulary load, or answer requirements, except for the explicit Quiz B presentation transformations above.
+6. **Audit language and assessment before structure.** Confirm that the chosen presentation has not changed the construct, operation, difficulty, dialect, vocabulary load, or answer requirements, except for the explicit Quiz B presentation transformations above.
 
 ### Selection gate: lock content and operation before presentation
 
@@ -104,11 +105,11 @@ The registry supplies presentation options; it never sets the lesson's teaching 
 
 A game or visual treatment is allowed only when removing the skin would leave the same items, student operation, answers, and difficulty.
 If it would not, use the plain activity or element.
-Choose a game directly when it fits; do not author a traditional activity first and convert it. Use at most one game per lesson, and only when it suits the teaching operation. A game must never turn production into recognition, add untaught language or instructions, or change the assessed concepts or difficulty merely because the skin supports a different interaction.
+Choose a game directly when it fits; do not author a traditional activity first and convert it. Use at most one game per lesson, only in a training section (never Quiz A or Quiz B), and only when it suits the teaching operation. A game must never turn production into recognition, add untaught language or instructions, or change the assessed concepts or difficulty merely because the skin supports a different interaction.
 
 ## Media and elements
 
-An element is optional. Add one only when it does teaching work that the prose alone cannot do as well. There is no quota and no required mix.
+An element is optional. Add one only when it does teaching work that the prose alone cannot do as well. There is no quota and no required mix. For the remaining registered elements (`timeline-sequence`, `tense-axis`, `interactive-time-relation-axis`, `street-map`, `video-clip`, `song-audio`, `parts-of-speech`, `inline-gloss`, `ruby-translation`, `ruby-sound`), use `--list` for usage and, after the selection gate, `--id=<id>` for the chosen entry's complete instructions and markup.
 
 Every element is integrated: the prose before it says what to notice, and the prose after it uses what the element showed. An element the lesson never returns to is decoration.
 An activity should sit near the content it references.
@@ -158,9 +159,9 @@ An exercise normally has one dominant activity type so the directions and the st
 
 Choose one stem type for an exercise and author 4-8+ items with it before moving to another. Do not mix stem types arbitrarily within a block. Stem types are language-agnostic: a translation task is still a stem/answer operation, not a language-specific stem category.
 
-Use the canonical item markup, not a remembered approximation. Author no item wrapper, item number, or number span: the sheet numbers every item automatically (restarting at each `h2` section) and letters every multiple-choice option in DOM order. A gap or written field carries its accepted answer in `data-answer` (`|` between alternatives) on the control itself; author no class, width, or `--gap-w`. Multiple choice is always a `qtable` table: each item is one `tbody[data-group]` with a short random token, the prompt is the first row, option rows hold `label > input[type="radio"] + span`, and the correct option's input alone carries `data-correct`. Author no option `value`, radio `name`, or `.opt` class; options may be placed in any order. When a game is pedagogically useful, select its registry row and emit its complete `.game` shell and ordinary answer content; never author `.g4-*` internals, and do not leave game-skin selection to Pass 3.
+Use the canonical item markup, not a remembered approximation. Author no item wrapper, item number, or number span: the sheet numbers every item automatically (restarting at each `h2` section) and letters every multiple-choice option in DOM order. A gap or written field carries its accepted answer in `data-answer` (`|` between alternatives) on the control itself; author no class, width, or `--gap-w`. Multiple choice is always a `qtable` table: each item is one `tbody[data-group]` with a short random token, the prompt is the first row, option rows hold `label > input[type="radio"] + span`, and the correct option's input alone carries `data-correct`. Author no option `value`, radio `name`, or `.opt` class; options may be placed in any order. When a game is chosen in the game step, emit its complete `.game` shell and ordinary answer content; never author `.g4-*` internals, and do not leave game-skin selection to Pass 3.
 
-Pass 3 decides the surrounding block, rows, cells, grids, and looks. Write the activity's content and item markup, not its page layout. For game entries, Pass 2 already emits the complete internal markup; Pass 3's later work is limited to surrounding block styling. For a game in a quiz section, set `data-retry="0"`; training leaves the default. Authored game content remains the real answer key and the no-JS fallback.
+Pass 3 decides the surrounding block, rows, cells, grids, and looks. Write the activity's content and item markup, not its page layout. For game entries, Pass 2 already emits the complete internal markup; Pass 3's later work is limited to surrounding block styling. Games are training content and leave the default retry behavior. Authored game content remains the real answer key and the no-JS fallback.
 
 An item uses only language the lesson has taught. It never asks the student to copy a sentence already printed on the page; a meaning question about a printed line is valid, and so is an exercise whose purpose is to find something in the text.
 
