@@ -605,7 +605,7 @@ c-g{color:lightgrey}
      points) sits under the anchored word. Vary: width (hug, or data-grow="1" to fill).
      The axis is a layer ABOVE the marks that attach to it (`z-index:2` against the connector's 1), so a dot
      or an arrow can never sit on top of a word — the axis words are the top layer of every figure */
-  .tlw{position:relative;width:max-content;min-width:300px;max-width:100%;margin:0 auto;
+  .tlw{position:relative;width:max-content;min-width:300px;max-width:100%;margin:0;
     padding-bottom:45.5px;anchor-scope:--pin}
   .tlw[data-grow="1"]{width:100%}
   .tlw+.tlw{margin-top:36px}
@@ -1055,11 +1055,11 @@ c-g{color:lightgrey}
   .seq>li>*{grid-column:2}
   .seq[data-mode="timeline"]>li>.at{grid-column:1;grid-row:1}
 
-  /* a turns dialog is one object on the page, so it takes its width and its centring here, never from a
+  /* a turns dialog is one object on the page, so it takes its width here, never from a
      style attribute on the list. The cell holding it keeps the row's own minimum and may grow to the
-     emoji activity's 554px width. */
-  .rows>div:has(> .seq[data-mode="turns"]){max-width:554px}
-  .seq[data-mode="turns"]{gap:12px;text-align:center;margin-inline:auto;width:100%;min-width:0}
+     emoji activity's 560px width. */
+  .rows>div:has(> .seq[data-mode="turns"]){max-width:560px}
+  .seq[data-mode="turns"]{gap:12px;text-align:center;width:100%;max-width:560px;min-width:0}
   .seq[data-mode="turns"]>li{display:grid;gap:3px;justify-items:start;min-width:0;text-wrap:wrap}
   .seq[data-mode="turns"]>li[data-side="left"]{padding-right:30px}
   .seq[data-mode="turns"] .who{display:block;font:600 .88rem/1.4 var(--sans);
@@ -1739,7 +1739,7 @@ p:has(>input.gap:only-child){text-align:left}
   table.qtable.match td.gcol{padding-left:10px;padding-right:40px}
   table.qtable.match td:last-child{width:auto}
   .block.visual-fill{width:fit-content}
-  table.vf-table{width:554px;min-width:554px;max-width:554px;border-collapse:collapse}
+  table.vf-table{width:560px;min-width:560px;max-width:560px;border-collapse:collapse}
   .vf-table :is(th,td){padding:8px;vertical-align:middle}
   .vf-table .qnum{margin-right:6px}
   .vf-table .vf-head{width:auto;text-align:center;white-space:normal}
@@ -1845,7 +1845,6 @@ p:has(>input.gap:only-child){text-align:left}
      neither, and it is measured by `fixedFrameWidth` in engines/content-equalizer.js, which lets such a cell take its
      share of the row so the drawing is never squeezed or overlapped. Nothing here is specific to one
      page: any row of drawings sorts itself out this way. */
-  .rows>div>div>.vz-map{margin-inline:auto}
   /* A STRIP ACTIVITY TAKES THE SAME BOX AS A COMIC: a `chart` whose panels are `td.strip` is capped at the
      map's width, so its 2 x 2 is 533 x 355 too instead of stretching across the block and dwarfing the
      drawing it holds */
@@ -1928,7 +1927,7 @@ p:has(>input.gap:only-child){text-align:left}
      THE FRAME IS THE SHEET'S SMALLEST ONE — the tan 2px rule at 3px radius, the same frame a clip's
      picture wears — so a song is a box with a title, a credit and a transport in it, and a clip is a box
      with a picture in it. The 10px/12px padding is what keeps the words off the rule. */
-  .vz-play:has(> .vz-audio){width:fit-content;min-width:250px;max-width:100%;
+  .vz-play:has(> .vz-audio){width:fit-content;min-width:250px;max-width:min(560px,100%);
     border:2px solid var(--tan);border-radius:3px;padding:10px 12px}
   /* THE RECORDING FILLS ITS FIGURE. Before the player enhances it the element shows the browser's own
      controls, so it needs the figure's full width; after enhancement the UA sheet hides a control-less
@@ -1945,15 +1944,15 @@ p:has(>input.gap:only-child){text-align:left}
      it is the picture's `--clip-w`, and a line longer than either is what widens the cell, so the figure and
      the words stay one column and the words never reserve width they do not use. */
 
-  /* A CLIP IS HALF THE IN-BLOCK ROW, less the 20px that keeps the next item off it. 1146px is that row at
-     the 1200px content width the sheet is built for, so the frame is 553px wide and 311px tall at 16/9 —
-     two of them stand in one row, the same width class as the map beside them. `--clip-w` replaces the
+  /* A CLIP IS HALF THE IN-BLOCK ROW. 1146px is that row at the 1200px content width the sheet is built
+     for, and the row's 26px gap leaves each of two cells 560px, so the frame is 560px wide and 315px
+     tall at 16/9 — two of them stand in one row, the same width class as the map beside them. `--clip-w` replaces the
      width where a lesson needs a wider or narrower picture. The height is the source's own: a 4:3 upload
      is taller, never letterboxed inside a shape it does not have. */
   /* THE PICTURE'S FRAME IS THE RECORDING'S FRAME. A clip and a song are the same object drawn twice, so
      both wear the tan 2px rule at the sheet's smallest radius — the recording's figure carries it around
      its title, the picture carries it around its own box. */
-  .vz-video{display:block;width:var(--clip-w,553px);height:auto;max-width:100%;background:#000;
+  .vz-video{display:block;width:var(--clip-w,560px);height:auto;max-width:100%;background:#000;
     border:2px solid var(--tan);border-radius:3px;cursor:pointer}
   /* THE PICTURE'S OWN BOX. It is the positioning context for the controls, so they sit on the picture and
      never over the words — the transcript is a separate element on the page, not a child of the player. */
@@ -2002,19 +2001,18 @@ p:has(>input.gap:only-child){text-align:left}
   .vz-link{display:inline-block;font:600 14px var(--serif)}
 
   /* An in-block drawing is the builder's to size: `--map-w` replaces the default width (any CSS length).
-     THE WIDTH IS A REAL LENGTH, NOT A PERCENTAGE — 533px, half of the 1146px in-block row at the 1200px
-     content width the sheet is built for, less 40px for the space between two cells — because a percentage
-     here is measured against a cell the solver sizes from this drawing, and that circle collapses the drawing
-     to a fraction of the row. The drawing is 3:2, so 533px is 355px tall, and two of them sit side by side in
-     one row. `max-width:100%` returns only under 1024px, where a fixed width would overflow: there the
-     drawing takes the screen's width instead of being clipped. The wrapper hugs the drawing (the svg is the
+     THE WIDTH IS A REAL LENGTH, NOT A PERCENTAGE — 560px, half of the 1146px in-block row less its 26px cell
+     gap at the 1200px content width the sheet is built for — because a percentage here is measured against a
+     cell the solver sizes from this drawing, and that circle collapses the drawing to a fraction of the row.
+     The drawing is 3:2, so 560px is about 373px tall, and two of them sit side by side in one row.
+     `max-width:100%` lets it shrink when its cell is narrower. The wrapper hugs the drawing (the svg is the
      only thing that gives the wrapper its height) so the tick labels laid over it in % stay on their places
      at every width. */
   /* THE DRAWING IS AN OBJECT ON THE SHEET, like a chart: the map casts the sheet's shadow, so it reads as
      a panel laid on the page rather than ink printed into it. ITS FRAME COMES WITH THE ELEMENT — the tan
      2px rule at the sheet's smallest radius, the frame the player wears — so no copy of the markup writes
      a border of its own around the wrapper. */
-  .vz-map{position:relative;width:var(--map-w,533px);margin-inline:auto;
+  .vz-map{position:relative;width:var(--map-w,560px);max-width:100%;
     border:2px solid var(--tan);border-radius:3px;box-shadow:var(--shadow-3)}
   @media (max-width:1024px){.vz-map{max-width:100%}}
   .vz-map>svg{display:block;width:100%;height:auto}
