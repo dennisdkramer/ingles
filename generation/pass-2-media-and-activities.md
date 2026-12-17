@@ -55,8 +55,8 @@ Read only:
 - `generation/media/clips.json`, and `generation/media/clip-pools.json` / `generation/media/clip-patterns.json` when searching for a clip;
 - Only when adding more displayed pronunciation: `## [TARGET LANGUAGE] - [NATIVE LANGUAGE]` section of `generation/pronunciation-rules.md` (for example, `## [American English - Brazilian Portuguese]`); if no matching section exists, write no pronunciation markup.
 - `generation/media/clip.mjs`, `generation/media/audio.mjs`, and `generation/media/AUDIO.md` when acquiring or registering media. Pass `clip.mjs` the canonical `--track=<track>` for asset identity and `--target-locale=<[TARGET LOCALE]>` so captions, audio, and transcript matching use the track's language; `audio.mjs` needs no language flag;
-- `generation/elements/element.mjs` (the registry reader; `generation/elements/index.json` is its data file). After the blueprint in the authoring order below, run `node generation/elements/element.mjs --id=prompt,response,qtable` and read those objects before authoring Quiz A and Quiz B items. When choosing a presentation later, run `node generation/elements/element.mjs --list` and read `id` and `usage` for the registry catalogs and every entry. Do not read full entries for unchosen items. After the selection gate below, run `node generation/elements/element.mjs --id=prompt`, `--id=response`, `--id=containers`, `--id=standalone`, `--id=elements`, or `--id=<id>` to receive the whole catalog or entry object. For `tense-axis`, add `--tense=<tense> --sentence="..."` and optional `--gloss-before`/`--gloss-now` to resolve every top-level form's markup. The helper is the only element/markup source;
-- Registry mechanics: `prompt`, `response`, `containers`, `standalone`, and `elements` are top-level catalogs. `listen-button` is a markup item, not a lesson element. Do not select `bar-chart`, `question-item`, or `state-mark`; they are DEPRECATED. The `checkbox` answer type is DEPRECATED. Entries with `game: true` are games; run `node generation/elements/element.mjs --id=games` for the compact list, use at most one per lesson only in a training section (never Quiz A or Quiz B), and read its full entry with `--id=<id>` after the selection gate;
+- `generation/elements/element.mjs` (the registry reader; `generation/elements/index.json` is its data file). After the blueprint in the authoring order below, run `node generation/elements/element.mjs --id=prompt,response,qtable` and read those objects before authoring Quiz A and Quiz B items. After the quiz step, run `node generation/elements/element.mjs --id=games` for the compact game options and `--id=options` for the name and usage of the remaining activities and elements not already consumed (no prompt, response, qtable, or games). Do not read full entries for unchosen items. After the selection gate below, run `node generation/elements/element.mjs --id=<id>` to receive the selected entry's complete instructions and markup. For `tense-axis`, add `--tense=<tense> --sentence="..."` and optional `--gloss-before`/`--gloss-now` to resolve every top-level form's markup. The helper is the only element/markup source;
+- Registry mechanics: `prompt`, `response`, `containers`, `standalone`, and `elements` are top-level catalogs. `listen-button` is a markup item, not a lesson element. Entries with `game: true` are games; run `node generation/elements/element.mjs --id=games` for the compact list, use at most one per lesson only in a training section (never Quiz A or Quiz B), and read its full entry with `--id=<id>` after the selection gate;
 
 
 ## Fragment boundaries
@@ -82,12 +82,13 @@ Use this order:
    Fix the target constructs, intended student operation, difficulty, target locale/dialect, vocabulary, traps, and item counts before choosing presentation.
    Sketch the Quiz A/B concept-and-difficulty blueprint now, but do not author quiz items yet.
 2. **Consume the core registry objects.** Run `node generation/elements/element.mjs --id=prompt,response,qtable` and read those objects before authoring Quiz A and Quiz B items.
-3. **Choose and author the lesson's game, if any, before the quiz.** Run `node generation/elements/element.mjs --id=games` to read the game presentations. After the selection gate below, read the chosen game's full entry with `--id=<id>` and author it into a training section as a complete `.game` block with ordinary items. Do not put a game in Quiz A or Quiz B.
-4. **Author Quiz A and Quiz B items** from the blueprint and the core registry markup (no games).
+3. **Author Quiz A and Quiz B items** from the blueprint and the core registry markup (no games).
    Apply the same selection gate to Quiz A's presentation and Quiz B's standard activity and markup.
-5. **Build the main teaching and training content.** Acquire and integrate the lesson's clip and/or song and the media and activities the teaching needs, then revise the Pass-1 prose around them.
+4. **Choose and author the lesson's game, if any.** Run `node generation/elements/element.mjs --id=games` to read the game presentations. After the selection gate below, read the chosen game's full entry with `--id=<id>` and author it into a training section as a complete `.game` block with ordinary items. Do not put a game in Quiz A or Quiz B.
+5. **Consume the remaining activity and element options.** Run `node generation/elements/element.mjs --id=options` and read the name and usage of the remaining activities and elements not already consumed (no prompt, response, qtable, or games). Decide what the teaching needs, then after the selection gate read each chosen entry with `--id=<id>`.
+6. **Build the main teaching and training content.** Acquire and integrate the lesson's clip and/or song and the media and activities the teaching needs, then revise the Pass-1 prose around them.
    Complete the selection gate below before reading any selected entry's full markup.
-6. **Audit language and assessment before structure.** Confirm that the chosen presentation has not changed the construct, operation, difficulty, dialect, vocabulary load, or answer requirements, except for the explicit Quiz B presentation transformations above.
+7. **Audit language and assessment before structure.** Confirm that the chosen presentation has not changed the construct, operation, difficulty, dialect, vocabulary load, or answer requirements, except for the explicit Quiz B presentation transformations above.
 
 ### Selection gate: lock content and operation before presentation
 
@@ -109,7 +110,7 @@ Choose a game directly when it fits; do not author a traditional activity first 
 
 ## Media and elements
 
-An element is optional. Add one only when it does teaching work that the prose alone cannot do as well. There is no quota and no required mix. For the remaining registered elements (`timeline-sequence`, `tense-axis`, `interactive-time-relation-axis`, `street-map`, `video-clip`, `song-audio`, `parts-of-speech`, `inline-gloss`, `ruby-translation`, `ruby-sound`), use `--list` for usage and, after the selection gate, `--id=<id>` for the chosen entry's complete instructions and markup.
+An element is optional. Add one only when it does teaching work that the prose alone cannot do as well. There is no quota and no required mix. The remaining registered elements (`timeline-sequence`, `tense-axis`, `interactive-time-relation-axis`, `street-map`, `video-clip`, `song-audio`, `parts-of-speech`, `inline-gloss`, `ruby-translation`, `ruby-sound`) are listed by `--id=options`; after the selection gate, read a chosen entry with `--id=<id>` for its complete instructions and markup.
 
 Every element is integrated: the prose before it says what to notice, and the prose after it uses what the element showed. An element the lesson never returns to is decoration.
 An activity should sit near the content it references.
@@ -133,7 +134,8 @@ A missing or broken roadmap clip is a repair case, not a supplemental slot: use 
 ## Other elements
 
 - **Dialog.** A dialog is one presentation style among many, not an obligation. Set it up, use its lines, and return to it. A `gaps` version built from the same conversation would print its answers above it; reuse one conversation for both only when the owner explicitly asks for that. Use the registry `dialog` entry's `default` for display and `gaps` for missing turns.
-- **Maps.** Use only the canonical `street-map` registry entry, including its complete SVG. Do not invent map geography or a second map. The keyed `map-response` activity is dropped; do not author its tick overlay. Registry `image/media figure`, `set/grid`, `plain/numbered sequence`, `reveal panel`, and `folded section` entries do not exist and must not be invented.
+- **Timeline.** When the lesson teaches the temporal characteristics, use, or limitations of a verb tense, add the timeline element — `tense-axis` for English targets or `interactive-time-relation-axis` for other target languages — generally one per page. `timeline-sequence` is for chronological events, stages, or steps whose order is the teaching point, not for a verb form's relation to now.
+- **Maps.** Use only the canonical `street-map` registry entry, including its complete SVG. Do not invent map geography or a second map.
 - **POS.** Parts of speech uses the `recipient` sibling only for direct/indirect-object teaching.
 
 ## Training and activities

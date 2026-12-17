@@ -57,11 +57,6 @@
         "usage": "A multiline written answer.",
         "instructions": "data-answer holds accepted alternatives separated by |. Do not author a class or width; the sheet numbers the line or cell that holds the textarea.",
         "markup": "<textarea style=\"--lines:[[LINE_COUNT]]\" data-answer=\"[[ACCEPTED_ANSWER_OR_ALTERNATIVES]]\" placeholder=\"[[ANSWER_PLACEHOLDER]]\"></textarea>"
-      },
-      "checkbox": {
-        "usage": "DEPRECATED",
-        "instructions": "DEPRECATED",
-        "markup": " "
       }
     }
   },
@@ -327,39 +322,12 @@
           }
         ]
       },
-      "bar-chart": {
-        "common_name": "Bar chart",
-        "usage": "DEPRECATED",
-        "default": {
-          "full_inclusion_instructions": "DEPRECATED",
-          "markup": " "
-        },
-        "optional_subelements": []
-      },
-      "question-item": {
-        "common_name": "Question-item shell",
-        "usage": "DEPRECATED",
-        "default": {
-          "full_inclusion_instructions": "DEPRECATED",
-          "markup": " "
-        },
-        "optional_subelements": []
-      },
       "listen-button": {
         "common_name": "Listen button",
         "usage": "Markup item, not a lesson activity. Use to supply authored audio from data-say inside an item, chart, or game. It is a control, not a standalone teaching element.",
         "default": {
           "full_inclusion_instructions": "Use a button.listen with type=button and data-say containing the exact words to speak. Use it inside the item whose answer it supplies so the answer key and prompt stay associated. Do not treat the visible arrow as the prompt, and do not use it for recorded media that belongs in video-clip or song-audio.",
           "markup": "<button class=\"listen\" type=\"button\" data-say=\"[[SPOKEN_TEXT]]\">▶</button>"
-        },
-        "optional_subelements": []
-      },
-      "state-mark": {
-        "common_name": "State mark",
-        "usage": "DEPRECATED",
-        "default": {
-          "full_inclusion_instructions": "DEPRECATED",
-          "markup": " "
         },
         "optional_subelements": []
       },

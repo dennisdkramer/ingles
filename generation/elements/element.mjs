@@ -10,13 +10,16 @@
  *   node generation/elements/element.mjs --id=elements
  *   node generation/elements/element.mjs --id=prompt,response,qtable
  *   node generation/elements/element.mjs --id=games
+ *   node generation/elements/element.mjs --id=options
  *   node generation/elements/element.mjs --id=timeline-sequence
  *   node generation/elements/element.mjs --id=tense-axis --tense=simple-past --sentence="I wrote it."
  *
  * --list prints id and usage for every catalog and entry. --id prints the whole
  * catalog or entry object as JSON; comma-separated ids print an object keyed by
- * the requested ids. For tense-axis, optional --tense/--sentence/--gloss-* args
- * resolve the markup of every top-level form.
+ * the requested ids. --id=games and --id=options return compact name/usage
+ * catalogs (game presentations; remaining activities/elements not yet consumed).
+ * For tense-axis, optional --tense/--sentence/--gloss-* args resolve the markup
+ * of every top-level form.
  */
 import fs from 'fs';
 import path from 'path';
@@ -41,6 +44,7 @@ function usage() {
   console.log('       node generation/elements/element.mjs --id=<prompt|response|containers|standalone|elements|id>');
   console.log('       node generation/elements/element.mjs --id=prompt,response,qtable');
   console.log('       node generation/elements/element.mjs --id=games');
+  console.log('       node generation/elements/element.mjs --id=options');
   console.log('       node generation/elements/element.mjs --id=tense-axis --tense=<tense> --sentence="..." [--gloss-before="..."] [--gloss-now="..."]');
 }
 
@@ -75,20 +79,38 @@ if (!idArg) {
   process.exit(2);
 }
 const ids = idArg.split(',').map(part => part.trim()).filter(Boolean);
+const summaryOf = (id, entry) => ({ common_name: entry.common_name || id, usage: entry.usage || entry.full_inclusion_instructions || '' });
 function gameCatalog() {
   const games = {};
   for (const [id, entry] of Object.entries(entryTypes(catalogs.elements))) {
-    if (entry.game === true) games[id] = { common_name: entry.common_name, usage: entry.usage };
+    if (entry.game === true) games[id] = summaryOf(id, entry);
   }
   return {
     usage: 'Game presentations for a lesson training section. Choose at most one; read the chosen entry with --id=<id>.',
     types: games,
   };
 }
-const lookup = id => (id === 'games' ? gameCatalog() : catalogs[id] || allTypes[id]);
+function optionsCatalog() {
+  const options = {};
+  for (const [id, entry] of Object.entries(entryTypes(catalogs.containers))) {
+    if (id !== 'qtable') options[id] = summaryOf(id, entry);
+  }
+  for (const [id, entry] of Object.entries(entryTypes(catalogs.standalone))) {
+    options[id] = summaryOf(id, entry);
+  }
+  for (const [id, entry] of Object.entries(entryTypes(catalogs.elements))) {
+    if (entry.game === true) continue;
+    options[id] = summaryOf(id, entry);
+  }
+  return {
+    usage: 'Remaining activity and element options not already consumed (no prompt, response, qtable, or games). Read a chosen entry with --id=<id>.',
+    types: options,
+  };
+}
+const lookup = id => (id === 'games' ? gameCatalog() : id === 'options' ? optionsCatalog() : catalogs[id] || allTypes[id]);
 const missing = ids.filter(id => !lookup(id));
 if (missing.length) {
-  const available = [...Object.keys(catalogs), 'games', ...Object.keys(allTypes)].join(', ');
+  const available = [...Object.keys(catalogs), 'games', 'options', ...Object.keys(allTypes)].join(', ');
   console.error(`unknown element "${missing.join(', ')}". Available: ${available}`);
   process.exit(2);
 }
