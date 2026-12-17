@@ -1,12 +1,21 @@
 #!/usr/bin/env node
 /**
- * Read the self-contained registry and print an entry's inclusion instructions and markup.
+ * Read the self-contained registry.
  *
  *   node generation/elements/element.mjs --list
+ *   node generation/elements/element.mjs --id=prompt
+ *   node generation/elements/element.mjs --id=response
+ *   node generation/elements/element.mjs --id=containers
+ *   node generation/elements/element.mjs --id=standalone
+ *   node generation/elements/element.mjs --id=elements
+ *   node generation/elements/element.mjs --id=prompt,response,qtable
  *   node generation/elements/element.mjs --id=timeline-sequence
  *   node generation/elements/element.mjs --id=tense-axis --tense=simple-past --sentence="I wrote it."
- *   node generation/elements/element.mjs --id=tense-axis --version=a --tense=present-perfect --sentence="I have lost my keys." --gloss-before="started" --gloss-now="result"
- *   node generation/elements/element.mjs --id=video-clip --version=a --json
+ *
+ * --list prints id and usage for every catalog and entry. --id prints the whole
+ * catalog or entry object as JSON; comma-separated ids print an object keyed by
+ * the requested ids. For tense-axis, optional --tense/--sentence/--gloss-* args
+ * resolve the markup of every top-level form.
  */
 import fs from 'fs';
 import path from 'path';
@@ -28,96 +37,99 @@ const fill = (text, token, value) => text.split('[[' + token + ']]').join(value)
 
 function usage() {
   console.log('usage: node generation/elements/element.mjs --list');
-  console.log('       node generation/elements/element.mjs --id=<id> [--version=<a|b|...>] [--json]');
+  console.log('       node generation/elements/element.mjs --id=<prompt|response|containers|standalone|elements|id>');
+  console.log('       node generation/elements/element.mjs --id=prompt,response,qtable');
   console.log('       node generation/elements/element.mjs --id=tense-axis --tense=<tense> --sentence="..." [--gloss-before="..."] [--gloss-now="..."]');
 }
 
 const index = JSON.parse(fs.readFileSync(INDEX, 'utf8'));
-const elements = Array.isArray(index.elements) ? index.elements : [];
+const catalogs = {
+  prompt: index.prompt,
+  response: index.response,
+  containers: index.containers,
+  standalone: index.standalone,
+  elements: index.elements
+};
+const typesOf = catalog => (catalog && catalog.types && typeof catalog.types === 'object') ? catalog.types : {};
+const isEntry = value => value && typeof value === 'object' && !Array.isArray(value);
+const entryTypes = catalog => Object.fromEntries(Object.entries(typesOf(catalog)).filter(([, value]) => isEntry(value)));
+const allTypes = {};
+for (const catalog of Object.values(catalogs)) Object.assign(allTypes, entryTypes(catalog));
 
 if (flag('list')) {
-  for (const element of elements) {
-    console.log(`${element.id} — ${element.common_name} — ${element.usage}`);
+  for (const [id, catalog] of Object.entries(catalogs)) {
+    if (!catalog) continue;
+    console.log(`${id} — ${catalog.usage || catalog.definition || 'catalog'}`);
+    for (const [entryId, entry] of Object.entries(entryTypes(catalog))) {
+      console.log(`${entryId} — ${entry.usage || 'entry'}`);
+    }
   }
   process.exit(0);
 }
 
-const id = arg('id');
-if (!id) {
+const idArg = arg('id');
+if (!idArg) {
   usage();
   process.exit(2);
 }
-const element = elements.find(item => item.id === id);
-if (!element) {
-  console.error(`unknown element "${id}". Available: ${elements.map(item => item.id).join(', ')}`);
+const ids = idArg.split(',').map(part => part.trim()).filter(Boolean);
+const lookup = id => catalogs[id] || allTypes[id];
+const missing = ids.filter(id => !lookup(id));
+if (missing.length) {
+  const available = [...Object.keys(catalogs), ...Object.keys(allTypes)].join(', ');
+  console.error(`unknown element "${missing.join(', ')}". Available: ${available}`);
+  process.exit(2);
+}
+if (ids.length > 1 && arg('version')) {
+  console.error('--version applies to a single id only.');
   process.exit(2);
 }
 
-const versionArg = arg('version');
-const selectedVersion = versionArg
-  ? (element.versions || []).find(version => version.label === versionArg)
-  : null;
-if (versionArg && !selectedVersion) {
-  console.error(`unknown version "${versionArg}" for ${id}. Available: ${(element.versions || []).map(version => version.label).join(', ') || '(none)'}`);
-  process.exit(2);
-}
-
-let markup = selectedVersion ? selectedVersion.markup : element.parent.markup;
-if (id === 'tense-axis') {
+function resolveTenseAxis(element) {
   const tense = arg('tense');
+  const sentence = arg('sentence');
+  const before = arg('gloss-before');
+  const now = arg('gloss-now');
+  if (!(tense || sentence || before || now)) return element;
   if (!tense || !(element.tenses || []).includes(tense)) {
     console.error(`--tense must be one of: ${(element.tenses || []).join(', ')}`);
     process.exit(2);
   }
-  const sentence = arg('sentence');
   if (!sentence) {
-    console.error('--sentence is required for tense-axis');
+    console.error('--sentence is required when resolving tense-axis markup');
     process.exit(2);
   }
-  const before = arg('gloss-before');
-  const now = arg('gloss-now');
   const glosses = [];
   if (before) glosses.push(`<span class="tln-gloss" data-at="before">${esc(before)}</span>`);
   if (now) glosses.push(`<span class="tln-gloss" data-at="now">${esc(now)}</span>`);
   const perfectMark = tense === 'present-perfect' || tense === 'future-perfect'
     ? '<i class="tln-span"></i>'
     : tense === 'past-perfect' ? '<i class="tln-sweep"></i>' : '';
-  markup = fill(markup, 'TENSE', esc(tense));
-  markup = fill(markup, 'SENTENCE', esc(sentence));
-  markup = fill(markup, 'SENTENCE_WITH_OPTIONAL_POS_MARKUP', esc(sentence));
-  markup = fill(markup, 'PERFECT_MARK', perfectMark);
-  markup = fill(markup, 'GLOSSES', glosses.join('\n    '));
+  for (const key of Object.keys(element)) {
+    const value = element[key];
+    if (!value || typeof value !== 'object' || Array.isArray(value) || typeof value.markup !== 'string') continue;
+    let markup = value.markup;
+    markup = fill(markup, 'TENSE', esc(tense));
+    markup = fill(markup, 'SENTENCE', esc(sentence));
+    markup = fill(markup, 'SENTENCE_WITH_OPTIONAL_POS_MARKUP', esc(sentence));
+    markup = fill(markup, 'PERFECT_MARK', perfectMark);
+    markup = fill(markup, 'GLOSSES', glosses.join('\n    '));
+    value.markup = markup;
+  }
+  return element;
 }
 
-if (flag('json')) {
-  console.log(JSON.stringify({
-    ...element,
-    name: element.common_name,
-    markup,
-    selected_version: selectedVersion ? selectedVersion.label : null,
-  }, null, 2));
-  process.exit(0);
+if (arg('version')) {
+  console.error('--version has been removed; --id returns the whole element object. Choose a top-level sibling.');
+  process.exit(2);
 }
 
-console.log(`# ${element.common_name}`);
-console.log(`number: ${element.number}`);
-console.log(`id: ${element.id}`);
-console.log(`entry type: ${element.entry_type}`);
-console.log(`inclusion possibility: ${element.inclusion_possibility}`);
-console.log(`usage: ${element.usage}`);
-if (element.aliases) console.log(`aliases: ${element.aliases.join(', ')}`);
-if (element.language_scope) console.log(`language scope: ${JSON.stringify(element.language_scope)}`);
-if (element.do_not_use) console.log('DO NOT USE: registered for later wiring only.');
-console.log('\n[P] full inclusion instructions:\n' + element.parent.full_inclusion_instructions);
-console.log('\n[P] markup:\n' + element.parent.markup);
-for (const version of element.versions || []) {
-  console.log(`\n[V${version.label}] full instructions:\n${version.full_instructions}`);
-  console.log(`\n[V${version.label}] markup:\n${version.markup}`);
-}
-for (const subelement of element.optional_subelements || []) {
-  console.log(`\n[${subelement.label}] optional subelement:\n${subelement.instructions}`);
-  console.log(`\n[${subelement.label}] markup:\n${subelement.markup}`);
-}
-if (selectedVersion || id === 'tense-axis') {
-  console.log('\nSelected/resolved markup:\n' + markup);
+if (ids.length === 1) {
+  let element = lookup(ids[0]);
+  if (ids[0] === 'tense-axis') element = resolveTenseAxis(element);
+  console.log(JSON.stringify(element, null, 2));
+} else {
+  const result = {};
+  for (const id of ids) result[id] = lookup(id);
+  console.log(JSON.stringify(result, null, 2));
 }

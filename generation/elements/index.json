@@ -1,7 +1,7 @@
 {
   "version": 1,
   "prompt": {
-    "definition": "Anything - a question, a word, phrase, sentence, setup line, audio (with <span data-hear> text, or a .listen button) which prompts the student to perform any response (with keyed controls) as intended by the lesson. Prompts (are usually) an instruction line - a single item - which calls for and is paired with a single response, but they may instead be accompanying information/instruction/a hint/etc for a single other prompt/response of any type, OR an instruction, contextualization, limitation, etc.. which apply to two or more prompts of any type and their paired responses. All types referenced by mention in this `definition` have the same precedence as those named in `types`, which are there because they require different markup or scope or specific handling, not special value - not even when it is well-scoped.",
+    "definition": "Anything (eg. a question, a word, phrase, sentence, setup line, audio (with <span data-hear> text, or a .listen button), a per-response cue, an instruction - which may apply to one, some, or all response items, etc..)  which prompts the student to perform any response (with keyed controls) as intended by the lesson. Prompts are usually a single item - which calls for and is paired with a single response, but they may instead be accompanying information/instruction/a hint/etc for a single other prompt/response of any type, OR an instruction, contextualization, limitation, etc.. which apply to two or more prompts of any type and their paired responses. All types referenced/mentioned in this `definition` have the same precedence as any in `types`, which are there because of their requirements, not their value.",
     "wrap": {
       "item": "Write a prompt and its response as one line, cell, or table item. Do not add an item wrapper, item number, or number span: the sheet numbers every item automatically at the start of its table row, line, or cell. Typed responses carry data-answer on the control; multiple-choice responses are qtable tables whose item tbody carries data-group and whose correct option input carries data-correct.",
       "accompanying": "Any two or more prompts associated with the same one response are written together in the same line, cell, or table item; do not add a wrapper.",
@@ -9,10 +9,6 @@
     },
     "types": {
       "usage": "No type of prompt is preferred over another at a broad scope - each has strengths and weaknesses, especially when considered against the language modality that the track/lesson is focused on and/or the needs of the specific student.  A student whose goal is to understand the accent of their foreign clients, one whose goal is to pick up chicks at the beach, and another who is a kid who needs to write essays for school - these students will see different taught content in the lesson, and should also face very different prompt/response modalities. When choosing items here, consider the benefits and drawbacks: One modality may enable the student to produce answers that they may not have been able to in another - but that may mean that the difficulty band which produces effective learning in that modality is very narrow. Author carefully! A good prompt may introduce a comprehension challenge of its own, independently of producing the response. At the same time, the challenge cannot be too severe as to risk the student quickly giving up or guessing at random - this outcome is a severe failure mode: the student may become disheartened, and they are unlikely to admit directly when they didnt have a clue what the answer was.",
-      "fill_in_the_blank": {
-        "usage": "Any target language text with word(s) missing. The gap may come at any position including the end. Write the sentence on one line or cell with the gap input inline; the sheet numbers the line automatically from the data-answer control.",
-        "markup": "[[TEXT_BEFORE_BLANK]] <input data-answer=\"[[ACCEPTED_ANSWER_OR_ALTERNATIVES]]\"> [[TEXT_AFTER_BLANK]]"
-      },
       "error_correction": {
         "usage": "A sentence with an error that the student might be expected to make; pair it with a typed response control on the same line or cell.",
         "markup": "[[SENTENCE_WITH_ERROR(S)]]"
@@ -32,7 +28,7 @@
     "types": {
       "mc": {
         "usage": "Prompt must have only one correct answer. Use four options. Multiple choice is always a table: use containers.types qtable, qtable.v, or qtable.h. The prompt is the first row; options follow. Put data-correct on the correct option's input and nowhere else. Author no option value, no radio name, no letter, and no number; options may be placed in any order.",
-        "markup": "<table class=\"qtable\">\n  <tbody data-group=\"[[GROUP_TOKEN]]\">\n    <tr><td colspan=\"4\">[[QUESTION_STEM]]</td></tr>\n    <tr class=\"qopts\">\n      <td><label><input type=\"radio\"><span>[[OPTION_1]]</span></label></td>\n      <td><label><input type=\"radio\" data-correct><span>[[OPTION_2]]</span></label></td>\n      <td><label><input type=\"radio\"><span>[[OPTION_3]]</span></label></td>\n      <td><label><input type=\"radio\"><span>[[OPTION_4]]</span></label></td>\n    </tr>\n  </tbody>\n  [[ADDITIONAL_ITEM_TBODY_BLOCKS]]\n</table>",
+        "markup": "<table class=\"qtable\">\n  <tbody data-group=\"[[GROUP_TOKEN]]\">\n    <tr><td colspan=\"4\">[[QUESTION_STEM]]</td></tr>\n    <tr class=\"qopts\">\n      <td><label><input type=\"radio\"><span>[[OPTION_1]]</span></label></td>\n      <td><label><input type=\"radio\" data-correct><span>[[OPTION_2]]</span></label></td>\n      <td><label><input type=\"radio\"><span>[[OPTION_3]]</span></label></td>\n      <td><label><input type=\"radio\"><span>[[OPTION_4]]</span></label></td>\n    </tr>\n  </tbody>\n</table>",
         "wrap": {
           "qtable": {
             "when": "stem + options in the same row overflow the row by less than the stem text length",
@@ -48,8 +44,12 @@
           }
         }
       },
+	  "fill_in_the_blank": {
+        "usage": "Any target language text with word(s) missing. The gap may come at any position including the end. Write the sentence on one line or cell with the gap input inline; the sheet numbers the line automatically from the data-answer control.",
+        "markup": "[[TEXT_BEFORE_BLANK]] <input data-answer=\"[[ACCEPTED_ANSWER_OR_ALTERNATIVES]]\"> [[TEXT_AFTER_BLANK]]"
+      },
       "gap": {
-        "usage": "A typed inline blank.",
+        "usage": "A blank - an input for the student to type into which may",
         "instructions": "data-answer holds accepted alternatives separated by |. Do not author a class, width, or --gap-w: the sheet sizes the field from the answer and numbers the line.",
         "markup": "<input data-answer=\"[[ACCEPTED_ANSWER_OR_ALTERNATIVES]]\">"
       },
@@ -77,17 +77,17 @@
       },
       "qtable": {
         "usage": "Multiple-choice table with the prompt row over one options row.",
-        "instructions": "One item is one tbody[data-group] carrying a short random token; additional items are more tbody[data-group] blocks. The first row holds the prompt; option rows hold label>input+span choices. Put data-correct on the correct option's input and nowhere else. Author no option value, radio name, item number, option letter, or label class. Options may be in any order.",
-        "markup": "<table class=\"qtable\">\n  <tbody data-group=\"[[GROUP_TOKEN]]\">\n    <tr><td colspan=\"4\">[[QUESTION_STEM]]</td></tr>\n    <tr class=\"qopts\">\n      <td><label><input type=\"radio\"><span>[[OPTION_1]]</span></label></td>\n      <td><label><input type=\"radio\" data-correct><span>[[OPTION_2]]</span></label></td>\n      <td><label><input type=\"radio\"><span>[[OPTION_3]]</span></label></td>\n      <td><label><input type=\"radio\"><span>[[OPTION_4]]</span></label></td>\n    </tr>\n  </tbody>\n  [[ADDITIONAL_ITEM_TBODY_BLOCKS]]\n</table>"
+        "instructions": "One item is one table with one tbody[data-group] carrying a short random token; write each item as its own table. The first row holds the prompt; option rows hold label>input+span choices. Put data-correct on the correct option's input and nowhere else. Author no option value, radio name, item number, option letter, or label class. Options may be in any order.",
+        "markup": "<table class=\"qtable\">\n  <tbody data-group=\"[[GROUP_TOKEN]]\">\n    <tr><td colspan=\"4\">[[QUESTION_STEM]]</td></tr>\n    <tr class=\"qopts\">\n      <td><label><input type=\"radio\"><span>[[OPTION_1]]</span></label></td>\n      <td><label><input type=\"radio\" data-correct><span>[[OPTION_2]]</span></label></td>\n      <td><label><input type=\"radio\"><span>[[OPTION_3]]</span></label></td>\n      <td><label><input type=\"radio\"><span>[[OPTION_4]]</span></label></td>\n    </tr>\n  </tbody>\n</table>"
       },
       "qtable.v": {
         "usage": "Multiple-choice table with the prompt row over one option per row.",
-        "instructions": "One item is one tbody[data-group] carrying a short random token; additional items are more tbody[data-group] blocks. The first row holds the prompt; option rows hold label>input+span choices. Put data-correct on the correct option's input and nowhere else. Author no option value, radio name, item number, option letter, or label class. Options may be in any order.",
-        "markup": "<table class=\"qtable v\">\n  <tbody data-group=\"[[GROUP_TOKEN]]\">\n    <tr><td>[[QUESTION_STEM]]</td></tr>\n    <tr class=\"qopts\"><td><label><input type=\"radio\"><span>[[OPTION_1]]</span></label></td></tr>\n    <tr class=\"qopts\"><td><label><input type=\"radio\" data-correct><span>[[OPTION_2]]</span></label></td></tr>\n    <tr class=\"qopts\"><td><label><input type=\"radio\"><span>[[OPTION_3]]</span></label></td></tr>\n    <tr class=\"qopts\"><td><label><input type=\"radio\"><span>[[OPTION_4]]</span></label></td></tr>\n  </tbody>\n  [[ADDITIONAL_ITEM_TBODY_BLOCKS]]\n</table>"
+        "instructions": "One item is one table with one tbody[data-group] carrying a short random token; write each item as its own table. The first row holds the prompt; option rows hold label>input+span choices. Put data-correct on the correct option's input and nowhere else. Author no option value, radio name, item number, option letter, or label class. Options may be in any order.",
+        "markup": "<table class=\"qtable v\">\n  <tbody data-group=\"[[GROUP_TOKEN]]\">\n    <tr><td>[[QUESTION_STEM]]</td></tr>\n    <tr class=\"qopts\"><td><label><input type=\"radio\"><span>[[OPTION_1]]</span></label></td></tr>\n    <tr class=\"qopts\"><td><label><input type=\"radio\" data-correct><span>[[OPTION_2]]</span></label></td></tr>\n    <tr class=\"qopts\"><td><label><input type=\"radio\"><span>[[OPTION_3]]</span></label></td></tr>\n    <tr class=\"qopts\"><td><label><input type=\"radio\"><span>[[OPTION_4]]</span></label></td></tr>\n  </tbody>\n</table>"
       },
       "qtable.h": {
         "usage": "Multiple-choice table with the prompt in the first column and the options across the same row.",
-        "instructions": "One item is one tbody[data-group] carrying a short random token; additional items are more tbody[data-group] blocks. The prompt is the first cell (first column) of the single tr.qopts row and the options follow across the columns. Put data-correct on the correct option's input and nowhere else. Author no option value, radio name, item number, option letter, or label class. Options may be in any order.",
+        "instructions": "One item is one table with one tbody[data-group] carrying a short random token; write each item as its own table. The prompt is the first cell (first column) of the single tr.qopts row and the options follow across the columns. Put data-correct on the correct option's input and nowhere else. Author no option value, radio name, item number, option letter, or label class. Options may be in any order.",
         "markup": "<table class=\"qtable h\">\n  <tbody data-group=\"[[GROUP_TOKEN]]\">\n    <tr class=\"qopts\">\n      <td>[[QUESTION_STEM]]</td>\n      <td><label><input type=\"radio\"><span>[[OPTION_1]]</span></label></td>\n      <td><label><input type=\"radio\" data-correct><span>[[OPTION_2]]</span></label></td>\n      <td><label><input type=\"radio\"><span>[[OPTION_3]]</span></label></td>\n      <td><label><input type=\"radio\"><span>[[OPTION_4]]</span></label></td>\n    </tr>\n  </tbody>\n</table>"
       }
     }

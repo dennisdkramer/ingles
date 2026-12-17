@@ -55,8 +55,8 @@ Read only:
 - `generation/media/clips.json`, and `generation/media/clip-pools.json` / `generation/media/clip-patterns.json` when searching for a clip;
 - Only when adding more displayed pronunciation: `## [TARGET LANGUAGE] - [NATIVE LANGUAGE]` section of `generation/pronunciation-rules.md` (for example, `## [American English - Brazilian Portuguese]`); if no matching section exists, write no pronunciation markup.
 - `generation/media/clip.mjs`, `generation/media/audio.mjs`, and `generation/media/AUDIO.md` when acquiring or registering media. Pass `clip.mjs` the canonical `--track=<track>` for asset identity and `--target-locale=<[TARGET LOCALE]>` so captions, audio, and transcript matching use the track's language; `audio.mjs` needs no language flag;
-- `generation/elements/element.mjs` (the registry reader; `generation/elements/index.json` is its data file). At the start of Pass 2, run `node generation/elements/element.mjs --list` and read `id` and `usage` for the registry catalogs and every entry. Do not read full entries for unchosen items. After the selection gate below, run `node generation/elements/element.mjs --id=stems`, `--id=answers`, `--id=containers`, `--id=standalone`, `--id=elements`, or `--id=<id>` to receive the whole catalog or entry object. For `tense-axis`, add `--tense=<tense> --sentence="..."` and optional `--gloss-before`/`--gloss-now` to resolve every top-level form's markup. The helper is the only element/markup source;
-- Registry mechanics: `stems`, `answers`, `containers`, `standalone`, and `elements` are top-level catalogs. `listen-button` is a markup item, not a lesson element. Do not select `bar-chart`, `question-item`, or `state-mark`; they are DEPRECATED. The `checkbox` answer type is DEPRECATED. Entries with `game: true` are games; use at most one per lesson and only when it fits;
+- `generation/elements/element.mjs` (the registry reader; `generation/elements/index.json` is its data file). After the blueprint in the authoring order below, run `node generation/elements/element.mjs --id=prompt,response,qtable` and read those objects before authoring Quiz A and Quiz B items. When choosing a presentation later, run `node generation/elements/element.mjs --list` and read `id` and `usage` for the registry catalogs and every entry. Do not read full entries for unchosen items. After the selection gate below, run `node generation/elements/element.mjs --id=prompt`, `--id=response`, `--id=containers`, `--id=standalone`, `--id=elements`, or `--id=<id>` to receive the whole catalog or entry object. For `tense-axis`, add `--tense=<tense> --sentence="..."` and optional `--gloss-before`/`--gloss-now` to resolve every top-level form's markup. The helper is the only element/markup source;
+- Registry mechanics: `prompt`, `response`, `containers`, `standalone`, and `elements` are top-level catalogs. `listen-button` is a markup item, not a lesson element. Do not select `bar-chart`, `question-item`, or `state-mark`; they are DEPRECATED. The `checkbox` answer type is DEPRECATED. Entries with `game: true` are games; use at most one per lesson and only when it fits;
 
 
 ## Fragment boundaries
@@ -78,14 +78,15 @@ Pass 2 has three responsibilities: teaching/assessment content, media/visual pre
 Do not run them as three independent passes over the lesson.
 Use this order:
 
-1. **Establish the teaching and assessment contract.** Read the allowed lesson inputs and the registry catalog first.
+1. **Establish the teaching and assessment contract.** Read the allowed lesson inputs.
    Fix the target constructs, intended student operation, difficulty, target locale/dialect, vocabulary, traps, and item counts before choosing presentation.
    Sketch the Quiz A/B concept-and-difficulty blueprint now, but do not author quiz items yet.
-2. **Build the main teaching and training content.** Revise the Pass-1 prose and integrate the media and activities the teaching needs.
-   Complete the selection gate below before reading any selected entry's full markup.
-3. **Author Quiz A and Quiz B after the main prose is stable.** Derive them from what the finished lesson actually teaches.
+2. **Consume the core registry objects.** Run `node generation/elements/element.mjs --id=prompt,response,qtable` and read those objects before authoring Quiz A and Quiz B items.
+3. **Author Quiz A and Quiz B items** from the blueprint and the core registry markup.
    Apply the same selection gate to Quiz A's presentation and Quiz B's standard activity and markup.
-4. **Audit language and assessment before structure.** Confirm that the chosen presentation has not changed the construct, operation, difficulty, dialect, vocabulary load, or answer requirements, except for the explicit Quiz B presentation transformations above.
+4. **Build the main teaching and training content.** Acquire and integrate the lesson's clip and/or song and the media and activities the teaching needs, then revise the Pass-1 prose around them.
+   Complete the selection gate below before reading any selected entry's full markup.
+5. **Audit language and assessment before structure.** Confirm that the chosen presentation has not changed the construct, operation, difficulty, dialect, vocabulary load, or answer requirements, except for the explicit Quiz B presentation transformations above.
 
 ### Selection gate: lock content and operation before presentation
 
