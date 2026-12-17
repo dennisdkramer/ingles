@@ -28,7 +28,6 @@ import puppeteer from 'puppeteer-core';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const CHROME = process.env.CHROME || 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
 const GAP_MIN = 80;
-const WIDE_TABLE_RATIO = 0.8;
 
 const MIME = {
   '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript',
@@ -162,14 +161,16 @@ function fragmentShell(source, rel) {
     leadingTitle = h1Match[1].trim();
     rest = source.slice(0, h1Match.index) + source.slice(h1Match.index + h1Match[0].length);
   }
-  shell = shell
+  const titleAnchor = '<h1>{{LESSON_TITLE}}</h1>';
+  if (!shell.includes(titleAnchor)) {
+    throw new Error('_shell.html has no content-area title anchor');
+  }
+  shell = shell.replace(titleAnchor, () => `<h1>${leadingTitle || track}</h1>\n${rest}`);
+  return shell
     .replace('{{TARGET_LOCALE}}', readVoiceLocale(track))
     .replace('{{TRACK_LABEL}}', track)
     .replace('{{TRACK}}', `tracks/${track}`)
-    .replace('{{L}}', String(lessonNo))
-    .replace('{{LESSON_TITLE}}', leadingTitle || track);
-  shell = shell.replace(/<h1>[\s\S]*?<\/h1>/, m => `${m}\n${rest}`);
-  return shell;
+    .replace('{{L}}', String(lessonNo));
 }
 
 function pageDocument(source, rel) {
@@ -222,6 +223,16 @@ async function withRenderedPage(rel, source, fn) {
 }
 
 /* ---------- document collection ---------- */
+
+function groupTokenOf(node) {
+  for (const child of node.childNodes || []) {
+    if (child.tagName === 'tbody') {
+      const token = attrValue(child, 'data-group');
+      if (token) return token;
+    }
+  }
+  return null;
+}
 
 function collectWithParents(doc) {
   const tables = [];
@@ -466,18 +477,52 @@ function applyGroupingEdits(source, groups) {
 
 /* ---------- measurements written to data-info ---------- */
 
-async function measureBoxes(page) {
-  return page.evaluate(() => {
+async function measureBoxes(page, withCollapsed = false) {
+  return page.evaluate((withCollapsed) => {
     const area = document.querySelector('.content-area');
     const contentWidth = area ? area.getBoundingClientRect().width : 1200;
     const box = el => {
       const rect = el.getBoundingClientRect();
       return { w: Math.round(rect.width), h: Math.round(rect.height) };
     };
+    let wideThreshold = contentWidth * 0.8;
+    if (area) {
+      const probeRow = document.createElement('div');
+      probeRow.className = 'rows rows1';
+      probeRow.style.cssText = 'position:absolute;left:-99999px;top:0;visibility:hidden';
+      const probeCell = document.createElement('div');
+      probeRow.appendChild(probeCell);
+      area.appendChild(probeRow);
+      const rowStyle = getComputedStyle(probeRow);
+      const cellStyle = getComputedStyle(probeCell);
+      const gap = parseFloat(rowStyle.columnGap) || parseFloat(rowStyle.gap) || 0;
+      const minCell = parseFloat(cellStyle.minWidth) || 0;
+      const sides = ['marginLeft', 'marginRight', 'paddingLeft', 'paddingRight']
+        .reduce((sum, prop) => sum + (parseFloat(cellStyle[prop]) || 0), 0);
+      probeRow.remove();
+      wideThreshold = contentWidth - (minCell + gap + sides);
+    }
     const tables = [...document.querySelectorAll('table')];
     const dialogs = [...document.querySelectorAll('ol.seq[data-mode="turns"], .dialog')];
-    return { contentWidth, tables: tables.map(box), dialogs: dialogs.map(box) };
-  });
+    let collapsed = [];
+    if (withCollapsed && area) {
+      const host = document.createElement('div');
+      host.style.cssText = 'position:absolute;left:-99999px;top:0;visibility:hidden;width:100000px';
+      area.appendChild(host);
+      collapsed = tables.map(table => {
+        const clone = table.cloneNode(true);
+        clone.style.setProperty('width', 'max-content', 'important');
+        clone.style.setProperty('min-width', '0', 'important');
+        clone.style.setProperty('max-width', 'none', 'important');
+        host.appendChild(clone);
+        const width = clone.getBoundingClientRect().width;
+        host.removeChild(clone);
+        return width;
+      });
+      host.remove();
+    }
+    return { contentWidth, wideThreshold, tables: tables.map(box), dialogs: dialogs.map(box), collapsed };
+  }, withCollapsed);
 }
 
 function applyBoxInfoToSource(source, measured) {
@@ -503,6 +548,31 @@ function applyBoxInfoToSource(source, measured) {
   return applyEdits(source, edits);
 }
 
+function applyRefoldStaticMin(source, tokens, measured) {
+  if (!tokens || !tokens.size) return source;
+  const doc = parseSource(source);
+  const info = collectWithParents(doc);
+  const edits = [];
+  info.tables.forEach((node, index) => {
+    const token = groupTokenOf(node);
+    if (!token || !tokens.has(token)) return;
+    const current = attrValue(node, 'data-info');
+    if (current == null) return;
+    const collapsed = measured.collapsed && measured.collapsed[index];
+    if (!collapsed) return;
+    const minWidth = Math.round(collapsed);
+    const wRe = /(\bw=[^,()]*)\(([^)]*)\)/;
+    if (!wRe.test(current)) return;
+    const updated = current.replace(wRe, (m, head, suffix) => {
+      const pair = /^\s*(\d+)\s*-\s*(\d+)\s*$/.exec(suffix);
+      const maxWidth = pair ? pair[2] : String(Math.round(measured.contentWidth));
+      return `${head}(${minWidth}-${maxWidth})`;
+    });
+    pushSetAttr(edits, source, node, 'data-info', updated);
+  });
+  return applyEdits(source, edits);
+}
+
 function applyWideParentEdits(source, measured) {
   const doc = parseSource(source);
   const info = collectWithParents(doc);
@@ -510,7 +580,7 @@ function applyWideParentEdits(source, measured) {
   info.tables.forEach((node, i) => {
     if (!hasClass(node, 'tgroup')) return;
     const box = measured.tables[i];
-    if (!box || box.w < measured.contentWidth * WIDE_TABLE_RATIO) return;
+    if (!box || box.w < measured.wideThreshold) return;
     const style = attrValue(node, 'style') || '';
     pushSetAttr(edits, source, node, 'style', styleWith(style, 'width', '100%'));
   });
@@ -614,6 +684,7 @@ async function runPass2(rel) {
   const atomOrdinal = new Map(atoms.map((node, i) => [node, i]));
   let groupCount = 0;
   let refoldCount = 0;
+  const refoldedTokens = new Set();
 
   if (chunks.length) {
     const chunkOrdinals = chunks.map(chunk => chunk.atoms.map(a => atomOrdinal.get(a.node)));
@@ -631,15 +702,20 @@ async function runPass2(rel) {
       chunk.atoms.forEach(a => {
         const before = refoldEdits.length;
         refoldOverflowEdits(source, a.node, refoldEdits);
-        if (refoldEdits.length > before) refoldCount += 1;
+        if (refoldEdits.length > before) {
+          refoldCount += 1;
+          const token = groupTokenOf(a.node);
+          if (token) refoldedTokens.add(token);
+        }
       });
     });
     if (refoldEdits.length) source = applyEdits(source, refoldEdits);
     if (groups.length) source = applyGroupingEdits(source, groups);
   }
 
-  const measured = await withRenderedPage(rel, source, page => measureBoxes(page));
-  const withInfo = applyBoxInfoToSource(source, measured);
+  const measured = await withRenderedPage(rel, source, page => measureBoxes(page, true));
+  let withInfo = applyBoxInfoToSource(source, measured);
+  if (refoldedTokens.size) withInfo = applyRefoldStaticMin(withInfo, refoldedTokens, measured);
   source = applyWideParentEdits(withInfo, measured);
 
   fs.writeFileSync(file, source, 'utf8');
