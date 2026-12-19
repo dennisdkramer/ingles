@@ -49,8 +49,7 @@ async function runCompaction(n, deps) {
 	const estimate = n.estimateMessageTokens;
 	const rc = n.context.requestContext || {};
 	const workspaceRoot = typeof rc.workspaceRoot === "string" ? rc.workspaceRoot.replace(/[\\/]+$/, "") : "";
-	const requestTaskId = typeof rc.taskId === "string" && rc.taskId.trim() ? rc.taskId.trim() : "";
-	const taskId = requestTaskId || (typeof n.context.conversationId === "string" && n.context.conversationId.trim() ? n.context.conversationId.trim() : "unknown-task");
+	const taskId = typeof n.context.conversationId === "string" && n.context.conversationId.trim() ? n.context.conversationId.trim() : "unknown-task";
 	const safeTaskId = taskId.replace(/[^A-Za-z0-9._-]/g, "_");
 	const fs = await import("node:fs/promises");
 	const path = await import("node:path");
@@ -215,13 +214,34 @@ function buildCompactionMemory(coreObjective, activeBranch, ledger, persistentSt
 	return text;
 }
 
+function summaryTranscript(apiMessages) {
+	const blocks = [];
+	for (const message of Array.isArray(apiMessages) ? apiMessages : []) {
+		if (!message || typeof message !== "object") continue;
+		const role = message.role === "assistant" ? "assistant" : message.role === "system" ? "system" : "user";
+		let text = "";
+		if (typeof message.content === "string") text = message.content;
+		else if (Array.isArray(message.content)) {
+			const parts = [];
+			for (const part of message.content) {
+				if (typeof part === "string") parts.push(part);
+				else if (part && typeof part === "object" && typeof part.text === "string" && (part.type === undefined || part.type === "text")) parts.push(part.text);
+			}
+			text = parts.join("\n");
+		}
+		const trimmed = text.trim();
+		if (trimmed) blocks.push(`${role.toUpperCase()}:\n${trimmed}`);
+	}
+	return blocks.join("\n\n");
+}
+
 async function fallbackSummary(n, deps, rc) {
 	if (typeof rc.systemPrompt !== "string" || !Array.isArray(rc.apiMessages)) return "";
 	const provider = resolveProvider(n);
-	const messages = rc.apiMessages.concat([{ role: "user", content: [{ type: "text", text: deps.summaryPrompt }] }]);
-	const tools = Array.isArray(rc.tools)
-		? rc.tools.map((tool) => ({ name: tool.name, description: tool.description, inputSchema: tool.inputSchema }))
-		: [];
+	const transcript = summaryTranscript(rc.apiMessages);
+	const summaryRequest = transcript ? `${transcript}\n\n${deps.summaryPrompt}` : deps.summaryPrompt;
+	const messages = [{ role: "user", content: [{ type: "text", text: summaryRequest }] }];
+	const tools = [];
 	try {
 		const result = await callModel(deps.providerFactory, provider, rc.systemPrompt, messages, tools, n.context.abortSignal);
 		if (!result || result.failed || result.usedTools || result.incompleteReason || !result.text.trim()) return "";

@@ -91,15 +91,6 @@ def task_id_from(payload):
     return ""
 
 
-def summary_id_from(payload):
-    session_context = payload.get("sessionContext") or payload.get("session_context")
-    if isinstance(session_context, dict):
-        value = session_context.get("rootSessionId") or session_context.get("root_session_id")
-        if isinstance(value, str) and value.strip():
-            return value.strip()
-    return task_id_from(payload)
-
-
 def workspace_root(payload):
     roots = payload.get("workspaceRoots") or payload.get("workspace_roots")
     if isinstance(roots, list):
@@ -135,24 +126,14 @@ def history_candidates(task_id):
         yield candidate
 
 
-def session_history_candidates(identifier):
-    base = Path.home() / ".cline" / "data" / "sessions" / identifier
-    yield base / f"{identifier}.messages.json"
-    yield base / f"{identifier}.compaction.json"
-
-
-def find_history(task_id, summary_id=None):
-    identifiers = [task_id]
-    if summary_id and summary_id != task_id:
-        identifiers.append(summary_id)
+def find_history(task_id):
     seen = set()
-    for identifier in identifiers:
-        for candidate in [*history_candidates(identifier), *session_history_candidates(identifier)]:
-            if candidate in seen:
-                continue
-            seen.add(candidate)
-            if candidate.is_file():
-                return candidate
+    for candidate in history_candidates(task_id):
+        if candidate in seen:
+            continue
+        seen.add(candidate)
+        if candidate.is_file():
+            return candidate
     return None
 
 
@@ -333,11 +314,10 @@ def main():
     if not task_id:
         warn("missing taskId in hook payload")
         return 0
-    summary_id = summary_id_from(payload) or task_id
 
     messages = payload.get("messages") if compaction_mode else None
     if not isinstance(messages, list):
-        history_path = find_history(task_id, summary_id)
+        history_path = find_history(task_id)
         if history_path is None:
             warn(f"could not locate conversation history for task {task_id}")
             return 0
@@ -351,12 +331,7 @@ def main():
     if not updates:
         return 0
 
-    state_path = state_path_for(payload, summary_id)
-    if summary_id != task_id:
-        legacy_path = state_path_for(payload, task_id)
-        if not state_path.exists() and legacy_path.exists():
-            state_path.parent.mkdir(parents=True, exist_ok=True)
-            state_path.write_text(legacy_path.read_text(encoding="utf-8-sig"), encoding="utf-8")
+    state_path = state_path_for(payload, task_id)
     try:
         update_state_file(state_path, updates)
     except Exception as exc:
