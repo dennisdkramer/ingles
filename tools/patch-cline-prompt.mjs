@@ -159,7 +159,7 @@ const EDITS = [
   ['REMEMBER, be helpful and proactive! Don\'t ask for permission to do something when you can do it! Do not indicates you will be using a tool unless you are actually going to use it.\n\n', ''],
   ['When you have completed the task, please provide a summary of what you did and any relevant information that the user should know. This will help ensure that the user understands the changes made and can easily follow up if they have any questions or need further assistance. Do not indicate that you will perform an action without actually doing it. Always provide the final result in your response. Always validate your answer with checking the code and running it if possible. ',
     'When you have completed the task, provide the final result in your response. Do not indicate that you will perform an action without actually doing it. Validate the result by checking the code and running it if possible. '],
-  ['enableSkills:!0,enableAskQuestion:!0,enableSubmitAndExit', 'enableSkills:!0,enableAskQuestion:!1,enableSubmitAndExit'],
+  ['enableSkills:!0,enableAskQuestion:!0,enableSubmitAndExit', 'enableSkills:!0,enableAskQuestion:!1,enableSubmitAndExit', 'enableAskQuestion'],
   ['"{{CLINE_RULES_DISABLED}}"', '"{{CLINE_RULES}}"'],
   ['\n\n{{CLINE_METADATA}}', '\n{{CLINE_RULES}}\n{{CLINE_METADATA}}'],
 ];
@@ -250,11 +250,12 @@ for (const root of dirs) {
     }
     let next = identity.text, applied = 0;
     const missing = [];
-    for (const [oldStr, newStr] of EDITS) {
+    for (const [oldStr, newStr, guard] of EDITS) {
       if (next.includes(oldStr)) { next = next.split(oldStr).join(newStr); applied++; }
       /* A rewrite is already applied when its new text is present; a deletion is already applied
-         when its old text is gone. Only a rewrite with neither form present is genuinely missing. */
-      else if (newStr && !next.includes(newStr)) missing.push(oldStr.slice(0, 34));
+         when its old text is gone. For guarded edits, only report missing when this file actually
+         carries the feature the edit targets (e.g. tool-config edits do not live in every bundle). */
+      else if (newStr && !next.includes(newStr) && (!guard || next.includes(guard))) missing.push(oldStr.slice(0, 34));
     }
     const edits = applied + (prefix.changed ? 1 : 0) + (identity.changed ? 1 : 0);
     /* some strings gone and some still here = an interrupted or hand-edited patch; report it loudly */
