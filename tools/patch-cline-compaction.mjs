@@ -16,7 +16,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const RUNTIME_PATH = path.join(ROOT, 'tools', 'cline-compaction-runtime.mjs');
 const SUMMARY_PROMPT_PATH = path.join(ROOT, 'generation', 'cline-compaction.md');
 const TAGGER_PROMPT_PATH = path.join(ROOT, 'generation', 'cline-suffix-tagger.md');
-const EXPECTED = { extension: '4.1.28', cli: '3.0.76', core: '0.2.2' };
+const EXPECTED = { extension: '4.1.30', cli: '3.0.76', core: '0.2.2' };
 const MARKER_START = '/* CLINE_LOCAL_COMPACTION_V1_START */';
 const MARKER_END = '/* CLINE_LOCAL_COMPACTION_V1_END */';
 
@@ -28,21 +28,43 @@ const JSON_OUT = has('--json');
 const TARGETS = args.flatMap((arg, index) => arg === '--target' ? [args[index + 1]] : []).filter(Boolean);
 
 const VARIANTS = {
-	extension: {
+	extension_4_1_28: {
+		family: 'extension',
+		version: '4.1.28',
 		start: 'async function j5(n){',
 		end: 'function xP(n,l){',
 		contextOld: 'messages:P.messages,model:P.model,mode:x',
 		contextNew: 'messages:P.messages,requestContext:{systemPrompt:P.systemPrompt,apiMessages:P.apiMessages,tools:P.tools,workspaceRoot:n.workspaceRoot??n.cwd},model:P.model,mode:x',
 		basicStart: 'function X5(n){',
 		basicEnd: 'var Uv={',
+		providerFactory: 'Nt',
+		wrapperFn: 'j5',
+		wrapperArg: 'n',
+	},
+	extension_4_1_30: {
+		family: 'extension',
+		version: '4.1.30',
+		start: 'async function c6(l){',
+		end: 'function mM(l,p){',
+		contextOld: 'messages:P.messages,model:P.model,mode:x',
+		contextNew: 'messages:P.messages,requestContext:{systemPrompt:P.systemPrompt,apiMessages:P.apiMessages,tools:P.tools,workspaceRoot:l.workspaceRoot??l.cwd},model:P.model,mode:x',
+		basicStart: 'function I6(l){',
+		basicEnd: 'var HI={',
+		providerFactory: 'Nt',
+		wrapperFn: 'c6',
+		wrapperArg: 'l',
 	},
 	cli: {
+		family: 'cli',
 		start: 'async function LM(e){',
 		end: 'function NM(e,t){',
 		contextOld: 'messages:d.messages,model:d.model,mode:c',
 		contextNew: 'messages:d.messages,requestContext:{systemPrompt:d.systemPrompt,apiMessages:d.apiMessages,tools:d.tools,workspaceRoot:e.workspaceRoot??e.cwd},model:d.model,mode:c',
 		basicStart: 'function $M(e){',
 		basicEnd: 'var Kb={',
+		providerFactory: 'P4',
+		wrapperFn: 'LM',
+		wrapperArg: 'e',
 	},
 };
 
@@ -69,10 +91,14 @@ function walk(dir, out = []) {
 }
 
 function detectVariant(text) {
-	const extension = text.includes(VARIANTS.extension.start) && text.includes('function Ih(n,l={})');
+	const extension = text.includes(VARIANTS.extension_4_1_28.start) && text.includes('function Ih(n,l={})')
+		? 'extension_4_1_28'
+		: text.includes(VARIANTS.extension_4_1_30.start) && text.includes('function Oh(l,p={})')
+			? 'extension_4_1_30'
+			: undefined;
 	const cli = text.includes(VARIANTS.cli.start) && text.includes('function am(e,t={})');
-	if (extension === cli) return undefined;
-	return extension ? 'extension' : 'cli';
+	if (extension && cli) return undefined;
+	return extension ?? (cli ? 'cli' : undefined);
 }
 
 function basicSegment(text, variant) {
@@ -91,11 +117,9 @@ function runtimeSource() {
 }
 
 function runtimeBlock(variant, summaryPrompt, taggerPrompt) {
-	const factory = variant === 'extension' ? 'Nt' : 'P4';
-	const fn = variant === 'extension' ? 'j5(n)' : 'LM(e)';
-	const arg = variant === 'extension' ? 'n' : 'e';
+	const spec = VARIANTS[variant];
 	const wrapped = `const __clineLocalCompaction = (() => {\n${runtimeSource()}\nreturn __clineLocalCompaction;\n})();`;
-	return `${MARKER_START}\n${wrapped}\nasync function ${fn}{return __clineLocalCompaction(${arg},{providerFactory:${factory},summaryPrompt:${JSON.stringify(summaryPrompt)},taggerPrompt:${JSON.stringify(taggerPrompt)}})}\n${MARKER_END}`;
+	return `${MARKER_START}\n${wrapped}\nasync function ${spec.wrapperFn}(${spec.wrapperArg}){return __clineLocalCompaction(${spec.wrapperArg},{providerFactory:${spec.providerFactory},summaryPrompt:${JSON.stringify(summaryPrompt)},taggerPrompt:${JSON.stringify(taggerPrompt)}})}\n${MARKER_END}`;
 }
 
 function patchSource(text, variant, summaryPrompt, taggerPrompt) {
@@ -141,22 +165,46 @@ function cliVersions(clineDir) {
 	return { cli, core };
 }
 
-function addTarget(targets, file, variant, version, coreVersion, explicit) {
+function addTarget(targets, file, version, coreVersion, explicit) {
 	if (!fs.existsSync(file)) return;
 	const text = readText(file);
-	if (detectVariant(text) !== variant) return;
+	const variant = detectVariant(text);
+	if (!variant) return;
 	targets.push({ path: file, variant, version, coreVersion, explicit: Boolean(explicit) });
+}
+
+function compareVersions(a, b) {
+	const pa = String(a).split('.').map(Number);
+	const pb = String(b).split('.').map(Number);
+	for (let i = 0; i < Math.max(pa.length, pb.length); i++) {
+		const diff = (pa[i] ?? 0) - (pb[i] ?? 0);
+		if (diff) return diff;
+	}
+	return 0;
 }
 
 function discoverInstalled() {
 	const targets = [];
 	const extensionRoot = path.join(os.homedir(), '.vscode', 'extensions');
 	if (fs.existsSync(extensionRoot)) {
-		for (const name of fs.readdirSync(extensionRoot)) {
-			if (!name.startsWith('saoudrizwan.claude-dev-')) continue;
-			const dir = path.join(extensionRoot, name);
-			const version = versionForExtension(dir);
-			for (const file of walk(path.join(dir, 'dist'))) addTarget(targets, file, 'extension', version, undefined, false);
+		const dirs = fs.readdirSync(extensionRoot)
+			.filter((name) => name.startsWith('saoudrizwan.claude-dev-'))
+			.map((name) => {
+				const dir = path.join(extensionRoot, name);
+				return { dir, version: versionForExtension(dir) };
+			})
+			.filter((entry) => entry.version)
+			.sort((a, b) => compareVersions(b.version, a.version));
+		if (dirs.length > 0) {
+			const latest = dirs[0];
+			if (latest.version !== EXPECTED.extension) {
+				throw new Error(`latest extension ${latest.version} != expected ${EXPECTED.extension}; review compaction anchors before patching`);
+			}
+			const before = targets.length;
+			for (const file of walk(path.join(latest.dir, 'dist'))) addTarget(targets, file, latest.version, undefined, false);
+			if (targets.length === before) {
+				throw new Error(`no recognized compaction bundle found for latest extension ${latest.version}`);
+			}
 		}
 	}
 	const cliRoots = new Set([path.join(path.dirname(process.execPath), 'node_modules')]);
@@ -165,9 +213,9 @@ function discoverInstalled() {
 		const clineDir = path.join(root, 'cline');
 		if (!fs.existsSync(clineDir)) continue;
 		const versions = cliVersions(clineDir);
-		for (const file of walk(path.join(clineDir, 'dist'))) addTarget(targets, file, 'cli', versions.cli, versions.core, false);
+		for (const file of walk(path.join(clineDir, 'dist'))) addTarget(targets, file, versions.cli, versions.core, false);
 		for (const file of walk(path.join(clineDir, 'node_modules', '@cline', 'core', 'dist'))) {
-			addTarget(targets, file, 'cli', versions.cli, versions.core, false);
+			addTarget(targets, file, versions.cli, versions.core, false);
 		}
 	}
 	const seen = new Set();
@@ -221,10 +269,11 @@ function writeAtomic(file, text, backupLabel) {
 
 function versionProblem(target) {
 	if (target.explicit) return undefined;
-	if (target.variant === 'extension' && target.version !== EXPECTED.extension) {
+	const family = VARIANTS[target.variant]?.family;
+	if (family === 'extension' && target.version !== EXPECTED.extension) {
 		return `extension ${target.version ?? 'unknown'} != ${EXPECTED.extension}`;
 	}
-	if (target.variant === 'cli' && (target.version !== EXPECTED.cli || target.coreVersion !== EXPECTED.core)) {
+	if (family === 'cli' && (target.version !== EXPECTED.cli || target.coreVersion !== EXPECTED.core)) {
 		return `CLI ${target.version ?? 'unknown'} / core ${target.coreVersion ?? 'unknown'} != ${EXPECTED.cli} / ${EXPECTED.core}`;
 	}
 	return undefined;

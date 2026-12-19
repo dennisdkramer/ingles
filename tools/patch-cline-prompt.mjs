@@ -171,6 +171,7 @@ const dirs = fs.readdirSync(roots)
   .filter(n => n.startsWith('saoudrizwan.claude-dev-'))
   .map(n => ({ n, v: (n.match(/(\d+)\.(\d+)\.(\d+)/) || [, 0, 0, 0]).slice(1).map(Number) }))
   .sort((a, b) => (b.v[0] - a.v[0]) || (b.v[1] - a.v[1]) || (b.v[2] - a.v[2]))
+  .slice(0, 1)
   .map(o => path.join(roots, o.n));
 if (!dirs.length) { console.error('patch-prompt: no saoudrizwan.claude-dev-* extension found'); process.exit(1); }
 
@@ -186,7 +187,7 @@ const walk = d => fs.readdirSync(d, { withFileTypes: true })
    to be quiet about a version change, so the number cannot drift unremarked. Update EXPECTED only
    after re-running the patch and confirming the new bundle still carries all EDITS.length edit
    strings plus the rules prefix. */
-const EXPECTED = '4.1.28';
+const EXPECTED = '4.1.30';
 const newest = dirs[0];
 const version = (path.basename(newest).match(/(\d+\.\d+\.\d+)/) || [, 'unknown'])[1];
 
@@ -228,6 +229,11 @@ if (process.argv.includes('--baseline')) {
     process.exit(1);
   }
   process.exit(0);
+}
+
+if (version !== EXPECTED) {
+  console.error('patch-prompt: latest extension ' + version + ' != expected ' + EXPECTED + '; review prompt edits before patching');
+  process.exit(1);
 }
 
 let files = 0, changed = 0, before = 0, after = 0, partial = [];
