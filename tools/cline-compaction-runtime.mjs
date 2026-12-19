@@ -13,6 +13,8 @@
 // stays with its first assistant/tool span even when the region exceeds it.
 // Design note: further review/update of the compaction system may want to review the region granularity and boundary conditions.
 const MAX_MANIFEST_TOKENS = 45000;
+const FALLBACK_TRANSCRIPT_CHARS = 120000;
+const FALLBACK_SUMMARY_SYSTEM_PROMPT = "You are Cline's context compaction summarizer. Summarize the supplied conversation into concise plain-text working memory for the assistant. Preserve user requirements, decisions, important findings, current work, and next steps. Do not call tools. Do not address the user directly. Return plain text only.";
 const MIN_USER_MSG_CHARS = 15;
 const MAX_TURN_CHARS = 1500;
 const HEAD_LINES = 2;
@@ -43,13 +45,30 @@ async function __clineLocalCompaction(n, deps) {
 	}
 }
 
+function hookTaskIdFromMessages(messages) {
+	if (!Array.isArray(messages)) return "";
+	const contextPattern = /<hook_context\b[^>]*>([\s\S]*?)<\/hook_context>/i;
+	for (let index = messages.length - 1; index >= 0; index--) {
+		const message = messages[index];
+		if (!message || message.role !== "user") continue;
+		const text = realUserText(message);
+		const contextMatch = contextPattern.exec(text);
+		if (!contextMatch) continue;
+		const taskMatch = /\btaskID\s*:\s*`?([^`\s<]+)`?/i.exec(contextMatch[1]);
+		if (taskMatch && taskMatch[1].trim()) return taskMatch[1].trim();
+	}
+	return "";
+}
+
 async function runCompaction(n, deps) {
 	const msgs = n.context.messages;
 	if (!Array.isArray(msgs) || msgs.length < 2) return;
 	const estimate = n.estimateMessageTokens;
 	const rc = n.context.requestContext || {};
 	const workspaceRoot = typeof rc.workspaceRoot === "string" ? rc.workspaceRoot.replace(/[\\/]+$/, "") : "";
-	const taskId = typeof n.context.conversationId === "string" && n.context.conversationId.trim() ? n.context.conversationId.trim() : "unknown-task";
+	const hookTaskId = hookTaskIdFromMessages(msgs);
+	const contextTaskId = typeof rc.taskId === "string" && rc.taskId.trim() ? rc.taskId.trim() : "";
+	const taskId = hookTaskId || contextTaskId || "unknown-task";
 	const safeTaskId = taskId.replace(/[^A-Za-z0-9._-]/g, "_");
 	const fs = await import("node:fs/promises");
 	const path = await import("node:path");
@@ -76,7 +95,8 @@ async function runCompaction(n, deps) {
 		if (!fallback) fallback = latestCompactionSummaryText(msgs);
 		if (!fallback) fallback = await fallbackSummary(n, deps, rc);
 		if (!fallback) throw compactionFailed();
-		activeBranch = fallback;
+		activeBranch = stripToolXml(fallback) || fallback;
+		await persistActiveBranch(workspaceRoot, statePath, activeBranch, fs, path, n);
 	}
 
 	const source = historyAfterLastCompaction(msgs);
@@ -138,8 +158,16 @@ function latestCompactionSummaryText(messages) {
 	for (let index = messages.length - 1; index >= 0; index--) {
 		const message = messages[index];
 		if (!message || message.metadata?.kind !== "compaction_summary") continue;
+		const rawShort = typeof message.metadata?.summary === "string" ? message.metadata.summary.trim() : "";
+		if (rawShort && !/DSML|<\/?(?:tool_call|function_calls|function_results)\b/i.test(rawShort)) {
+			return stripToolXml(rawShort).replace(/^Context summary:\s*/i, "").trim();
+		}
 		const text = realUserPromptText(message).replace(/^Context summary:\s*/i, "").trim();
-		if (text) return text;
+		const activeMatch = /##\s*ACTIVE_BRANCH\b\s*([\s\S]*?)(?=\n##\s+|$)/i.exec(text);
+		if (activeMatch && activeMatch[1].trim() && !/DSML|<\/?(?:tool_call|function_calls|function_results)\b/i.test(activeMatch[1])) {
+			return stripToolXml(activeMatch[1]).trim();
+		}
+		if (text && !/DSML|<\/?(?:tool_call|function_calls|function_results)\b/i.test(text)) return text;
 	}
 	return "";
 }
@@ -214,9 +242,13 @@ function buildCompactionMemory(coreObjective, activeBranch, ledger, persistentSt
 	return text;
 }
 
-function summaryTranscript(apiMessages) {
+function summaryTranscript(apiMessages, maxChars = FALLBACK_TRANSCRIPT_CHARS) {
 	const blocks = [];
-	for (const message of Array.isArray(apiMessages) ? apiMessages : []) {
+	let used = 0;
+	let truncated = false;
+	const source = Array.isArray(apiMessages) ? apiMessages : [];
+	for (let index = source.length - 1; index >= 0; index--) {
+		const message = source[index];
 		if (!message || typeof message !== "object") continue;
 		const role = message.role === "assistant" ? "assistant" : message.role === "system" ? "system" : "user";
 		let text = "";
@@ -225,27 +257,41 @@ function summaryTranscript(apiMessages) {
 			const parts = [];
 			for (const part of message.content) {
 				if (typeof part === "string") parts.push(part);
-				else if (part && typeof part === "object" && typeof part.text === "string" && (part.type === undefined || part.type === "text")) parts.push(part.text);
+				else if (part && typeof part === "object" && typeof part.text === "string" && (part.type === undefined || part.type === "text")) parts.push(stripToolXml(part.text));
 			}
 			text = parts.join("\n");
 		}
 		const trimmed = text.trim();
-		if (trimmed) blocks.push(`${role.toUpperCase()}:\n${trimmed}`);
+		if (!trimmed) continue;
+		let block = `${role.toUpperCase()}:\n${trimmed}`;
+		const remaining = maxChars - used;
+		if (block.length > remaining) {
+			block = block.slice(block.length - remaining);
+			truncated = true;
+		}
+		blocks.unshift(block);
+		used += block.length;
+		if (used >= maxChars) {
+			if (index > 0) truncated = true;
+			break;
+		}
 	}
-	return blocks.join("\n\n");
+	const text = blocks.join("\n\n");
+	return truncated ? `[Earlier transcript omitted]\n\n${text}` : text;
 }
 
 async function fallbackSummary(n, deps, rc) {
-	if (typeof rc.systemPrompt !== "string" || !Array.isArray(rc.apiMessages)) return "";
+	if (!Array.isArray(rc.apiMessages)) return "";
 	const provider = resolveProvider(n);
 	const transcript = summaryTranscript(rc.apiMessages);
-	const summaryRequest = transcript ? `${transcript}\n\n${deps.summaryPrompt}` : deps.summaryPrompt;
+	const instruction = typeof deps.summaryPrompt === "string" ? deps.summaryPrompt.trim() : "";
+	const summaryRequest = [transcript, instruction].filter(Boolean).join("\n\n");
 	const messages = [{ role: "user", content: [{ type: "text", text: summaryRequest }] }];
 	const tools = [];
 	try {
-		const result = await callModel(deps.providerFactory, provider, rc.systemPrompt, messages, tools, n.context.abortSignal);
+		const result = await callModel(deps.providerFactory, provider, FALLBACK_SUMMARY_SYSTEM_PROMPT, messages, tools, n.context.abortSignal);
 		if (!result || result.failed || result.usedTools || result.incompleteReason || !result.text.trim()) return "";
-		return result.text.trim().replace(/^Context summary:\s*/i, "").trim();
+		return stripToolXml(result.text).replace(/^Context summary:\s*/i, "").trim();
 	} catch (error) {
 		if (n.context.abortSignal?.aborted) throw error;
 		logWarn(n, "Fallback summary call failed", error);
@@ -327,6 +373,7 @@ function stripToolXml(text) {
 		.replace(/<tool_call\b[\s\S]*?<\/tool_call>/gi, "")
 		.replace(/<function_calls\b[\s\S]*?<\/function_calls>/gi, "")
 		.replace(/<function_results\b[\s\S]*?<\/function_results>/gi, "")
+		.replace(/<[^>]*DSML[^>]*>[\s\S]*$/i, "")
 		.trim();
 }
 
@@ -430,7 +477,7 @@ function assistantToolStub(part, toolResults) {
 		const commands = shellCommands(input);
 		if (commands.length === 0) return null;
 		if (commands.every(isReadOnlyShellCommand)) return null;
-		return `[RAN_COMMAND: ${commands.join(" ; ") || "?"} -> EXIT ${exitCodeFor(toolResults.get(part.id))}]`;
+		return clipText(`[RAN_COMMAND: ${commands.join(" ; ") || "?"} -> EXIT ${exitCodeFor(toolResults.get(part.id))}]`, TOOL_PREVIEW_CHARS);
 	}
 	return null;
 }
@@ -535,7 +582,8 @@ function compressTurnText(text) {
 	const middle = lines.slice(HEAD_LINES, lines.length - TAIL_LINES)
 		.filter((line) => line.trim())
 		.map((line) => line.slice(0, MID_LINE_CHAR_LIMIT).trimEnd());
-	return [...head, ...middle, ...tail].join("\n");
+	const compressed = [...head, ...middle, ...tail].join("\n");
+	return compressed.length <= MAX_TURN_CHARS ? compressed : `${compressed.slice(0, MAX_TURN_CHARS)}…`;
 }
 
 function estimateTokens(estimate, value) {
@@ -594,10 +642,11 @@ function buildUnitFromParts(userText, parts, estimate) {
 	if (userText.length > 0) lines.push(`user: ${userText}`);
 	for (const part of parts) {
 		if (part.kind === "reasoning") {
-			const stub = stubReasoningText(part.text);
+			const stub = compressTurnText(stubReasoningText(part.text));
 			if (stub.length > 0) lines.push(`reasoning: ${stub}`);
 		} else if (part.kind === "text") {
-			if (part.text.length > 0) lines.push(`assistant: ${part.text}`);
+			const compressed = compressTurnText(part.text);
+			if (compressed.length > 0) lines.push(`assistant: ${compressed}`);
 		} else if (part.kind === "stub") {
 			if (part.text.length > 0) lines.push(`assistant: ${part.text}`);
 		}
@@ -674,11 +723,14 @@ function buildUpdatedLedger(priorLedger, newUnits, estimate) {
 		...unit,
 		tokens: Number.isFinite(Number(unit.tokens)) ? Number(unit.tokens) : estimateTokens(estimate, unit.text),
 	}));
-	const fresh = newUnits.map((unit) => ({
-		id: unit.id,
-		text: unit.text,
-		tokens: Number.isFinite(Number(unit.tokens)) ? Number(unit.tokens) : estimateTokens(estimate, unit.text),
-	}));
+	const priorTexts = new Set(prior.map((unit) => unit.text));
+	const fresh = newUnits
+		.filter((unit) => !priorTexts.has(unit.text))
+		.map((unit) => ({
+			id: unit.id,
+			text: unit.text,
+			tokens: Number.isFinite(Number(unit.tokens)) ? Number(unit.tokens) : estimateTokens(estimate, unit.text),
+		}));
 	let total = 0;
 	for (const unit of prior) total += unit.tokens;
 	for (const unit of fresh) total += unit.tokens;
@@ -713,7 +765,7 @@ function appendActivePromptToContent(content, activeUserPrompt) {
 	return content;
 }
 
-async function persistLedger(workspaceRoot, statePath, ledger, fs, path, n) {
+async function persistWriteSummary(workspaceRoot, statePath, input, args, label, fs, path, n) {
 	if (!workspaceRoot) return;
 	const helperPath = path.join(workspaceRoot, "tools", "write-summary.mjs");
 	try {
@@ -724,17 +776,28 @@ async function persistLedger(workspaceRoot, statePath, ledger, fs, path, n) {
 	}
 	try {
 		const cp = await import("node:child_process");
-		const result = cp.spawnSync(process.env.CLINE_NODE || "node", [helperPath, "--ledger", statePath], {
-			input: JSON.stringify(ledger),
+		const result = cp.spawnSync(process.env.CLINE_NODE || "node", [helperPath, ...args, statePath], {
+			input,
 			encoding: "utf8",
 			timeout: STATE_HOOK_TIMEOUT_MS,
 			windowsHide: true,
 		});
-		if (result.error) logWarn(n, "Ledger persistence failed", result.error);
-		else if (result.status !== 0) logWarn(n, "Ledger persistence exited non-zero", new Error(String(result.stderr || "").slice(0, 500)));
+		if (result.error) logWarn(n, `${label} failed`, result.error);
+		else if (result.status !== 0) logWarn(n, `${label} exited non-zero`, new Error(String(result.stderr || "").slice(0, 500)));
 	} catch (error) {
-		logWarn(n, "Ledger persistence failed", error);
+		logWarn(n, `${label} failed`, error);
 	}
+}
+
+async function persistLedger(workspaceRoot, statePath, ledger, fs, path, n) {
+	await persistWriteSummary(workspaceRoot, statePath, JSON.stringify(ledger), ["--ledger"], "Ledger persistence", fs, path, n);
+}
+
+async function persistActiveBranch(workspaceRoot, statePath, activeBranch, fs, path, n) {
+	const branch = String(activeBranch ?? "").replace(/<\/active_branch/gi, "&lt;/active_branch").trim();
+	if (!branch) return;
+	const input = `<core_objective>UNCHANGED</core_objective>\n<active_branch>${branch}</active_branch>\n`;
+	await persistWriteSummary(workspaceRoot, statePath, input, [], "Active branch persistence", fs, path, n);
 }
 
 const READ_FILE_TOOLS = new Set(["read_files", "read_file", "view_file", "open_file"]);

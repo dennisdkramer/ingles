@@ -34,7 +34,10 @@ const VARIANTS = {
 		start: 'async function j5(n){',
 		end: 'function xP(n,l){',
 		contextOld: 'messages:P.messages,model:P.model,mode:x',
-		contextNew: 'messages:P.messages,requestContext:{systemPrompt:P.systemPrompt,apiMessages:P.apiMessages,tools:P.tools,workspaceRoot:n.workspaceRoot??n.cwd},model:P.model,mode:x',
+		contextNew: 'messages:P.messages,requestContext:{systemPrompt:P.systemPrompt,apiMessages:P.apiMessages,tools:P.tools,workspaceRoot:n.workspaceRoot??n.cwd,taskId:n.taskId},model:P.model,mode:x',
+		contextNewOld: [
+			'messages:P.messages,requestContext:{systemPrompt:P.systemPrompt,apiMessages:P.apiMessages,tools:P.tools,workspaceRoot:n.workspaceRoot??n.cwd},model:P.model,mode:x',
+		],
 		basicStart: 'function X5(n){',
 		basicEnd: 'var Uv={',
 		providerFactory: 'Nt',
@@ -47,8 +50,11 @@ const VARIANTS = {
 		start: 'async function c6(l){',
 		end: 'function mM(l,p){',
 		contextOld: 'messages:P.messages,model:P.model,mode:x',
-		contextNew: 'messages:P.messages,requestContext:{systemPrompt:P.systemPrompt,apiMessages:P.apiMessages,tools:P.tools,workspaceRoot:l.workspaceRoot??l.cwd},model:P.model,mode:x',
-		contextNewOld: 'messages:P.messages,requestContext:{systemPrompt:P.systemPrompt,apiMessages:P.apiMessages,tools:P.tools,workspaceRoot:l.workspaceRoot??l.cwd,taskId:l.sessionId??P.conversationId},model:P.model,mode:x',
+		contextNew: 'messages:P.messages,requestContext:{systemPrompt:P.systemPrompt,apiMessages:P.apiMessages,tools:P.tools,workspaceRoot:l.workspaceRoot??l.cwd,taskId:l.taskId},model:P.model,mode:x',
+		contextNewOld: [
+			'messages:P.messages,requestContext:{systemPrompt:P.systemPrompt,apiMessages:P.apiMessages,tools:P.tools,workspaceRoot:l.workspaceRoot??l.cwd},model:P.model,mode:x',
+			'messages:P.messages,requestContext:{systemPrompt:P.systemPrompt,apiMessages:P.apiMessages,tools:P.tools,workspaceRoot:l.workspaceRoot??l.cwd,taskId:l.sessionId??P.conversationId},model:P.model,mode:x',
+		],
 		basicStart: 'function I6(l){',
 		basicEnd: 'var HI={',
 		providerFactory: 'Nt',
@@ -62,8 +68,11 @@ const VARIANTS = {
 		start: 'async function Pbp(t){',
 		end: 'function R3o(t,e){',
 		contextOld: 'messages:u.messages,model:u.model,mode:c,abortSignal:u.abortSignal',
-		contextNew: 'messages:u.messages,requestContext:{systemPrompt:u.systemPrompt,apiMessages:u.apiMessages,tools:u.tools,workspaceRoot:t.workspaceRoot??t.cwd},model:u.model,mode:c,abortSignal:u.abortSignal',
-		contextNewOld: 'messages:u.messages,requestContext:{systemPrompt:u.systemPrompt,apiMessages:u.apiMessages,tools:u.tools,workspaceRoot:t.workspaceRoot??t.cwd,taskId:t.sessionId??u.conversationId},model:u.model,mode:c,abortSignal:u.abortSignal',
+		contextNew: 'messages:u.messages,requestContext:{systemPrompt:u.systemPrompt,apiMessages:u.apiMessages,tools:u.tools,workspaceRoot:t.workspaceRoot??t.cwd,taskId:t.taskId},model:u.model,mode:c,abortSignal:u.abortSignal',
+		contextNewOld: [
+			'messages:u.messages,requestContext:{systemPrompt:u.systemPrompt,apiMessages:u.apiMessages,tools:u.tools,workspaceRoot:t.workspaceRoot??t.cwd},model:u.model,mode:c,abortSignal:u.abortSignal',
+			'messages:u.messages,requestContext:{systemPrompt:u.systemPrompt,apiMessages:u.apiMessages,tools:u.tools,workspaceRoot:t.workspaceRoot??t.cwd,taskId:t.sessionId??u.conversationId},model:u.model,mode:c,abortSignal:u.abortSignal',
+		],
 		basicStart: 'function Hbp(t){',
 		basicEnd: 'function P3o(t,e){',
 		providerFactory: 'nVe',
@@ -76,8 +85,11 @@ const VARIANTS = {
 		start: 'async function AO(a){',
 		end: 'function Av(a,l){',
 		contextOld: 'messages:C.messages,model:C.model,mode:x,abortSignal:C.abortSignal',
-		contextNew: 'messages:C.messages,requestContext:{systemPrompt:C.systemPrompt,apiMessages:C.apiMessages,tools:C.tools,workspaceRoot:a.workspaceRoot??a.cwd},model:C.model,mode:x,abortSignal:C.abortSignal',
-		contextNewOld: 'messages:C.messages,requestContext:{systemPrompt:C.systemPrompt,apiMessages:C.apiMessages,tools:C.tools,workspaceRoot:a.workspaceRoot??a.cwd,taskId:a.sessionId??C.conversationId},model:C.model,mode:x,abortSignal:C.abortSignal',
+		contextNew: 'messages:C.messages,requestContext:{systemPrompt:C.systemPrompt,apiMessages:C.apiMessages,tools:C.tools,workspaceRoot:a.workspaceRoot??a.cwd,taskId:a.taskId},model:C.model,mode:x,abortSignal:C.abortSignal',
+		contextNewOld: [
+			'messages:C.messages,requestContext:{systemPrompt:C.systemPrompt,apiMessages:C.apiMessages,tools:C.tools,workspaceRoot:a.workspaceRoot??a.cwd},model:C.model,mode:x,abortSignal:C.abortSignal',
+			'messages:C.messages,requestContext:{systemPrompt:C.systemPrompt,apiMessages:C.apiMessages,tools:C.tools,workspaceRoot:a.workspaceRoot??a.cwd,taskId:a.sessionId??C.conversationId},model:C.model,mode:x,abortSignal:C.abortSignal',
+		],
 		basicStart: 'function DO(a){',
 		basicEnd: 'var jp={',
 		providerFactory: 'Nt',
@@ -90,8 +102,11 @@ const VARIANTS = {
 		start: 'async function dL(a){',
 		end: 'function Kv(a,l){',
 		contextOld: 'messages:C.messages,model:C.model,mode:x,abortSignal:C.abortSignal',
-		contextNew: 'messages:C.messages,requestContext:{systemPrompt:C.systemPrompt,apiMessages:C.apiMessages,tools:C.tools,workspaceRoot:a.workspaceRoot??a.cwd},model:C.model,mode:x,abortSignal:C.abortSignal',
-		contextNewOld: 'messages:C.messages,requestContext:{systemPrompt:C.systemPrompt,apiMessages:C.apiMessages,tools:C.tools,workspaceRoot:a.workspaceRoot??a.cwd,taskId:a.sessionId??C.conversationId},model:C.model,mode:x,abortSignal:C.abortSignal',
+		contextNew: 'messages:C.messages,requestContext:{systemPrompt:C.systemPrompt,apiMessages:C.apiMessages,tools:C.tools,workspaceRoot:a.workspaceRoot??a.cwd,taskId:a.taskId},model:C.model,mode:x,abortSignal:C.abortSignal',
+		contextNewOld: [
+			'messages:C.messages,requestContext:{systemPrompt:C.systemPrompt,apiMessages:C.apiMessages,tools:C.tools,workspaceRoot:a.workspaceRoot??a.cwd},model:C.model,mode:x,abortSignal:C.abortSignal',
+			'messages:C.messages,requestContext:{systemPrompt:C.systemPrompt,apiMessages:C.apiMessages,tools:C.tools,workspaceRoot:a.workspaceRoot??a.cwd,taskId:a.sessionId??C.conversationId},model:C.model,mode:x,abortSignal:C.abortSignal',
+		],
 		basicStart: 'function wL(a){',
 		basicEnd: 'var Vp={',
 		providerFactory: 'Nt',
@@ -103,7 +118,10 @@ const VARIANTS = {
 		start: 'async function LM(e){',
 		end: 'function NM(e,t){',
 		contextOld: 'messages:d.messages,model:d.model,mode:c',
-		contextNew: 'messages:d.messages,requestContext:{systemPrompt:d.systemPrompt,apiMessages:d.apiMessages,tools:d.tools,workspaceRoot:e.workspaceRoot??e.cwd},model:d.model,mode:c',
+		contextNew: 'messages:d.messages,requestContext:{systemPrompt:d.systemPrompt,apiMessages:d.apiMessages,tools:d.tools,workspaceRoot:e.workspaceRoot??e.cwd,taskId:e.taskId},model:d.model,mode:c',
+		contextNewOld: [
+			'messages:d.messages,requestContext:{systemPrompt:d.systemPrompt,apiMessages:d.apiMessages,tools:d.tools,workspaceRoot:e.workspaceRoot??e.cwd},model:d.model,mode:c',
+		],
 		basicStart: 'function $M(e){',
 		basicEnd: 'var Kb={',
 		providerFactory: 'P4',
@@ -168,6 +186,24 @@ function runtimeBlock(variant, summaryPrompt, taggerPrompt) {
 	return `${MARKER_START}\n${wrapped}\nasync function ${spec.wrapperFn}(${spec.wrapperArg}){return __clineLocalCompaction(${spec.wrapperArg},{providerFactory:${spec.providerFactory},summaryPrompt:${JSON.stringify(summaryPrompt)},taggerPrompt:${JSON.stringify(taggerPrompt)}})}\n${MARKER_END}`;
 }
 
+function patchManualCompaction(text) {
+	const manualQltOld = 'i=QLt({providerConfig:t.config.providerConfig,providerId:t.config.providerId,modelId:t.config.modelId,compaction:{...t.config.compaction,enabled:!0},logger:t.config.logger,telemetry:t.config.telemetry,sessionId:t.sessionId},{mode:"manual"});';
+	const manualQltNew = 'i=QLt({providerConfig:t.config.providerConfig,providerId:t.config.providerId,modelId:t.config.modelId,compaction:{...t.config.compaction,enabled:!0},logger:t.config.logger,telemetry:t.config.telemetry,workspaceRoot:t.config.workspaceRoot??t.config.cwd,cwd:t.config.cwd,taskId:t.config.taskId,sessionId:t.sessionId},{mode:"manual"});';
+	const manualCallOld = 'let d=await h_u({config:{providerConfig:s.providerConfig,providerId:s.providerId,modelId:s.modelId,knownModels:s.knownModels,compaction:s.compaction,logger:s.logger,telemetry:s.telemetry},sessionId:r,messages:i,emitStatusNotice:';
+	const manualCallNew = 'let d=await h_u({config:{providerConfig:s.providerConfig,providerId:s.providerId,modelId:s.modelId,knownModels:s.knownModels,compaction:s.compaction,logger:s.logger,telemetry:s.telemetry,workspaceRoot:o,cwd:o,taskId:this.options.getDisplayedTaskId()??r},sessionId:r,messages:i,emitStatusNotice:';
+	const apply = (source, oldValue, newValue, label) => {
+		if (source.includes(newValue)) return source;
+		const count = source.split(oldValue).length - 1;
+		if (count !== 1) throw new Error(`${label} anchor count ${count}`);
+		return source.replace(oldValue, newValue);
+	};
+	let next = apply(text, manualQltOld, manualQltNew, 'extension_4_1_30_host manual QLt config');
+	next = apply(next, manualCallOld, manualCallNew, 'extension_4_1_30_host manual h_u config');
+	const newClasses = [manualQltNew, manualCallNew].filter((value) => next.split(value).length - 1 !== 1);
+	if (newClasses.length > 0) throw new Error('extension_4_1_30_host manual compaction anchors are ambiguous');
+	return next;
+}
+
 function patchSource(text, variant, summaryPrompt, taggerPrompt) {
 	const spec = VARIANTS[variant];
 	const beforeBasic = basicSegment(text, variant);
@@ -194,11 +230,16 @@ function patchSource(text, variant, summaryPrompt, taggerPrompt) {
 		if (count !== 1) throw new Error(`${variant} context anchor count ${count}`);
 		next = next.replace(spec.contextOld, spec.contextNew);
 	} else if (!next.includes(spec.contextNew)) {
-		if (spec.contextNewOld && next.includes(spec.contextNewOld)) {
-			next = next.replace(spec.contextNewOld, spec.contextNew);
+		const oldShapes = Array.isArray(spec.contextNewOld) ? spec.contextNewOld : [spec.contextNewOld].filter(Boolean);
+		const oldShape = oldShapes.find((shape) => next.includes(shape));
+		if (oldShape) {
+			next = next.replace(oldShape, spec.contextNew);
 		} else {
 			throw new Error(`${variant} has an unknown requestContext shape`);
 		}
+	}
+	if (variant === 'extension_4_1_30_host') {
+		next = patchManualCompaction(next);
 	}
 	if (basicSegment(next, variant) !== beforeBasic) throw new Error(`${variant} basic strategy changed`);
 	return next;
