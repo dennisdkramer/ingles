@@ -63,6 +63,7 @@ if (ledgerMode) {
 		process.exit(1);
 	}
 	store.PRIOR_COMPACTION_LEDGER = ledger;
+	store.PRIOR_CORE_OBJECTIVE = typeof store.CORE_OBJECTIVE === "string" ? store.CORE_OBJECTIVE : "";
 } else {
 	const coreMatch = /<core_objective(?:\s[^>]*)?>([\s\S]*?)<\/core_objective>/i.exec(text);
 	const activeMatch = /<active_branch(?:\s[^>]*)?>([\s\S]*?)<\/active_branch>/i.exec(text);
@@ -76,6 +77,7 @@ if (ledgerMode) {
 	else if (typeof store.CORE_OBJECTIVE !== 'string') store.CORE_OBJECTIVE = '';
 	store.ACTIVE_BRANCH = activeValue;
 	if (!Array.isArray(store.PRIOR_COMPACTION_LEDGER)) store.PRIOR_COMPACTION_LEDGER = [];
+	if (typeof store.PRIOR_CORE_OBJECTIVE !== "string") store.PRIOR_CORE_OBJECTIVE = "";
 }
 
 const output = `${JSON.stringify(store, null, 2)}\n`;

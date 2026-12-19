@@ -12,9 +12,7 @@
 // Soft region-packing target, not a per-message limit. A typed user message
 // stays with its first assistant/tool span even when the region exceeds it.
 // Design note: further review/update of the compaction system may want to review the region granularity and boundary conditions.
-const TAIL_TURN_COUNT = 4;
-const MAX_RAW_WALK_TOKENS = 450000;
-const MAX_MANIFEST_TOKENS = 40000;
+const MAX_MANIFEST_TOKENS = 45000;
 const MIN_USER_MSG_CHARS = 15;
 const MAX_TURN_CHARS = 1500;
 const HEAD_LINES = 2;
@@ -28,6 +26,7 @@ const STATE_HOOK_TIMEOUT_MS = 15000;
 const CORE_OBJECTIVE_KEY = "CORE_OBJECTIVE";
 const ACTIVE_BRANCH_KEY = "ACTIVE_BRANCH";
 const PRIOR_LEDGER_KEY = "PRIOR_COMPACTION_LEDGER";
+const PRIOR_CORE_OBJECTIVE_KEY = "PRIOR_CORE_OBJECTIVE";
 const ALIGNMENT_CATEGORIES = new Set(["CONSTRAINT", "DECISION", "DISCOVERY", "DEAD_END"]);
 
 function compactionFailed() {
@@ -65,6 +64,7 @@ async function runCompaction(n, deps) {
 	const store = await readStateFile(fs, statePath);
 	const state = store && typeof store === "object" ? store : {};
 	const coreObjective = typeof state[CORE_OBJECTIVE_KEY] === "string" ? state[CORE_OBJECTIVE_KEY].trim() : "";
+	const priorCoreObjective = typeof state[PRIOR_CORE_OBJECTIVE_KEY] === "string" ? state[PRIOR_CORE_OBJECTIVE_KEY].trim() : "";
 	let activeBranch = typeof state[ACTIVE_BRANCH_KEY] === "string" ? state[ACTIVE_BRANCH_KEY].trim() : "";
 	const priorLedger = normalizeLedger(state[PRIOR_LEDGER_KEY], estimate);
 	if (!coreObjective && !activeBranch) {
@@ -81,17 +81,18 @@ async function runCompaction(n, deps) {
 
 	const source = historyAfterLastCompaction(msgs);
 	if (source.length === 0) throw compactionFailed();
-	const { preTail, tailMessages } = splitVerbatimTail(source, estimate);
-	const newUnits = collectNewCandidates(preTail, estimate, priorLedger);
+	const stage1 = collectNewCandidates(source, estimate);
+	const newUnits = stage1.units;
 	const persistentState = extractPersistentState(state);
 	const fileOps = computeFileOps(msgs);
-	const tailTokens = tailMessages.reduce((sum, message) => sum + estimateTokens(estimate, message), 0);
-	const ledgerBudget = Math.max(0, Math.min(MAX_LEDGER_TOKENS, POST_COMPACTION_TARGET_TOKENS - tailTokens));
+	const activePromptTokens = estimateTokens(estimate, stage1.activeUserPrompt);
+	const ledgerBudget = Math.max(0, Math.min(MAX_LEDGER_TOKENS, POST_COMPACTION_TARGET_TOKENS - activePromptTokens));
 
 	let updatedLedger = [];
 	if (priorLedger.length > 0 || newUnits.length > 0) {
 		const provider = resolveProvider(n);
-		const request = alignmentRequest(coreObjective, activeBranch, priorLedger, newUnits);
+		const entries = buildAlignmentEntries(priorLedger, newUnits);
+		const request = alignmentRequest(coreObjective, activeBranch, priorCoreObjective, entries);
 		const alignment = await callModel(
 			deps.providerFactory,
 			provider,
@@ -101,18 +102,19 @@ async function runCompaction(n, deps) {
 			n.context.abortSignal,
 		);
 		if (!alignment || alignment.failed || alignment.usedTools || alignment.incompleteReason) throw compactionFailed();
-		const ranked = parseAlignment(alignment.text, priorLedger, newUnits);
-		if (!ranked) throw compactionFailed();
-		updatedLedger = assembleLedger(ranked, priorLedger, newUnits, ledgerBudget);
+		let ranked = parseAlignment(alignment.text, entries);
+		if (!ranked) ranked = fallbackAlignment(priorLedger, newUnits);
+		updatedLedger = assembleLedger(ranked, priorLedger, newUnits, estimate, ledgerBudget);
 	}
 
 	await persistLedger(workspaceRoot, statePath, updatedLedger, fs, path, n);
 	const memoryText = buildCompactionMemory(coreObjective, activeBranch, updatedLedger, persistentState, fileOps);
 	const tokensBefore = msgs.reduce((sum, message) => sum + (Number(estimate(message)) || 0), 0);
 	const userRunSpan = msgs.reduce((count, message) => count + (isRealUserPrompt(message) ? 1 : 0), 0);
+	const content = appendActivePromptToContent([{ type: "text", text: `Context summary:\n\n${memoryText}` }], stage1.activeUserPrompt);
 	const summaryMessage = {
 		role: "user",
-		content: [{ type: "text", text: `Context summary:\n\n${memoryText}` }],
+		content,
 		metadata: {
 			kind: "compaction_summary",
 			displayRole: "system",
@@ -124,12 +126,12 @@ async function runCompaction(n, deps) {
 		},
 	};
 	return {
-		messages: [summaryMessage, ...tailMessages],
+		messages: [summaryMessage],
 		budget: {
 			policyIntent: "agentic_summary",
 			actionCount: updatedLedger.length,
 			warningCount: 0,
-			liveTailHandling: "included_verbatim",
+			liveTailHandling: "none",
 		},
 	};
 }
@@ -195,7 +197,7 @@ async function runStateHook(fs, path, workspaceRoot, taskId, messages, n) {
 }
 
 function extractPersistentState(store) {
-	const reserved = new Set([CORE_OBJECTIVE_KEY, ACTIVE_BRANCH_KEY, PRIOR_LEDGER_KEY]);
+	const reserved = new Set([CORE_OBJECTIVE_KEY, ACTIVE_BRANCH_KEY, PRIOR_LEDGER_KEY, PRIOR_CORE_OBJECTIVE_KEY]);
 	const state = {};
 	for (const [key, value] of Object.entries(store || {})) {
 		if (!reserved.has(key)) state[key] = value;
@@ -217,7 +219,7 @@ function buildCompactionMemory(coreObjective, activeBranch, ledger, persistentSt
 		text += `\n\n## Files\n\n${sections.join("\n\n")}`;
 	}
 	const ledgerText = ledger.length > 0 ? ledger.map((unit) => `[TURN_UNIT: ${unit.id}]\n${unit.text}`).join("\n\n") : "(none)";
-	text += `\n\n## PRIOR_COMPACTION_LEDGER\n\n${ledgerText}`;
+	text += `\n\n## COMPACTION_LEDGER\n\n${ledgerText}`;
 	return text;
 }
 
@@ -327,90 +329,185 @@ function realUserText(message) {
 	}).filter(Boolean).join("\n");
 }
 
+function stripEnvironmentDetails(text) {
+	return String(text ?? "")
+		.replace(/\s*<environment_details>[\s\S]*?<\/environment_details>\s*/gi, " ")
+		.replace(/\s*<environment_details>[\s\S]*$/gi, " ")
+		.trim();
+}
+
+function realUserPromptText(message) {
+	return stripEnvironmentDetails(realUserText(message)).trim();
+}
+
 function isRealUserPrompt(message) {
 	if (!message || message.role !== "user") return false;
 	if (message.metadata?.kind === "compaction_summary") return false;
-	return Boolean(realUserText(message).trim());
-}
-
-function isToolResultOnly(message) {
-	if (!message || message.role !== "user") return false;
-	const content = message.content;
-	return Array.isArray(content) && content.length > 0 && content.every((part) => part?.type === "tool_result");
+	return realUserPromptText(message).length > 0;
 }
 
 function isTrivialAck(text) {
 	const value = text.trim();
-	return value.length < MIN_USER_MSG_CHARS && /^(?:yes|yeah|yep|ok|okay|continue|proceed|go ahead|sure|do it|fine|alright|got it|sounds good)[\s.!]*$/i.test(value);
+	return value.length < MIN_USER_MSG_CHARS && /^(?:yes|ok|continue|proceed)[\s.!]*$/i.test(value);
 }
 
-function extractAssistantText(message) {
-	const parts = [];
-	const add = (value) => {
-		if (typeof value !== "string") return;
-		const stripped = stripToolXml(value);
-		if (stripped) parts.push(stripped);
+const READ_ONLY_TOOL_NAMES = new Set(["read_file", "search_files", "list_files", "list_code_definition_names"]);
+const MUTATING_FILE_TOOL_NAMES = new Set(["write_to_file", "replace_in_file"]);
+const READ_ONLY_SHELL_PATTERNS = [
+	/^Select-String\b/i,
+	/^Get-Content\b/i,
+	/^grep\b/i,
+	/^rg\b/i,
+	/^cat\b/i,
+	/^head\b/i,
+	/^tail\b/i,
+	/^ls\b/i,
+	/^dir\b/i,
+	/^Get-ChildItem\b/i,
+	/^git\s+(?:status|diff|log)\b/i,
+];
+
+function isReadOnlyShellCommand(command) {
+	const text = String(command ?? "").trim();
+	if (!text) return false;
+	const segments = text.split("|").map((segment) => segment.trim()).filter(Boolean);
+	if (segments.length === 0) return false;
+	return segments.every((segment) => READ_ONLY_SHELL_PATTERNS.some((pattern) => pattern.test(segment)));
+}
+
+function commandText(input) {
+	const command = input?.command ?? input?.cmd ?? "";
+	return String(command).replace(/\s+/g, " ").trim();
+}
+
+function exitCodeFor(resultPart) {
+	if (!resultPart) return "?";
+	for (const key of ["exitCode", "exit_code", "code", "status"]) {
+		const value = resultPart[key];
+		if (typeof value === "number" && Number.isFinite(value)) return String(value);
+		if (typeof value === "string" && /^-?\d+$/.test(value.trim())) return value.trim();
+	}
+	const text = contentText(resultPart.content);
+	const match = /(?:exit\s+(?:code|status)|exited\s+with\s+(?:code|status)|exitCode)\s*[:=]?\s*(-?\d+)/i.exec(text || "");
+	if (match) return match[1];
+	if (typeof resultPart.is_error === "boolean") return resultPart.is_error ? "1" : "0";
+	return "?";
+}
+
+function targetPathFor(input) {
+	for (const key of ["path", "file_path", "target_file", "new_file_path", "old_file_path"]) {
+		if (typeof input?.[key] === "string" && input[key].trim()) return input[key].trim();
+	}
+	if (Array.isArray(input?.files)) {
+		for (const file of input.files) {
+			if (typeof file?.path === "string" && file.path.trim()) return file.path.trim();
+		}
+	}
+	return "?";
+}
+
+function assistantToolStub(part, toolResults) {
+	const name = part?.name ?? "";
+	const input = part?.input ?? {};
+	if (READ_ONLY_TOOL_NAMES.has(name)) return null;
+	if (MUTATING_FILE_TOOL_NAMES.has(name)) return `[EDITED: ${targetPathFor(input)}]`;
+	if (name === "execute_command") {
+		const command = commandText(input);
+		if (isReadOnlyShellCommand(command)) return null;
+		return `[RAN_COMMAND: ${command || "?"} -> EXIT ${exitCodeFor(toolResults.get(part.id))}]`;
+	}
+	return null;
+}
+
+function extractAssistantContributions(message, toolResults) {
+	const contributions = [];
+	const addText = (kind, value) => {
+		if (typeof value !== "string" || value.length === 0) return;
+		contributions.push({ kind, text: value });
 	};
-	if (typeof message.reasoning_content === "string") add(message.reasoning_content);
-	if (typeof message.reasoning === "string") add(message.reasoning);
+	if (typeof message.reasoning_content === "string") addText("reasoning", message.reasoning_content);
+	if (typeof message.reasoning === "string") addText("reasoning", message.reasoning);
 	const content = message.content;
-	if (typeof content === "string") add(content);
+	if (typeof content === "string") addText("text", content);
 	else if (Array.isArray(content)) {
 		for (const part of content) {
 			if (typeof part === "string") {
-				add(part);
+				addText("text", part);
 				continue;
 			}
 			if (!part || typeof part !== "object") continue;
-			if (part.type === "text") add(part.text);
-			else if (part.type === "thinking" || part.type === "reasoning") add(part.thinking ?? part.text ?? part.reasoning);
+			if (part.type === "text") addText("text", part.text);
+			else if (part.type === "thinking" || part.type === "reasoning") addText("reasoning", part.thinking ?? part.text ?? part.reasoning);
+			else if (part.type === "tool_use") {
+				const stub = assistantToolStub(part, toolResults);
+				if (stub) contributions.push({ kind: "stub", text: stub });
+			}
 		}
 	}
-	return parts;
+	return contributions;
+}
+function assistantProseForQuestion(message) {
+	if (!message || message.role !== "assistant") return "";
+	return extractAssistantContributions(message, new Map())
+		.filter((part) => part.kind === "text" || part.kind === "reasoning")
+		.map((part) => part.text)
+		.join("\n")
+		.trim();
 }
 
-function summarizeToolInput(input) {
-	const parts = [];
-	const add = (value) => {
-		if (typeof value === "string" && value.trim()) parts.push(value.trim());
-	};
-	for (const key of ["path", "file_path", "target_file", "new_file_path", "old_file_path", "command", "query", "q", "target", "pattern", "url"]) add(input?.[key]);
-	if (Array.isArray(input?.files)) for (const file of input.files) if (typeof file?.path === "string") add(file.path);
-	if (Array.isArray(input?.file_paths)) for (const value of input.file_paths) add(value);
-	if (Array.isArray(input?.paths)) for (const value of input.paths) add(value);
-	if (parts.length === 0) {
-		try {
-			return clipText(JSON.stringify(input ?? {}), TOOL_PREVIEW_CHARS);
-		} catch {
-			return "?";
+function followsAssistantQuestion(pool, index) {
+	for (let i = index - 1; i >= 0; i--) {
+		const message = pool[i];
+		if (!message || message.__stage1ActiveBoundary) continue;
+		if (message.role !== "assistant") continue;
+		return /\?/.test(assistantProseForQuestion(message));
+	}
+	return false;
+}
+
+function findActiveUserPrompt(source) {
+	for (let index = source.length - 1; index >= 0; index--) {
+		const message = source[index];
+		if (!message || message.role !== "user") continue;
+		if (message.metadata?.kind === "compaction_summary") continue;
+		const text = realUserPromptText(message);
+		if (text.length > 0) return { index, text };
+	}
+	return { index: -1, text: "" };
+}
+
+function withoutHumanPromptText(message) {
+	if (typeof message.content === "string") return null;
+	if (Array.isArray(message.content)) {
+		const remaining = message.content.filter((part) => {
+			if (typeof part === "string") return false;
+			if (part && typeof part === "object" && part.type === "text") return false;
+			return true;
+		});
+		if (remaining.length === 0) return null;
+		return { ...message, content: remaining };
+	}
+	return null;
+}
+
+function buildWalkPool(source, activeIndex) {
+	const pool = [];
+	for (let index = 0; index < source.length; index++) {
+		if (index === activeIndex) {
+			const remainder = withoutHumanPromptText(source[index]);
+			if (remainder) pool.push(remainder);
+			pool.push({ __stage1ActiveBoundary: true });
+		} else {
+			pool.push(source[index]);
 		}
 	}
-	return clipText(parts.join(", "), TOOL_PREVIEW_CHARS);
-}
-
-function toolResultStatus(part) {
-	const text = contentText(part?.content);
-	if (part?.is_error) return "error";
-	const exitMatch = /(?:exit\s+(?:code|status)|exitCode)\s*[:=]?\s*(-?\d+)/i.exec(text || "");
-	if (exitMatch) return `exit ${exitMatch[1]}`;
-	const lines = text ? text.split(/\r?\n/).length : 0;
-	return `${lines} lines`;
-}
-
-function formatToolStub(name, input, resultPart) {
-	return `[TOOL_EXECUTED: ${name}(${summarizeToolInput(input)}) -> ${toolResultStatus(resultPart)}]`;
-}
-function renderUnitBody(unit) {
-	const sections = [];
-	if (unit.userTexts?.length) sections.push(unit.userTexts.map((text) => `user: ${text}`).join("\n"));
-	if (unit.assistantParts?.length) sections.push(unit.assistantParts.map((text) => `assistant: ${text}`).join("\n"));
-	return sections.join("\n");
+	return pool;
 }
 
 function compressTurnText(text) {
 	if (text.length <= MAX_TURN_CHARS) return text;
 	const lines = text.split(/\r?\n/);
-	if (lines.length <= HEAD_LINES + TAIL_LINES) return clipText(text, MAX_TURN_CHARS);
+	if (lines.length <= HEAD_LINES + TAIL_LINES) return text.slice(0, MAX_TURN_CHARS);
 	const head = lines.slice(0, HEAD_LINES);
 	const tail = lines.slice(lines.length - TAIL_LINES);
 	const middle = lines.slice(HEAD_LINES, lines.length - TAIL_LINES)
@@ -464,105 +561,105 @@ function historyAfterLastCompaction(msgs) {
 	return msgs.slice(start);
 }
 
-function splitVerbatimTail(source) {
-	const userIndexes = [];
-	for (let index = 0; index < source.length; index++) {
-		if (isRealUserPrompt(source[index])) userIndexes.push(index);
-	}
-	let tailStart = 0;
-	if (userIndexes.length > TAIL_TURN_COUNT) tailStart = userIndexes[userIndexes.length - TAIL_TURN_COUNT];
-	return { preTail: source.slice(0, tailStart), tailMessages: source.slice(tailStart) };
+function buildUnitFromParts(userText, parts, estimate) {
+	const reasoningText = parts.filter((part) => part.kind === "reasoning").map((part) => part.text).join("\n");
+	const assistantText = parts.filter((part) => part.kind === "text").map((part) => part.text).join("\n");
+	const stubs = parts.filter((part) => part.kind === "stub").map((part) => part.text);
+	const proseParts = parts.filter((part) => part.kind === "reasoning" || part.kind === "text").map((part) => part.text);
+	const fullAssistantText = proseParts.join("\n");
+	if (userText.length === 0 && reasoningText.length === 0 && assistantText.length === 0 && stubs.length === 0) return null;
+	const compressedAssistantText = fullAssistantText.length > MAX_TURN_CHARS ? compressTurnText(fullAssistantText) : fullAssistantText;
+	const lines = [];
+	if (userText.length > 0) lines.push(`user: ${userText}`);
+	if (compressedAssistantText.length > 0) lines.push(`assistant: ${compressedAssistantText}`);
+	for (const stub of stubs) lines.push(`assistant: ${stub}`);
+	const text = lines.join("\n");
+	return {
+		userText,
+		reasoningText,
+		assistantText,
+		fullAssistantText,
+		compressedAssistantText,
+		parts: parts.map((part) => ({ ...part })),
+		stubs,
+		text,
+		tokens: estimateTokens(estimate, text),
+	};
 }
 
-function buildTurnUnits(messages) {
+function collectNewCandidates(source, estimate) {
+	const active = findActiveUserPrompt(source);
+	const pool = buildWalkPool(source, active.index);
+	const toolResults = new Map();
 	const units = [];
-	let unit = null;
-	const pendingTools = new Map();
-	const flush = () => {
+	let pending = [];
+	let manifestTokens = 0;
+	let stopped = false;
+
+	const flushUnit = (userText) => {
+		const unit = buildUnitFromParts(userText, pending, estimate);
+		pending = [];
 		if (!unit) return;
-		const body = renderUnitBody(unit);
-		if (body.trim()) units.push({ body });
-		unit = null;
+		units.push(unit);
+		manifestTokens += unit.tokens;
+		if (manifestTokens >= MAX_MANIFEST_TOKENS) stopped = true;
 	};
-	for (let index = 0; index < messages.length; index++) {
-		const message = messages[index];
+
+	for (let index = pool.length - 1; index >= 0 && !stopped; index--) {
+		const message = pool[index];
 		if (!message) continue;
-		if (isRealUserPrompt(message)) {
-			flush();
-			const text = realUserText(message).trim();
-			const dropped = isToolResultOnly(messages[index - 1]) && isTrivialAck(text);
-			unit = { userTexts: dropped ? [] : [text], assistantParts: [] };
+		if (message.__stage1ActiveBoundary) {
+			flushUnit("");
 			continue;
 		}
-		if (!unit) unit = { userTexts: [], assistantParts: [] };
 		if (message.role === "assistant") {
-			for (const part of extractAssistantText(message)) unit.assistantParts.push(part);
+			const contributions = extractAssistantContributions(message, toolResults);
+			if (contributions.length > 0) pending = [...contributions, ...pending];
+			continue;
+		}
+		if (message.role === "user") {
 			if (Array.isArray(message.content)) {
 				for (const part of message.content) {
-					if (part?.type === "tool_use") {
-						pendingTools.set(part.id ?? `tool-${index}-${unit.assistantParts.length}`, {
-							name: part.name ?? "tool",
-							input: part.input ?? {},
-						});
-					}
+					if (part?.type === "tool_result") toolResults.set(part.tool_use_id, part);
 				}
 			}
-		} else if (message.role === "user" && Array.isArray(message.content)) {
-			for (const part of message.content) {
-				if (part?.type !== "tool_result") continue;
-				const info = pendingTools.get(part.tool_use_id) || { name: "tool", input: {} };
-				unit.assistantParts.push(formatToolStub(info.name, info.input, part));
-				pendingTools.delete(part.tool_use_id);
-			}
+			const promptText = realUserPromptText(message);
+			if (!promptText) continue;
+			let userText = promptText;
+			if (isTrivialAck(promptText) && !followsAssistantQuestion(pool, index)) userText = "";
+			flushUnit(userText);
 		}
 	}
-	flush();
-	return units;
-}
 
-function makeIdGenerator(priorLedger) {
-	let max = 0;
-	for (const unit of priorLedger) {
-		const match = /^T(\d+)$/.exec(String(unit.id || ""));
-		if (match) max = Math.max(max, Number(match[1]));
+	if (!stopped && pending.length > 0) flushUnit("");
+	units.reverse();
+	for (let index = 0; index < units.length; index++) {
+		units[index].id = `N-${String(index + 1).padStart(4, "0")}`;
 	}
-	return () => `T${String(++max).padStart(4, "0")}`;
+	return { activeUserPrompt: active.text, units };
 }
 
-function collectNewCandidates(preTail, estimate, priorLedger) {
-	if (!preTail.length) return [];
-	let rawTokens = 0;
-	let walkStart = preTail.length;
-	for (let index = preTail.length - 1; index >= 0; index--) {
-		rawTokens += estimateTokens(estimate, preTail[index]);
-		walkStart = index;
-		if (rawTokens >= MAX_RAW_WALK_TOKENS) break;
+function buildAlignmentEntries(priorLedger, newUnits) {
+	const entries = [];
+	for (let index = 0; index < priorLedger.length; index++) {
+		entries.push({ key: `P-${String(index + 1).padStart(4, "0")}`, source: "prior", unit: priorLedger[index] });
 	}
-	let alignedStart = walkStart;
-	while (alignedStart < preTail.length && !isRealUserPrompt(preTail[alignedStart])) alignedStart++;
-	if (alignedStart >= preTail.length) alignedStart = walkStart;
-	const units = buildTurnUnits(preTail.slice(alignedStart));
-	const kept = [];
-	let manifestTokens = 0;
-	for (let index = units.length - 1; index >= 0; index--) {
-		const text = compressTurnText(units[index].body);
-		const tokens = estimateTokens(estimate, text);
-		kept.unshift({ text, tokens });
-		manifestTokens += tokens;
-		if (manifestTokens >= MAX_MANIFEST_TOKENS) break;
+	for (let index = 0; index < newUnits.length; index++) {
+		const unit = newUnits[index];
+		const key = typeof unit.id === "string" && unit.id.startsWith("N-") ? unit.id : `N-${String(index + 1).padStart(4, "0")}`;
+		entries.push({ key, source: "new", unit });
 	}
-	const nextId = makeIdGenerator(priorLedger);
-	return kept.map((unit) => ({ id: nextId(), text: unit.text, tokens: unit.tokens }));
+	return entries;
 }
 
-function alignmentRequest(coreObjective, activeBranch, priorLedger, newUnits) {
-	const formatUnit = (unit, source) => `[TURN_UNIT: ${unit.id}] (source: ${source})\n${unit.text}`;
-	const priorText = priorLedger.length ? priorLedger.map((unit) => formatUnit(unit, "prior")).join("\n\n") : "(none)";
-	const newText = newUnits.length ? newUnits.map((unit) => formatUnit(unit, "new")).join("\n\n") : "(none)";
-	return `CORE_OBJECTIVE:\n${coreObjective || "(none)"}\n\nACTIVE_BRANCH:\n${activeBranch || "(none)"}\n\nPRIOR_COMPACTION_LEDGER:\n${priorText}\n\nNEW_CANDIDATE_MANIFEST:\n${newText}`;
+function alignmentRequest(coreObjective, activeBranch, priorCoreObjective, entries) {
+	const formatUnit = (entry) => `[TURN_UNIT: ${entry.key}]\n${entry.unit.text}`;
+	const priorText = entries.filter((entry) => entry.source === "prior").map(formatUnit).join("\n\n") || "(none)";
+	const newText = entries.filter((entry) => entry.source === "new").map(formatUnit).join("\n\n") || "(none)";
+	return `CORE_OBJECTIVE:\n${coreObjective || "(none)"}\n\nACTIVE_BRANCH:\n${activeBranch || "(none)"}\n\nPRIOR_CORE_OBJECTIVE:\n${priorCoreObjective || "(none)"}\n\nPRIOR_COMPACTION_LEDGER:\n${priorText}\n\nNEW_CANDIDATE_MANIFEST:\n${newText}`;
 }
 
-function parseAlignment(text, priorLedger, newUnits) {
+function parseAlignment(text, entries) {
 	let raw = String(text || "").trim();
 	raw = raw.replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/, "").trim();
 	let parsed;
@@ -572,8 +669,7 @@ function parseAlignment(text, priorLedger, newUnits) {
 		return null;
 	}
 	if (!Array.isArray(parsed)) return null;
-	const priorById = new Map(priorLedger.map((unit) => [unit.id, unit]));
-	const newById = new Map(newUnits.map((unit) => [unit.id, unit]));
+	const byKey = new Map(entries.map((entry) => [`${entry.source}:${entry.key}`, entry]));
 	const selected = [];
 	const seen = new Set();
 	for (const item of parsed) {
@@ -584,40 +680,79 @@ function parseAlignment(text, priorLedger, newUnits) {
 		if (!id) return null;
 		const category = typeof item.category === "string" ? item.category.trim().toUpperCase() : "";
 		if (!ALIGNMENT_CATEGORIES.has(category)) return null;
-		const unit = source === "prior" ? priorById.get(id) : newById.get(id);
-		if (!unit) return null;
+		const entry = byKey.get(`${source}:${id}`);
+		if (!entry) return null;
 		const key = `${source}:${id}`;
 		if (seen.has(key)) return null;
 		seen.add(key);
-		selected.push({ unit, source, category });
+		selected.push({ unit: entry.unit, source, category, key: entry.key });
 		if (selected.length >= MAX_SELECTED_ITEMS) break;
 	}
 	return selected;
 }
 
-function assembleLedger(ranked, priorLedger, newUnits, budget = MAX_LEDGER_TOKENS) {
+function fallbackAlignment(priorLedger, newUnits) {
+	const ranked = [];
+	for (const unit of priorLedger) ranked.push({ unit, source: "prior", category: "DECISION" });
+	for (let index = newUnits.length - 1; index >= 0; index--) ranked.push({ unit: newUnits[index], source: "new", category: "DECISION" });
+	return ranked;
+}
+
+function rehydrateUnitText(unit) {
+	if (!Array.isArray(unit.parts)) return unit.text;
+	const lines = [];
+	if (unit.userText.length > 0) lines.push(`user: ${unit.userText}`);
+	for (const part of unit.parts) {
+		if (part.kind === "reasoning") lines.push(`reasoning: ${part.text}`);
+		else if (part.kind === "text") lines.push(`assistant: ${part.text}`);
+		else if (part.kind === "stub") lines.push(`assistant: ${part.text}`);
+	}
+	return lines.join("\n");
+}
+
+function assembleLedger(ranked, priorLedger, newUnits, estimate, budget = MAX_LEDGER_TOKENS) {
 	if (budget <= 0) return [];
 	const chosen = [];
 	let total = 0;
 	for (const entry of ranked) {
-		chosen.push(entry);
-		total += Number(entry.unit.tokens) || 0;
-		if (total >= budget) break;
+		const rehydratedText = entry.source === "prior" ? entry.unit.text : rehydrateUnitText(entry.unit);
+		const tokens = estimateTokens(estimate, rehydratedText);
+		if (total + tokens > budget) break;
+		chosen.push({ ...entry, rehydratedText, tokens });
+		total += tokens;
 	}
-	const priorIndex = new Map(priorLedger.map((unit, index) => [unit.id, index]));
-	const newIndex = new Map(newUnits.map((unit, index) => [unit.id, index]));
+	const priorIndex = new Map(priorLedger.map((unit, index) => [unit, index]));
+	const newIndex = new Map(newUnits.map((unit, index) => [unit, index]));
 	const priorChosen = chosen
 		.filter((entry) => entry.source === "prior")
-		.sort((a, b) => (priorIndex.get(a.unit.id) ?? 0) - (priorIndex.get(b.unit.id) ?? 0));
+		.sort((a, b) => (priorIndex.get(a.unit) ?? 0) - (priorIndex.get(b.unit) ?? 0));
 	const newChosen = chosen
 		.filter((entry) => entry.source === "new")
-		.sort((a, b) => (newIndex.get(a.unit.id) ?? 0) - (newIndex.get(b.unit.id) ?? 0));
-	return [...priorChosen, ...newChosen].map(({ unit, category }) => ({
-		id: unit.id,
-		text: unit.text,
-		tokens: unit.tokens,
-		category,
+		.sort((a, b) => (newIndex.get(a.unit) ?? 0) - (newIndex.get(b.unit) ?? 0));
+	return [...priorChosen, ...newChosen].map((entry) => ({
+		id: entry.unit.id,
+		text: entry.rehydratedText,
+		tokens: entry.tokens,
+		category: entry.category,
 	}));
+}
+
+function appendActivePromptToContent(content, activeUserPrompt) {
+	if (!activeUserPrompt) return content;
+	if (typeof content === "string") return `${content}\n\n${activeUserPrompt}`;
+	if (Array.isArray(content)) {
+		const blocks = content.map((block) => (block && typeof block === "object" ? { ...block } : block));
+		for (let index = blocks.length - 1; index >= 0; index--) {
+			const block = blocks[index];
+			if (block && block.type === "text" && typeof block.text === "string") {
+				block.text = `${block.text}\n\n${activeUserPrompt}`;
+				return blocks;
+			}
+		}
+		blocks.push({ type: "text", text: activeUserPrompt });
+		return blocks;
+	}
+	return content;
 }
 
 async function persistLedger(workspaceRoot, statePath, ledger, fs, path, n) {

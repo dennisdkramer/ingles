@@ -52,11 +52,12 @@ Decision rule: if future use needs individual fields/steps preserved, emit struc
 ## Compaction State Store
 
 The same `.cline-summaries/<taskId>/state.json` store carries the compaction state fields, managed by `tools/write-summary.mjs`:
-- `CORE_OBJECTIVE` — high-inertia verified decisions, constraints, milestones, and overall direction; keep the existing value unless explicitly changed or verified.
+- `CORE_OBJECTIVE` — high-inertia verified architectural decisions, user constraints and directives (including non-conflicting side instructions until superseded), completed milestones, and overall direction; never overwritten by failed experiments or temporary detours.
 - `ACTIVE_BRANCH` — volatile current trajectory, active hypotheses, and immediate next steps.
 - `PRIOR_COMPACTION_LEDGER` — ordered array of surviving `TURN_UNIT` objects from the previous compaction cycle.
+- `PRIOR_CORE_OBJECTIVE` — snapshot of `CORE_OBJECTIVE` at the previous compaction cycle, used to anchor historical ledger items.
 
-Per-turn summary writes must emit `<core_objective>...</core_objective>` and `<active_branch>...</active_branch>`; `UNCHANGED` in `<core_objective>` retains the existing value, and `PRIOR_COMPACTION_LEDGER` stays untouched during normal turns. Compaction updates only `PRIOR_COMPACTION_LEDGER` through `tools/write-summary.mjs --ledger`.
+Per-turn summary writes must emit `<core_objective>...</core_objective>` and `<active_branch>...</active_branch>`; `UNCHANGED` in `<core_objective>` retains the existing value, and `PRIOR_COMPACTION_LEDGER` and `PRIOR_CORE_OBJECTIVE` stay untouched during normal turns. Compaction updates `PRIOR_COMPACTION_LEDGER` and sets `PRIOR_CORE_OBJECTIVE` to the current `CORE_OBJECTIVE` through `tools/write-summary.mjs --ledger`.
 
 ## Nested Keys and Parent Invalidation
 
