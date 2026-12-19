@@ -33,8 +33,8 @@ function resolveSummary(payload) {
   const roots = Array.isArray(payload?.workspaceRoots) ? payload.workspaceRoots : [];
   const root = typeof roots[0] === 'string' && roots[0].trim() ? roots[0].trim() : '';
   const summaryPath = root
-    ? path.join(root, '.cline-summaries', safeTaskId, `${safeTaskId}.md`)
-    : path.join('.cline-summaries', safeTaskId, `${safeTaskId}.md`);
+    ? path.join(root, '.cline-summaries', safeTaskId, 'state.json')
+    : path.join('.cline-summaries', safeTaskId, 'state.json');
   return { taskId, summaryPath };
 }
 
@@ -45,7 +45,7 @@ try {
     contextModification = SUMMARY_RULE_POINTER;
   } else {
     fs.mkdirSync(path.dirname(summaryPath), { recursive: true });
-    fs.writeFileSync(summaryPath, '', 'utf8');
+    fs.writeFileSync(summaryPath, `${JSON.stringify({ CORE_OBJECTIVE: '', ACTIVE_BRANCH: '', PRIOR_COMPACTION_LEDGER: [] }, null, 2)}\n`, 'utf8');
     contextModification = `taskID: \`${taskId}\``;
   }
 } catch {

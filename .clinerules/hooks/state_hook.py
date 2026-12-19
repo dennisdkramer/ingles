@@ -21,7 +21,7 @@ KEY_ATTR_RE = re.compile(
     r"""\bkey\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))""",
     re.IGNORECASE,
 )
-SUMMARY_PATH_RE = re.compile(r"(^|[\\/])\.cline-summaries[\\/]+[^\n]*?\.md\b", re.IGNORECASE)
+SUMMARY_PATH_RE = re.compile(r"(^|[\\/])\.cline-summaries[\\/]+[^\n]*?(?:\.md|state\.json)\b", re.IGNORECASE)
 WRITE_TOOLS = {"editor", "applyPatch", "apply_patch", "write_to_file"}
 SHELL_TOOLS = {"bash", "run_commands", "execute_command", "shell"}
 

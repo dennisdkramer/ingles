@@ -49,6 +49,15 @@ Choose the emitted value shape by what future steps need to consume:
 
 Decision rule: if future use needs individual fields/steps preserved, emit structured JSON; if future use needs one resolved directive after applying conditions, emit the synthesized result. When both are needed, store the structured fields as child keys and keep any parent-level synthesis in the reserved `_synthesis` field (for example `PARENT._synthesis`).
 
+## Compaction State Store
+
+The same `.cline-summaries/<taskId>/state.json` store carries the compaction state fields, managed by `tools/write-summary.mjs`:
+- `CORE_OBJECTIVE` — high-inertia verified decisions, constraints, milestones, and overall direction; keep the existing value unless explicitly changed or verified.
+- `ACTIVE_BRANCH` — volatile current trajectory, active hypotheses, and immediate next steps.
+- `PRIOR_COMPACTION_LEDGER` — ordered array of surviving `TURN_UNIT` objects from the previous compaction cycle.
+
+Per-turn summary writes must emit `<core_objective>...</core_objective>` and `<active_branch>...</active_branch>`; `UNCHANGED` in `<core_objective>` retains the existing value, and `PRIOR_COMPACTION_LEDGER` stays untouched during normal turns. Compaction updates only `PRIOR_COMPACTION_LEDGER` through `tools/write-summary.mjs --ledger`.
+
 ## Nested Keys and Parent Invalidation
 
 - Dotted keys (`PARENT.CHILD`) create/traverse nested JSON objects. Missing intermediate objects are created. If a parent held a scalar/synthesized string and a child is written, the scalar is replaced by an object and the change is reported as a warning; the stale parent summary never remains available to contradict the child.

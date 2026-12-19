@@ -23,7 +23,7 @@ const override = process.env.CLINE_LOCAL_SUMMARY_PATH?.trim();
 function mentionsSummary(text) {
 	if (typeof text !== 'string') return false;
 	const normalized = text.replace(/\\\\/g, '\\');
-	return /(^|[\\/])\.cline-summaries[\\/]+[^\n]*?\.md\b/i.test(text)
+	return /(^|[\\/])\.cline-summaries[\\/]+[^\n]*?\.(?:md|json)\b/i.test(text)
 		|| Boolean(override && (text.includes(override) || normalized.includes(override)));
 }
 
