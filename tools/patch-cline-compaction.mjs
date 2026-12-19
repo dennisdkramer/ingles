@@ -47,12 +47,53 @@ const VARIANTS = {
 		start: 'async function c6(l){',
 		end: 'function mM(l,p){',
 		contextOld: 'messages:P.messages,model:P.model,mode:x',
-		contextNew: 'messages:P.messages,requestContext:{systemPrompt:P.systemPrompt,apiMessages:P.apiMessages,tools:P.tools,workspaceRoot:l.workspaceRoot??l.cwd},model:P.model,mode:x',
+		contextNew: 'messages:P.messages,requestContext:{systemPrompt:P.systemPrompt,apiMessages:P.apiMessages,tools:P.tools,workspaceRoot:l.workspaceRoot??l.cwd,taskId:l.sessionId??P.conversationId},model:P.model,mode:x',
+		contextNewOld: 'messages:P.messages,requestContext:{systemPrompt:P.systemPrompt,apiMessages:P.apiMessages,tools:P.tools,workspaceRoot:l.workspaceRoot??l.cwd},model:P.model,mode:x',
 		basicStart: 'function I6(l){',
 		basicEnd: 'var HI={',
 		providerFactory: 'Nt',
 		wrapperFn: 'c6',
 		wrapperArg: 'l',
+	},
+
+	extension_4_1_30_host: {
+		family: 'extension',
+		version: '4.1.30',
+		start: 'async function Pbp(t){',
+		end: 'function R3o(t,e){',
+		contextOld: 'messages:u.messages,model:u.model,mode:c,abortSignal:u.abortSignal',
+		contextNew: 'messages:u.messages,requestContext:{systemPrompt:u.systemPrompt,apiMessages:u.apiMessages,tools:u.tools,workspaceRoot:t.workspaceRoot??t.cwd,taskId:t.sessionId??u.conversationId},model:u.model,mode:c,abortSignal:u.abortSignal',
+		basicStart: 'function Hbp(t){',
+		basicEnd: 'function P3o(t,e){',
+		providerFactory: 'nVe',
+		wrapperFn: 'Pbp',
+		wrapperArg: 't',
+	},
+	extension_4_1_30_hub_entry: {
+		family: 'extension',
+		version: '4.1.30',
+		start: 'async function AO(a){',
+		end: 'function Av(a,l){',
+		contextOld: 'messages:C.messages,model:C.model,mode:x,abortSignal:C.abortSignal',
+		contextNew: 'messages:C.messages,requestContext:{systemPrompt:C.systemPrompt,apiMessages:C.apiMessages,tools:C.tools,workspaceRoot:a.workspaceRoot??a.cwd,taskId:a.sessionId??C.conversationId},model:C.model,mode:x,abortSignal:C.abortSignal',
+		basicStart: 'function DO(a){',
+		basicEnd: 'var jp={',
+		providerFactory: 'Nt',
+		wrapperFn: 'AO',
+		wrapperArg: 'a',
+	},
+	extension_4_1_30_hub_index: {
+		family: 'extension',
+		version: '4.1.30',
+		start: 'async function dL(a){',
+		end: 'function Kv(a,l){',
+		contextOld: 'messages:C.messages,model:C.model,mode:x,abortSignal:C.abortSignal',
+		contextNew: 'messages:C.messages,requestContext:{systemPrompt:C.systemPrompt,apiMessages:C.apiMessages,tools:C.tools,workspaceRoot:a.workspaceRoot??a.cwd,taskId:a.sessionId??C.conversationId},model:C.model,mode:x,abortSignal:C.abortSignal',
+		basicStart: 'function wL(a){',
+		basicEnd: 'var Vp={',
+		providerFactory: 'Nt',
+		wrapperFn: 'dL',
+		wrapperArg: 'a',
 	},
 	cli: {
 		family: 'cli',
@@ -91,14 +132,16 @@ function walk(dir, out = []) {
 }
 
 function detectVariant(text) {
-	const extension = text.includes(VARIANTS.extension_4_1_28.start) && text.includes('function Ih(n,l={})')
-		? 'extension_4_1_28'
-		: text.includes(VARIANTS.extension_4_1_30.start) && text.includes('function Oh(l,p={})')
-			? 'extension_4_1_30'
-			: undefined;
-	const cli = text.includes(VARIANTS.cli.start) && text.includes('function am(e,t={})');
-	if (extension && cli) return undefined;
-	return extension ?? (cli ? 'cli' : undefined);
+	const candidates = [
+		['extension_4_1_28', text.includes(VARIANTS.extension_4_1_28.start) && text.includes('function Ih(n,l={})')],
+		['extension_4_1_30', text.includes(VARIANTS.extension_4_1_30.start) && text.includes('function Oh(l,p={})')],
+		['extension_4_1_30_host', text.includes(VARIANTS.extension_4_1_30_host.start) && text.includes('function Hbp(t){') && text.includes('function QLt(t,e={})')],
+		['extension_4_1_30_hub_entry', text.includes(VARIANTS.extension_4_1_30_hub_entry.start) && text.includes('function DO(a){') && text.includes('function vS(a,l={})')],
+		['extension_4_1_30_hub_index', text.includes(VARIANTS.extension_4_1_30_hub_index.start) && text.includes('function wL(a){') && text.includes('function VS(a,l={})')],
+		['cli', text.includes(VARIANTS.cli.start) && text.includes('function am(e,t={})')],
+	];
+	const matched = candidates.filter(([, ok]) => ok).map(([name]) => name);
+	return matched.length === 1 ? matched[0] : undefined;
 }
 
 function basicSegment(text, variant) {
@@ -148,7 +191,11 @@ function patchSource(text, variant, summaryPrompt, taggerPrompt) {
 		if (count !== 1) throw new Error(`${variant} context anchor count ${count}`);
 		next = next.replace(spec.contextOld, spec.contextNew);
 	} else if (!next.includes(spec.contextNew)) {
-		throw new Error(`${variant} has an unknown requestContext shape`);
+		if (spec.contextNewOld && next.includes(spec.contextNewOld)) {
+			next = next.replace(spec.contextNewOld, spec.contextNew);
+		} else {
+			throw new Error(`${variant} has an unknown requestContext shape`);
+		}
 	}
 	if (basicSegment(next, variant) !== beforeBasic) throw new Error(`${variant} basic strategy changed`);
 	return next;

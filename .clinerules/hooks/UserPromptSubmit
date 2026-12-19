@@ -25,16 +25,31 @@ try {
   process.exit(1);
 }
 
+function trimmed(value) {
+  return typeof value === 'string' && value.trim() ? value.trim() : '';
+}
+
 function resolveSummary(payload) {
-  const taskId = typeof payload?.taskId === 'string' && payload.taskId.trim() ? payload.taskId.trim() : 'unknown-task';
+  const taskId = trimmed(payload?.taskId) || 'unknown-task';
+  const sessionId = trimmed(payload?.sessionContext?.rootSessionId) || taskId;
+  const safeSessionId = sessionId.replace(/[^A-Za-z0-9._-]/g, '_');
   const safeTaskId = taskId.replace(/[^A-Za-z0-9._-]/g, '_');
   const override = process.env.CLINE_LOCAL_SUMMARY_PATH?.trim();
   if (override) return { taskId, summaryPath: path.resolve(override) };
   const roots = Array.isArray(payload?.workspaceRoots) ? payload.workspaceRoots : [];
   const root = typeof roots[0] === 'string' && roots[0].trim() ? roots[0].trim() : '';
   const summaryPath = root
-    ? path.join(root, '.cline-summaries', safeTaskId, 'state.json')
-    : path.join('.cline-summaries', safeTaskId, 'state.json');
+    ? path.join(root, '.cline-summaries', safeSessionId, 'state.json')
+    : path.join('.cline-summaries', safeSessionId, 'state.json');
+  if (!fs.existsSync(summaryPath) && safeTaskId !== safeSessionId) {
+    const legacyPath = root
+      ? path.join(root, '.cline-summaries', safeTaskId, 'state.json')
+      : path.join('.cline-summaries', safeTaskId, 'state.json');
+    if (fs.existsSync(legacyPath)) {
+      fs.mkdirSync(path.dirname(summaryPath), { recursive: true });
+      fs.copyFileSync(legacyPath, summaryPath);
+    }
+  }
   return { taskId, summaryPath };
 }
 

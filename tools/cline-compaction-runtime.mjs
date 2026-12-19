@@ -49,7 +49,8 @@ async function runCompaction(n, deps) {
 	const estimate = n.estimateMessageTokens;
 	const rc = n.context.requestContext || {};
 	const workspaceRoot = typeof rc.workspaceRoot === "string" ? rc.workspaceRoot.replace(/[\\/]+$/, "") : "";
-	const taskId = typeof n.context.conversationId === "string" && n.context.conversationId.trim() ? n.context.conversationId.trim() : "unknown-task";
+	const requestTaskId = typeof rc.taskId === "string" && rc.taskId.trim() ? rc.taskId.trim() : "";
+	const taskId = requestTaskId || (typeof n.context.conversationId === "string" && n.context.conversationId.trim() ? n.context.conversationId.trim() : "unknown-task");
 	const safeTaskId = taskId.replace(/[^A-Za-z0-9._-]/g, "_");
 	const fs = await import("node:fs/promises");
 	const path = await import("node:path");
@@ -73,6 +74,7 @@ async function runCompaction(n, deps) {
 			if (legacy) break;
 		}
 		let fallback = legacy ? legacy.replace(/^Context summary:\s*/i, "").trim() : "";
+		if (!fallback) fallback = latestCompactionSummaryText(msgs);
 		if (!fallback) fallback = await fallbackSummary(n, deps, rc);
 		if (!fallback) throw compactionFailed();
 		activeBranch = fallback;
@@ -130,6 +132,17 @@ async function readStateFile(fs, statePath) {
 	} catch {
 		return null;
 	}
+}
+
+function latestCompactionSummaryText(messages) {
+	if (!Array.isArray(messages)) return "";
+	for (let index = messages.length - 1; index >= 0; index--) {
+		const message = messages[index];
+		if (!message || message.metadata?.kind !== "compaction_summary") continue;
+		const text = realUserPromptText(message).replace(/^Context summary:\s*/i, "").trim();
+		if (text) return text;
+	}
+	return "";
 }
 
 function currentTurnMessages(messages) {

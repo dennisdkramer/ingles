@@ -4,7 +4,7 @@
 
 ## Purpose
 
-`state.json` stores resolved task state so later turns and post-compaction contexts can read concrete values directly through `->[KEY]` or `->[PARENT.KEY]` without re-computing multi-factor syntheses or carrying unexecuted conditional logic forward. It is task-local and lives beside the task summary at `.cline-summaries/<taskId>/state.json`.
+`state.json` stores resolved task state so later turns and post-compaction contexts can read concrete values directly through `->[KEY]` or `->[PARENT.KEY]` without re-computing multi-factor syntheses or carrying unexecuted conditional logic forward. It is session-local and lives beside the task summary at `.cline-summaries/<sessionId>/state.json`, keyed by the stable session id (`sessionContext.rootSessionId`, falling back to `taskId`) so state survives transcript-resumed task-ID changes.
 
 ## Session Invariant vs Turn-Local State
 
@@ -51,7 +51,7 @@ Decision rule: if future use needs individual fields/steps preserved, emit struc
 
 ## Compaction State Store
 
-The same `.cline-summaries/<taskId>/state.json` store carries the compaction state fields, managed by `tools/write-summary.mjs`:
+The same `.cline-summaries/<sessionId>/state.json` store carries the compaction state fields, managed by `tools/write-summary.mjs`:
 - `CORE_OBJECTIVE` — high-inertia verified architectural decisions, user constraints and directives (including non-conflicting side instructions until superseded), completed milestones, and overall direction; never overwritten by failed experiments or temporary detours.
 - `ACTIVE_BRANCH` — volatile current trajectory, active hypotheses, and immediate next steps.
 - `PRIOR_COMPACTION_LEDGER` — ordered array of surviving `TURN_UNIT` objects from the previous compaction cycle.
