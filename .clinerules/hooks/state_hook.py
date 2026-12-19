@@ -3,8 +3,9 @@
 
 Runs as part of the PostToolUse hook and as a compaction pre-step
 (`--compaction`). It reads the hook payload from stdin, acts on summary writes
-(or compaction input messages), locates the task's api_conversation_history.json
-when messages are not supplied, walks back to the last real user message,
+(or compaction input messages), locates the task transcript (Cline 4.x session
+messages or legacy api_conversation_history.json) when messages are not supplied,
+walks back to the last real user message,
 extracts <set_state> blocks from assistant messages in that span, and atomically
 merges resolved values into state.json using nested dotted-key semantics.
 """
@@ -101,7 +102,57 @@ def workspace_root(payload):
     if isinstance(root, str) and root.strip():
         return Path(root)
     return Path.cwd()
-def history_candidates(task_id):
+
+
+def root_session_id_from(payload):
+    for context_key in ("sessionContext", "session_context"):
+        context = payload.get(context_key)
+        if not isinstance(context, dict):
+            continue
+        for id_key in ("rootSessionId", "root_session_id"):
+            value = context.get(id_key)
+            if isinstance(value, str) and value.strip():
+                return value.strip()
+    return ""
+
+
+def session_data_dir():
+    override = os.environ.get("CLINE_SESSION_DATA_DIR", "").strip()
+    if override:
+        return Path(override)
+    data_dir = os.environ.get("CLINE_DATA_DIR", "").strip()
+    if data_dir:
+        return Path(data_dir) / "sessions"
+    cline_dir = os.environ.get("CLINE_DIR", "").strip()
+    if cline_dir:
+        return Path(cline_dir) / "data" / "sessions"
+    return Path.home() / ".cline" / "data" / "sessions"
+
+
+def session_history_candidates(session_id):
+    if not session_id:
+        return
+    session_dir = session_data_dir() / session_id
+    manifest = session_dir / f"{session_id}.json"
+    if manifest.is_file():
+        try:
+            data = json.loads(manifest.read_text(encoding="utf-8-sig"))
+        except Exception as exc:
+            warn(f"could not read session manifest {manifest}: {exc}")
+            data = None
+        if isinstance(data, dict):
+            messages_path = data.get("messages_path")
+            if isinstance(messages_path, str) and messages_path.strip():
+                yield Path(messages_path.strip())
+    yield session_dir / f"{session_id}.messages.json"
+
+
+def history_candidates(task_id, root_session_id=""):
+    for session_id in (root_session_id, task_id):
+        if session_id:
+            for candidate in session_history_candidates(session_id):
+                yield candidate
+
     home = Path.home()
     appdata = os.environ.get("APPDATA")
     localappdata = os.environ.get("LOCALAPPDATA")
@@ -126,9 +177,9 @@ def history_candidates(task_id):
         yield candidate
 
 
-def find_history(task_id):
+def find_history(task_id, root_session_id=""):
     seen = set()
-    for candidate in history_candidates(task_id):
+    for candidate in history_candidates(task_id, root_session_id):
         if candidate in seen:
             continue
         seen.add(candidate)
@@ -317,7 +368,7 @@ def main():
 
     messages = payload.get("messages") if compaction_mode else None
     if not isinstance(messages, list):
-        history_path = find_history(task_id)
+        history_path = find_history(task_id, root_session_id_from(payload))
         if history_path is None:
             warn(f"could not locate conversation history for task {task_id}")
             return 0

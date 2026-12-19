@@ -1,30 +1,20 @@
 <state_persistence_rules>
 
-# State Persistence & Invariant Classification
+# State Persistence
 
 ## Purpose
 
 `state.json` stores resolved task state so later turns and post-compaction contexts can read concrete values directly through `->[KEY]` or `->[PARENT.KEY]` without re-computing multi-factor syntheses or carrying unexecuted conditional logic forward. It is task-local and lives beside the task summary at `.cline-summaries/<taskId>/state.json`, keyed by the Cline `taskId`.
 
-## Session Invariant vs Turn-Local State
+## Declared State Keys
 
-Classify every `[KEY]` automatically; do not add `PERSIST` tags, annotations, or manual markers to `.md` rules. The criteria below are the whole classification contract and are meant to be applied with minimal attention.
+Persistence is declaration-driven: only keys explicitly named by an active instruction are persisted. Do not infer, auto-classify, or emit other keys from prose, rules, or placeholder tokens; when no instruction names a key, nothing is persisted.
 
-A `[KEY]` is a **Session Invariant** worth persisting only when all of these are true:
-- It will still be needed after the current turn (by a later step, a later turn, or a post-compaction context).
-- Its value is already resolved and concrete; no pending branch, fallback, or unresolved choice remains.
-- It is stable until explicitly superseded, rather than changing as work proceeds.
-- Losing it would force re-derivation, re-deciding a user choice, or losing a resolved contract/directive.
-
-Typical Session Invariants: task scope and allowed inputs/outputs; user decisions and preferences; chosen names, paths, schemas, and conventions; resolved multi-factor or conditional contract values (for example a resolved voice/register contract); persistent constraints that later work must obey.
-
-**Turn-Local / Mutable State** stays purely in-context (or, if it must survive compaction, in the task summary, not in `state.json`): raw tool output and command logs; intermediate calculations and observations; one-turn variables and counters; temporary hypotheses; file contents that can simply be re-read; transient UI/layout state; unfinished reasoning. Do not emit these.
-
-If an explicit instruction names a key to persist, use that key and the same emission protocol below; this is a direct instruction, not a manual marking syntax for all rules.
+An explicit declaration names the key and directs the model to emit its resolved value with `<set_state key="KEY">…</set_state>` when the value is resolved. For example, an instruction may name `VOICE` and direct that the resolved voice contract be emitted under that key.
 
 ## Emission Protocol
 
-When a Session Invariant is created or changed — including when a conditional override, fallback branch, or multi-factor synthesis resolves to a value, or when an already-derived value is superseded — emit its resolved value immediately in the transcript, at the moment the change happens:
+When a declared key is created or changed — including when a conditional override, fallback branch, or multi-factor synthesis resolves to a value, or when an already-derived value is superseded — emit its resolved value:
 
 ```xml
 <set_state key="KEY">
@@ -36,6 +26,7 @@ resolved value
 - Emit only the resolved value; never emit the unexecuted conditional rules, override branches, or fallback logic that produced it.
 - Emit once per change. Do not re-emit unchanged keys every turn.
 - Do not manually read or dump `state.json` during normal execution; read values through `->[KEY]` / `->[PARENT.KEY]`. Read the file only when restoring state after compaction.
+- Emit before the summary write (for example, in the assistant message accompanying the tool call where the value is resolved). The PostToolUse hook reads the transcript when the summary is written; emissions that appear only in the final response are not captured by that hook.
 - The PostToolUse hook on summary writes collects `<set_state>` blocks from the current turn's assistant messages and atomically updates `state.json`.
 
 ## Synthesize vs Structured Extraction
