@@ -95,5 +95,42 @@ await __clineLocalCompaction({
 assert(fallbackRequest.includes('[Earlier transcript omitted]'));
 assert(fallbackRequest.length < 122000, `fallback request too large: ${fallbackRequest.length}`);
 
+const normal = workspaceWithState('conv_normal');
+fs.writeFileSync(normal.statePath, JSON.stringify({
+	CORE_OBJECTIVE: 'NORMAL CORE',
+	ACTIVE_BRANCH: 'NORMAL ACTIVE BRANCH',
+	PRIOR_COMPACTION_LEDGER: [],
+	PRIOR_CORE_OBJECTIVE: '',
+}));
+const normalMessages = [
+	{ role: 'user', content: [{ type: 'text', text: 'normal request' }] },
+	{ role: 'assistant', content: [{ type: 'text', text: 'normal response' }] },
+	{ role: 'user', content: [{ type: 'text', text: '<hook_context source="RunStart">\ntaskID: `conv_normal`\n</hook_context>' }] },
+];
+let normalProviderCalls = 0;
+const normalResult = await __clineLocalCompaction({
+	context: {
+		messages: normalMessages,
+		conversationId: 'session-id-must-not-be-used',
+		requestContext: { systemPrompt: '', apiMessages: normalMessages, tools: [], workspaceRoot: normal.root },
+		abortSignal: new AbortController().signal,
+	},
+	estimateMessageTokens: (message) => Math.ceil(JSON.stringify(message).length / 4),
+	providerConfig: {},
+	logger: { log: () => {} },
+}, {
+	providerFactory: async () => {
+		normalProviderCalls += 1;
+		throw new Error('normal summary path must not call the fallback summarizer');
+	},
+	summaryPrompt: 'SUMMARIZE',
+	taggerPrompt: 'TAG',
+});
+const normalSummary = normalResult.messages[0].content[0].text;
+assert.equal(normalProviderCalls, 0);
+assert(normalSummary.includes('NORMAL CORE'));
+assert(normalSummary.includes('NORMAL ACTIVE BRANCH'));
+assert(!normalSummary.includes('Investigate the compaction failure.'));
+
 fs.rmSync(TMP, { recursive: true, force: true });
-console.log(`ok compaction regressions (summary ${summaryText.length} chars, ledger ${state.PRIOR_COMPACTION_LEDGER.length}, fallback ${fallbackRequest.length} chars)`);
+console.log(`ok compaction regressions (summary ${summaryText.length} chars, ledger ${state.PRIOR_COMPACTION_LEDGER.length}, fallback ${fallbackRequest.length} chars, normal provider calls ${normalProviderCalls})`);
