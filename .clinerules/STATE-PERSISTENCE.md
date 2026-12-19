@@ -10,7 +10,15 @@
 
 Persistence is declaration-driven: only keys explicitly named by an active instruction are persisted. Do not infer, auto-classify, or emit other keys from prose, rules, or placeholder tokens; when no instruction names a key, nothing is persisted.
 
-An explicit declaration names the key and directs the model to emit its resolved value with `<set_state key="KEY">…</set_state>` when the value is resolved. For example, an instruction may name `VOICE` and direct that the resolved voice contract be emitted under that key.
+A declaration names the state key directly or uses the `[PERSIST]` marker below.
+
+## Persist Marker
+
+`[PERSIST]` is a reserved directive, not a state key; never persist `PERSIST`.
+
+When `[PERSIST]` is directly followed by another `[KEY]` — including through `->[PERSIST][KEY]` — resolve that `[KEY]`'s value and emit it as `<set_state key="KEY">…</set_state>` when the key is instantiated or updated. The emitted state key is the token following `[PERSIST]`, with spaces normalized to underscores when the source token uses spaces (for example, `[KNOWN VOCABULARY]` → `KNOWN_VOCABULARY`). `->[PERSIST][VOICE]` emits `VOICE`; `->[PERSIST][DIFFICULTY.CEFR_LEVEL]` emits `DIFFICULTY.CEFR_LEVEL`.
+
+Place `->[PERSIST][KEY]` only where the key is instantiated or updated, not at every reference to it. Emit once when the value is first resolved or changes; do not re-emit unchanged values every turn.
 
 ## Emission Protocol
 
@@ -25,9 +33,10 @@ resolved value
 - Use dotted keys for hierarchy: `PARENT.CHILD` is stored as a nested object inside `state.json`.
 - Emit only the resolved value; never emit the unexecuted conditional rules, override branches, or fallback logic that produced it.
 - Emit once per change. Do not re-emit unchanged keys every turn.
+- Emit in an assistant text block, not inside internal reasoning.
 - Do not manually read or dump `state.json` during normal execution; read values through `->[KEY]` / `->[PARENT.KEY]`. Read the file only when restoring state after compaction.
-- Emit before the summary write (for example, in the assistant message accompanying the tool call where the value is resolved). The PostToolUse hook reads the transcript when the summary is written; emissions that appear only in the final response are not captured by that hook.
-- The PostToolUse hook on summary writes collects `<set_state>` blocks from the current turn's assistant messages and atomically updates `state.json`.
+- Emit before the summary write when possible (for example, in the assistant message accompanying the tool call where the value is resolved). Emissions in the final response are collected on the next prompt submit.
+- The PostToolUse hook on summary writes and the prompt-submit hook collect `<set_state>` blocks from assistant text blocks and atomically update `state.json`.
 
 ## Synthesize vs Structured Extraction
 
@@ -37,6 +46,7 @@ Choose the emitted value shape by what future steps need to consume:
   Example: a task contract with `{ "outputs": ["..."], "sources": ["..."], "limits": {...} }`.
 - **Synthesized Abstraction** — use when multiple interacting constraints, rules, conditional overrides, or fallback branches must be resolved into one concrete directive for future use. Evaluate the conditions once and emit the resolved directive as the value. Never carry the if/else override logic or unresolved alternatives into `state.json`.
   Example: `<set_state key="VOICE">Use American English in a playful gaming register; ...</set_state>` rather than copying the conditional rules that produced it.
+- **Flat lists** — use a flat JSON array for long lists of homogeneous single items (for example, a vocabulary list) alongside nested objects; keep nested objects for structured records.
 
 Decision rule: if future use needs individual fields/steps preserved, emit structured JSON; if future use needs one resolved directive after applying conditions, emit the synthesized result. When both are needed, store the structured fields as child keys and keep any parent-level synthesis in the reserved `_synthesis` field (for example `PARENT._synthesis`).
 

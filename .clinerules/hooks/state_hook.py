@@ -22,7 +22,7 @@ KEY_ATTR_RE = re.compile(
     r"""\bkey\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))""",
     re.IGNORECASE,
 )
-SUMMARY_PATH_RE = re.compile(r"(^|[\\/])\.cline-summaries[\\/]+[^\n]*?(?:\.md|state\.json)\b", re.IGNORECASE)
+SUMMARY_PATH_RE = re.compile(r"(?:^|[\\/\s\"'])\.cline-summaries[\\/]+[^\n]*?(?:\.md|state\.json)\b", re.IGNORECASE)
 WRITE_TOOLS = {"editor", "applyPatch", "apply_patch", "write_to_file"}
 SHELL_TOOLS = {"bash", "run_commands", "execute_command", "shell"}
 
@@ -257,15 +257,9 @@ def parse_value(raw):
     return text
 
 
-def extract_updates(messages):
-    start = 0
-    for index in range(len(messages) - 1, -1, -1):
-        if has_real_user_text(messages[index]):
-            start = index + 1
-            break
-
+def collect_updates_from(messages, start, end=None):
     updates = []
-    for message in messages[start:]:
+    for message in messages[start:end]:
         if not isinstance(message, dict) or message.get("role") != "assistant":
             continue
         text = message_text(message)
@@ -283,6 +277,75 @@ def extract_updates(messages):
                 continue
             updates.append((key, parse_value(match.group(2))))
     return updates
+
+
+def extract_updates(messages):
+    start = 0
+    for index in range(len(messages) - 1, -1, -1):
+        if has_real_user_text(messages[index]):
+            start = index + 1
+            break
+    return collect_updates_from(messages, start)
+
+
+def is_summary_tool_use(block):
+    if not isinstance(block, dict) or block.get("type") != "tool_use":
+        return False
+    tool_name = block.get("name") or ""
+    params = block.get("input")
+    if not isinstance(params, dict):
+        params = {}
+    serialized = json.dumps(params, ensure_ascii=False)
+    if tool_name in SHELL_TOOLS:
+        return "write-summary.mjs" in serialized and mentions_summary(serialized)
+    if tool_name not in WRITE_TOOLS:
+        return False
+    paths = []
+    for key in ("path", "file_path", "target_file", "new_file_path", "old_file_path"):
+        value = params.get(key)
+        if isinstance(value, str):
+            paths.append(value)
+    files = params.get("files")
+    if isinstance(files, list):
+        for entry in files:
+            if isinstance(entry, dict) and isinstance(entry.get("path"), str):
+                paths.append(entry["path"])
+    file_paths = params.get("file_paths")
+    if isinstance(file_paths, list):
+        for entry in file_paths:
+            if isinstance(entry, str):
+                paths.append(entry)
+    return any(mentions_summary(path) for path in paths) or mentions_summary(serialized)
+
+
+def extract_previous_turn_updates(messages):
+    end = len(messages)
+    # Exclude the newly submitted user prompt if it is already in the transcript.
+    for index in range(end - 1, -1, -1):
+        message = messages[index]
+        if isinstance(message, dict) and message.get("role") == "assistant":
+            break
+        if has_real_user_text(message):
+            end = index
+            break
+
+    start = 0
+    for index in range(end - 1, -1, -1):
+        if has_real_user_text(messages[index]):
+            start = index + 1
+            break
+
+    scan_start = start
+    for index in range(start, end):
+        message = messages[index]
+        if not isinstance(message, dict) or message.get("role") != "assistant":
+            continue
+        content = message.get("content")
+        if not isinstance(content, list):
+            continue
+        if any(is_summary_tool_use(block) for block in content):
+            scan_start = index
+    return collect_updates_from(messages, scan_start, end)
 
 
 def apply_update(state, key, value):
@@ -355,10 +418,11 @@ def update_state_file(state_path, updates):
 
 def main():
     compaction_mode = "--compaction" in sys.argv[1:]
+    prompt_submit_mode = "--user-prompt-submit" in sys.argv[1:]
     payload = read_payload()
     if not isinstance(payload, dict):
         return 0
-    if not compaction_mode and not is_summary_write(payload):
+    if not compaction_mode and not prompt_submit_mode and not is_summary_write(payload):
         return 0
 
     task_id = task_id_from(payload)
@@ -366,7 +430,7 @@ def main():
         warn("missing taskId in hook payload")
         return 0
 
-    messages = payload.get("messages") if compaction_mode else None
+    messages = payload.get("messages") if (compaction_mode or prompt_submit_mode) else None
     if not isinstance(messages, list):
         history_path = find_history(task_id, root_session_id_from(payload))
         if history_path is None:
@@ -378,7 +442,10 @@ def main():
             warn(f"could not read {history_path}: {exc}")
             return 0
 
-    updates = extract_updates(messages)
+    if prompt_submit_mode:
+        updates = extract_previous_turn_updates(messages)
+    else:
+        updates = extract_updates(messages)
     if not updates:
         return 0
 

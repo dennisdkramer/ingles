@@ -29,10 +29,11 @@ function workspaceWithState(taskId) {
 let captured;
 const taskId = 'conv_regression_task';
 const { root, statePath } = workspaceWithState(taskId);
-const longText = 'A'.repeat(20000);
+const longText = 'A'.repeat(1800);
+const printedValue = 'B'.repeat(3000);
 const messages = [
 	{ role: 'user', content: [{ type: 'text', text: 'first request' }] },
-	{ role: 'assistant', reasoning_content: 'R'.repeat(5000), content: [{ type: 'text', text: longText }, { type: 'tool_use', id: 't1', name: 'run_commands', input: { commands: ['x'.repeat(5000)] } }] },
+	{ role: 'assistant', reasoning_content: 'R'.repeat(5000), content: [{ type: 'text', text: `${longText}\n<set_state key="VOICE">${printedValue}</set_state>\nVisible response.` }, { type: 'tool_use', id: 't1', name: 'run_commands', input: { commands: ['x'.repeat(5000)] } }] },
 	{ role: 'user', content: [{ type: 'tool_result', tool_use_id: 't1', content: 'ok' }] },
 	{ role: 'assistant', content: [{ type: 'text', text: 'latest response' }] },
 	{ role: 'user', content: [{ type: 'text', text: 'latest request' }] },
@@ -64,7 +65,10 @@ assert(!summaryText.includes('DSML'));
 assert(summaryText.length < 12000, `summary too large: ${summaryText.length}`);
 assert.equal(state.ACTIVE_BRANCH, 'Investigate the compaction failure.');
 assert(state.PRIOR_COMPACTION_LEDGER.length > 0);
-assert(!state.PRIOR_COMPACTION_LEDGER[0].text.includes(longText));
+assert(state.PRIOR_COMPACTION_LEDGER.some((unit) => unit.text.includes(longText)));
+assert(state.PRIOR_COMPACTION_LEDGER.some((unit) => unit.text.includes('Visible response.')));
+assert(state.PRIOR_COMPACTION_LEDGER.some((unit) => unit.text.includes('[STATE PRINT: VOICE]')));
+assert(!state.PRIOR_COMPACTION_LEDGER.some((unit) => unit.text.includes(printedValue)));
 assert(!state.PRIOR_COMPACTION_LEDGER[0].text.includes('x'.repeat(300)));
 
 const trunc = workspaceWithState('conv_truncated');

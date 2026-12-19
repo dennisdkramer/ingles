@@ -22,8 +22,9 @@ Options:
   --no-commit       pass --no-commit to Pass 3; skip the index commit
   --no-index        do not run the index build at all (Pass 3 and the final batch step)
 
-Every CLI task receives CLINE_CLI_RULES.md followed by generation/cline-system.md through
-`--system`. The CLI-specific rules start the prompt; the shared identity follows them.
+Every CLI task receives CLINE_CLI_RULES.md followed by generation/cline-system.md and
+`.clinerules/STATE-PERSISTENCE.md` through `--system`. The CLI-specific rules start the prompt;
+the shared identity follows them, then the state persistence rules.
 
 Exit 0 = every requested lesson reached its final checkpoint, 1 = failure/halt.
 """
@@ -50,6 +51,7 @@ RUN_LOG_DIR = LOGS / RUN_STAMP
 CLINE = shutil.which("cline")
 CLI_RULES = ROOT / "CLINE_CLI_RULES.md"
 SYSTEM_PROMPT = ROOT / "generation" / "cline-system.md"
+STATE_PERSISTENCE = ROOT / ".clinerules" / "STATE-PERSISTENCE.md"
 
 
 def load_system_prompt() -> str:
@@ -57,10 +59,11 @@ def load_system_prompt() -> str:
 
     `-s` replaces Cline's whole default prompt, including its environment
     interpolation. The CLI-specific rules are prepended to the shared identity
-    and environment template.
+    and environment template, followed by the state persistence rules.
     """
     rules = CLI_RULES.read_text(encoding="utf-8").strip()
-    prompt = rules + "\n\n" + SYSTEM_PROMPT.read_text(encoding="utf-8").strip()
+    state_rules = STATE_PERSISTENCE.read_text(encoding="utf-8").strip()
+    prompt = rules + "\n\n" + SYSTEM_PROMPT.read_text(encoding="utf-8").strip() + "\n\n" + state_rules
     values = {
         "{{PLATFORM_NAME}}": sys.platform,
         "{{CURRENT_DATE}}": time.strftime("%Y-%m-%d"),
@@ -146,6 +149,7 @@ def note_batch(track: str) -> None:
         "generator_sha256": digest(ROOT / "LESSON_GENERATOR.md"),
         "cli_rules_sha256": digest(CLI_RULES),
         "system_prompt_sha256": digest(SYSTEM_PROMPT),
+        "state_persistence_sha256": digest(STATE_PERSISTENCE),
         "prompt_sha256": {
             name: digest(ROOT / "generation" / name)
             for name in (
@@ -576,7 +580,7 @@ def main(argv=None):
     if not CLINE:
         print("batch: 'cline' CLI not found on PATH.")
         return 1
-    missing = [p for p in (CLI_RULES, SYSTEM_PROMPT) if not p.is_file()]
+    missing = [p for p in (CLI_RULES, SYSTEM_PROMPT, STATE_PERSISTENCE) if not p.is_file()]
     if missing:
         for path in missing:
             print(f"batch: required prompt file not found: {path}")

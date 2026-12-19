@@ -586,6 +586,14 @@ function compressTurnText(text) {
 	return compressed.length <= MAX_TURN_CHARS ? compressed : `${compressed.slice(0, MAX_TURN_CHARS)}…`;
 }
 
+function stubStatePrints(text) {
+	return String(text ?? "").replace(/<set_state\b([^>]*)>[\s\S]*?<\/set_state\s*>/gi, (match, attributes) => {
+		const keyMatch = /\bkey\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/i.exec(attributes || "");
+		const key = keyMatch ? (keyMatch[1] ?? keyMatch[2] ?? keyMatch[3] ?? "").trim() : "";
+		return key ? `[STATE PRINT: ${key}]` : "[STATE PRINT]";
+	});
+}
+
 function estimateTokens(estimate, value) {
 	if (typeof value === "string") {
 		if (typeof estimate === "function") {
@@ -645,8 +653,8 @@ function buildUnitFromParts(userText, parts, estimate) {
 			const stub = compressTurnText(stubReasoningText(part.text));
 			if (stub.length > 0) lines.push(`reasoning: ${stub}`);
 		} else if (part.kind === "text") {
-			const compressed = compressTurnText(part.text);
-			if (compressed.length > 0) lines.push(`assistant: ${compressed}`);
+			const response = stubStatePrints(part.text);
+			if (response.length > 0) lines.push(`assistant: ${response}`);
 		} else if (part.kind === "stub") {
 			if (part.text.length > 0) lines.push(`assistant: ${part.text}`);
 		}
