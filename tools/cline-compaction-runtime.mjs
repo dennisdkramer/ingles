@@ -504,6 +504,12 @@ function buildWalkPool(source, activeIndex) {
 	return pool;
 }
 
+function stubReasoningText(text) {
+	const lines = text.split(/\r?\n/);
+	if (lines.length <= HEAD_LINES + TAIL_LINES) return text;
+	return [...lines.slice(0, HEAD_LINES), ...lines.slice(lines.length - TAIL_LINES)].join("\n");
+}
+
 function compressTurnText(text) {
 	if (text.length <= MAX_TURN_CHARS) return text;
 	const lines = text.split(/\r?\n/);
@@ -568,10 +574,11 @@ function buildUnitFromParts(userText, parts, estimate) {
 	const proseParts = parts.filter((part) => part.kind === "reasoning" || part.kind === "text").map((part) => part.text);
 	const fullAssistantText = proseParts.join("\n");
 	if (userText.length === 0 && reasoningText.length === 0 && assistantText.length === 0 && stubs.length === 0) return null;
-	const compressedAssistantText = fullAssistantText.length > MAX_TURN_CHARS ? compressTurnText(fullAssistantText) : fullAssistantText;
+	const reasoningStub = stubReasoningText(reasoningText);
 	const lines = [];
 	if (userText.length > 0) lines.push(`user: ${userText}`);
-	if (compressedAssistantText.length > 0) lines.push(`assistant: ${compressedAssistantText}`);
+	if (reasoningStub.length > 0) lines.push(`reasoning: ${reasoningStub}`);
+	if (assistantText.length > 0) lines.push(`assistant: ${assistantText}`);
 	for (const stub of stubs) lines.push(`assistant: ${stub}`);
 	const text = lines.join("\n");
 	return {
@@ -579,7 +586,7 @@ function buildUnitFromParts(userText, parts, estimate) {
 		reasoningText,
 		assistantText,
 		fullAssistantText,
-		compressedAssistantText,
+		reasoningStub,
 		parts: parts.map((part) => ({ ...part })),
 		stubs,
 		text,
