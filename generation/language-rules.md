@@ -4,6 +4,7 @@
 - **An inference is not a rule.** Do not invent a constraint nobody wrote.
 - This file is addressed to you, not to the student. No wording that guides you is page copy, reference or precedent: no phrase, label, heading or metaphor in this file influences the tone, vocabulary, complexity, or style of the lesson prose. **A word that names a mechanism for your own work never reaches the student.** *Engine*, *carrier*, *low-hanging fruit* — and any other shorthand you think with must not polute the lesson prose. 
 
+<!-- REVIEW INVARIANT KEY: VOICE — resolved language-pair/register/persona contract from voice.md; reused across prose, pronunciation, and quizzes. -->
 <voice>Read `tracks/<track>/voice.md` and its language tokens and voice/register/student information</voice>
 
 ## [PEDAGOGY] Organization, teaching flow, the length of the lesson, and what it contains emerge from (whatever best teaches the lesson's grammatical concepts and vocabulary according to our ->[PEDAGOGY]) for (the track's language pair and register).
@@ -18,6 +19,7 @@
    - **Learning connections:** Teach through useful connections to known forms, meanings, and constructions. Use verified structural and semantic connections directly. You may also use an imaginative or unverified mnemonic when it aids understanding or retrieval; introduce it with wording such as “You can remember/think of X as…” rather than “X comes from…” or “X literally means…”. A mnemonic need not be linguistically or historically true, but it must not encourage a false inference about the item’s meaning, grammar, register, or pronunciation. Verify etymology before presenting it as fact.
      - Example: Spanish **pan** means “bread.” You can remember it by picturing bread in a **pan**. This is a memory aid, not a claim that the Spanish word comes from English *pan*.
 
+<!-- REVIEW INVARIANT KEY: STUDENT_NEEDS — one-time synthesis from [STUDENT PERSONA] whose modulation precedence is referenced throughout later processing. -->
 ### [NEEDS] of the student
 
 Evaluate as mutually exclusive options in strict priority order:
@@ -63,6 +65,7 @@ Evaluate as mutually exclusive options in strict priority order:
 
 ## [DIFFICULTY] - they linguistic and conceptual characteristics of the lesson and its explanations, and how much the lesson asks of the student 
 
+<!-- REVIEW INVARIANT KEY: DIFFICULTY / DIFFICULTY.CEFR_LEVEL — one-time CEFR tier selection or one-shot synthesis; its concept_and_quiz directive and language mix govern Pass 1 prose and Pass 2 quiz difficulty. -->
 ### [CEFR LEVEL]:
   - The concepts and words they know, the depth at which they are expected to understand them. 
   
@@ -101,6 +104,7 @@ Evaluate as mutually exclusive options in strict priority order:
   Select **exactly one** `<level>`Apply only the selected `<level>` block; ignore the other `<level>` blocks. Rules outside the level blocks still apply.
 
 
+<!-- REVIEW INVARIANT KEY: KNOWN_VOCABULARY — resolved working vocabulary (ledger + inferred additions + items taught earlier in the lesson) that gates target-language explanatory clauses. -->
 ### [KNOWN VOCABULARY]:
 
 Read `tracks/<track>/track_ledger.json` `lessons`;

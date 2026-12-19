@@ -4,8 +4,10 @@
 
 <allowed_inputs>
 	<mandatory> read when starting Pass processing:
+		<!-- REVIEW INVARIANT KEY: VOICE — resolved voice tokens ([TARGET_LANGUAGE], [TARGET_DIALECT], [NATIVE_LANGUAGE]) used by the Pass 0 explanation. -->
 		<voice>For a track lesson, read `tracks/<track>/voice.md`; for lesson 00, read `tracks/Track Templates/voice.md`.</voice>
 		<lesson_content>For a track lesson, call `node generation/roadmap-entry.mjs "tracks/<track>" [LESSON_NUMBER] --pass=0`; for lesson 00, do not call it—use the prompt's concepts.</lesson_content>
+        <!-- REVIEW INVARIANT KEY: PASS0_CONCEPT_SYNTHESIS — roadmap-interpretation synthesis (grammar-system fit + broader-language vs dialect scope choice) referenced throughout the Pass 0 draft. -->
         <roadmap_interpretation>
 		 		 
 		Execute only one of the following:

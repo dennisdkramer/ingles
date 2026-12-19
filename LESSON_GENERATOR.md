@@ -1,6 +1,7 @@
 # [LESSON_GENERATOR] - Every removed, changed, or added word must be explicitly approved)
 
 ## Parse the request
+<!-- REVIEW INVARIANT KEY: LESSON — resolved track, lesson number, start pass, and canonical paths; stable task scope referenced by every pass. -->
 For each lesson requested by the user strictly follow the behavior tree below before proceeding:
 
 1. <if_specified>If (its number is specified but not its track) OR (its track is specified but not its number) or (its track is specified but does not exist)</if_specified>
@@ -15,6 +16,8 @@ For each lesson requested by the user strictly follow the behavior tree below be
 3. <elseif_order>If `tracks/<track>/` exists and the lesson number is (`tracks/<track>/track_ledger.json` `"current_lesson"`+1)</elseif_order>
    <then>Continue, generate that lesson starting with the requested Pass.</then>
 
+<!-- REVIEW INVARIANT KEY: LESSON.TITLE / LESSON.SLUG — title authored once from the prompt and slug (its first word) referenced by every Pass 0-3 filename. -->
+<!-- REVIEW INVARIANT KEY: VOICE — synthesized voice tokens for lesson 00; same resolved voice contract candidate as language-rules.md. -->
 4. <elseif_lesson_00>If no track name and no lesson number accompany the request (eg. Generate an advanced Klingon lesson on the topic of advanced ship hull materials for a Latin speaker)</elseif_lesson_00>
    <then>Void all reads of and instructions based on the lesson roadmap and its contents, the ledger and its vocabulary. The lesson number becomes `00`, and the lesson stem is `lesson_00_<slug>`, where `<slug>` is the first word of the title (author a title that describes the lesson subject in as few words as possible). Write into `tracks/Track Templates/lessons/`; the Pass 0 baseline is `tracks/Track Templates/lessons/lesson_00_<slug>.pass0.txt`. The student's known_vocabulary is inferred only from the prompt. Read `tracks/Track Templates/voice.md` and synthesize its tokens - they are the track voice for this lesson and any other `voice.md` file and their contents are void. </then>
 

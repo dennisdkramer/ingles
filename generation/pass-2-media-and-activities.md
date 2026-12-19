@@ -2,6 +2,7 @@
 
 ## Step 1 - Final Language Items
 
+<!-- REVIEW INVARIANT KEY: PASS2_L1_DIFFICULTIES — one-time interference/difficulty analysis tied to the lesson's taught concepts; feeds quiz design and trap selection. -->
 Read and understand the taught concepts of the lesson - consider the difficulties that a learner who speaks [NATIVE LANGUAGE] often has has with this lesson's content. 
 
 
@@ -11,6 +12,7 @@ Write an exhaustive quiz which truly tests the understanding and ability of the 
 Retain mandatory target vocabulary or collocations when they are part of the concept, but change the scenario, subjects, and surrounding context so Quiz B is not a surface copy of Quiz A
 - Mark Quiz B on the section element itself: `<section id="quiz-b" data-quiz-b>`. Do not mark its children.
 ### 2. L1–L2 Interference Trap Integration
+<!-- REVIEW INVARIANT KEY: PASS2_TRAP_PLAN — one-time selection and weighting of trap categories across quiz items; [ELIGIBLE_TRAPS] itself is source-derived and re-readable. -->
 <trap_injection_logic>
   <if_traps_provided condition="[ELIGIBLE_TRAPS] is non-empty">
     * **Distribution & Diversity:** Select at least 3 distinct trap `category` items from `[ELIGIBLE_TRAPS]` and weave them across **50% of the quiz questions**.
@@ -78,8 +80,10 @@ Pass 2 has three responsibilities: teaching/assessment content, media/visual pre
 Do not run them as three independent passes over the lesson.
 Use this order:
 
+<!-- REVIEW INVARIANT KEY: PASS2_TEACHING_CONTRACT — structured contract fixed before presentation (target constructs, operation, difficulty, locale/dialect, vocabulary, traps, item counts); referenced by the selection gate and end-of-pass audit. -->
 1. **Establish the teaching and assessment contract.** Read the allowed lesson inputs.
    Fix the target constructs, intended student operation, difficulty, target locale/dialect, vocabulary, traps, and item counts before choosing presentation.
+   <!-- REVIEW INVARIANT KEY: PASS2_QUIZ_BLUEPRINT — structured Quiz A/B concept-and-difficulty blueprint sketched before item authoring and used to author and audit both quizzes. -->
    Sketch the Quiz A/B concept-and-difficulty blueprint now, but do not author quiz items yet.
 2. **Consume the core registry objects.** Run `node generation/elements/element.mjs --id=prompt,response,containers` and read those objects before authoring Quiz A and Quiz B items.
 3. **Author Quiz A and Quiz B items** from the blueprint and the core registry markup (no games).
@@ -92,6 +96,7 @@ Use this order:
 
 ### Selection gate: lock content and operation before presentation
 
+<!-- REVIEW INVARIANT KEY: PASS2_SELECTION_BRIEF — internal selection-gate brief (construct/operation, count/difficulty, locale/vocabulary, traps/retrieval, accepted answers and Quiz B coverage, teaching reason); referenced when choosing and reading registry entries. -->
 Before selecting an activity type, game, alternate, or visual treatment, make an internal brief, not part of the student fragment, containing:
 
 - the target construct and intended student operation;
@@ -116,6 +121,8 @@ Every element is integrated: the prose before it says what to notice, and the pr
 An activity should sit near the content it references.
 
 ## Video/Audio Clips
+
+<!-- REVIEW INVARIANT KEY: PASS2_MEDIA_PLAN — chosen clip/song and acquisition route once selected; referenced while acquiring and integrating media. -->
 
 Use the roadmap's `Clip:` brief first. If it is `—`, no roadmap clip is required. Otherwise it may name an existing clip or describe the media to find; it is the default, not a quota.
 

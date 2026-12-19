@@ -47,6 +47,7 @@ Do not write `Uses:`, `Teaches:`, exam entries, or per-lesson register fields.
 
 ### Starting point and difficulty
 
+<!-- REVIEW INVARIANT KEY: ROADMAP_ENTRY_LEVEL / ROADMAP_PRIOR_KNOWLEDGE — resolved entry baseline referenced by topic selection and sequencing; currently persisted in roadmap-work/spine.md. -->
 - Establish the track's entry level and assumed prior knowledge from the task prompt, `voice.md`, or the user. Record both in `roadmap-work/spine.md`. If they are unclear, ask before sequencing.
 - Choose topics that are useful and learnable at that level. Build on what the student already knows, and do not spend lessons on material already secure unless the track explicitly remediates it.
 - For a student just starting the language, prioritize high-utility, high-frequency forms and the vocabulary needed to build basic meaning. Useful categories include connectors and function words, negation and question words, quantifiers and degree words, spatial and temporal relations, pronouns and demonstratives, and high-frequency verbs. Treat these as categories, not a fixed list: omit categories the target language lacks, and prefer the forms students actually hear. In English, examples include *and, but, or, more, less*, position words, and *be, have, do, go, want, like*.

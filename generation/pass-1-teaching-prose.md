@@ -87,6 +87,7 @@ Before authoring, analyze Pass 0 at two levels:
 
 A feature of the linguistic packaging is not automatically a teaching target. Determine whether it is part of what the student must learn or merely the wording Pass 0 used to explain something else.
 
+<!-- REVIEW INVARIANT KEY: FIT_MAP — structured internal fit map (one row per Pass 0 section/item: teaching function, track/persona fit, decision, where addressed); written once before authoring and referenced by the final audit. -->
 Make a brief internal fit map before writing the lesson; do not add it to the student-facing fragment. Cover every Pass 0 section and every vocabulary item. Items may be clustered only when they present the same register, pragmatics, or context issue and the same decision applies to all of them:
 
 | Pass 0 feature | Teaching function | Track/persona fit | Decision | Where addressed |
