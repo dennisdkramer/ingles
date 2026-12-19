@@ -26,27 +26,27 @@ try {
 }
 
 function resolveSummary(payload) {
-  const conversationId = typeof payload?.taskId === 'string' && payload.taskId.trim() ? payload.taskId.trim() : 'unknown-task';
-  const safeTaskId = conversationId.replace(/[^A-Za-z0-9._-]/g, '_');
+  const taskId = typeof payload?.taskId === 'string' && payload.taskId.trim() ? payload.taskId.trim() : 'unknown-task';
+  const safeTaskId = taskId.replace(/[^A-Za-z0-9._-]/g, '_');
   const override = process.env.CLINE_LOCAL_SUMMARY_PATH?.trim();
-  if (override) return { conversationId, summaryPath: path.resolve(override) };
+  if (override) return { taskId, summaryPath: path.resolve(override) };
   const roots = Array.isArray(payload?.workspaceRoots) ? payload.workspaceRoots : [];
   const root = typeof roots[0] === 'string' && roots[0].trim() ? roots[0].trim() : '';
   const summaryPath = root
-    ? path.join(root, '.cline-summaries', `${safeTaskId}.md`)
-    : path.join('.cline-summaries', `${safeTaskId}.md`);
-  return { conversationId, summaryPath };
+    ? path.join(root, '.cline-summaries', safeTaskId, `${safeTaskId}.md`)
+    : path.join('.cline-summaries', safeTaskId, `${safeTaskId}.md`);
+  return { taskId, summaryPath };
 }
 
 let contextModification = '';
 try {
-  const { conversationId, summaryPath } = resolveSummary(payload);
+  const { taskId, summaryPath } = resolveSummary(payload);
   if (fs.existsSync(summaryPath)) {
     contextModification = SUMMARY_RULE_POINTER;
   } else {
     fs.mkdirSync(path.dirname(summaryPath), { recursive: true });
     fs.writeFileSync(summaryPath, '', 'utf8');
-    contextModification = `conversationID: \`${conversationId}\``;
+    contextModification = `taskID: \`${taskId}\``;
   }
 } catch {
   // Emit nothing beyond the base envelope if summary setup fails.

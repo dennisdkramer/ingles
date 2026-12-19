@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """Collect <set_state> emissions from the latest turn and update state.json.
 
-Runs as part of the PostToolUse hook. It reads the hook payload from stdin,
-acts only on summary writes, locates the task's api_conversation_history.json,
-walks back to the last real user message, extracts <set_state> blocks from the
-assistant messages in that span, and atomically merges the resolved values into
-state.json using nested dotted-key semantics.
+Runs as part of the PostToolUse hook and as a compaction pre-step
+(`--compaction`). It reads the hook payload from stdin, acts on summary writes
+(or compaction input messages), locates the task's api_conversation_history.json
+when messages are not supplied, walks back to the last real user message,
+extracts <set_state> blocks from assistant messages in that span, and atomically
+merges resolved values into state.json using nested dotted-key semantics.
 """
 
 import json
@@ -174,6 +175,9 @@ def message_text(message):
 def has_real_user_text(message):
     if not isinstance(message, dict) or message.get("role") != "user":
         return False
+    metadata = message.get("metadata")
+    if isinstance(metadata, dict) and metadata.get("kind") == "compaction_summary":
+        return False
     content = message.get("content")
     if isinstance(content, str):
         return bool(content.strip())
@@ -299,10 +303,11 @@ def update_state_file(state_path, updates):
 
 
 def main():
+    compaction_mode = "--compaction" in sys.argv[1:]
     payload = read_payload()
     if not isinstance(payload, dict):
         return 0
-    if not is_summary_write(payload):
+    if not compaction_mode and not is_summary_write(payload):
         return 0
 
     task_id = task_id_from(payload)
@@ -310,16 +315,17 @@ def main():
         warn("missing taskId in hook payload")
         return 0
 
-    history_path = find_history(task_id)
-    if history_path is None:
-        warn(f"could not locate api_conversation_history.json for task {task_id}")
-        return 0
-
-    try:
-        messages = load_messages(history_path)
-    except Exception as exc:
-        warn(f"could not read {history_path}: {exc}")
-        return 0
+    messages = payload.get("messages") if compaction_mode else None
+    if not isinstance(messages, list):
+        history_path = find_history(task_id)
+        if history_path is None:
+            warn(f"could not locate api_conversation_history.json for task {task_id}")
+            return 0
+        try:
+            messages = load_messages(history_path)
+        except Exception as exc:
+            warn(f"could not read {history_path}: {exc}")
+            return 0
 
     updates = extract_updates(messages)
     if not updates:
