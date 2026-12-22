@@ -85,11 +85,19 @@ def resolve_target(file_path: str) -> Path:
 
 
 def normalize_key_part(part: str) -> str:
-    return re.sub(r"[\s-]+", "_", str(part).strip())
+    text = str(part).strip()
+    if text.startswith("[") and text.endswith("]") and "]" not in text[1:-1] and "[" not in text[1:-1]:
+        text = text[1:-1].strip()
+    return re.sub(r"[\s-]+", "_", text)
 
 
 def normalize_key_path(token: str) -> list[str]:
-    return [normalize_key_part(part) for part in str(token).strip().split(".")]
+    text = str(token).strip()
+    if text.startswith("->"):
+        text = text[2:].strip()
+    if text.startswith("[") and text.endswith("]") and "]" not in text[1:-1] and "[" not in text[1:-1]:
+        text = text[1:-1].strip()
+    return [normalize_key_part(part) for part in text.split(".")]
 
 
 def _lookup_exact(store: dict, parts: list[str]):

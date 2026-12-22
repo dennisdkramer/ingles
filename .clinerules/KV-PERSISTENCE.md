@@ -2,7 +2,7 @@
 
 ## [PERSISTENCE_RULE]
 
-Use this rule for every `set_kv_value(KEY, ...)` directive in any instruction file.
+Use this rule for every `set_kv_value(KEY, ...)` directive in any instruction file. `KEY` and `[KEY]` name the same JSON key; the setter stores bare keys.
 
 1. Resolve the value for `KEY` from its source instructions and current task context. Latest value wins. A pointer `->[KEY2]` in the value field uses the latest value of `KEY2`; if it cannot be resolved, stop and report the key and reason. Never persist pointer text as a value.
 2. Write one valid UTF-8 JSON file in the task/run folder that contains `kv.json`: `.cline-summaries/<taskID>/` in VS Code (use the hook-context `taskID`), or the folder containing `CLINE_KV_FILE` / the rendered task instruction file in CLI. The file is a top-level JSON object mapping each key being set to its resolved JSON value. Multiple keys may share one file. Chunk the file write when needed.

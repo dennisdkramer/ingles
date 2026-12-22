@@ -25,7 +25,7 @@ from resolver_mcp import KV_PATH_ENV, kv_path_for_task_id, merge_kv_file_impl
 def main(argv=None):
     parser = argparse.ArgumentParser(description="Merge a resolved KV value file into a task's kv.json.")
     parser.add_argument("--kv-id", required=True, help="Cline task ID")
-    parser.add_argument("--key", default="", help="KV key for a scalar/array value file (dot paths allowed)")
+    parser.add_argument("--key", default="", help="KV key for a scalar/array value file (bare or bracketed, dot paths allowed)")
     parser.add_argument("value_file", help="UTF-8 JSON value file; deleted after a successful merge")
     args = parser.parse_args(argv)
 

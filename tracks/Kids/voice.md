@@ -1,6 +1,6 @@
 # Kids (Ages 9–15)
 
-## [TOKENS]
+## [VOICE]
 
 | Key | Value | Description |
 | :--- | :--- | :--- |
@@ -14,16 +14,15 @@
 | `[NATIVE_LOCALE]` | `pt-BR` | IETF language tag that matches `->[NATIVE_LANGUAGE]`. |
 | `[NATIVE_REGISTER]` | Conversational Brazilian teen/youth Portuguese (*"tipo assim"*, *"sacou?"*, *"mó treta"*) | The register that the student generally speaks in their native language. |
 | `[NATIVE_DIALECT]` | `[Most Widely Understood Contemporary Urban Vernacular]` | The regional and/or cultural dialect that the student uses, and the lesson utilizes when authoring or speaking in `->[NATIVE_LANGUAGE]`. |
-  
-   
-   
-## Voice can be User-Prompted to override this file
+Resolve this file's K/V tokens against the steps in [OVERRIDE].
 
-For each `[Key]: 'value'` token in this file evaluate in strict sequential order. Stop at the first matching condition, immediately discard all remaining branches (treat them as null and forbidden to apply), and execute ONLY the matching <then> instruction to the letter:
+## [OVERRIDE]
+
+For each `[KEY]` in this file, evaluate in strict sequential order. Stop at the first matching condition, immediately discard all remaining branches (treat them as null and forbidden to apply), and execute ONLY the matching <then> instruction to the letter:
 
 1. <if_user_override>the current turn's prompt (specifies, describes, or requests) a lesson for a person, a person's needs or interests, a language, a dialect, a register, a voice, or the characteristics of any of those
       <infer>
-	     1. Get a clear understanding - which elements of the relevant parts of the prompt apply to which keys in [TOKENS]
+	     1. Get a clear understanding - which elements of the relevant parts of the prompt apply to which keys in [VOICE]
          2. For any language that was specified, if a location cannot be inferred, select the **flagship country** of that language.
 		 3. What can we infer from the information given which is useful to inform the lesson, but not a stereotype of a person or characteristic?
 	  </infer>
@@ -35,4 +34,7 @@ For each `[Key]: 'value'` token in this file evaluate in strict sequential order
 
 3. <elseif_empty>that key's `value` is empty in this file (e.g., `[X]: ''` or `[X]:`) ->
    <then>Infer the value from the roadmap entry. If no value can be inferred, abort immediately and request the information from the user.</then></elseif_empty>
-   
+
+## [RESOLVE]
+
+set_kv_value(VOICE, ...)
