@@ -6,33 +6,15 @@ This file runs only in the initial VS Code task. It is not read by CLI pass task
 
 1. **Identify the run.** Read `taskID` from the hook context. The run KV file is `.cline-summaries/<taskID>/kv.json`. Pass `--kv-id <taskID>` to every helper and coordinator command below.
 
-2. **Parse the request.** Identify the canonical track path `tracks/<track>`, the lesson range `<lessons>` (`L` or `A-B`), and which command form in step 6 matches the request.
+2. **Parse the request.** Identify the canonical track path `tracks/<track>`, the lesson range `<lessons>` (`L` or `A-B`), and which command form in step 4 matches the request.
 
-3. **Resolve the fixed pre-run sources.** Read only:
-   - `tracks/<track>/voice.md` → resolve `VOICE`.
-   - `generation/language-rules.md` → resolve every key marked there by `set_kv_value(KEY, ...)`.
+3. **Resolve pre-run KV.** Resolve the keys in the following files according to `->[PERSISTENCE_RULE]`:
+   - `tracks/<track>/voice.md`
+   - `generation/language-rules.md`
 
-   For each `set_kv_value(KEY, ...)` instruction, resolve the value from its source instructions and the user prompt, write a valid JSON patch file containing `{"<KEY>": <resolved JSON value>}` under `.cline-summaries/<taskID>/` (chunk the file write if needed), then run:
+   Do not read other files or search.
 
-   ```text
-   python tools/kv_set.py --kv-id <taskID> <value-file>
-   ```
-
-   The helper merges the file's top-level keys into `kv.json`: matching keys are overwritten, new keys are appended, and the temp file is deleted after a successful merge. Do not write unresolved pointer text as a value; stop and report an unresolvable key. Do not emit `<set_state>` and do not call MCP resolver tools in this VS Code task.
-
-4. **Extract roadmap KVs.** Run:
-
-   ```text
-   python generation/checks/extract_kv.py roadmap --track tracks/<track> --lessons <lessons> --kv-id <taskID>
-   ```
-
-5. **Extract vocabulary KV.** Run:
-
-   ```text
-   python generation/checks/extract_kv.py vocabulary --track tracks/<track> --lessons <lessons> --kv-id <taskID> --max-values 10
-   ```
-
-6. **Start the CLI coordinator.** Run exactly one matching command; do not execute passes in this task:
+4. **Start the CLI coordinator.** Run exactly one matching command; do not execute passes in this task:
 
    - **write pass N for lesson L of track T** — `python generation/batch_author.py pass --track T --lessons L --pass N --kv-id <taskID>`
    - **write pass N for lessons A-B of track T** — `python generation/batch_author.py pass --track T --lessons A-B --pass N --kv-id <taskID>`

@@ -20,8 +20,9 @@ Options:
   --no-commit       pass --no-commit to Pass 3; skip the index commit
   --no-index        do not run the index build at all (Pass 3 and the final batch step)
 
-Every CLI task receives CLINE_CLI_RULES.md followed by generation/cline-system.md through
-`--system`. The CLI-specific rules start the prompt; the shared identity follows them.
+Every CLI task receives CLINE_CLI_RULES.md followed by generation/cline-system.md and
+`.clinerules/KV-PERSISTENCE.md` through `--system`. The CLI-specific rules start the prompt;
+the shared identity follows them, then the KV persistence rule.
 
 Exit 0 = every requested lesson reached its final checkpoint, 1 = failure/halt.
 """
@@ -48,11 +49,11 @@ LOGS = ROOT / "batch logs"
 LOGS.mkdir(exist_ok=True)
 RUN_STAMP = time.strftime("%Y-%m-%d_%H%M%S")
 RUN_LOG_DIR = LOGS / RUN_STAMP
-RESOLVED_PASS_DIR = ROOT / ".cache" / "resolved-passes"
 KV_FILE: Path | None = None
 CLINE = shutil.which("cline")
 CLI_RULES = ROOT / "CLINE_CLI_RULES.md"
 SYSTEM_PROMPT = ROOT / "generation" / "cline-system.md"
+KV_RULES = ROOT / ".clinerules" / "KV-PERSISTENCE.md"
 PASS_FILES = {
     0: ROOT / "generation" / "pass-0-grammar.md",
     1: ROOT / "generation" / "pass-1-teaching-prose.md",
@@ -66,10 +67,17 @@ def load_system_prompt() -> str:
 
     `-s` replaces Cline's whole default prompt, including its environment
     interpolation. The CLI-specific rules are prepended to the shared identity
-    and environment template.
+    and environment template, followed by the shared KV persistence rule.
     """
     rules = CLI_RULES.read_text(encoding="utf-8").strip()
-    prompt = rules + "\n\n" + SYSTEM_PROMPT.read_text(encoding="utf-8").strip()
+    kv_rules = KV_RULES.read_text(encoding="utf-8").strip()
+    prompt = (
+        rules
+        + "\n\n"
+        + SYSTEM_PROMPT.read_text(encoding="utf-8").strip()
+        + "\n\n"
+        + kv_rules
+    )
     values = {
         "{{PLATFORM_NAME}}": sys.platform,
         "{{CURRENT_DATE}}": time.strftime("%Y-%m-%d"),
@@ -153,6 +161,7 @@ def note_batch(track: str) -> None:
         "generator_sha256": digest(ROOT / "LESSON_GENERATOR.md"),
         "cli_rules_sha256": digest(CLI_RULES),
         "system_prompt_sha256": digest(SYSTEM_PROMPT),
+        "kv_persistence_sha256": digest(KV_RULES),
         "prompt_sha256": {
             name: digest(ROOT / "generation" / name)
             for name in (
@@ -239,6 +248,32 @@ def rate_limited(path: Path) -> bool:
     return bool(re.search(r"\b429\b|rate[ -]?limit|too many requests|quota exceeded|overloaded", text))
 
 
+def extract_pass_kv(pass_n: int, track: str, number: int) -> None:
+    command = {0: "roadmap", 1: "vocabulary"}.get(pass_n)
+    if command is None:
+        return
+    if KV_FILE is None:
+        raise RuntimeError("KV_FILE is not set")
+    args = [
+        sys.executable,
+        str(ROOT / "generation" / "checks" / "extract_kv.py"),
+        command,
+        "--track", track_rel(track),
+        "--lesson", str(number),
+        "--kv-file", str(KV_FILE),
+    ]
+    result = subprocess.run(
+        args,
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+    )
+    if result.returncode != 0:
+        detail = (result.stderr or result.stdout).strip()
+        raise RuntimeError(f"KV extraction failed for lesson {number} {command}: {detail}")
+
+
 def render_pass_file(pass_n: int, track: str, number: int, tag: str, stamp: str) -> Path:
     if KV_FILE is None:
         raise RuntimeError("KV_FILE is not set")
@@ -246,10 +281,10 @@ def render_pass_file(pass_n: int, track: str, number: int, tag: str, stamp: str)
     if source is None:
         raise ValueError(f"unknown pass: {pass_n}")
     rendered = render_resolved_file(str(source), load_kv_file(KV_FILE))
-    RESOLVED_PASS_DIR.mkdir(parents=True, exist_ok=True)
+    KV_FILE.parent.mkdir(parents=True, exist_ok=True)
     suffix = f"_{tag}" if tag else ""
-    out = RESOLVED_PASS_DIR / (
-        f"{RUN_STAMP}_{slug(track)}_lesson_{number:02d}{suffix}_{stamp}_pass{pass_n}.md"
+    out = KV_FILE.parent / (
+        f"rendered_pass{pass_n}_{RUN_STAMP}_{slug(track)}_lesson_{number:02d}{suffix}_{stamp}.md"
     )
     out.write_text(rendered, encoding="utf-8")
     return out
@@ -261,6 +296,7 @@ def start_task(track: str, number: int, pass_n: int, no_commit: bool = False,
     directory = paths["dir"]
     note_batch(track)
     remove_wip(track, number, pass_n)
+    extract_pass_kv(pass_n, track, number)
     stamp = time.strftime("%H%M%S")
     resolved_pass = render_pass_file(pass_n, track, number, tag, stamp)
     prompt = (
@@ -332,6 +368,10 @@ def run_one_pass(track: str, number: int, pass_n: int, start_delay: float,
         code = proc["process"].wait()
         if checkpoint(track, number, pass_n):
             mark_fixed(proc["log"], track, number)
+            try:
+                proc["resolved_pass"].unlink(missing_ok=True)
+            except OSError:
+                pass
             print(f"lesson {number}: pass {pass_n} complete")
             return True
         if rate_limited(proc["log"]):
@@ -410,7 +450,7 @@ def main(argv=None):
     if not CLINE:
         print("batch: 'cline' CLI not found on PATH.")
         return 1
-    missing = [p for p in (CLI_RULES, SYSTEM_PROMPT) if not p.is_file()]
+    missing = [p for p in (CLI_RULES, SYSTEM_PROMPT, KV_RULES) if not p.is_file()]
     if missing:
         for path in missing:
             print(f"batch: required prompt file not found: {path}")

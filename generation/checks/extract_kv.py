@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
-"""Extract fixed pre-run roadmap and vocabulary KVs into a task's kv.json.
+"""Extract current-lesson roadmap and vocabulary KVs into a task's kv.json.
 
 Usage:
-  python generation/checks/extract_kv.py roadmap --track tracks/Kids --lessons 1-3 --kv-id ID
-  python generation/checks/extract_kv.py vocabulary --track tracks/Kids --lessons 1 --kv-id ID --max-values 10
+  python generation/checks/extract_kv.py roadmap --track tracks/Kids --lesson 17 --kv-id ID
+  python generation/checks/extract_kv.py vocabulary --track tracks/Kids --lesson 17 --kv-id ID --max-values 10
+
+The extracted ROADMAP and KNOWN_VOCABULARY keys overwrite the previous lesson's
+values, so each lesson can use stable KV paths.
 """
 
 import argparse
@@ -22,45 +25,26 @@ if str(TOOLS_DIR) not in sys.path:
 from resolver_mcp import KV_PATH_ENV, kv_path_for_task_id, merge_kv_object_impl
 
 
-def parse_lessons(spec: str) -> list[int]:
-    out = set()
-    for part in spec.split(","):
-        part = part.strip()
-        if not part:
-            continue
-        if "-" in part:
-            start, end = part.split("-", 1)
-            out.update(range(int(start), int(end) + 1))
-        else:
-            out.add(int(part))
-    if not out:
-        raise ValueError("no lesson numbers in " + spec)
-    return sorted(out)
-
-
-def roadmap_payload(track: str, lessons: list[int]) -> dict:
+def roadmap_payload(track: str, lesson: int) -> dict:
     track_arg = track_rel(track)
-    roadmap = {}
-    for number in lessons:
-        passes = {}
-        for pass_n in (0, 1, 2):
-            result = subprocess.run(
-                ["node", str(ROOT / "generation" / "roadmap-entry.mjs"),
-                 track_arg, str(number), f"--pass={pass_n}"],
-                cwd=ROOT,
-                capture_output=True,
-                text=True,
-                encoding="utf-8",
-            )
-            if result.returncode != 0:
-                detail = (result.stderr or result.stdout).strip()
-                raise RuntimeError(f"roadmap-entry failed for lesson {number} pass {pass_n}: {detail}")
-            passes[f"PASS{pass_n}"] = result.stdout.rstrip()
-        roadmap[str(number)] = passes
-    return {"ROADMAP": roadmap}
+    passes = {}
+    for pass_n in (0, 1, 2):
+        result = subprocess.run(
+            ["node", str(ROOT / "generation" / "roadmap-entry.mjs"),
+             track_arg, str(lesson), f"--pass={pass_n}"],
+            cwd=ROOT,
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+        )
+        if result.returncode != 0:
+            detail = (result.stderr or result.stdout).strip()
+            raise RuntimeError(f"roadmap-entry failed for lesson {lesson} pass {pass_n}: {detail}")
+        passes[f"PASS{pass_n}"] = result.stdout.rstrip()
+    return {"ROADMAP": passes}
 
 
-def vocabulary_payload(track: str, lessons: list[int], max_values: int = 10) -> dict:
+def vocabulary_payload(track: str, lesson: int, max_values: int = 10) -> dict:
     ledger = resolve_track_dir(track) / "track_ledger.json"
     if not ledger.is_file():
         return {"KNOWN_VOCABULARY": {}}
@@ -71,7 +55,7 @@ def vocabulary_payload(track: str, lessons: list[int], max_values: int = 10) -> 
             number = int(raw_number)
         except (TypeError, ValueError):
             continue
-        if number < min(lessons) and isinstance(words, list):
+        if number < lesson and isinstance(words, list):
             entries.append((number, words))
     entries.sort(key=lambda item: item[0])
     if max_values is not None:
@@ -83,18 +67,18 @@ def vocabulary_payload(track: str, lessons: list[int], max_values: int = 10) -> 
 
 
 def build_parser():
-    parser = argparse.ArgumentParser(description="Extract pre-run KVs into a task's kv.json.")
+    parser = argparse.ArgumentParser(description="Extract current-lesson KVs into a task's kv.json.")
     sub = parser.add_subparsers(dest="command", required=True)
 
-    roadmap = sub.add_parser("roadmap", help="Extract ROADMAP pass fragments for the requested lessons")
-    roadmap.add_argument("--track", required=True)
-    roadmap.add_argument("--lessons", required=True)
-    roadmap.add_argument("--kv-id", required=True)
-
+    roadmap = sub.add_parser("roadmap", help="Extract stable ROADMAP pass fragments for the current lesson")
     vocab = sub.add_parser("vocabulary", help="Extract recent prior KNOWN_VOCABULARY lesson children")
-    vocab.add_argument("--track", required=True)
-    vocab.add_argument("--lessons", required=True)
-    vocab.add_argument("--kv-id", required=True)
+
+    for command in (roadmap, vocab):
+        command.add_argument("--track", required=True)
+        command.add_argument("--lesson", type=int, required=True)
+        kv_target = command.add_mutually_exclusive_group(required=True)
+        kv_target.add_argument("--kv-id", help="Cline task ID")
+        kv_target.add_argument("--kv-file", help="Explicit kv.json path (batch internal)")
     vocab.add_argument("--max-values", type=int, default=10)
     return parser
 
@@ -102,12 +86,11 @@ def build_parser():
 def main(argv=None):
     args = build_parser().parse_args(argv)
     try:
-        lessons = parse_lessons(args.lessons)
         if args.command == "roadmap":
-            payload = roadmap_payload(args.track, lessons)
+            payload = roadmap_payload(args.track, args.lesson)
         else:
-            payload = vocabulary_payload(args.track, lessons, args.max_values)
-        kv_path = kv_path_for_task_id(args.kv_id)
+            payload = vocabulary_payload(args.track, args.lesson, args.max_values)
+        kv_path = Path(args.kv_file) if args.kv_file else kv_path_for_task_id(args.kv_id)
         os.environ[KV_PATH_ENV] = str(kv_path)
         stored = merge_kv_object_impl(payload, initialize=True)
     except Exception as exc:
