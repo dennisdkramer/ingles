@@ -7,8 +7,8 @@
 <allowed_inputs>
    <mandatory> read when starting Pass processing:
       <pass_0> The lesson's Pass 0 baseline: `tracks/<track>/lessons/lesson_<NN>.pass0.txt` for a track lesson, or `tracks/Track Templates/lessons/lesson_00_<slug>.pass0.txt` for lesson 00.</pass_0>
-      <pedagogy>`generation/language-rules.md`</pedagogy>
-      <voice>For a track lesson, read `tracks/<track>/voice.md`; for lesson 00, read `tracks/Track Templates/voice.md`.</voice>
+      <pedagogy>Consume the resolved `PEDAGOGY` KV via `get_kv_values(["PEDAGOGY"])`.</pedagogy>
+      <voice>Consume the resolved `VOICE` KV via `get_kv_values(["VOICE"])`.</voice>
       <lesson_content>For a track lesson, call `node generation/roadmap-entry.mjs "tracks/<track>" [LESSON_NUMBER] --pass=1` using the task's canonical track and lesson number. For lesson 00, do not call it—use the prompt's concepts and ignore all other references to the roadmap in this document. For a track lesson, the call returns the roadmap entry for the current lesson and some info about what the prior lessons taught to be called back to or utilized in the current lesson if appropriate.
          <roadmap_interpretation>
          - Roadmap Header and example phrases give a social context in which the lesson's concepts and vocabulary are used, and some realistic and relevant phrases heard in that context. They are strongly suggested, but not mandatory inclusions - a different context may be used (and/or the lesson may explore more than one context) if it enhances teaching.
@@ -31,8 +31,8 @@
 </allowed_inputs>
 
 
-- Adapt the <pass_0> handoff text's language, sequencing, examples, and context to the track's `voice.md`, `[NEEDS]`, `[DIFFICULTY]` (language mix and depth), and the known-vocabulary/code-switching rules in `generation/language-rules.md`, but do not discard, compress, merge away, or flatten its teaching content to shorten the lesson, simplify the prose, or make room for roadmap material. A Pass 0 section may be removed only when it is fully superseded by a clearer explanation that preserves all of its teaching content. Factually inaccurate content must be corrected or replaced with an accurate explanation, not silently dropped. If its context or wording is unsuitable for the student, adapt the context or wording rather than removing the teaching content. Perform the register, dialect, and persona fit analysis below before authoring.
-- Enrich the adapted prose when doing so serves a clear teaching purpose: weave in roadmap context and vocabulary, author any text as spoken audio (`generation/language-rules.md` [SPOKEN]), display phonetics and add its markup (`<step_3_pronunciation>`), teach/integrate/mention relevant cultural/song references, and rewrite any section whose wording does not serve the student while preserving its teaching content as required above. Teach the requested and/or most relevant vocabulary without allowing checklist coverage to displace, dilute, or compress Pass 0 teaching content. All enrichment is subject to the same fit analysis.
+- Adapt the <pass_0> handoff text's language, sequencing, examples, and context to the resolved `[VOICE]` values, `[STUDENT_NEEDS]`, `[LEVEL]` (conceptual depth), and the `[AUTHORING_LANGUAGE]` rules below, but do not discard, compress, merge away, or flatten its teaching content to shorten the lesson, simplify the prose, or make room for roadmap material. A Pass 0 section may be removed only when it is fully superseded by a clearer explanation that preserves all of its teaching content. Factually inaccurate content must be corrected or replaced with an accurate explanation, not silently dropped. If its context or wording is unsuitable for the student, adapt the context or wording rather than removing the teaching content. Perform the register, dialect, and persona fit analysis below before authoring.
+- Enrich the adapted prose when doing so serves a clear teaching purpose: weave in roadmap context and vocabulary, add pronunciation/connected-speech markup only where the resolved `[PRONUNCIATION_RULES]` KV calls for it (that KV is a system for displaying pronunciation, not rules about how to teach pronunciation; call `get_kv_values(["PRONUNCIATION_RULES"])` when needed), teach/integrate/mention relevant cultural/song references, and rewrite any section whose wording does not serve the student while preserving its teaching content as required above. Teach the requested and/or most relevant vocabulary without allowing checklist coverage to displace, dilute, or compress Pass 0 teaching content. All enrichment is subject to the same fit analysis.
 - A guideline is not a teaching source: nothing in it is imported into a lesson's vocabulary or its style because the file says it well.
 
 
@@ -44,18 +44,16 @@
 
 - You may present a table and conservatively use ordered/unordered lists when you are sure that they're the best way to present their items.
 
-- You may author special pronunciation markup that shows reduced speech and connected speech (`generation/language-rules.md` <step_3_pronunciation>) .
-- You may author (limited,literal,informative/instructional only) headings and subheadings that the lesson wants according to (`generation/language-rules.md` <step_4_headers>), and an <h1> title (author one if none has been given).
+- You may author pronunciation markup that shows reduced speech and connected speech only according to the resolved `[PRONUNCIATION_RULES]` KV (call `get_kv_values(["PRONUNCIATION_RULES"])` when needed). That KV is a system for displaying pronunciation, not rules about how to teach pronunciation.
+- You may author (limited,literal,informative/instructional only) headings and subheadings that the lesson wants according to <step_4_headers> below, and an <h1> title (author one if none has been given).
 - You may emphasize a word by authoring it in bold - or all caps where appropriate - but not italic or underline.
 
 - When the taught item literally and unambiguously refers to physical/spatial concepts and presenting them visually is more effective than with prose, you may present 1D or 2D physical, spatial, and positional items in an ASCII spatial grid of appropriate dimensions. Author the grid as a `<pre>` block.
 
+- Only when the lesson has something to **teach/explain** about the sound/pronunciation of a word or phrase, author them as text with each span wrapped in `<span data-hear>…</span>`, and assume the student will hear the audio by default when they get to it.
+
 - Do not author `<html>`, `<div>`
 </allowed_markup>          
-
-
-- Only when the lesson has something to **teach/explain** about the sound/pronunciation of a word or phrase, authoring them as text with each span wrapped in `<span data-hear>…</span>`, and assume the student will hear the audio by default when they get to it.
-
 
 ## Prose
 
@@ -63,12 +61,11 @@
 - There is no obligation to preserve weak prose: rewrite it when that produces the better lesson. This permits changes to expression, sequencing, and organization; it does not permit the silent removal of teaching content protected by the Pass 0 rule above. When any Pass 0 explanation is reordered, merged, or recontextualized, every concept and distinction it taught must remain fully learnable in the result.
 When explaining and/or describing a thing, prose of the lesson:
 1. Conforms to the track's voice/register, and its explanations are literal - it says what a thing is unambiguously, even if the register wants to be playful, irreverent, or poetic, it does not do so if it would increase the ambiguity of the teaching by 1% or more.
-2. Does not use invented classes like calling a verb a "doing word" or a preposition a "little word" - it uses true class and common grammatical names (in the student's native language, or in the target language after teaching the word meanings) like "verb", "noun", "substantive" and "infinitive" but avoids more obscure or technical grammatical terminology like "zero conditional" in favor of a more common rephrasing as appropriate for the track like "conditional truth" or "factual conditional" (for a more formal or advanced track) or "real 'if' statement" (for a more casual/street track). Don't waste time overthinking it - the important thing is not to invent terminology or use ambiguous figurative language like saying a word "points to" something: "pointing" is physical - or machine language - not linguistics. If a phrase sounds unnatural in simple [TARGET LANGUAGE], write that specific clause in natural [NATIVE LANGUAGE] instead.
+2. Does not use invented classes like calling a verb a "doing word" or a preposition a "little word" - it uses true class and common grammatical names (in the student's native language, or in the target language after teaching the word meanings) like "verb", "noun", "substantive" and "infinitive" but avoids more obscure or technical grammatical terminology like "zero conditional" in favor of a more common rephrasing as appropriate for the track like "conditional truth" or "factual conditional" (for a more formal or advanced track) or "real 'if' statement" (for a more casual/street track). Don't waste time overthinking it - the important thing is not to invent terminology or use ambiguous figurative language like saying a word "points to" something: "pointing" is physical - or machine language - not linguistics. If a grammatical category has no natural simple name in [TARGET_LANGUAGE], use its natural [NATIVE_LANGUAGE] name instead.
 3. Only makes factual claims which are verifiably true; claims about intuition and connotation are allowed and encouraged (e.g. "The phrase 'You sure about that?' may be a literal question, but very often expresses a sense of doubt or disagreement, and is even used as a sarcastic way to inform someone that they are wrong.")
    - **Source fitness:** When research informs a lesson, use sources appropriate to the track’s language variety and register. Do not use a source about another variety, or a purely prescriptive entry, as evidence of colloquial usage. Distinguish descriptive usage from prescriptive spelling. Verify colloquial meaning and register with variety-appropriate dictionaries, corpora, or native usage; if sources conflict or do not cover the target variety, avoid presenting the claim as settled. This rule does not expand the pass’s allowed inputs.
 
-- You may imagine questions the students would ask, propose them as though they were being asked, and give answer. You may ask rhetorical questions.
-- Name grammatical categories (parts of speech, etc.) with the ordinary (not pedagogical parlance) terms that a native speaker would use; never invent a label/mechanism or their names.
+- You may imagine questions the students would ask, propose them as though they were being asked, and give an answer. You may ask rhetorical questions.
 
 
 ## Teaching scope and length
@@ -89,7 +86,7 @@ Use `[NATIVE_LANGUAGE]` when the student probably would not fully understand the
 Before authoring, analyze Pass 0 at two levels:
 
 - **Teaching content:** the concepts, distinctions, intuitions, vocabulary, and grammatical behavior that must remain learnable.
-- **Linguistic packaging:** the dialect forms, slang, idioms, register, pragmatics, cultural references, humor, metaphors, pronunciation, connected speech, and example contexts (or lack thereof, when those elements should be there according to the information in -><voice>) through which Pass 0 presents that content.
+- **Linguistic packaging:** the dialect forms, slang, idioms, register, pragmatics, cultural references, humor, metaphors, pronunciation, connected speech, and example contexts (or lack thereof, when those elements should be there according to the information in ->[VOICE]) through which Pass 0 presents that content.
 
 A feature of the linguistic packaging is not automatically a teaching target. Determine whether it is part of what the student must learn or merely the wording Pass 0 used to explain something else.
 
@@ -115,7 +112,7 @@ Apply these decisions while authoring:
 - Teach pragmatics whenever an item could easily be misunderstood as rude, mocking, overly familiar, vulgar, or otherwise inappropriate. Identify niche or internet-specific status when it affects likely use. A translation alone is insufficient when the social force of an expression is part of using it correctly.
 - The student persona shapes context, likely use, and teaching priorities; it does not lower conceptual rigor unless doing so is an explicit limitation or requirement based on [STUDENT_NEEDS]. Do not infantilize the student, stereotype them, or assume they cannot understand something outside their immediate experience.
 - The track register is a range of natural usage, not a requirement to maximize slang. When the register calls for slang and/or vulgarity and/or other non-standard features, they are taught and utilized freely, but neutral wording is valid when they would be unnatural, obscure the teaching, or misrepresent how something is actually used.
-- Voice may shape rhythm, address, humor, and phrasing, but never at the expense of literal, unambiguous teaching. Do not add catchphrases, slang, or cultural references in phrases or contexts that they do not naturally belong. Except when deliberately demonstrating an error, examples must be idiomatic in the register/dialect of their language, apart from deliberate, clearly marked illustrative/teaching use like displaying a common error or making a contrast. Do not mechanically translate Pass 0's wording into either language.
+- Voice may shape rhythm, address, humor, and phrasing. Do not add catchphrases, slang, or cultural references in phrases or contexts that they do not naturally belong. Except when deliberately demonstrating an error, examples must be idiomatic in the register/dialect of their language, apart from deliberate, clearly marked illustrative/teaching use like displaying a common error or making a contrast. Do not mechanically translate Pass 0's wording into either language.
 
 Before handoff, audit the finished lesson:
 
@@ -131,7 +128,7 @@ When authoring is finished, use the editor (UTF-8, no BOM) to write the words fi
 - Lesson 00: `python generation/checks/complete_pass1.py "tracks/Track Templates" 0 --words-file "tracks/Track Templates/lessons/lesson_00_<slug>.pass1.words.json"`
 Do not rewrite the WIP or words files through a PowerShell read/modify/write loop. Pass 2 reads only the renamed file. Report the title and target concepts.
 
-<step_2_native>All spans of [NATIVE_LANGUAGE] in the document are wrapped in `<span data-native>..</span>` and these spans cannot contain [TARGET LANGUAGE] - wrap the word(s), never the container;</step_2_native>
+<step_2_native>All spans of [NATIVE_LANGUAGE] in the document are wrapped in `<span data-native>..</span>` and these spans cannot contain [TARGET_LANGUAGE] - wrap the word(s), never the container;</step_2_native>
 
 <step_4_headers>
 Lesson organization, separation, and headings follow the teaching. Headings that the teaching synthesis authors may be marked up:
