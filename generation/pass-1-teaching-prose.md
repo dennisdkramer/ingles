@@ -4,6 +4,7 @@
 - Transform the Pass 0 draft into the lesson's student-ready teaching prose. Pass 2 owns media, activities, and styling; Pass 3 owns layout.
 - Treat Pass 0 as the lesson's conceptual baseline and highest-priority teaching input. Preserve every concept, distinction, explanation, and intuition in Pass 0.
 - Before authoring, follow the SET_LEVEL section below to select and persist LEVEL, then retrieve CEFR as that section directs.
+- Use the track and lesson number stated in the active task prompt for `<track>`, `<NN>`, and the lesson-00 `<slug>`; do not search for them.
 
 <allowed_inputs>
    <mandatory> read when starting Pass processing:
@@ -132,7 +133,7 @@ The selected CEFR level sets both the conceptual depth and the target/native lan
 
 Select **exactly one** level object which becomes the resolved value of [LEVEL] to pass according to KV-PERSISTENCE - set_kv_value(LEVEL, ...)
 
-After saving LEVEL, call `get_kv_values(["CEFR"])` once and treat every CEFR pointer in this file as that returned value.
+After saving LEVEL, every CEFR pointer in this file refers to the saved LEVEL object's CEFR value.
 
 ### [AUTHORING_LANGUAGE]
 
