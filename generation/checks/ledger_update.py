@@ -22,15 +22,24 @@ from trackpaths import ROOT, ledger_path
 WORDS_FILE_SUFFIX = ".words.json"
 
 
-def sync_known_vocabulary(words) -> int:
-    """Append new words to the run KV's KNOWN_VOCABULARY when a KV file is active."""
+def sync_known_vocabulary(lesson: int, words, max_values: int | None = None):
+    """Prepend new words into KNOWN_VOCABULARY's current-lesson child."""
     if not os.environ.get("CLINE_KV_FILE", "").strip():
-        return 0
+        return None
+    clean = [str(word).strip() for word in (words or []) if str(word).strip()]
+    if not clean:
+        return None
     tools_dir = str(ROOT / "tools")
     if tools_dir not in sys.path:
         sys.path.insert(0, tools_dir)
-    from resolver_mcp import append_known_vocabulary
-    return append_known_vocabulary(words)
+    from resolver_mcp import key_modify
+    return key_modify(
+        "KNOWN_VOCABULARY",
+        clean,
+        child=str(lesson),
+        prepend_child=True,
+        max_values=max_values,
+    )
 
 
 def _as_word_list(raw, source):

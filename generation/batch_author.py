@@ -16,7 +16,6 @@ Commands:
 
 Options:
   --kv-id ID        VS Code task ID whose .cline-summaries/<taskId>/kv.json is the run KV store
-  --kv-file PATH    explicit kv.json path (alternative to --kv-id)
   --jobs N          rolling concurrency (default 3; pass mode is sequential)
   --resume          continue the state file for this track/range
   --start-delay S   seconds between lesson launches (default 2)
@@ -549,10 +548,7 @@ def run_rolling(track: str, lessons: list, jobs: int, state_file: Path, resume: 
     return 0 if all(status[str(number)]["pass3"] for number in lessons) else 1
 
 
-def kv_path_for(kv_id: str = "", kv_file: str = "") -> Path:
-    if kv_file:
-        path = Path(kv_file)
-        return path if path.is_absolute() else (ROOT / path).resolve()
+def kv_path_for(kv_id: str = "") -> Path:
     safe_id = re.sub(r"[^A-Za-z0-9._-]", "_", (kv_id or "").strip())
     if not safe_id:
         raise ValueError("--kv-id must not be empty")
@@ -561,9 +557,7 @@ def kv_path_for(kv_id: str = "", kv_file: str = "") -> Path:
 
 def build_parser():
     common = argparse.ArgumentParser(add_help=False)
-    kv = common.add_mutually_exclusive_group(required=True)
-    kv.add_argument("--kv-id", help="Cline task ID whose .cline-summaries/<taskId>/kv.json is the run KV store")
-    kv.add_argument("--kv-file", help="Explicit path to the run's kv.json")
+    common.add_argument("--kv-id", required=True, help="Cline task ID whose .cline-summaries/<taskId>/kv.json is the run KV store")
     common.add_argument("--start-delay", type=float, default=2.0)
     common.add_argument("--max-backoff", type=int, default=300)
     common.add_argument("--no-commit", action="store_true")
@@ -605,7 +599,7 @@ def main(argv=None):
             print(f"batch: required prompt file not found: {path}")
         return 1
     try:
-        KV_FILE = kv_path_for(args.kv_id or "", args.kv_file or "")
+        KV_FILE = kv_path_for(args.kv_id)
         if not KV_FILE.is_file():
             print(f"batch: KV file not found: {KV_FILE}")
             return 1

@@ -63,7 +63,7 @@ def main(argv=None):
     try:
         words = words_from_source(args)
         result = update_ledger(args.track, args.lesson, words)
-        sync_known_vocabulary(words)
+        sync_known_vocabulary(args.lesson, words)
     except Exception as exc:
         print(f"pass1: could not update the ledger or KNOWN_VOCABULARY: {exc}")
         return 1

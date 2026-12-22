@@ -163,35 +163,95 @@ def set_key(store: dict, token: str, value) -> None:
     node[parts[-1]] = value
 
 
-def append_known_vocabulary(words) -> int:
-    clean = []
-    seen_new = set()
-    for word in words or []:
-        text = str(word).strip()
-        if text and text not in seen_new:
-            seen_new.add(text)
-            clean.append(text)
-    if not clean:
-        return 0
+def _unique_values(values):
+    out = []
+    for value in values:
+        if value not in out:
+            out.append(value)
+    return out
+
+
+def _limit_value(value, max_values):
+    if max_values is None:
+        return value
+    if not isinstance(max_values, int) or max_values < 0:
+        raise ValueError("max_values must be a non-negative integer")
+    if isinstance(value, dict):
+        return dict(list(value.items())[:max_values])
+    if isinstance(value, list):
+        return value[:max_values]
+    return value
+
+
+def key_modify(
+    key: str,
+    prepend_values=None,
+    *,
+    child: str | None = None,
+    prepend_child: bool = False,
+    max_values: int | None = None,
+    unique: bool = False,
+    return_updated: bool = False,
+):
+    """Modify one KV key in place and save kv.json.
+
+    Current operation: prepend values to a list. When ``child`` is given, the
+    list lives at ``key[child]``; a missing child is created (at the front of
+    the parent object when ``prepend_child`` is true). ``max_values`` keeps
+    only the first N direct children/items of the modified parent value in
+    stored order.
+
+    Potential future functionality: append values to the back of a list, and
+    set a named child value on an object.
+    """
+    parts = normalize_key_path(key)
+    if not parts or any(not part for part in parts):
+        raise ValueError(f"invalid KV key: {key!r}")
+    if prepend_values is not None and not isinstance(prepend_values, list):
+        prepend_values = [prepend_values]
 
     store = load_kv()
-    current = lookup_key(store, "KNOWN_VOCABULARY")
-    if current is MISSING:
-        current = []
-    elif not isinstance(current, list):
-        raise ValueError("KNOWN_VOCABULARY must be a JSON array")
+    target = lookup_key(store, key)
+    if child is not None:
+        child_name = str(child).strip()
+        if not child_name:
+            raise ValueError("child name must not be empty")
+        if target is MISSING:
+            target = {}
+        elif not isinstance(target, dict):
+            raise ValueError(f"{key} must be a JSON object")
+        if child_name not in target:
+            if prepend_child:
+                target = {child_name: [], **target}
+            else:
+                target[child_name] = []
+        child_value = target[child_name]
+        if not isinstance(child_value, list):
+            raise ValueError(f"{key}.{child_name} must be a JSON array")
+        if prepend_values is not None:
+            incoming = list(prepend_values)
+            if unique:
+                incoming = _unique_values(incoming)
+                incoming = [value for value in incoming if value not in child_value]
+            target[child_name] = incoming + child_value
+    else:
+        if target is MISSING:
+            target = []
+        elif prepend_values is not None and not isinstance(target, list):
+            raise ValueError(f"{key} must be a JSON array")
+        if prepend_values is not None:
+            incoming = list(prepend_values)
+            if unique:
+                incoming = _unique_values(incoming)
+                incoming = [value for value in incoming if value not in target]
+            target = incoming + target
 
-    seen = {str(item) for item in current}
-    added = 0
-    for word in clean:
-        if word not in seen:
-            current.append(word)
-            seen.add(word)
-            added += 1
-    if added:
-        set_key(store, "KNOWN_VOCABULARY", current)
-        save_kv(store)
-    return added
+    if max_values is not None:
+        target = _limit_value(target, max_values)
+
+    set_key(store, key, target)
+    save_kv(store)
+    return target if return_updated else None
 
 
 def render_value(value) -> str:
@@ -201,11 +261,12 @@ def render_value(value) -> str:
 
 
 @mcp.tool()
-def get_kv_values(keys: list[str]) -> str:
+def get_kv_values(keys: list[str], max_values: int | None = None) -> str:
     """Return requested resolved values from kv.json.
 
     Each key is looked up by exact top-level/dotted path first, then by nested
-    leaf name. Unresolved keys are listed separately.
+    leaf name. Unresolved keys are listed separately. ``max_values`` optionally
+    caps direct children/items of each returned value in stored order.
     """
     store = load_kv()
     values = {}
@@ -218,7 +279,7 @@ def get_kv_values(keys: list[str]) -> str:
         if value is MISSING:
             unresolved.append(key)
         else:
-            values[key] = value
+            values[key] = _limit_value(value, max_values)
     payload = {"values": values}
     if unresolved:
         payload["unresolved"] = unresolved
@@ -226,10 +287,11 @@ def get_kv_values(keys: list[str]) -> str:
 
 
 @mcp.tool()
-def load_resolved_doc(file_path: str) -> str:
+def load_resolved_doc(file_path: str, max_values: int | None = None) -> str:
     """Load one file and replace resolvable kv.json tokens with their values.
 
-    Unknown keys are left intact as pointers.
+    Unknown keys are left intact as pointers. ``max_values`` optionally caps
+    direct children/items of each injected object/list value in stored order.
     """
     target = resolve_target(file_path)
     store = load_kv()
@@ -240,7 +302,7 @@ def load_resolved_doc(file_path: str) -> str:
         value = lookup_key(store, token)
         if value is MISSING:
             return match.group(0)
-        return render_value(value)
+        return render_value(_limit_value(value, max_values))
 
     return TOKEN_RE.sub(replacer, raw_text)
 

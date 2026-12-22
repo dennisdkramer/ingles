@@ -70,7 +70,7 @@ def main(argv=None):
     try:
         words = words_from_source(args)
         result = update_ledger(args.track, args.lesson, words)
-        sync_known_vocabulary(words)
+        sync_known_vocabulary(args.lesson, words)
     except Exception as exc:
         print(f"pass2: the audit passed but the ledger or KNOWN_VOCABULARY could not be updated: {exc}")
         return 1
