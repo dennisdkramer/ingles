@@ -31,19 +31,16 @@ function resolveSummary(payload) {
   const override = process.env.CLINE_LOCAL_SUMMARY_PATH?.trim();
   const roots = Array.isArray(payload?.workspaceRoots) ? payload.workspaceRoots : [];
   const root = typeof roots[0] === 'string' && roots[0].trim() ? roots[0].trim() : '';
-  const activeTaskPath = root
-    ? path.join(root, '.cline-summaries', 'active_task.json')
-    : path.join('.cline-summaries', 'active_task.json');
-  if (override) return { taskId, summaryPath: path.resolve(override), activeTaskPath };
+  if (override) return { taskId, summaryPath: path.resolve(override) };
   const summaryPath = root
     ? path.join(root, '.cline-summaries', safeTaskId, 'state.json')
     : path.join('.cline-summaries', safeTaskId, 'state.json');
-  return { taskId, summaryPath, activeTaskPath };
+  return { taskId, summaryPath };
 }
 
 let contextModification = '';
 try {
-  const { taskId, summaryPath, activeTaskPath } = resolveSummary(payload);
+  const { taskId, summaryPath } = resolveSummary(payload);
   if (fs.existsSync(summaryPath)) {
     contextModification = SUMMARY_RULE_POINTER;
   } else {
@@ -51,8 +48,6 @@ try {
     fs.writeFileSync(summaryPath, `${JSON.stringify({ CORE_OBJECTIVE: '', ACTIVE_BRANCH: '', PRIOR_COMPACTION_LEDGER: [], PRIOR_CORE_OBJECTIVE: '' }, null, 2)}\n`, 'utf8');
     contextModification = `taskID: \`${taskId}\``;
   }
-  fs.mkdirSync(path.dirname(activeTaskPath), { recursive: true });
-  fs.writeFileSync(activeTaskPath, `${JSON.stringify({ taskId, state_path: summaryPath }, null, 2)}\n`, 'utf8');
 } catch {
   // Emit nothing beyond the base envelope if summary setup fails.
 }

@@ -15,6 +15,8 @@ Commands:
       two-task grouping.
 
 Options:
+  --kv-id ID        VS Code task ID whose .cline-summaries/<taskId>/kv.json is the run KV store
+  --kv-file PATH    explicit kv.json path (alternative to --kv-id)
   --jobs N          rolling concurrency (default 3; pass mode is sequential)
   --resume          continue the state file for this track/range
   --start-delay S   seconds between lesson launches (default 2)
@@ -48,6 +50,7 @@ STATE_DIR = LOGS / "state"
 STATE_DIR.mkdir(exist_ok=True)
 RUN_STAMP = time.strftime("%Y-%m-%d_%H%M%S")
 RUN_LOG_DIR = LOGS / RUN_STAMP
+KV_FILE: Path | None = None
 CLINE = shutil.which("cline")
 CLI_RULES = ROOT / "CLINE_CLI_RULES.md"
 SYSTEM_PROMPT = ROOT / "generation" / "cline-system.md"
@@ -311,9 +314,12 @@ def start_task(track: str, number: int, mode: str, pass_n: int = 1, from_pass: i
     log = log_path.open("a", encoding="utf-8")
     log.write(f"\n=== {time.strftime('%Y-%m-%d %H:%M:%S')} {mode} pass={pass_n} from={from_pass} ===\n")
     log.flush()
+    child_env = os.environ.copy()
+    if KV_FILE is not None:
+        child_env["CLINE_KV_FILE"] = str(KV_FILE)
     proc = subprocess.Popen(
         [CLINE, "-y", "--system", load_system_prompt(), prompt],
-        cwd=ROOT, stdout=log, stderr=subprocess.STDOUT,
+        cwd=ROOT, env=child_env, stdout=log, stderr=subprocess.STDOUT,
         creationflags=getattr(subprocess, "CREATE_NEW_PROCESS_GROUP", 0),
     )
     log.close()
@@ -543,8 +549,21 @@ def run_rolling(track: str, lessons: list, jobs: int, state_file: Path, resume: 
     return 0 if all(status[str(number)]["pass3"] for number in lessons) else 1
 
 
+def kv_path_for(kv_id: str = "", kv_file: str = "") -> Path:
+    if kv_file:
+        path = Path(kv_file)
+        return path if path.is_absolute() else (ROOT / path).resolve()
+    safe_id = re.sub(r"[^A-Za-z0-9._-]", "_", (kv_id or "").strip())
+    if not safe_id:
+        raise ValueError("--kv-id must not be empty")
+    return ROOT / ".cline-summaries" / safe_id / "kv.json"
+
+
 def build_parser():
     common = argparse.ArgumentParser(add_help=False)
+    kv = common.add_mutually_exclusive_group(required=True)
+    kv.add_argument("--kv-id", help="Cline task ID whose .cline-summaries/<taskId>/kv.json is the run KV store")
+    kv.add_argument("--kv-file", help="Explicit path to the run's kv.json")
     common.add_argument("--start-delay", type=float, default=2.0)
     common.add_argument("--max-backoff", type=int, default=300)
     common.add_argument("--no-commit", action="store_true")
@@ -574,7 +593,7 @@ def build_parser():
 
 
 def main(argv=None):
-    global CLINE
+    global CLINE, KV_FILE
     CLINE = shutil.which("cline")
     args = build_parser().parse_args(argv)
     if not CLINE:
@@ -586,6 +605,10 @@ def main(argv=None):
             print(f"batch: required prompt file not found: {path}")
         return 1
     try:
+        KV_FILE = kv_path_for(args.kv_id or "", args.kv_file or "")
+        if not KV_FILE.is_file():
+            print(f"batch: KV file not found: {KV_FILE}")
+            return 1
         if args.command == "pass":
             lessons = parse_lessons(args.lessons)
             known = set(roadmap_lesson_numbers(args.track))

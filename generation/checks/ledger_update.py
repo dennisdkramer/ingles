@@ -17,9 +17,20 @@ import sys
 import time
 from pathlib import Path
 
-from trackpaths import ledger_path
+from trackpaths import ROOT, ledger_path
 
 WORDS_FILE_SUFFIX = ".words.json"
+
+
+def sync_known_vocabulary(words) -> int:
+    """Append new words to the run KV's KNOWN_VOCABULARY when a KV file is active."""
+    if not os.environ.get("CLINE_KV_FILE", "").strip():
+        return 0
+    tools_dir = str(ROOT / "tools")
+    if tools_dir not in sys.path:
+        sys.path.insert(0, tools_dir)
+    from resolver_mcp import append_known_vocabulary
+    return append_known_vocabulary(words)
 
 
 def _as_word_list(raw, source):

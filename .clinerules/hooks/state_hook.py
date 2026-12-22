@@ -22,7 +22,10 @@ KEY_ATTR_RE = re.compile(
     r"""\bkey\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))""",
     re.IGNORECASE,
 )
-SUMMARY_PATH_RE = re.compile(r"(?:^|[\\/\s\"'])\.cline-summaries[\\/]+[^\n]*?(?:\.md|state\.json)\b", re.IGNORECASE)
+SUMMARY_PATH_RE = re.compile(
+    r"(?:^|[\\/\s\"'])\.cline-summaries[\\/]+[^\n]*?[\\/]state\.json(?=[\\/\s\"',\]}]|$)",
+    re.IGNORECASE,
+)
 WRITE_TOOLS = {"editor", "applyPatch", "apply_patch", "write_to_file"}
 SHELL_TOOLS = {"bash", "run_commands", "execute_command", "shell"}
 
@@ -45,9 +48,6 @@ def read_payload():
 def mentions_summary(value):
     if not isinstance(value, str):
         return False
-    override = os.environ.get("CLINE_LOCAL_SUMMARY_PATH", "").strip()
-    if override and (value == override or override in value):
-        return True
     return bool(SUMMARY_PATH_RE.search(value))
 
 
@@ -81,7 +81,7 @@ def is_summary_write(payload):
         for entry in file_paths:
             if isinstance(entry, str):
                 paths.append(entry)
-    return any(mentions_summary(path) for path in paths) or mentions_summary(serialized)
+    return any(mentions_summary(path) for path in paths) if paths else mentions_summary(serialized)
 
 
 def task_id_from(payload):
@@ -315,7 +315,7 @@ def is_summary_tool_use(block):
         for entry in file_paths:
             if isinstance(entry, str):
                 paths.append(entry)
-    return any(mentions_summary(path) for path in paths) or mentions_summary(serialized)
+    return any(mentions_summary(path) for path in paths) if paths else mentions_summary(serialized)
 
 
 def extract_previous_turn_updates(messages):

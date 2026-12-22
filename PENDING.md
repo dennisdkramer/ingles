@@ -12,6 +12,15 @@ A batch and its steps must be removed from this file when all of the batch steps
 	- [S2] - Pending - Test a minimal response-body/no-tool-only-turn contract and the revised hook independently, then combine only the changes that improve adherence without suppressing substantive answers.
 	- [S3] - Pending - Apply only the approved rule/hook changes and verify them in fresh tasks before committing.
 
+## PARKED [B19] - Finish CLI lesson-generation KV integration "Wire the trimmed CLI-only lesson pipeline to the new KV resolver after the resolver core is built." `LESSON_GENERATOR.md` `generation/` `.clinerules/`
+	- [S1] - Pending - Replace `LESSON_GENERATOR.md`'s lesson flow with pre-run KV resolution instructions (author `kv.json` beside `.cline-summaries/<taskId>/state.json`, do not emit `<set_state>`, and pass the task ID to `batch_author.py`).
+	- [S2] - Pending - Trim CLI lesson-generation rules/system prompt for the CLI-only pipeline and remove the rolling-batch process.
+	- [S3] - Pending - Update pass instructions to retrieve values with `get_kv_values` or resolved files with `load_resolved_doc` instead of reading `voice.md` and other source files directly.
+	- [S4] - Pending - Define persist-tag syntax and automatic persist-tag handling for the KV system.
+	- [S5] - Pending - Add the lesson-generation marker/hook-bypass path and settle summary-anchor behavior for lesson tasks.
+	- [S6] - Pending - Design the compact low-attention `KNOWN_VOCABULARY` snapshot and carry KV state across compaction.
+	- [S7] - Pending - Decide whether KV updates need merge, locking, or atomic-write semantics, and add fresh resolver/KV regression tests.
+
 ## PARKED [B13] - Wire data-hear audio later "Leave data-hear in the authoring contract as though audio works, keep it dark blue and bold, and wire the spans to the engine later." `engines/` `style.css`
 	- [S1] - Pending - Wire the existing spans to the speech engine; until then they stay inert, with no checks and no Pass-3 handling.
 

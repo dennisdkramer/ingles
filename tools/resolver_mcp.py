@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Resolve invariant variables in a requested file and return the resolved text.
+"""Resolve variables from the CLI run's kv.json for requested files and keys.
 
-The resolver reads the active task pointer persisted by the prompt-submit hook
-(`.cline-summaries/active_task.json`), loads that task's `state.json`, and replaces
-resolvable `[KEY]` and `->[KEY]` / `->[PARENT.KEY]` tokens. Tokens whose key is not
-present in state remain unchanged.
+The CLI supervisor sets ``CLINE_KV_FILE`` to the run's kv.json path.  Keys are
+stored as ordinary nested JSON objects (no scope wrapper).  Lookups check an exact
+top-level key or dotted path first, then search nested objects only for a matching
+leaf name, stopping at the first match up to a depth cap of 10.  Spaces and dashes
+in key tokens are normalized to underscores.
 """
 
 import json
@@ -16,9 +17,11 @@ from mcp.server.mcpserver import MCPServer
 
 mcp = MCPServer("template-resolver")
 
-# Our key tokens: ALL_CAPS_SNAKE_CASE with optional dots and spaces in legacy names.
+# Our key tokens: ALL_CAPS_SNAKE_CASE with optional dots and spaces or dashes in legacy names.
 TOKEN_RE = re.compile(r"->\[([A-Z][A-Z0-9_. \-]*)\]|\[([A-Z][A-Z0-9_. \-]*)\]")
 MISSING = object()
+MAX_SEARCH_DEPTH = 10
+KV_PATH_ENV = "CLINE_KV_FILE"
 
 
 def workspace_root() -> Path:
@@ -28,38 +31,30 @@ def workspace_root() -> Path:
     return Path(__file__).resolve().parent.parent
 
 
-def load_state() -> dict:
-    override = os.environ.get("TEMPLATE_RESOLVER_STATE_FILE", "").strip()
-    root = workspace_root()
-    if override:
-        state_path = Path(override)
-        if not state_path.is_absolute():
-            state_path = (root / state_path).resolve()
-    else:
-        pointer_path = root / ".cline-summaries" / "active_task.json"
-        if not pointer_path.is_file():
-            raise FileNotFoundError(f"Active task pointer not found: {pointer_path}")
-        pointer = json.loads(pointer_path.read_text(encoding="utf-8-sig"))
-        if not isinstance(pointer, dict):
-            raise ValueError(f"Invalid active task pointer: {pointer_path}")
-        state_path_value = pointer.get("state_path") or pointer.get("statePath")
-        if isinstance(state_path_value, str) and state_path_value.strip():
-            state_path = Path(state_path_value.strip())
-            if not state_path.is_absolute():
-                state_path = (root / state_path).resolve()
-        else:
-            task_id = pointer.get("taskId") or pointer.get("task_id")
-            if not isinstance(task_id, str) or not task_id.strip():
-                raise ValueError(f"Active task pointer has no taskId or state_path: {pointer_path}")
-            safe_task_id = re.sub(r"[^A-Za-z0-9._-]", "_", task_id.strip())
-            state_path = root / ".cline-summaries" / safe_task_id / "state.json"
+def kv_file_path() -> Path:
+    raw = os.environ.get(KV_PATH_ENV, "").strip()
+    if not raw:
+        raise FileNotFoundError(f"{KV_PATH_ENV} is not set; the CLI supervisor must provide kv.json")
+    path = Path(raw)
+    if not path.is_absolute():
+        path = (workspace_root() / path).resolve()
+    return path
 
-    if not state_path.is_file():
-        raise FileNotFoundError(f"State file not found: {state_path}")
-    data = json.loads(state_path.read_text(encoding="utf-8-sig"))
+
+def load_kv() -> dict:
+    path = kv_file_path()
+    if not path.is_file():
+        raise FileNotFoundError(f"KV file not found: {path}")
+    data = json.loads(path.read_text(encoding="utf-8-sig"))
     if not isinstance(data, dict):
-        raise ValueError(f"State file is not a JSON object: {state_path}")
+        raise ValueError(f"KV file is not a JSON object: {path}")
     return data
+
+
+def save_kv(store: dict) -> None:
+    path = kv_file_path()
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(store, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
 def resolve_target(file_path: str) -> Path:
@@ -75,28 +70,128 @@ def resolve_target(file_path: str) -> Path:
     return target
 
 
-def lookup_key(state: dict, token: str):
-    key = token.strip()
-    candidates = [key]
-    normalized = key.replace(" ", "_")
-    if normalized != key:
-        candidates.append(normalized)
+def normalize_key_part(part: str) -> str:
+    return re.sub(r"[\s-]+", "_", str(part).strip())
 
-    for candidate in candidates:
-        if candidate in state:
-            return state[candidate]
-        parts = [part.strip().replace(" ", "_") for part in candidate.split(".")]
-        node = state
-        found = True
-        for part in parts:
+
+def normalize_key_path(token: str) -> list[str]:
+    return [normalize_key_part(part) for part in str(token).strip().split(".")]
+
+
+def _lookup_exact(store: dict, parts: list[str]):
+    node = store
+    for part in parts:
+        if not isinstance(node, dict) or part not in node:
+            return MISSING
+        node = node[part]
+    return node
+
+
+def _search_nested_value(node: dict, leaf: str, depth: int = 0):
+    if depth > MAX_SEARCH_DEPTH:
+        return MISSING
+    for key, value in node.items():
+        if key == leaf:
+            return value
+        if isinstance(value, dict) and depth < MAX_SEARCH_DEPTH:
+            found = _search_nested_value(value, leaf, depth + 1)
+            if found is not MISSING:
+                return found
+    return MISSING
+
+
+def lookup_key(store: dict, token: str):
+    parts = normalize_key_path(token)
+    if not parts or any(not part for part in parts):
+        return MISSING
+    exact = _lookup_exact(store, parts)
+    if exact is not MISSING:
+        return exact
+    return _search_nested_value(store, parts[-1])
+
+
+def _search_nested_location(node: dict, leaf: str, depth: int = 0):
+    if depth > MAX_SEARCH_DEPTH:
+        return None
+    for key, value in node.items():
+        if key == leaf:
+            return node, key
+        if isinstance(value, dict) and depth < MAX_SEARCH_DEPTH:
+            found = _search_nested_location(value, leaf, depth + 1)
+            if found is not None:
+                return found
+    return None
+
+
+def _find_key_location(store: dict, parts: list[str]):
+    if len(parts) == 1:
+        if parts[0] in store:
+            return store, parts[0]
+    else:
+        node = store
+        exact = True
+        for part in parts[:-1]:
             if isinstance(node, dict) and part in node:
                 node = node[part]
             else:
-                found = False
+                exact = False
                 break
-        if found:
-            return node
-    return MISSING
+        if exact and isinstance(node, dict) and parts[-1] in node:
+            return node, parts[-1]
+    return _search_nested_location(store, parts[-1])
+
+
+def set_key(store: dict, token: str, value) -> None:
+    parts = normalize_key_path(token)
+    if not parts or any(not part for part in parts):
+        raise ValueError(f"invalid KV key: {token!r}")
+    location = _find_key_location(store, parts)
+    if location is not None:
+        parent, key = location
+        parent[key] = value
+        return
+    if len(parts) == 1:
+        store[parts[0]] = value
+        return
+    node = store
+    for part in parts[:-1]:
+        existing = node.get(part)
+        if not isinstance(existing, dict):
+            existing = {}
+            node[part] = existing
+        node = existing
+    node[parts[-1]] = value
+
+
+def append_known_vocabulary(words) -> int:
+    clean = []
+    seen_new = set()
+    for word in words or []:
+        text = str(word).strip()
+        if text and text not in seen_new:
+            seen_new.add(text)
+            clean.append(text)
+    if not clean:
+        return 0
+
+    store = load_kv()
+    current = lookup_key(store, "KNOWN_VOCABULARY")
+    if current is MISSING:
+        current = []
+    elif not isinstance(current, list):
+        raise ValueError("KNOWN_VOCABULARY must be a JSON array")
+
+    seen = {str(item) for item in current}
+    added = 0
+    for word in clean:
+        if word not in seen:
+            current.append(word)
+            seen.add(word)
+            added += 1
+    if added:
+        set_key(store, "KNOWN_VOCABULARY", current)
+        save_kv(store)
+    return added
 
 
 def render_value(value) -> str:
@@ -106,18 +201,43 @@ def render_value(value) -> str:
 
 
 @mcp.tool()
+def get_kv_values(keys: list[str]) -> str:
+    """Return requested resolved values from kv.json.
+
+    Each key is looked up by exact top-level/dotted path first, then by nested
+    leaf name. Unresolved keys are listed separately.
+    """
+    store = load_kv()
+    values = {}
+    unresolved = []
+    for raw_key in keys:
+        key = str(raw_key).strip()
+        if not key:
+            continue
+        value = lookup_key(store, key)
+        if value is MISSING:
+            unresolved.append(key)
+        else:
+            values[key] = value
+    payload = {"values": values}
+    if unresolved:
+        payload["unresolved"] = unresolved
+    return json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
+
+
+@mcp.tool()
 def load_resolved_doc(file_path: str) -> str:
-    """Load one file and replace resolvable state-key tokens with their values.
+    """Load one file and replace resolvable kv.json tokens with their values.
 
     Unknown keys are left intact as pointers.
     """
     target = resolve_target(file_path)
-    state = load_state()
+    store = load_kv()
     raw_text = target.read_text(encoding="utf-8")
 
     def replacer(match: re.Match) -> str:
         token = match.group(1) if match.group(1) is not None else match.group(2)
-        value = lookup_key(state, token)
+        value = lookup_key(store, token)
         if value is MISSING:
             return match.group(0)
         return render_value(value)

@@ -18,13 +18,26 @@ const ANCHOR_TRIGGER = 'End the turn. Print the first sentence of each rule in <
 const toolName = payload?.postToolUse?.toolName ?? payload?.tool_result?.name ?? '';
 const WRITE_TOOLS = ['editor', 'applyPatch', 'apply_patch', 'write_to_file'];
 const SHELL_TOOLS = ['bash', 'run_commands', 'execute_command', 'shell'];
-const override = process.env.CLINE_LOCAL_SUMMARY_PATH?.trim();
-
 function mentionsSummary(text) {
 	if (typeof text !== 'string') return false;
-	const normalized = text.replace(/\\\\/g, '\\');
-	return /(?:^|[\\/\s"'])\.cline-summaries[\\/]+[^\n]*?\.(?:md|json)\b/i.test(text)
-		|| Boolean(override && (text.includes(override) || normalized.includes(override)));
+	const normalized = text.replace(/\\/g, '/').replace(/\/+/g, '/');
+	const dir = '.' + ['cline', 'summaries'].join('-') + '/';
+	const file = ['state', 'json'].join('.');
+	let start = 0;
+	while (true) {
+		const index = normalized.indexOf(dir, start);
+		if (index === -1) return false;
+		const rest = normalized.slice(index + dir.length);
+		const slash = rest.indexOf('/');
+		if (slash !== -1) {
+			const tail = rest.slice(slash + 1);
+			if (tail.startsWith(file)) {
+				const after = tail.charAt(file.length);
+				if (!after || /[\s"',\]})]/.test(after)) return true;
+			}
+		}
+		start = index + dir.length;
+	}
 }
 
 function isSummaryWrite(payload) {
@@ -42,7 +55,7 @@ function isSummaryWrite(payload) {
 	for (const key of ['path', 'file_path', 'target_file', 'new_file_path', 'old_file_path']) add(params[key]);
 	if (Array.isArray(params.files)) for (const file of params.files) add(file?.path);
 	if (Array.isArray(params.file_paths)) for (const file of params.file_paths) add(file);
-	return paths.some(mentionsSummary) || mentionsSummary(serialized);
+	return paths.length ? paths.some(mentionsSummary) : mentionsSummary(serialized);
 }
 
 const output = toolName && isSummaryWrite(payload)
