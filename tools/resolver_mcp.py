@@ -17,8 +17,9 @@ from mcp.server.mcpserver import MCPServer
 
 mcp = MCPServer("template-resolver")
 
-# Our key tokens: ALL_CAPS_SNAKE_CASE with optional dots and spaces or dashes in legacy names.
-TOKEN_RE = re.compile(r"->\[([A-Z][A-Z0-9_. \-]*)\]|\[([A-Z][A-Z0-9_. \-]*)\]")
+# Pointer tags: ALL_CAPS_SNAKE_CASE with optional dots and spaces or dashes in legacy
+# names. Only ->[KEY] is a pointer; bare [KEY] syntax is left literal.
+TOKEN_RE = re.compile(r"->\[([A-Z][A-Z0-9_. \-]*)\]")
 CALL_START_RE = re.compile(r"\b(?:set_kv_value|get_kv_values)\s*\(")
 MISSING = object()
 MAX_SEARCH_DEPTH = 10
@@ -437,7 +438,7 @@ def render_text(
     inline_containers: bool = False,
 ) -> str:
     def replacer(match: re.Match) -> str:
-        token = match.group(1) if match.group(1) is not None else match.group(2)
+        token = match.group(1)
         value = lookup_key(store, token)
         if value is MISSING:
             return match.group(0)
