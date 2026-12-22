@@ -1,24 +1,21 @@
-"""batch_author.py — run lesson passes in the terminal, sequentially or rolling.
+"""batch_author.py — coordinate lesson passes in fresh Cline CLI tasks.
 
-The batch is a supervisor, not an author. It launches fresh Cline tasks for each
-lesson's Pass 0-1 and Pass 2-3 groups, watches the WIP/checkpoint files, opens the
-rolling gates, retries a failed pass once, and stops for review after a lesson's
-second failure.
+The batch is the coordinator, not an author. Before each pass task it renders the
+active pass file from the run KV store; the task reads that rendered file, follows
+the pass, and stops. The batch advances only after the pass checkpoint exists,
+retries a failed pass once, and stops for review after a second failure.
 
 Commands:
-  python generation/batch_author.py pass --track tracks/Kids --lessons 1-3 --pass 2
+  python generation/batch_author.py pass --track tracks/Kids --lessons 1-3 --pass 2 --kv-id ID
       one pass only, sequentially per lesson; prerequisites must already exist.
-  python generation/batch_author.py lessons --track tracks/Kids --lessons 1-3
-      rolling pipeline, two tasks per lesson (Passes 0-1 then 2-3), up to three concurrent tasks.
-  python generation/batch_author.py track --track tracks/Kids
-      the rolling pipeline from the first incomplete roadmap lesson to the end, using the same
-      two-task grouping.
+  python generation/batch_author.py lessons --track tracks/Kids --lessons 1-3 --kv-id ID
+      Passes 0-3 sequentially for each requested lesson.
+  python generation/batch_author.py track --track tracks/Kids --kv-id ID
+      every roadmap lesson sequentially, skipping completed passes.
 
 Options:
   --kv-id ID        VS Code task ID whose .cline-summaries/<taskId>/kv.json is the run KV store
-  --jobs N          rolling concurrency (default 3; pass mode is sequential)
-  --resume          continue the state file for this track/range
-  --start-delay S   seconds between lesson launches (default 2)
+  --start-delay S   seconds between pass launches (default 2)
   --max-backoff S   cap for rate-limit backoff (default 300)
   --no-commit       pass --no-commit to Pass 3; skip the index commit
   --no-index        do not run the index build at all (Pass 3 and the final batch step)
@@ -43,17 +40,27 @@ from pathlib import Path
 
 from checks.trackpaths import ROOT, lesson_paths, roadmap_lesson_numbers, track_rel
 
+TOOLS_DIR = ROOT / "tools"
+if str(TOOLS_DIR) not in sys.path:
+    sys.path.insert(0, str(TOOLS_DIR))
+from resolver_mcp import kv_path_for_task_id, load_kv_file, render_resolved_file
+
 LOGS = ROOT / "batch logs"
 LOGS.mkdir(exist_ok=True)
-STATE_DIR = LOGS / "state"
-STATE_DIR.mkdir(exist_ok=True)
 RUN_STAMP = time.strftime("%Y-%m-%d_%H%M%S")
 RUN_LOG_DIR = LOGS / RUN_STAMP
+RESOLVED_PASS_DIR = ROOT / ".cache" / "resolved-passes"
 KV_FILE: Path | None = None
 CLINE = shutil.which("cline")
 CLI_RULES = ROOT / "CLINE_CLI_RULES.md"
 SYSTEM_PROMPT = ROOT / "generation" / "cline-system.md"
 STATE_PERSISTENCE = ROOT / ".clinerules" / "STATE-PERSISTENCE.md"
+PASS_FILES = {
+    0: ROOT / "generation" / "pass-0-grammar.md",
+    1: ROOT / "generation" / "pass-1-teaching-prose.md",
+    2: ROOT / "generation" / "pass-2-media-and-activities.md",
+    3: ROOT / "generation" / "pass-3-layout-and-verification.md",
+}
 
 
 def load_system_prompt() -> str:
@@ -93,8 +100,6 @@ def cleanup_logs() -> None:
     current = RUN_LOG_DIR.resolve() if RUN_LOG_DIR.exists() else RUN_LOG_DIR.absolute()
     for directory in LOGS.iterdir():
         if not directory.is_dir():
-            continue
-        if directory.resolve() == STATE_DIR.resolve():
             continue
         if directory.resolve() == current:
             continue
@@ -222,34 +227,6 @@ def remove_wip(track: str, number: int, pass_n: int) -> None:
             pass
 
 
-def refresh(status: dict, track: str, number: int) -> dict:
-    paths = lesson_paths(track, number)
-    st = status.setdefault(str(number), {
-        "pass0": False, "pass1": False, "pass2": False, "pass3": False,
-        "failures": 0, "rate_retries": 0,
-    })
-    st.setdefault("pass0", False)
-    before = (st.get("pass0"), st.get("pass1"), st.get("pass2"), st.get("pass3"))
-    if paths["pass0"].exists():
-        st["pass0"] = True
-    if paths["pass1"].exists():
-        st["pass0"] = True
-        st["pass1"] = True
-    if paths["pass2"].exists():
-        st["pass0"] = st["pass1"] = st["pass2"] = True
-    if paths["final"].exists():
-        st["pass0"] = st["pass1"] = st["pass2"] = st["pass3"] = True
-    if before != (st.get("pass0"), st.get("pass1"), st.get("pass2"), st.get("pass3")):
-        st["rate_retries"] = 0
-    return st
-
-
-def save_state(path: Path, state: dict) -> None:
-    tmp = path.with_name(path.name + ".tmp")
-    tmp.write_text(json.dumps(state, indent=2) + "\n", encoding="utf-8")
-    os.replace(tmp, path)
-
-
 def tail_text(path: Path, limit: int = 65536) -> str:
     try:
         with path.open("rb") as handle:
@@ -266,52 +243,43 @@ def rate_limited(path: Path) -> bool:
     return bool(re.search(r"\b429\b|rate[ -]?limit|too many requests|quota exceeded|overloaded", text))
 
 
-def start_task(track: str, number: int, mode: str, pass_n: int = 1, from_pass: int = 1,
-               to_pass: int = None, stop_file: Path = None, no_commit: bool = False,
+def render_pass_file(pass_n: int, track: str, number: int, tag: str, stamp: str) -> Path:
+    if KV_FILE is None:
+        raise RuntimeError("KV_FILE is not set")
+    source = PASS_FILES.get(pass_n)
+    if source is None:
+        raise ValueError(f"unknown pass: {pass_n}")
+    rendered = render_resolved_file(str(source), load_kv_file(KV_FILE))
+    RESOLVED_PASS_DIR.mkdir(parents=True, exist_ok=True)
+    suffix = f"_{tag}" if tag else ""
+    out = RESOLVED_PASS_DIR / (
+        f"{RUN_STAMP}_{slug(track)}_lesson_{number:02d}{suffix}_{stamp}_pass{pass_n}.md"
+    )
+    out.write_text(rendered, encoding="utf-8")
+    return out
+
+
+def start_task(track: str, number: int, pass_n: int, no_commit: bool = False,
                no_index: bool = False, tag: str = "") -> dict:
     paths = lesson_paths(track, number)
     directory = paths["dir"]
     note_batch(track)
-    if mode == "pass":
-        remove_wip(track, number, pass_n)
-    else:
-        for pending in range(from_pass, 4):
-            remove_wip(track, number, pending)
-    if mode == "pass":
-        run_to = pass_n
-        prompt = (
-            f"Read LESSON_GENERATOR.md and execute: write pass {pass_n} for lesson {number} of "
-            f"{track}. Lesson folder: {directory}. Do only this pass."
-        )
-    else:
-        run_to = from_pass if to_pass is None else to_pass
-        gates = []
-        if (to_pass is None or run_to >= 2) and from_pass <= 2:
-            gates.append(
-                f'Before Pass 2, run: "{sys.executable}" generation/checks/await_gate.py '
-                f'"{paths["pass2_go"]}" --stop "{stop_file}"; if it exits non-zero, stop.'
-            )
-        if (to_pass is None or run_to >= 3) and from_pass <= 3:
-            gates.append(
-                f'Before Pass 3, run: "{sys.executable}" generation/checks/await_gate.py '
-                f'"{paths["pass3_go"]}" --stop "{stop_file}"; if it exits non-zero, stop.'
-            )
-        span = f"Pass {from_pass}" if run_to == from_pass else f"Passes {from_pass} through {run_to}"
-        prompt = (
-            f"Read LESSON_GENERATOR.md and execute only {span} of: write lesson {number} of {track} "
-            f"in rolling batch mode. Lesson folder: {directory}. Earlier checkpoints are complete. "
-            + " ".join(gates)
-        )
+    remove_wip(track, number, pass_n)
+    stamp = time.strftime("%H%M%S")
+    resolved_pass = render_pass_file(pass_n, track, number, tag, stamp)
+    prompt = (
+        f"Read {resolved_pass.as_posix()} and execute Pass {pass_n} for lesson {number} of "
+        f"{track}. Lesson folder: {directory}. Do only this pass."
+    )
     if no_commit:
         prompt += " When running finalize_pass3.py, pass --no-commit."
     if no_index:
         prompt += " When running finalize_pass3.py, pass --no-index."
-    stamp = time.strftime("%H%M%S")
     suffix = f"_{tag}" if tag else ""
     RUN_LOG_DIR.mkdir(exist_ok=True)
-    log_path = RUN_LOG_DIR / f"{slug(track)}_lesson_{number:02d}{suffix}_{stamp}.log"
+    log_path = RUN_LOG_DIR / f"{slug(track)}_lesson_{number:02d}_pass{pass_n}{suffix}_{stamp}.log"
     log = log_path.open("a", encoding="utf-8")
-    log.write(f"\n=== {time.strftime('%Y-%m-%d %H:%M:%S')} {mode} pass={pass_n} from={from_pass} ===\n")
+    log.write(f"\n=== {time.strftime('%Y-%m-%d %H:%M:%S')} pass={pass_n} ===\n")
     log.flush()
     child_env = os.environ.copy()
     if KV_FILE is not None:
@@ -322,13 +290,7 @@ def start_task(track: str, number: int, mode: str, pass_n: int = 1, from_pass: i
         creationflags=getattr(subprocess, "CREATE_NEW_PROCESS_GROUP", 0),
     )
     log.close()
-    return {"process": proc, "log": log_path, "pass": pass_n, "from": from_pass, "to_pass": run_to}
-
-
-def open_gate(path: Path) -> None:
-    if not path.exists():
-        path.touch()
-        print(f"  gate open: {path.name}")
+    return {"process": proc, "log": log_path, "pass": pass_n, "resolved_pass": resolved_pass}
 
 
 def commit_index(track: str, no_commit: bool) -> int:
@@ -351,208 +313,73 @@ def commit_index(track: str, no_commit: bool) -> int:
     return 0
 
 
+def run_one_pass(track: str, number: int, pass_n: int, start_delay: float,
+                 max_backoff: int, no_commit: bool, no_index: bool) -> bool:
+    if checkpoint(track, number, pass_n):
+        print(f"lesson {number}: pass {pass_n} already complete — skipped")
+        return True
+    prerequisites = {
+        1: (0, "pass0"),
+        2: (1, "pass1"),
+        3: (2, "pass2"),
+    }
+    if pass_n in prerequisites:
+        required, key = prerequisites[pass_n]
+        if not checkpoint(track, number, required):
+            print(f"lesson {number}: REFUSED — Pass {pass_n} needs {lesson_paths(track, number)[key]}")
+            return False
+    failures = 0
+    rate_retries = 0
+    while True:
+        proc = start_task(track, number, pass_n, no_commit=no_commit,
+                          no_index=no_index, tag=f"p{pass_n}")
+        code = proc["process"].wait()
+        if checkpoint(track, number, pass_n):
+            mark_fixed(proc["log"], track, number)
+            print(f"lesson {number}: pass {pass_n} complete")
+            return True
+        if rate_limited(proc["log"]):
+            rate_retries += 1
+            if rate_retries <= 5:
+                delay = min(max_backoff, 15 * 2 ** (rate_retries - 1))
+                print(f"lesson {number}: rate limited — backing off {delay}s")
+                time.sleep(delay)
+                continue
+        failures += 1
+        mark_failed(proc["log"], track, number)
+        if failures >= 2:
+            print(f"lesson {number}: pass {pass_n} failed twice — stopping for review")
+            return False
+        print(f"lesson {number}: pass {pass_n} failed (exit {code}) — retrying once")
+        time.sleep(start_delay)
+
+
 def run_pass_batch(track: str, lessons: list, pass_n: int, start_delay: float,
-                  max_backoff: int, no_commit: bool, no_index: bool) -> int:
+                   max_backoff: int, no_commit: bool, no_index: bool) -> int:
     """One pass only, sequentially per lesson. Missing prerequisites are refused."""
     for number in lessons:
-        if checkpoint(track, number, pass_n):
-            print(f"lesson {number}: pass {pass_n} already complete — skipped")
-            continue
-        if pass_n == 1 and not checkpoint(track, number, 0):
-            print(f"lesson {number}: REFUSED — Pass 1 needs {lesson_paths(track, number)['pass0']}")
+        if not run_one_pass(track, number, pass_n, start_delay, max_backoff, no_commit, no_index):
             return 1
-        if pass_n == 2 and not checkpoint(track, number, 1):
-            print(f"lesson {number}: REFUSED — Pass 2 needs {lesson_paths(track, number)['pass1']}")
-            return 1
-        if pass_n == 3 and not checkpoint(track, number, 2):
-            print(f"lesson {number}: REFUSED — Pass 3 needs {lesson_paths(track, number)['pass2']}")
-            return 1
-        failures = 0
-        rate_retries = 0
-        while True:
-            remove_wip(track, number, pass_n)
-            proc = start_task(track, number, "pass", pass_n=pass_n, no_commit=no_commit,
-                              no_index=no_index, tag=f"p{pass_n}")
-            code = proc["process"].wait()
-            if checkpoint(track, number, pass_n):
-                mark_fixed(proc["log"], track, number)
-                print(f"lesson {number}: pass {pass_n} complete")
-                break
-            if rate_limited(proc["log"]):
-                rate_retries += 1
-                if rate_retries <= 5:
-                    delay = min(max_backoff, 15 * 2 ** (rate_retries - 1))
-                    print(f"lesson {number}: rate limited — backing off {delay}s")
-                    time.sleep(delay)
-                    continue
-            failures += 1
-            mark_failed(proc["log"], track, number)
-            if failures >= 2:
-                print(f"lesson {number}: pass {pass_n} failed twice — stopping for review")
-                return 1
-            print(f"lesson {number}: pass {pass_n} failed (exit {code}) — retrying once")
-            time.sleep(start_delay)
         time.sleep(start_delay)
     return 0
 
 
-def run_rolling(track: str, lessons: list, jobs: int, state_file: Path, resume: bool,
-                start_delay: float, max_backoff: int, no_commit: bool, no_index: bool) -> int:
-    """Two fresh Cline tasks per lesson: Passes 0-1, then Passes 2-3."""
-    state_file = Path(state_file)
-    if resume and state_file.exists():
-        state = json.loads(state_file.read_text(encoding="utf-8"))
-        state["lessons"] = lessons
-    else:
-        state = {"track": track_rel(track), "lessons": lessons, "status": {}}
-    status = state.setdefault("status", {})
+def run_lesson_sequence(track: str, lessons: list, start_delay: float,
+                        max_backoff: int, no_commit: bool, no_index: bool) -> int:
+    """Passes 0-3 sequentially for each lesson, one fresh task per pass."""
     for number in lessons:
-        st = refresh(status, track, number)
-        st["failures"] = 0
-        st["rate_retries"] = 0
-
-    stop_file = Path(state.get("stop_file") or (RUN_LOG_DIR / f"batch_{slug(track)}_{lessons[0]}-{lessons[-1]}.stop"))
-    state["stop_file"] = str(stop_file)
-    if stop_file.exists():
-        stop_file.unlink()
-    for number in lessons:
-        paths = lesson_paths(track, number)
-        for key in ("pass2_go", "pass3_go"):
-            try:
-                paths[key].unlink()
-            except FileNotFoundError:
-                pass
-    save_state(state_file, state)
-
-    active = {}
-    pending_b = []
-    next_idx = 0
-    halted = False
-    last_launch = 0.0
-
-    while True:
-        for number in lessons:
-            refresh(status, track, number)
-        while next_idx < len(lessons) and status[str(lessons[next_idx])]["pass3"]:
-            next_idx += 1
-        if stop_file.exists():
-            halted = True
-
-        if not halted:
-            for i, number in enumerate(lessons):
-                st = status[str(number)]
-                previous = status[str(lessons[i - 1])] if i else None
-                paths = lesson_paths(track, number)
-                if st["pass1"] and (previous is None or previous["pass2"]):
-                    open_gate(paths["pass2_go"])
-                if st["pass2"] and (previous is None or previous["pass3"]):
-                    open_gate(paths["pass3_go"])
-
-        if (not halted and pending_b and len(active) < jobs
-                and time.time() - last_launch >= start_delay):
-            for number in list(pending_b):
-                if len(active) >= jobs:
-                    break
-                paths = lesson_paths(track, number)
-                if not paths["pass2_go"].exists():
-                    continue
-                st = status[str(number)]
-                from_pass = 3 if st["pass2"] else 2
-                active[number] = start_task(
-                    track, number, "lesson", from_pass=from_pass, to_pass=3,
-                    stop_file=stop_file, no_commit=no_commit, no_index=no_index,
-                    tag=f"r{from_pass}",
-                )
-                pending_b.remove(number)
-                last_launch = time.time()
-                print(f"lesson {number}: started Passes {from_pass}-3")
-                break
-
-        if (not halted and next_idx < len(lessons) and len(active) < jobs
-                and time.time() - last_launch >= start_delay):
-            number = lessons[next_idx]
-            previous = lessons[next_idx - 1] if next_idx else None
-            if previous is None or status[str(previous)]["pass1"]:
-                st = status[str(number)]
-                from_pass = 3 if st["pass2"] else 2 if st["pass1"] else 1 if st["pass0"] else 0
-                to_pass = 1 if from_pass <= 1 else 3
-                active[number] = start_task(
-                    track, number, "lesson", from_pass=from_pass, to_pass=to_pass,
-                    stop_file=stop_file, no_commit=no_commit, no_index=no_index,
-                    tag=f"r{from_pass}",
-                )
-                next_idx += 1
-                last_launch = time.time()
-                print(f"lesson {number}: started Passes {from_pass}-{to_pass}")
-
-        for number, proc in list(active.items()):
-            if proc["process"].poll() is None:
-                continue
-            del active[number]
-            st = refresh(status, track, number)
-            if st["pass3"]:
-                st["failures"] = 0
-                mark_fixed(proc["log"], track, number)
-                continue
-            if halted:
-                continue
-            if proc["to_pass"] == 1:
-                if st["pass1"]:
-                    st["failures"] = 0
-                    st["rate_retries"] = 0
-                    if number not in pending_b:
-                        pending_b.append(number)
-                    mark_fixed(proc["log"], track, number)
-                    print(f"lesson {number}: Passes 0-1 complete")
-                    continue
-                failed_pass = 0 if not st["pass0"] else 1
-            else:
-                failed_pass = 2 if not st["pass2"] else 3
-            if rate_limited(proc["log"]):
-                st["rate_retries"] = st.get("rate_retries", 0) + 1
-                if st["rate_retries"] <= 5:
-                    delay = min(max_backoff, 15 * 2 ** (st["rate_retries"] - 1))
-                    print(f"lesson {number}: rate limited — backing off {delay}s")
-                    remove_wip(track, number, failed_pass)
-                    time.sleep(delay)
-                    active[number] = start_task(
-                        track, number, "lesson", from_pass=failed_pass, to_pass=proc["to_pass"],
-                        stop_file=stop_file, no_commit=no_commit, no_index=no_index,
-                        tag=f"r{failed_pass}rate",
-                    )
-                    continue
-            st["failures"] = st.get("failures", 0) + 1
-            mark_failed(proc["log"], track, number)
-            if st["failures"] >= 2:
-                halted = True
-                stop_file.touch()
-                print(f"lesson {number}: failed twice — halting after in-flight passes finish")
-            else:
-                print(f"lesson {number}: pass {failed_pass} failed — retrying once")
-                remove_wip(track, number, failed_pass)
-                active[number] = start_task(
-                    track, number, "lesson", from_pass=failed_pass, to_pass=proc["to_pass"],
-                    stop_file=stop_file, no_commit=no_commit, no_index=no_index,
-                    tag=f"r{failed_pass}retry",
-                )
-            save_state(state_file, state)
-
-        if all(status[str(number)]["pass3"] for number in lessons):
-            break
-        if halted and not active:
-            break
-        save_state(state_file, state)
-        time.sleep(1)
-
-    save_state(state_file, state)
-    return 0 if all(status[str(number)]["pass3"] for number in lessons) else 1
+        for pass_n in range(4):
+            if not run_one_pass(track, number, pass_n, start_delay, max_backoff,
+                                no_commit, no_index):
+                return 1
+            time.sleep(start_delay)
+    return 0
 
 
 def kv_path_for(kv_id: str = "") -> Path:
-    safe_id = re.sub(r"[^A-Za-z0-9._-]", "_", (kv_id or "").strip())
-    if not safe_id:
+    if not (kv_id or "").strip():
         raise ValueError("--kv-id must not be empty")
-    return ROOT / ".cline-summaries" / safe_id / "kv.json"
+    return kv_path_for_task_id(kv_id)
 
 
 def build_parser():
@@ -563,7 +390,7 @@ def build_parser():
     common.add_argument("--no-commit", action="store_true")
     common.add_argument("--no-index", action="store_true")
 
-    parser = argparse.ArgumentParser(description="Run lesson passes in Cline CLI tasks.")
+    parser = argparse.ArgumentParser(description="Coordinate lesson passes in Cline CLI tasks.")
     sub = parser.add_subparsers(dest="command", required=True)
 
     one = sub.add_parser("pass", parents=[common], help="one pass, sequentially per lesson")
@@ -571,18 +398,12 @@ def build_parser():
     one.add_argument("--lessons", required=True)
     one.add_argument("--pass", dest="pass_n", type=int, choices=(0, 1, 2, 3), required=True)
 
-    rolling = sub.add_parser("lessons", parents=[common], help="rolling pipeline for a range")
-    rolling.add_argument("--track", required=True)
-    rolling.add_argument("--lessons", required=True)
-    rolling.add_argument("--jobs", type=int, default=3)
-    rolling.add_argument("--resume", action="store_true")
-    rolling.add_argument("--state", default="")
+    lessons = sub.add_parser("lessons", parents=[common], help="Passes 0-3 sequentially for a lesson range")
+    lessons.add_argument("--track", required=True)
+    lessons.add_argument("--lessons", required=True)
 
-    whole = sub.add_parser("track", parents=[common], help="rolling pipeline for the whole track")
+    whole = sub.add_parser("track", parents=[common], help="every roadmap lesson sequentially")
     whole.add_argument("--track", required=True)
-    whole.add_argument("--jobs", type=int, default=3)
-    whole.add_argument("--resume", action="store_true")
-    whole.add_argument("--state", default="")
     return parser
 
 
@@ -629,10 +450,8 @@ def main(argv=None):
         if missing:
             print(f"batch: lesson(s) {missing} are not on the {args.track} roadmap")
             return 1
-        state_file = Path(args.state) if args.state else STATE_DIR / (
-            f"batch_{slug(track_rel(args.track))}_{lessons[0]}-{lessons[-1]}.json")
-        ok = run_rolling(args.track, lessons, max(1, args.jobs), state_file, args.resume,
-                         args.start_delay, args.max_backoff, args.no_commit, args.no_index) == 0
+        ok = run_lesson_sequence(args.track, lessons, args.start_delay,
+                                 args.max_backoff, args.no_commit, args.no_index) == 0
         if ok and not args.no_index:
             ok = commit_index(args.track, args.no_commit) == 0
         cleanup_logs()

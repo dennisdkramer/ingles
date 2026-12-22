@@ -41,14 +41,24 @@ def kv_file_path() -> Path:
     return path
 
 
-def load_kv() -> dict:
-    path = kv_file_path()
+def kv_path_for_task_id(task_id: str) -> Path:
+    safe_id = re.sub(r"[^A-Za-z0-9._-]", "_", (task_id or "").strip())
+    if not safe_id:
+        raise ValueError("task ID must not be empty")
+    return workspace_root() / ".cline-summaries" / safe_id / "kv.json"
+
+
+def load_kv_file(path: Path) -> dict:
     if not path.is_file():
         raise FileNotFoundError(f"KV file not found: {path}")
     data = json.loads(path.read_text(encoding="utf-8-sig"))
     if not isinstance(data, dict):
         raise ValueError(f"KV file is not a JSON object: {path}")
     return data
+
+
+def load_kv() -> dict:
+    return load_kv_file(kv_file_path())
 
 
 def save_kv(store: dict) -> None:
@@ -254,10 +264,73 @@ def key_modify(
     return target if return_updated else None
 
 
+def set_kv_value_impl(key: str, value, *, initialize: bool = False) -> str:
+    parts = normalize_key_path(key)
+    if not parts or any(not part for part in parts):
+        raise ValueError(f"invalid KV key: {key!r}")
+    path = kv_file_path()
+    if path.is_file():
+        store = load_kv_file(path)
+    elif initialize:
+        store = {}
+    else:
+        raise FileNotFoundError(f"KV file not found: {path}")
+    set_key(store, key, value)
+    save_kv(store)
+    return ".".join(parts)
+
+
+@mcp.tool()
+def set_kv_value(key: str, value) -> str:
+    """Set or overwrite one resolved KV key, preserving all other keys."""
+    stored_key = set_kv_value_impl(key, value)
+    return json.dumps({"stored": stored_key}, ensure_ascii=False, separators=(",", ":"))
+
+
 def render_value(value) -> str:
     if isinstance(value, str):
         return value
     return json.dumps(value, ensure_ascii=False, separators=(",", ":"))
+
+
+def should_inline_value(value) -> bool:
+    """Scalar values are inlined; containers remain pointers by default."""
+    return not isinstance(value, (dict, list))
+
+
+def render_text(
+    raw_text: str,
+    store: dict,
+    *,
+    max_values: int | None = None,
+    inline_containers: bool = False,
+) -> str:
+    def replacer(match: re.Match) -> str:
+        token = match.group(1) if match.group(1) is not None else match.group(2)
+        value = lookup_key(store, token)
+        if value is MISSING:
+            return match.group(0)
+        if not inline_containers and not should_inline_value(value):
+            return match.group(0)
+        return render_value(_limit_value(value, max_values))
+
+    return TOKEN_RE.sub(replacer, raw_text)
+
+
+def render_resolved_file(
+    file_path: str,
+    store: dict,
+    *,
+    max_values: int | None = None,
+    inline_containers: bool = False,
+) -> str:
+    target = resolve_target(file_path)
+    return render_text(
+        target.read_text(encoding="utf-8"),
+        store,
+        max_values=max_values,
+        inline_containers=inline_containers,
+    )
 
 
 @mcp.tool()
@@ -287,24 +360,23 @@ def get_kv_values(keys: list[str], max_values: int | None = None) -> str:
 
 
 @mcp.tool()
-def load_resolved_doc(file_path: str, max_values: int | None = None) -> str:
-    """Load one file and replace resolvable kv.json tokens with their values.
+def load_resolved_doc(
+    file_path: str,
+    max_values: int | None = None,
+    inline_containers: bool = False,
+) -> str:
+    """Load one file and replace resolvable scalar kv.json tokens with their values.
 
-    Unknown keys are left intact as pointers. ``max_values`` optionally caps
-    direct children/items of each injected object/list value in stored order.
+    Unknown keys and object/array values are left intact as pointers unless
+    ``inline_containers`` is explicitly true. ``max_values`` optionally caps
+    direct children/items of each injected value in stored order.
     """
-    target = resolve_target(file_path)
-    store = load_kv()
-    raw_text = target.read_text(encoding="utf-8")
-
-    def replacer(match: re.Match) -> str:
-        token = match.group(1) if match.group(1) is not None else match.group(2)
-        value = lookup_key(store, token)
-        if value is MISSING:
-            return match.group(0)
-        return render_value(_limit_value(value, max_values))
-
-    return TOKEN_RE.sub(replacer, raw_text)
+    return render_resolved_file(
+        file_path,
+        load_kv(),
+        max_values=max_values,
+        inline_containers=inline_containers,
+    )
 
 
 if __name__ == "__main__":
