@@ -74,18 +74,7 @@ The selected CEFR level sets both the conceptual depth and the target/native lan
 Select **exactly one** level object which becomes the resolved value of [LEVEL] to pass according to KV-PERSISTENCE - set_kv_value(LEVEL, ...)
 
 
-### [EXPLANATORY_PROSE]
-When explaining and/or describing a thing, prose of the lesson:
-   1. Conforms to the track's voice/register, and its explanations are literal - it says what a thing is unambiguously, even if the register wants to be playful, irreverent, or poetic, it does not do so if it would increase the ambiguity of the teaching by 1% or more. 
-   2. Does not use invented classes like calling a verb a "doing word" or a preposition a "little word" - it uses true class and common grammatical names (in the student's native language, or in the target language after teaching the word meanings) like "verb", "noun", "substantive" and "infinitive" but avoids more obscure or technical grammatical terminology like "zero conditional" in favor of a more common rephrasing as appropriate for the track like "conditional truth" or "factual conditional" (for a more formal or advanced track) or "real 'if' statement" (for a more casual/street track). Don't waste time overthinking it - the important thing is not to invent terminology or use ambiguous figurative language like saying a word "points to" something: "pointing" is physical - or machine language - not linguistics. If a phrase sounds unnatural in simple [TARGET LANGUAGE], write that specific clause in natural [NATIVE LANGUAGE] instead.
-   3. Only makes factual claims which are verifiably true; claims about intuition and connotation are allowed and encouraged (e.g. "The phrase 'You sure about that?' may be a literal question, but very often expresses a sense of doubt or disagreement, and is even used as a sarcastic way to inform someone that they are wrong.")
-      - **Source fitness:** When research informs a lesson, use sources appropriate to the track’s language variety and register. Do not use a source about another variety, or a purely prescriptive entry, as evidence of colloquial usage. Distinguish descriptive usage from prescriptive spelling. Verify colloquial meaning and register with variety-appropriate dictionaries, corpora, or native usage; if sources conflict or do not cover the target variety, avoid presenting the claim as settled. This rule does not expand the pass’s allowed inputs.
-
-- You may imagine questions the students would ask, propose them as though they were being asked, and give answer. You may ask rhetorical questions. 
-- Name grammatical categories (parts of speech, etc.) with the ordinary (not pedagogical parlance) terms that a native speaker would use; never invent a label/mechanism or their names.
-
 ## [RESOLVE]
 
 set_kv_value(PEDAGOGY, ...)
 set_kv_value(SET_LEVEL, ...)
-set_kv_value(EXPLANATORY_PROSE, ...)
