@@ -19,6 +19,7 @@ mcp = MCPServer("template-resolver")
 
 # Our key tokens: ALL_CAPS_SNAKE_CASE with optional dots and spaces or dashes in legacy names.
 TOKEN_RE = re.compile(r"->\[([A-Z][A-Z0-9_. \-]*)\]|\[([A-Z][A-Z0-9_. \-]*)\]")
+CALL_START_RE = re.compile(r"\b(?:set_kv_value|get_kv_values)\s*\(")
 MISSING = object()
 MAX_SEARCH_DEPTH = 10
 KV_PATH_ENV = "CLINE_KV_FILE"
@@ -61,10 +62,13 @@ def load_kv() -> dict:
     return load_kv_file(kv_file_path())
 
 
-def save_kv(store: dict) -> None:
-    path = kv_file_path()
+def save_kv_file(store: dict, path: Path) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(store, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+def save_kv(store: dict) -> None:
+    save_kv_file(store, kv_file_path())
 
 
 def resolve_target(file_path: str) -> Path:
@@ -276,15 +280,93 @@ def set_kv_value_impl(key: str, value, *, initialize: bool = False) -> str:
     else:
         raise FileNotFoundError(f"KV file not found: {path}")
     set_key(store, key, value)
-    save_kv(store)
+    save_kv_file(store, path)
     return ".".join(parts)
 
 
+def _merge_kv_payload(store: dict, payload, *, key: str | None = None) -> list[str]:
+    """Merge a parsed JSON payload into ``store``.
+
+    A JSON object merges its top-level keys: matching keys are overwritten in
+    place, new keys are appended. A scalar/array payload is stored under the
+    supplied key. Returns the stored key paths.
+    """
+    if isinstance(payload, dict):
+        stored = []
+        for raw_key, value in payload.items():
+            raw = str(raw_key).strip()
+            parts = normalize_key_path(raw)
+            if not parts or any(not part for part in parts):
+                raise ValueError(f"invalid KV key: {raw_key!r}")
+            if len(parts) == 1:
+                store[parts[0]] = value
+            else:
+                set_key(store, raw, value)
+            stored.append(".".join(parts))
+        return stored
+    if not (key or "").strip():
+        raise ValueError("a non-object JSON payload needs a key")
+    parts = normalize_key_path(key)
+    if not parts or any(not part for part in parts):
+        raise ValueError(f"invalid KV key: {key!r}")
+    set_key(store, key, payload)
+    return [".".join(parts)]
+
+
+def merge_kv_object_impl(
+    payload,
+    *,
+    key: str | None = None,
+    initialize: bool = False,
+) -> list[str]:
+    path = kv_file_path()
+    if path.is_file():
+        store = load_kv_file(path)
+    elif initialize:
+        store = {}
+    else:
+        raise FileNotFoundError(f"KV file not found: {path}")
+    stored = _merge_kv_payload(store, payload, key=key)
+    save_kv_file(store, path)
+    return stored
+
+
+def merge_kv_file_impl(
+    value_file: str,
+    *,
+    key: str | None = None,
+    initialize: bool = False,
+) -> dict:
+    value_path = Path(value_file)
+    if not value_path.is_absolute():
+        value_path = (workspace_root() / value_path).resolve()
+    if not value_path.is_file():
+        raise FileNotFoundError(f"KV value file not found: {value_path}")
+    kv_path = kv_file_path()
+    if value_path.resolve() == kv_path.resolve():
+        raise ValueError("KV value file must not be the kv.json file itself")
+    payload = json.loads(value_path.read_text(encoding="utf-8-sig"))
+    stored = merge_kv_object_impl(payload, key=key, initialize=initialize)
+    result = {"stored": stored}
+    try:
+        value_path.unlink()
+        result["deleted"] = True
+    except OSError as exc:
+        result["deleted"] = False
+        result["warning"] = f"could not delete {value_path}: {exc}"
+    return result
+
+
 @mcp.tool()
-def set_kv_value(key: str, value) -> str:
-    """Set or overwrite one resolved KV key, preserving all other keys."""
-    stored_key = set_kv_value_impl(key, value)
-    return json.dumps({"stored": stored_key}, ensure_ascii=False, separators=(",", ":"))
+def set_kv_value(key: str, value: str) -> str:
+    """Merge the JSON value file named by ``value`` into kv.json, then delete it.
+
+    A JSON object payload merges its top-level keys (overwrite matching keys,
+    append new keys). A scalar/array payload is stored under ``key``. The temp
+    file is deleted only after a successful save.
+    """
+    result = merge_kv_file_impl(value, key=key, initialize=False)
+    return json.dumps(result, ensure_ascii=False, separators=(",", ":"))
 
 
 def render_value(value) -> str:
@@ -296,6 +378,47 @@ def render_value(value) -> str:
 def should_inline_value(value) -> bool:
     """Scalar values are inlined; containers remain pointers by default."""
     return not isinstance(value, (dict, list))
+
+
+def call_spans(text: str) -> list[tuple[int, int]]:
+    """Return ``(start, end)`` spans for set/get resolver calls.
+
+    Tokens inside these calls are left untouched for the model to resolve.
+    Parentheses are matched with quote awareness so nested JSON/text remains
+    inside the protected span.
+    """
+    spans: list[tuple[int, int]] = []
+    for match in CALL_START_RE.finditer(text):
+        if spans and match.start() < spans[-1][1]:
+            continue
+        start = match.start()
+        depth = 0
+        quote = None
+        escaped = False
+        i = match.end() - 1
+        while i < len(text):
+            char = text[i]
+            if quote:
+                if escaped:
+                    escaped = False
+                elif char == "\\":
+                    escaped = True
+                elif char == quote:
+                    quote = None
+            else:
+                if char in "\"'`":
+                    quote = char
+                elif char == "(":
+                    depth += 1
+                elif char == ")":
+                    depth -= 1
+                    if depth == 0:
+                        spans.append((start, i + 1))
+                        break
+            i += 1
+        else:
+            spans.append((start, len(text)))
+    return spans
 
 
 def render_text(
@@ -314,7 +437,14 @@ def render_text(
             return match.group(0)
         return render_value(_limit_value(value, max_values))
 
-    return TOKEN_RE.sub(replacer, raw_text)
+    parts = []
+    last = 0
+    for start, end in call_spans(raw_text):
+        parts.append(TOKEN_RE.sub(replacer, raw_text[last:start]))
+        parts.append(raw_text[start:end])
+        last = end
+    parts.append(TOKEN_RE.sub(replacer, raw_text[last:]))
+    return "".join(parts)
 
 
 def render_resolved_file(
