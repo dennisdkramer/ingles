@@ -5,6 +5,8 @@ Usage:
   python generation/checks/extract_kv.py roadmap --track tracks/Kids --lesson 17 --kv-id ID
   python generation/checks/extract_kv.py vocabulary --track tracks/Kids --lesson 17 --kv-id ID --max-values 10
 
+Each ROADMAP pass value is an array of its output lines. KNOWN_VOCABULARY is an
+object of up to max-values recent prior-lesson children keyed by lesson number.
 The extracted ROADMAP and KNOWN_VOCABULARY keys overwrite the previous lesson's
 values, so each lesson can use stable KV paths.
 """
@@ -40,8 +42,8 @@ def roadmap_payload(track: str, lesson: int) -> dict:
         if result.returncode != 0:
             detail = (result.stderr or result.stdout).strip()
             raise RuntimeError(f"roadmap-entry failed for lesson {lesson} pass {pass_n}: {detail}")
-        passes[f"PASS{pass_n}"] = result.stdout.rstrip()
-    return {"ROADMAP": passes}
+        passes[f"PASS{pass_n}"] = [line for line in result.stdout.splitlines() if line.strip()]
+    return {"ROADMAP": passes, "LESSON_NUMBER": lesson}
 
 
 def vocabulary_payload(track: str, lesson: int, max_values: int = 10) -> dict:

@@ -249,29 +249,30 @@ def rate_limited(path: Path) -> bool:
 
 
 def extract_pass_kv(pass_n: int, track: str, number: int) -> None:
-    command = {0: "roadmap", 1: "vocabulary"}.get(pass_n)
-    if command is None:
+    commands = {0: ("roadmap",), 1: ("roadmap", "vocabulary")}.get(pass_n, ())
+    if not commands:
         return
     if KV_FILE is None:
         raise RuntimeError("KV_FILE is not set")
-    args = [
-        sys.executable,
-        str(ROOT / "generation" / "checks" / "extract_kv.py"),
-        command,
-        "--track", track_rel(track),
-        "--lesson", str(number),
-        "--kv-file", str(KV_FILE),
-    ]
-    result = subprocess.run(
-        args,
-        cwd=ROOT,
-        capture_output=True,
-        text=True,
-        encoding="utf-8",
-    )
-    if result.returncode != 0:
-        detail = (result.stderr or result.stdout).strip()
-        raise RuntimeError(f"KV extraction failed for lesson {number} {command}: {detail}")
+    for command in commands:
+        args = [
+            sys.executable,
+            str(ROOT / "generation" / "checks" / "extract_kv.py"),
+            command,
+            "--track", track_rel(track),
+            "--lesson", str(number),
+            "--kv-file", str(KV_FILE),
+        ]
+        result = subprocess.run(
+            args,
+            cwd=ROOT,
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+        )
+        if result.returncode != 0:
+            detail = (result.stderr or result.stdout).strip()
+            raise RuntimeError(f"KV extraction failed for lesson {number} {command}: {detail}")
 
 
 def render_pass_file(pass_n: int, track: str, number: int, tag: str, stamp: str) -> Path:
