@@ -2,9 +2,10 @@
 
 1. Read `taskID` from the hook context.
 
-2. Resolve the keys in the following files according to `->[PERSISTENCE_RULE]`:
+2. Resolve the keys in the following files according to `->[PERSISTENCE_RULE]`, in this order. Resolve `tracks/<track>/voice.md` first because the other files use its resolved values:
    - `tracks/<track>/voice.md`
    - `generation/language-rules.md`
+   - `generation/pronunciation-rules.md` — only its section matching `[TARGET_LANGUAGE] - [NATIVE_LANGUAGE]` from the resolved `VOICE`; if no section matches, resolve nothing from this file.
 
    Do not read other files or search.
 

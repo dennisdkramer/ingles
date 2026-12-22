@@ -2,9 +2,7 @@
 
 ## Job
 - Transform the Pass 0 draft into the lesson's student-ready teaching prose. Pass 2 owns media, activities, and styling; Pass 3 owns layout.
-- Treat Pass 0 as the lesson's conceptual baseline and highest-priority teaching input. Preserve every concept, distinction, explanation, and intuition in Pass 0. Adapt its language, sequencing, examples, and context to the track's `voice.md`, `[NEEDS]`, `[DIFFICULTY]` (language mix and depth), and the known-vocabulary/code-switching rules in `generation/language-rules.md`, but do not discard, compress, merge away, or flatten its teaching content to shorten the lesson, simplify the prose, or make room for roadmap material. A Pass 0 section may be removed only when it is fully superseded by a clearer explanation that preserves all of its teaching content. Factually inaccurate content must be corrected or replaced with an accurate explanation, not silently dropped. If its context or wording is unsuitable for the student, adapt the context or wording rather than removing the teaching content. Perform the register, dialect, and persona fit analysis below before authoring.
-- Enrich the adapted prose when doing so serves a clear teaching purpose: weave in roadmap context and vocabulary, add spoken phrases to augment the text prose or turn existing prose into audio targets (`[SPOKEN]`), display phonetics and add its markup (`<step_3_pronunciation>`), teach/integrate/mention relevant cultural/song references, and rewrite any section whose wording does not serve the student while preserving its teaching content as required above. Teach the requested and/or most relevant vocabulary without allowing checklist coverage to displace, dilute, or compress Pass 0 teaching content. All enrichment is subject to the same fit analysis.
-- A guideline is not a teaching source: nothing in it is imported into a lesson's vocabulary or its style because the file says it well.
+- Treat Pass 0 as the lesson's conceptual baseline and highest-priority teaching input. Preserve every concept, distinction, explanation, and intuition in Pass 0.
 
 <allowed_inputs>
    <mandatory> read when starting Pass processing:
@@ -32,6 +30,12 @@
 - Do not read other lessons, existing lesson pages, stylesheet, engines, readme files.
 </allowed_inputs>
 
+
+- Adapt the <pass_0> handoff text's language, sequencing, examples, and context to the track's `voice.md`, `[NEEDS]`, `[DIFFICULTY]` (language mix and depth), and the known-vocabulary/code-switching rules in `generation/language-rules.md`, but do not discard, compress, merge away, or flatten its teaching content to shorten the lesson, simplify the prose, or make room for roadmap material. A Pass 0 section may be removed only when it is fully superseded by a clearer explanation that preserves all of its teaching content. Factually inaccurate content must be corrected or replaced with an accurate explanation, not silently dropped. If its context or wording is unsuitable for the student, adapt the context or wording rather than removing the teaching content. Perform the register, dialect, and persona fit analysis below before authoring.
+- Enrich the adapted prose when doing so serves a clear teaching purpose: weave in roadmap context and vocabulary, author any text as spoken audio (`generation/language-rules.md` [SPOKEN]), display phonetics and add its markup (`<step_3_pronunciation>`), teach/integrate/mention relevant cultural/song references, and rewrite any section whose wording does not serve the student while preserving its teaching content as required above. Teach the requested and/or most relevant vocabulary without allowing checklist coverage to displace, dilute, or compress Pass 0 teaching content. All enrichment is subject to the same fit analysis.
+- A guideline is not a teaching source: nothing in it is imported into a lesson's vocabulary or its style because the file says it well.
+
+
 ## Fragment contract
 
 - The lesson is an HTML fragment, not a document. Write `tracks/<track>/lessons/lesson_<NN>.pass1.wip.html` for a track lesson, or `tracks/Track Templates/lessons/lesson_00_<slug>.pass1.wip.html` for lesson 00.
@@ -44,23 +48,7 @@
 - You may author (limited,literal,informative/instructional only) headings and subheadings that the lesson wants according to (`generation/language-rules.md` <step_4_headers>), and an <h1> title (author one if none has been given).
 - You may emphasize a word by authoring it in bold - or all caps where appropriate - but not italic or underline.
 
-<requires_both>
-Only when:
-1.prose is not ideal for teaching a concept
-<few_shot-1>
-- "left of" -> never used (can be taught with a single "<-" and does not merit a grid)
-- "turn left" -> never used (can be expressed with a left-turn-arrow emoji)
-- "top left" -> may be used (requires two dimensions, a boundary, and 3x3 or more spatial positions to explain unambiguously)
-</few_shot-1>
-AND
-2. The taught item literally and unambiguously refers to physical/spatial concepts:
-<few_shot_2>
-- "get over the hurdle" -> never used (may be literal or figurative),
-- "get over the fence" -> may be used (always literal in normal speech)
-</few_shot_2>
-</requires_both>
-
-- Only when **both conditions of <requires_both> are met**, you may present 1D or 2D physical, spatial, and positional ideas and language in an ASCII spatial grid of appropriate dimensions. Author the grid as a `<pre>` block so its alignment survives HTML.
+- When the taught item literally and unambiguously refers to physical/spatial concepts and presenting them visually is more effective than with prose, you may present 1D or 2D physical, spatial, and positional items in an ASCII spatial grid of appropriate dimensions. Author the grid as a `<pre>` block.
 
 - Do not author `<html>`, `<div>`
 </allowed_markup>          
@@ -124,3 +112,22 @@ When authoring is finished, use the editor (UTF-8, no BOM) to write the words fi
 - Track lesson: `python generation/checks/complete_pass1.py "<track>" NN --words-file "tracks/<track>/lessons/lesson_<NN>.pass1.words.json"`
 - Lesson 00: `python generation/checks/complete_pass1.py "tracks/Track Templates" 0 --words-file "tracks/Track Templates/lessons/lesson_00_<slug>.pass1.words.json"`
 Do not rewrite the WIP or words files through a PowerShell read/modify/write loop. Pass 2 reads only the renamed file. Report the title and target concepts.
+
+<step_2_native>All spans of [NATIVE_LANGUAGE] in the document are wrapped in `<span data-native>..</span>` and these spans cannot contain [TARGET LANGUAGE] - wrap the word(s), never the container;</step_2_native>
+
+<step_4_headers>
+Lesson organization, separation, and headings follow the teaching. Headings that the teaching synthesis authors may be marked up:
+
+   <sections>The highest-level taught concept(s) of the lesson - `<h2>` a concise heading of 10 words or less
+      <quantity>
+      1. The starting point is one section teaching all the lesson contents in an integrated and connected way;
+      2. Additional division is used when it is earned - when the lesson substantively benefits from compartmentalization more than it benefits from interconnectivity at the appropriate scope;
+      </quantity>
+   </sections>
+
+   <blocks>Organizational or pedagogical groupings as helpful, - `<h3>` a concise heading of 25 characters or less
+      <quantity>
+      1. There is no minimum or maximum, every lesson will group and organize its teaching differently - the default is a couple per section
+      </quantity>
+   </blocks>
+</step_4_headers>
