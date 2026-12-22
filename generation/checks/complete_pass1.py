@@ -1,6 +1,6 @@
 """Mark a Pass-1 WIP fragment complete.
 
-Checks the fragment is non-empty and has no shell/layout constructs, appends the
+Checks the fragment is non-empty and has an h1 title, appends the
 lesson's taught vocabulary to the ledger, then renames
 `lesson_<NN>.pass1.wip.html` to `lesson_<NN>.pass1.html`. The renamed file is
 the only thing Pass 2 is allowed to read. Lesson 00 resolves to
@@ -19,7 +19,6 @@ from bs4 import BeautifulSoup
 
 from trackpaths import lesson_paths
 from ledger_update import add_words_source, discard_words_file, sync_known_vocabulary, update_ledger, words_from_source
-from pass2_audit import check_fragment
 
 
 def _lesson_slug(args):
@@ -52,13 +51,8 @@ def main(argv=None):
         print(f"pass1: {wip} is empty")
         return 1
     soup = BeautifulSoup(text, "html.parser")
-    problems = check_fragment(soup)
     if soup.find("h1") is None:
-        problems.append("the fragment has no <h1> lesson title")
-    if problems:
-        print("pass1: the WIP is not a valid fragment:")
-        for problem in problems[:10]:
-            print("  " + problem)
+        print("pass1: the WIP has no <h1> lesson title")
         return 1
     try:
         words = words_from_source(args)

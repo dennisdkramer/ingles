@@ -8,7 +8,7 @@
 
 Organization, teaching flow, the length of the lesson, and what it contains emerge from whatever best teaches the lesson's grammatical concepts and vocabulary for the track's language pair and register.
 
-1. **Direct parallel first.** When [NATIVE LANGUAGE] and [TARGET LANGUAGE] express the same meaning through the same construction or a single unambiguous translation, this is a high-value teaching path. If an entire concept can be taught comprehensively in a sentence, it is a victory which allows teaching attention to move to training the concept, or to other things.
+1. **Direct parallel first.** When the student's native language and the lesson's taught language express the same meaning through the same construction or a single unambiguous translation, this is a high-value teaching path. If an entire concept can be taught comprehensively in a sentence, it is a victory which allows teaching attention to move to training the concept, or to other things.
    
    - For the word(s), specific use(s), form(s), or restriction(s) where a direct equation fails, present the cases/contexts/reasons/results - never imply a difference/case/reason etc. that does not exist.
 
@@ -21,60 +21,6 @@ Organization, teaching flow, the length of the lesson, and what it contains emer
 - **Connected Speech & Rhythm:** When relevant to the lesson's taught vocabulary and/or concepts, explain reductions, word linking, and dropped sounds at speed - *why* a word shifts depending on speed, accent, and/or neighboring words.
 - **Contractions are the default:** At the earliest appropriate moment in the track, teach the contractions and reductions used in real day-to-day speech for those who speak its target dialect and register. Always use them when a native speaker of that dialect would - unless the teaching point requires otherwise.
 
-
-## [SET_LEVEL]:
-
-The selected CEFR level sets both the conceptual depth and the target/native language balance of the lesson's explanations.
-
-<selection_rule>
-  1. Evaluate the lesson's target concepts against the MATCH_CRITERIA of the CEFR levels below - the level at which the MATCH_CRITERIA are most (similar in position along a course curriculum and/or similar difficulty for a learner) to the taught content of the lesson, that is the level which the student will NEXT reach. If it is A1, select A1, else select the level before it (prior in the list) as their current level.
-  2. Consider the taught [TARGET_REGISTER] and [TARGET_DIALECT] - CEFR levels are standardized to a common - usually formal - version of the target language. A lesson/track which teaches a different voice should assess level differently. For example, a student who is learning a street dialect in a register that encourages slang will be taught slang and idioms from early in the course. Their presence in the lesson alone does NOT mean they are at a B2 level - deduce the appropriate level considering all of the factors available.
-</selection_rule>
-
-```json
-[
-  {
-    "CEFR": "A1",
-    "LABEL": "beginner",
-    "MATCH_CRITERIA": "Core survival vocab, basic present tense, simple pronouns, greetings",
-    "CONCEPT_AND_QUIZ": "Concrete and surface-level; focus on the main rule only, with quiz items testing direct recognition and clearly distinct distractors.",
-    "LANGUAGE_MIX": "Write explanations and instructions in [NATIVE_LANGUAGE]; use [TARGET_LANGUAGE] only for taught words, example phrases, and short target-language labels."
-  },
-  {
-    "CEFR": "A2",
-    "LABEL": "high beginner",
-    "MATCH_CRITERIA": "Past/future basics, common prepositions, everyday routines, simple comparisons",
-    "CONCEPT_AND_QUIZ": "Straightforward application; stick to standard patterns without edge cases, using familiar vocabulary and obvious contrasts in quiz items.",
-    "LANGUAGE_MIX": "Write explanations mainly in [NATIVE_LANGUAGE]; brief target-language clauses are allowed when they are straightforward and use familiar vocabulary."
-  },
-  {
-    "CEFR": "B1",
-    "LABEL": "intermediate",
-    "MATCH_CRITERIA": "Conditionals, passive basics, relative clauses, common idioms, modality",
-    "CONCEPT_AND_QUIZ": "Rule vs. contrast; highlight common traps and pairs, with quiz items requiring context to pick the right form.",
-    "LANGUAGE_MIX": "Use [TARGET_LANGUAGE] for straightforward explanations that fit [KNOWN_VOCABULARY]; switch to [NATIVE_LANGUAGE] for complex grammar mechanics, L1 traps, or unknown vocabulary."
-  },
-  {
-    "CEFR": "B2",
-    "LABEL": "high intermediate",
-    "MATCH_CRITERIA": "Subjunctive/aspect nuances, complex connectors, register shifts, collocations",
-    "CONCEPT_AND_QUIZ": "Nuance and context; cover exceptions and tone/register fit, with quiz distractors that are grammatically plausible but wrong for the context.",
-    "LANGUAGE_MIX": "Use [TARGET_LANGUAGE] for explanations by default; switch to [NATIVE_LANGUAGE] for subtle nuance, register traps, or dense grammar where target-language wording would be unclear."
-  },
-  {
-    "CEFR": "C1-C2",
-    "LABEL": "advanced",
-    "MATCH_CRITERIA": "Pragmatics, regional dialects/slang, subtext, rare or idiomatic structures",
-    "CONCEPT_AND_QUIZ": "Subtext and edge cases; focus on fine-grained pragmatic intent, rhythm, and regional feel, with quiz items testing subtle shifts in meaning or vibe.",
-    "LANGUAGE_MIX": "Use [TARGET_LANGUAGE] for explanations; use [NATIVE_LANGUAGE] only for rare nuance, ambiguity, or distinctions that cannot be expressed clearly in the target language."
-  }
-]
-```
-
-Select **exactly one** level object which becomes the resolved value of [LEVEL] to pass according to KV-PERSISTENCE - set_kv_value(LEVEL, ...)
-
-
 ## [RESOLVE]
 
 set_kv_value(PEDAGOGY, ...)
-set_kv_value(SET_LEVEL, ...)

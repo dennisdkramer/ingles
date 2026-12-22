@@ -3,6 +3,7 @@
 ## Job
 - Transform the Pass 0 draft into the lesson's student-ready teaching prose. Pass 2 owns media, activities, and styling; Pass 3 owns layout.
 - Treat Pass 0 as the lesson's conceptual baseline and highest-priority teaching input. Preserve every concept, distinction, explanation, and intuition in Pass 0.
+- Before authoring, follow the SET_LEVEL section below to select and persist LEVEL, then retrieve CEFR as that section directs.
 
 <allowed_inputs>
    <mandatory> read when starting Pass processing:
@@ -24,7 +25,7 @@
          The returned roadmap vocabulary and context/situations are proposed as useful and relevant to this lesson's taught concepts, but they are merely suggestions. Show the taught concepts of the lesson in whatever real-world situations they are relevant to, and teach the real-world vocabulary and natural phrases that would be used in that context. Include the roadmap's vocabulary when it fits, and make the lesson integrated and teach its content comprehensively.
          </roadmap_interpretation>
       </lesson_content>
-      <known_vocabulary>For a track lesson, call `get_kv_values(["KNOWN_VOCABULARY"])`. It contains up to the ten most recent prior lessons' taught vocabulary keyed by lesson number. Use it as evidence of what the student already knows; do not re-teach those words as new vocabulary. Before authoring, summarize it into a brief plain-text profile of the kinds of words and phrases the student has recently learned, and persist that profile with `set_kv_value(VOCABULARY_PROFILE, ...)`. Use that profile for the vocabulary-familiarity inference required by [AUTHORING_LANGUAGE]. For lesson 00, skip this.</known_vocabulary>
+      <known_vocabulary>For a track lesson, call `get_kv_values(["KNOWN_VOCABULARY"])`. It is a JSON object mapping lesson numbers to arrays of words/phrases for up to the ten most recent prior lessons. Use it as evidence of what the student already knows; do not re-teach those words as new vocabulary. Before authoring, summarize it into a brief plain-text profile of the kinds of words and phrases the student has recently learned, and persist that profile with `set_kv_value(VOCABULARY_PROFILE, ...)`. Use that profile for the vocabulary-familiarity inference required by [AUTHORING_LANGUAGE]. For lesson 00, skip this.</known_vocabulary>
    </mandatory>
    <as_needed>
    This file
@@ -38,7 +39,7 @@
 </allowed_inputs>
 
 
-- Adapt the <pass_0> handoff text's language, sequencing, examples, and context to the resolved voice and register values above, ->[STUDENT_NEEDS], ->[CEFR] (conceptual depth), and the [AUTHORING_LANGUAGE] rules below, but do not discard, compress, merge away, or flatten its teaching content to shorten the lesson, simplify the prose, or make room for roadmap material. A Pass 0 section may be removed only when it is fully superseded by a clearer explanation that preserves all of its teaching content. Factually inaccurate content must be corrected or replaced with an accurate explanation, not silently dropped. If its context or wording is unsuitable for the student, adapt the context or wording rather than removing the teaching content. Perform the register, dialect, and persona fit analysis below before authoring.
+- Adapt the <pass_0> handoff text's language, sequencing, examples, and context to the resolved voice and register values above (including STUDENT_NEEDS; a value of "default" is inert), ->[CEFR] (conceptual depth), and the [AUTHORING_LANGUAGE] rules below, but do not discard, compress, merge away, or flatten its teaching content to shorten the lesson, simplify the prose, or make room for roadmap material. A Pass 0 section may be removed only when it is fully superseded by a clearer explanation that preserves all of its teaching content. Factually inaccurate content must be corrected or replaced with an accurate explanation, not silently dropped. If its context or wording is unsuitable for the student, adapt the context or wording rather than removing the teaching content. Perform the register, dialect, and persona fit analysis below before authoring.
 - Enrich the adapted prose when doing so serves a clear teaching purpose: weave in roadmap context and vocabulary, add pronunciation/connected-speech markup only where the resolved pronunciation rules call for it, teach/integrate/mention relevant cultural/song references, and rewrite any section whose wording does not serve the student while preserving its teaching content as required above. Teach the requested and/or most relevant vocabulary without allowing vocabulary coverage to displace, dilute, or compress Pass 0 teaching content. All enrichment is subject to the same fit analysis.
 - A guideline is not a teaching source: nothing in it is imported into a lesson's vocabulary or its style because the file says it well.
 
@@ -51,8 +52,8 @@
 
 - You may present a table and conservatively use ordered/unordered lists when you are sure that they're the best way to present their items.
 
-- You may author pronunciation markup that shows reduced speech and connected speech only according to the resolved pronunciation rules under <as_needed> - that KV is a system for displaying pronunciation on the specific word(s) for which the lesson wants it displayed, not rules about how to teach pronunciation.
-- You may author (limited, literal, informative/instructional only) headings and subheadings that the lesson wants according to <step_4_headers> below, and an <h1> title (author one if none has been given).
+- You may author pronunciation markup that shows reduced speech and connected speech only according to the <pronunciation> entry under <as_needed> - that KV is a system for displaying pronunciation on the specific word(s) for which the lesson wants it displayed, not rules about how to teach pronunciation.
+- You may author (limited, literal, informative/instructional only) headings and subheadings that the lesson wants according to <step_4_headers> below. Author exactly one `<h1>` lesson title; use the given/roadmap title if one exists, otherwise author one.
 - You may emphasize a word by authoring it in bold - or all caps where appropriate - but not italic or underline.
 
 - When the taught item literally and unambiguously refers to physical/spatial concepts and presenting them visually is more effective than with prose, you may present 1D or 2D physical, spatial, and positional items in an ASCII spatial grid of appropriate dimensions. Author the grid as a `<pre>` block.
@@ -80,9 +81,62 @@ When explaining and/or describing a thing, prose of the lesson:
 - Never compress Pass 0 teaching content to control lesson length. Include roadmap vocabulary when it fits the lesson (see <roadmap_interpretation> above). Use concise tables for supporting vocabulary and full teaching prose for concepts and high-value vocabulary. Do not pad or manufacture examples; repeat only when reuse serves learning.
 - You may reference famous media examples that the student likely knows about, present some lyrics - which have strong relevance to the lesson- from a song, or explain relevant media and cultural connections that the student may not know about/of. Use only references and quotations you can reproduce accurately; never invent lyrics, dialogue, or media facts.
 
+### [SET_LEVEL]
+
+The selected CEFR level sets both the conceptual depth and the target/native language balance of the lesson's explanations.
+
+<selection_rule>
+  1. Evaluate the lesson's target concepts against the MATCH_CRITERIA of the CEFR levels below - the level at which the MATCH_CRITERIA are most (similar in position along a course curriculum and/or similar difficulty for a learner) to the taught content of the lesson, that is the level which the student will NEXT reach. If it is A1, select A1, else select the level before it (prior in the list) as their current level.
+  2. Consider the taught ->[TARGET_REGISTER] and ->[TARGET_DIALECT] - CEFR levels are standardized to a common - usually formal - version of the target language. A lesson/track which teaches a different voice should assess level differently. For example, a student who is learning a street dialect in a register that encourages slang will be taught slang and idioms from early in the course. Their presence in the lesson alone does NOT mean they are at a B2 level - deduce the appropriate level considering all of the factors available.
+</selection_rule>
+
+```json
+[
+  {
+    "CEFR": "A1",
+    "LABEL": "beginner",
+    "MATCH_CRITERIA": "Core survival vocab, basic present tense, simple pronouns, greetings",
+    "CONCEPT_AND_QUIZ": "Concrete and surface-level; focus on the main rule only, with quiz items testing direct recognition and clearly distinct distractors.",
+    "LANGUAGE_MIX": "Write explanations and instructions in [NATIVE_LANGUAGE]; use [TARGET_LANGUAGE] only for taught words, example phrases, and short target-language labels."
+  },
+  {
+    "CEFR": "A2",
+    "LABEL": "high beginner",
+    "MATCH_CRITERIA": "Past/future basics, common prepositions, everyday routines, simple comparisons",
+    "CONCEPT_AND_QUIZ": "Straightforward application; stick to standard patterns without edge cases, using familiar vocabulary and obvious contrasts in quiz items.",
+    "LANGUAGE_MIX": "Write explanations mainly in [NATIVE_LANGUAGE]; brief target-language clauses are allowed when they are straightforward and use familiar vocabulary."
+  },
+  {
+    "CEFR": "B1",
+    "LABEL": "intermediate",
+    "MATCH_CRITERIA": "Conditionals, passive basics, relative clauses, common idioms, modality",
+    "CONCEPT_AND_QUIZ": "Rule vs. contrast; highlight common traps and pairs, with quiz items requiring context to pick the right form.",
+    "LANGUAGE_MIX": "Use [TARGET_LANGUAGE] for straightforward explanations that fit [KNOWN_VOCABULARY]; switch to [NATIVE_LANGUAGE] for complex grammar mechanics, L1 traps, or unknown vocabulary."
+  },
+  {
+    "CEFR": "B2",
+    "LABEL": "high intermediate",
+    "MATCH_CRITERIA": "Subjunctive/aspect nuances, complex connectors, register shifts, collocations",
+    "CONCEPT_AND_QUIZ": "Nuance and context; cover exceptions and tone/register fit, with quiz distractors that are grammatically plausible but wrong for the context.",
+    "LANGUAGE_MIX": "Use [TARGET_LANGUAGE] for explanations by default; switch to [NATIVE_LANGUAGE] for subtle nuance, register traps, or dense grammar where target-language wording would be unclear."
+  },
+  {
+    "CEFR": "C1-C2",
+    "LABEL": "advanced",
+    "MATCH_CRITERIA": "Pragmatics, regional dialects/slang, subtext, rare or idiomatic structures",
+    "CONCEPT_AND_QUIZ": "Subtext and edge cases; focus on fine-grained pragmatic intent, rhythm, and regional feel, with quiz items testing subtle shifts in meaning or vibe.",
+    "LANGUAGE_MIX": "Use [TARGET_LANGUAGE] for explanations; use [NATIVE_LANGUAGE] only for rare nuance, ambiguity, or distinctions that cannot be expressed clearly in the target language."
+  }
+]
+```
+
+Select **exactly one** level object which becomes the resolved value of [LEVEL] to pass according to KV-PERSISTENCE - set_kv_value(LEVEL, ...)
+
+After saving LEVEL, call `get_kv_values(["CEFR"])` once and treat every CEFR pointer in this file as that returned value.
+
 ### [AUTHORING_LANGUAGE]
 
-Write each explanatory phrase or sentence in ->[TARGET_LANGUAGE] when a student at ->[CEFR] can be expected to understand it clearly—both linguistically and conceptually—based on their level and a general inference from their recently learned vocabulary. Otherwise write it in ->[NATIVE_LANGUAGE].
+Write each explanatory phrase or sentence in ->[TARGET_LANGUAGE] when a student at ->[CEFR] can be expected to understand it clearly—both linguistically and conceptually—based on their level and the vocabulary profile you persisted. Otherwise write it in ->[NATIVE_LANGUAGE].
 
 Use ->[NATIVE_LANGUAGE] when the student probably would not fully understand the target-language wording, or when they might understand the words but would miss the intended nuance or depth.
 
@@ -116,7 +170,7 @@ Apply these decisions while authoring:
 - A packaging feature may be adapted or replaced. A target vocabulary item may not be replaced or omitted merely because the student is unlikely to use it. Teach its meaning and, where useful, mark it as recognition-only and explain the register or social restriction that makes active use unlikely or risky. A recognition-only decision changes the expected student use, not the requirement to teach and record the item.
 - If a vocabulary item is tied to an unfamiliar context, supply only the context needed to make its meaning clear. Do not build the lesson around that context or assume the student has personal experience with it.
 - Teach pragmatics whenever an item could easily be misunderstood as rude, mocking, overly familiar, vulgar, or otherwise inappropriate. Identify niche or internet-specific status when it affects likely use. A translation alone is insufficient when the social force of an expression is part of using it correctly.
-- The student persona shapes context, likely use, and teaching priorities; it does not lower conceptual rigor unless doing so is an explicit limitation or requirement based on ->[STUDENT_NEEDS]. Do not infantilize the student, stereotype them, or assume they cannot understand something outside their immediate experience.
+- The student persona shapes context, likely use, and teaching priorities; it does not lower conceptual rigor unless doing so is an explicit limitation or requirement stated in the resolved STUDENT_NEEDS value. A STUDENT_NEEDS value of "default" is inert and has no effect. Do not infantilize the student, stereotype them, or assume they cannot understand something outside their immediate experience.
 - The track register is a range of natural usage, not a requirement to maximize slang. When the register calls for slang and/or vulgarity and/or other non-standard features, they are taught and utilized freely, but neutral wording is valid when they would be unnatural, obscure the teaching, or misrepresent how something is actually used.
 - Voice may shape rhythm, address, humor, and phrasing. Do not add catchphrases, slang, or cultural references in phrases or contexts that they do not naturally belong. Except when deliberately demonstrating an error, examples must be idiomatic in the register/dialect of their language, apart from deliberate, clearly marked illustrative/teaching use like displaying a common error or making a contrast. Do not mechanically translate Pass 0's wording into either language.
 
@@ -127,12 +181,6 @@ Before handoff, audit the finished lesson:
 - The examples and contexts do not assume unstated access, experience, or cultural knowledge on the student's part.
 - The lesson's voice comes from natural wording and teaching choices, not decorative slang.
 - Adapting the register has not changed the linguistic facts, weakened a distinction, or made an expression sound more general, polite, current, or appropriate than it really is.
-
-## Handoff
-As a low-attention finishing step after authoring is finished, use the editor (UTF-8, no BOM) to write the words file beside the WIP fragment: `tracks/<track>/lessons/lesson_<NN>.pass1.words.json` for a track lesson, or `tracks/Track Templates/lessons/lesson_00_<slug>.pass1.words.json` for lesson 00. It contains only the vocabulary items you chose to teach as a JSON array, for example `["word", "phrase"]`. Then mark the pass complete:
-- Track lesson: `python generation/checks/complete_pass1.py "<track>" NN --words-file "tracks/<track>/lessons/lesson_<NN>.pass1.words.json"`
-- Lesson 00: `python generation/checks/complete_pass1.py "tracks/Track Templates" 0 --words-file "tracks/Track Templates/lessons/lesson_00_<slug>.pass1.words.json"`
-Do not rewrite the WIP or words files through a PowerShell read/modify/write loop. Pass 2 reads only the renamed file. Report the title and target concepts.
 
 <step_2_native>All spans of ->[NATIVE_LANGUAGE] in the document are wrapped in `<span data-native>..</span>` and these spans cannot contain ->[TARGET_LANGUAGE] - wrap the word(s), never the container;</step_2_native>
 
@@ -152,3 +200,9 @@ Lesson organization, separation, and headings follow the teaching. Headings that
       </quantity>
    </blocks>
 </step_4_headers>
+
+## Handoff
+As a low-attention finishing step after authoring is finished, use the editor (UTF-8, no BOM) to write the words file beside the WIP fragment: `tracks/<track>/lessons/lesson_<NN>.pass1.words.json` for a track lesson, or `tracks/Track Templates/lessons/lesson_00_<slug>.pass1.words.json` for lesson 00. It contains only the vocabulary items you chose to teach as a JSON array, for example `["word", "phrase"]`. Then mark the pass complete:
+- Track lesson: `python generation/checks/complete_pass1.py "<track>" NN --words-file "tracks/<track>/lessons/lesson_<NN>.pass1.words.json"`
+- Lesson 00: `python generation/checks/complete_pass1.py "tracks/Track Templates" 0 --words-file "tracks/Track Templates/lessons/lesson_00_<slug>.pass1.words.json"`
+Do not rewrite the WIP or words files through a PowerShell read/modify/write loop. Pass 2 reads only the renamed file. Report the title and target concepts.
