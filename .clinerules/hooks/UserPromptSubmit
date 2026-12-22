@@ -45,7 +45,7 @@ try {
     contextModification = SUMMARY_RULE_POINTER;
   } else {
     fs.mkdirSync(path.dirname(summaryPath), { recursive: true });
-    fs.writeFileSync(summaryPath, `${JSON.stringify({ CORE_OBJECTIVE: '', ACTIVE_BRANCH: '', PRIOR_COMPACTION_LEDGER: [], PRIOR_CORE_OBJECTIVE: '' }, null, 2)}\n`, 'utf8');
+    fs.writeFileSync(summaryPath, `${JSON.stringify({ TASK_ID: taskId, CORE_OBJECTIVE: '', ACTIVE_BRANCH: '', PRIOR_COMPACTION_LEDGER: [], PRIOR_CORE_OBJECTIVE: '' }, null, 2)}\n`, 'utf8');
     contextModification = `taskID: \`${taskId}\``;
   }
 } catch {
