@@ -43,7 +43,7 @@
 <allowed_markup>
 
 - You may present a table and conservatively use ordered/unordered lists when you are sure that they're the best way to present their items.
-- You may author spoken words according to (`generation/language-rules.md` [SPOKEN]).
+
 - You may author special pronunciation markup that shows reduced speech and connected speech (`generation/language-rules.md` <step_3_pronunciation>) .
 - You may author (limited,literal,informative/instructional only) headings and subheadings that the lesson wants according to (`generation/language-rules.md` <step_4_headers>), and an <h1> title (author one if none has been given).
 - You may emphasize a word by authoring it in bold - or all caps where appropriate - but not italic or underline.
@@ -52,6 +52,10 @@
 
 - Do not author `<html>`, `<div>`
 </allowed_markup>          
+
+
+- Only when the lesson has something to **teach/explain** about the sound/pronunciation of a word or phrase, authoring them as text with each span wrapped in `<span data-hear>…</span>`, and assume the student will hear the audio by default when they get to it.
+
 
 ## Prose
 
@@ -64,6 +68,12 @@
 - There is no target length, maximum length, or brevity preference. The lesson must grow to whatever size is necessary to preserve and fully teach every concept, distinction, and explanation protected by the Pass 0 rule above, teach the complete roadmap vocabulary checklist, and accommodate every Pass 1 addition you include.
 - Never omit roadmap vocabulary or compress Pass 0 teaching content to control lesson length. Use concise tables for supporting vocabulary and full teaching prose for concepts and high-value vocabulary. Do not pad or manufacture examples; repeat only when reuse serves learning.
 - You may reference famous media examples that the student likely knows about, present some lyrics - which have strong relevance to the lesson- from a song, or explain relevant media and cultural connections that the student may not know about/of. Use only references and quotations you can reproduce accurately; never invent lyrics, dialogue, or media facts.
+
+### [AUTHORING_LANGUAGE]
+
+Write each explanatory phrase or sentence in `[TARGET_LANGUAGE]` when a student at `[LEVEL]` can be expected to understand it clearly—both linguistically and conceptually—based on their level and a general inference from their recently learned vocabulary. Otherwise write it in `[NATIVE_LANGUAGE]`.
+
+Use `[NATIVE_LANGUAGE]` when the student probably would not fully understand the target-language wording, or when they might understand the words but would miss the intended nuance or depth.
 
 
 ## Register, dialect, and persona fit

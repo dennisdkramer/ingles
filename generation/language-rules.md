@@ -27,7 +27,7 @@ Organization, teaching flow, the length of the lesson, and what it contains emer
 The selected CEFR level sets both the conceptual depth and the target/native language balance of the lesson's explanations.
 
 <selection_rule>
-  1. Evaluate the lesson's target concepts against the MATCH_CRITERIA of the CEFR levels below. Whichever level is most similar to the taught content of the lesson, select the level before it - the MATCH_CRITERIA describe the concepts and vocabulary that a student at that level is expected to *already own*.
+  1. Evaluate the lesson's target concepts against the MATCH_CRITERIA of the CEFR levels below - the level at which the MATCH_CRITERIA are most (similar in position along a course curriculum and/or similar difficulty for a learner) to the taught content of the lesson, that is the level which the student will NEXT reach. If it is A1, select A1, else select the level before it (prior in the list) as their current level.
   2. Consider the taught [TARGET_REGISTER] and [TARGET_DIALECT] - CEFR levels are standardized to a common - usually formal - version of the target language. A lesson/track which teaches a different voice should assess level differently. For example, a student who is learning a street dialect in a register that encourages slang will be taught slang and idioms from early in the course. Their presence in the lesson alone does NOT mean they are at a B2 level - deduce the appropriate level considering all of the factors available.
 </selection_rule>
 
@@ -73,18 +73,6 @@ The selected CEFR level sets both the conceptual depth and the target/native lan
 
 Select **exactly one** level object which becomes the resolved value of [LEVEL] to pass according to KV-PERSISTENCE - set_kv_value(LEVEL, ...)
 
-
-### [AUTHORING_LANGUAGE]:
-The selected level's [LANGUAGE_MIX] determines the target/native balance; [KNOWN VOCABULARY] determines which target-language clauses are available. When the selected level calls for target-language explanations, switch clause-by-clause:
-
-- Write straightforward explanations, transitions, and instructions in [TARGET LANGUAGE] when they can be expressed idiomatically using [KNOWN VOCABULARY] and transparent cognates.
-- Switch to natural, colloquial [NATIVE LANGUAGE] for a clause that would require unknown vocabulary, or when native is clearer for complex grammar mechanics or L1 traps.
-- Do not distort, oversimplify, or omit teaching content to keep a clause in the target language. Do not invent awkward target-language wording to avoid an unknown word; use the native clause instead.
-- Target-language examples and taught terms may contain new vocabulary and are not subject to the working-vocabulary limit.
-
-[NATIVE LANGUAGE] must be authored (in the track's [NATIVE REGISTER]) as a native speaker of that language would say it, never translated word for word from the [TARGET LANGUAGE]: every gloss, contrast and translation stem is idiomatic, and a calque, a wrong tense or a missing subjunctive is only allowed if its purpose is to demonstrate the equivalent defect in [TARGET LANGUAGE].
-
-[TARGET LANGUAGE] words and short phrases may be authored within [NATIVE LANGUAGE] explanatory text at any level when it is for reference, being used as an example, or to teach those words.
 
 ### [EXPLANATORY_PROSE]
 When explaining and/or describing a thing, prose of the lesson:
