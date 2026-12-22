@@ -18,26 +18,20 @@ Organization, teaching flow, the length of the lesson, and what it contains emer
    - **Learning connections:** Teach through useful connections to known forms, meanings, and constructions. Use verified structural and semantic connections directly. You may also use an imaginative or unverified mnemonic when it aids understanding or retrieval; introduce it with wording such as “You can remember/think of X as…” rather than “X comes from…” or “X literally means…”. A mnemonic need not be linguistically or historically true, but it must not encourage a false inference about the item’s meaning, grammar, register, or pronunciation. Verify etymology before presenting it as fact.
      - Example: Spanish **pan** means “bread.” You can remember it by picturing bread in a **pan**. This is a memory aid, not a claim that the Spanish word comes from English *pan*.
 
-### [SPOKEN]-First & Phonetic Reality
-- Teaching of **sound**, pronunciation, and/or phonetics can be done using audio; you may insert words or phrases whose purpose is to be heard into the lesson as appropriate - author them as text and the following step wraps each in `<span data-hear>…</span>` - doing so means the student will both see the text and hear it spoken when they come to it, and will attempt to say it themselves for practice after hearing it.
 - **Connected Speech & Rhythm:** When relevant to the lesson's taught vocabulary and/or concepts, explain reductions, word linking, and dropped sounds at speed - *why* a word shifts depending on speed, accent, and/or neighboring words.
 - **Contractions are the default:** At the earliest appropriate moment in the track, teach the contractions and reductions used in real day-to-day speech for who speaks its target dialect and register. Always use them when a native speaker of that dialect would - unless the teaching point requires otherwise.
 
-## [DIFFICULTY] - the linguistic and conceptual characteristics of the lesson and its explanations, and how much the lesson asks of the student
 
-<!-- REVIEW INVARIANT KEY: DIFFICULTY / DIFFICULTY.CEFR_LEVEL — one-time CEFR tier selection or one-shot synthesis; its concept_and_quiz directive and language_mix govern Pass 1 prose and Pass 2 quiz difficulty. -->
-### [CEFR LEVEL]:
+## [SET_LEVEL]:
 
 The selected CEFR level sets both the conceptual depth and the target/native language balance of the lesson's explanations.
 
-1. If the user prompt, [STUDENT_PERSONA], or roadmap entry (with precedence in that order) identifies the student's `<level>`, select that level.
-2. Otherwise:
-   <selection_rule>
-      1. Evaluate the lesson's target concepts against the CEFR `<level>` at which they are among the most advanced concepts and abilities that level owns - `<match_criteria>` contains some examples for that level.
-      2. If target concepts span two tiers, select the **higher** tier.
-      3. If the correct placement of target concepts cannot be intuitively decided, synthesize `[DIFFICULTY]` as one value from all relevant information in the context instead of selecting a level block.
-   </selection_rule>
-3. Select **exactly one** `<level>` block below. Apply the selected block's `<concept_and_quiz>` to lesson and quiz difficulty and its `<language_mix>` to the explanations; ignore the other `<level>` blocks. Rules outside the level blocks still apply.
+<selection_rule>
+  1. Evaluate the lesson's target concepts against the <match_criteria> of the cefr levels below. Whichever level is most similar to the taught content of the lesson, select the level before it - the match_criteria describe the concepts and vocabulary that a student at that level is expected to *already own*.
+  2. Consider the taught [TARGET_REGISTER] and [TARGET_DIALECT] - CEFR levels are standardized to a common - usually formal - version of the target language. A lesson/track which teaches a different voice should assess level differently. For example, a student who is learning a street dialect in a register that encourages slang will be taught slang and idioms from early in the course. Their presence in the lesson alone does NOT mean they are at a B2 level - deduce the appropriate level considering all of the factors available.
+</selection_rule>
+
+Select **exactly one** `<level>` block below. Apply the selected block's `<concept_and_quiz>` to lesson and quiz difficulty and its `<language_mix>` to the explanations; ignore the other `<level>` blocks. Rules outside the level blocks still apply.
 
   <level cefr="A1" label="beginner">
     <match_criteria>Core survival vocab, basic present tense, simple pronouns, greetings</match_criteria>
@@ -70,21 +64,10 @@ The selected CEFR level sets both the conceptual depth and the target/native lan
   </level>
 
 
-<!-- REVIEW INVARIANT KEY: KNOWN_VOCABULARY — resolved working vocabulary (ledger + inferred additions + items taught earlier in the lesson) that gates target-language explanatory clauses. -->
-### [KNOWN VOCABULARY]:
-
-Read `tracks/<track>/track_ledger.json` `lessons`;
-
-Before authoring, establish the lesson's ->[KNOWN VOCABULARY] for explanatory prose. 
-
-- If the lesson's process provides a ledger and the ledger does not instruct you to ignore it, use the vocabulary in its `lessons` data. If the process directs you to infer vocabulary beyond the ledger, add that inferred vocabulary as well.
-- If no ledger is provided, if the process forbids reading it, or if the ledger instructs you to ignore it, infer a conservative working vocabulary from the user prompt, the lesson's topic, the student's [CEFR LEVEL], if it has been given: the lesson's roadmap information, and/or the target register. Include high-frequency function words, common verbs, basic classroom language, and transparent cognates that a student at that level can reasonably be expected to know. Do not assume specialized or low-frequency vocabulary.
-- Add vocabulary which has been taught (defined, explained, or translated - not merely included in the text) earlier in the current lesson. Items currently being taught are not restricted by [KNOWN VOCABULARY].
-
-[KNOWN VOCABULARY] may therefore be tracked, inferred, or both. A missing or ignored ledger does not disable target-language explanatory prose.
+set_kv_value(LEVEL, <CHOSEN_LEVEL>)
 
 
-<code_switching>
+### [AUTHORING_LANGUAGE]:
 The selected <level> determines the target/native balance; [KNOWN VOCABULARY] determines which target-language clauses are available. When the selected level calls for target-language explanations, switch clause-by-clause:
 
 - Write straightforward explanations, transitions, and instructions in [TARGET LANGUAGE] when they can be expressed idiomatically using [KNOWN VOCABULARY] and transparent cognates.
@@ -93,7 +76,6 @@ The selected <level> determines the target/native balance; [KNOWN VOCABULARY] de
 - Target-language examples and taught terms may contain new vocabulary and are not subject to the working-vocabulary limit.
 </code_switching>
 [NATIVE LANGUAGE] must be authored (in the track's [NATIVE REGISTER]) as a native speaker of that language would say it, never translated word for word from the [TARGET LANGUAGE]: every gloss, contrast and translation stem is idiomatic, and a calque, a wrong tense or a missing subjunctive is only allowed if its purpose is to demonstrate the equivalent defect in [TARGET LANGUAGE].
-
 
 [TARGET LANGUAGE] words and short phrases may be authored within [NATIVE LANGUAGE] explanatory text at any level when it is for reference,  being used as an example, or to teach those words.
 
@@ -106,11 +88,10 @@ When explaining and/or describing a thing, prose of the lesson:
       - **Source fitness:** When research informs a lesson, use sources appropriate to the track’s language variety and register. Do not use a source about another variety, or a purely prescriptive entry, as evidence of colloquial usage. Distinguish descriptive usage from prescriptive spelling. Verify colloquial meaning and register with variety-appropriate dictionaries, corpora, or native usage; if sources conflict or do not cover the target variety, avoid presenting the claim as settled. This rule does not expand the pass’s allowed inputs.
 
 - You may imagine questions the students would ask, propose them as though they were being asked, and give answer. You may ask rhetorical questions. 
-- Name grammatical slots with the ordinary (not pedagogical parlance) term that a native speaker would use; never invent a label, metaphor, or mechanism for a construction.
+- Name grammatical categories (parts of speech, etc..) with the ordinary (not pedagogical parlance) terms that a native speaker would use; never invent a label/mechanism or their names.
 
 ## [RESOLVE]
 
 set_kv_value(PEDAGOGY, ...)
-set_kv_value(SPOKEN, ...)
-set_kv_value(DIFFICULTY, ...)
+set_kv_value(SET_LEVEL, ...)
 set_kv_value(EXPLANATORY_PROSE, ...)
