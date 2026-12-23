@@ -22,7 +22,9 @@ Options:
 
 Every CLI task receives CLINE_CLI_RULES.md followed by generation/cline-system.md and
 `.clinerules/KV-PERSISTENCE.md` through `--system`. The CLI-specific rules start the prompt;
-the shared identity follows them, then the KV persistence rule.
+the shared identity follows them, then the KV persistence rule. The CLI is launched through
+node (`node_modules/cline/bin/cline`) when available, so the prompt bypasses the Windows
+`.cmd` shim's 8191-char command-line limit.
 
 Exit 0 = every requested lesson reached its final checkpoint, 1 = failure/halt.
 """
@@ -50,7 +52,30 @@ LOGS.mkdir(exist_ok=True)
 RUN_STAMP = time.strftime("%Y-%m-%d_%H%M%S")
 RUN_LOG_DIR = LOGS / RUN_STAMP
 KV_FILE: Path | None = None
-CLINE = shutil.which("cline")
+
+
+def resolve_cline_command() -> list[str]:
+    """Argv prefix that launches the Cline CLI.
+
+    On Windows `shutil.which("cline")` finds the npm `.cmd` shim, whose command
+    line goes through cmd.exe and is capped at 8191 chars - shorter than the
+    ~9k `--system` prompt. When node and the npm package's node entry beside the
+    shim exist, launch that entry with node instead; the prompt then travels
+    straight to CreateProcess (32767 chars).
+    """
+    shim = shutil.which("cline")
+    if not shim:
+        return []
+    node = shutil.which("node")
+    shim_path = Path(shim)
+    if node:
+        entry = shim_path.parent / "node_modules" / "cline" / "bin" / "cline"
+        if entry.is_file():
+            return [node, str(entry)]
+    return [shim]
+
+
+CLINE_CMD: list[str] = resolve_cline_command()
 CLI_RULES = ROOT / "CLINE_CLI_RULES.md"
 SYSTEM_PROMPT = ROOT / "generation" / "cline-system.md"
 KV_RULES = ROOT / ".clinerules" / "KV-PERSISTENCE.md"
@@ -318,7 +343,7 @@ def start_task(track: str, number: int, pass_n: int, no_commit: bool = False,
     if KV_FILE is not None:
         child_env["CLINE_KV_FILE"] = str(KV_FILE)
     proc = subprocess.Popen(
-        [CLINE, "-y", "--system", load_system_prompt(), prompt],
+        CLINE_CMD + ["-y", "--system", load_system_prompt(), prompt],
         cwd=ROOT, env=child_env, stdout=log, stderr=subprocess.STDOUT,
         creationflags=getattr(subprocess, "CREATE_NEW_PROCESS_GROUP", 0),
     )
@@ -445,10 +470,10 @@ def build_parser():
 
 
 def main(argv=None):
-    global CLINE, KV_FILE
-    CLINE = shutil.which("cline")
+    global CLINE_CMD, KV_FILE
+    CLINE_CMD = resolve_cline_command()
     args = build_parser().parse_args(argv)
-    if not CLINE:
+    if not CLINE_CMD:
         print("batch: 'cline' CLI not found on PATH.")
         return 1
     missing = [p for p in (CLI_RULES, SYSTEM_PROMPT, KV_RULES) if not p.is_file()]
