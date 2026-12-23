@@ -85,6 +85,7 @@ PASS_FILES = {
     2: ROOT / "generation" / "pass-2-media-and-activities.md",
     3: ROOT / "generation" / "pass-3-layout-and-verification.md",
 }
+PASS1_PRONUNCIATION_FILE = ROOT / "generation" / "pass-1-pronunciation.md"
 
 
 def load_system_prompt() -> str:
@@ -191,6 +192,7 @@ def note_batch(track: str) -> None:
             name: digest(ROOT / "generation" / name)
             for name in (
                 "pass-1-teaching-prose.md",
+                "pass-1-pronunciation.md",
                 "pass-2-media-and-activities.md",
                 "pass-3-layout-and-verification.md",
             )
@@ -250,6 +252,11 @@ def remove_wip(track: str, number: int, pass_n: int) -> None:
         paths[key].unlink()
     except FileNotFoundError:
         pass
+    if pass_n == 1:
+        try:
+            paths["pass1_words"].unlink()
+        except FileNotFoundError:
+            pass
     if pass_n == 3:
         try:
             paths["pass3_fail"].unlink()
@@ -300,10 +307,11 @@ def extract_pass_kv(pass_n: int, track: str, number: int) -> None:
             raise RuntimeError(f"KV extraction failed for lesson {number} {command}: {detail}")
 
 
-def render_pass_file(pass_n: int, track: str, number: int, tag: str, stamp: str) -> Path:
+def render_pass_file(pass_n: int, track: str, number: int, tag: str, stamp: str,
+                     source: Path | None = None) -> Path:
     if KV_FILE is None:
         raise RuntimeError("KV_FILE is not set")
-    source = PASS_FILES.get(pass_n)
+    source = source or PASS_FILES.get(pass_n)
     if source is None:
         raise ValueError(f"unknown pass: {pass_n}")
     rendered = render_resolved_file(str(source), load_kv_file(KV_FILE))
@@ -317,18 +325,26 @@ def render_pass_file(pass_n: int, track: str, number: int, tag: str, stamp: str)
 
 
 def start_task(track: str, number: int, pass_n: int, no_commit: bool = False,
-               no_index: bool = False, tag: str = "") -> dict:
+               no_index: bool = False, tag: str = "", source_file: Path | None = None,
+               display_name: str | None = None, extra_prompt: str = "",
+               clean_wip: bool = True, extract_kv: bool = True) -> dict:
     paths = lesson_paths(track, number)
     directory = paths["dir"]
     note_batch(track)
-    remove_wip(track, number, pass_n)
-    extract_pass_kv(pass_n, track, number)
+    if clean_wip:
+        remove_wip(track, number, pass_n)
+    if extract_kv:
+        extract_pass_kv(pass_n, track, number)
     stamp = time.strftime("%H%M%S")
-    resolved_pass = render_pass_file(pass_n, track, number, tag, stamp)
+    resolved_pass = render_pass_file(pass_n, track, number, tag, stamp, source=source_file)
+    display = display_name or f"Pass {pass_n}"
     prompt = (
-        f"Read {resolved_pass.as_posix()} and execute Pass {pass_n} for lesson {number} of "
-        f"{track}. Lesson folder: {directory}. Do only this pass."
+        f"Read {resolved_pass.as_posix()} and execute {display} for lesson {number} of "
+        f"{track}. Lesson folder: {directory}."
     )
+    if extra_prompt:
+        prompt += " " + extra_prompt.strip()
+    prompt += " Do only this pass."
     if no_commit:
         prompt += " When running finalize_pass3.py, pass --no-commit."
     if no_index:
@@ -371,6 +387,38 @@ def commit_index(track: str, no_commit: bool) -> int:
     return 0
 
 
+def execute_task_stage(track: str, number: int, pass_n: int, label: str,
+                       start_delay: float, max_backoff: int, success_check,
+                       task_kwargs: dict) -> bool:
+    failures = 0
+    rate_retries = 0
+    while True:
+        proc = start_task(track, number, pass_n, **task_kwargs)
+        code = proc["process"].wait()
+        if success_check():
+            mark_fixed(proc["log"], track, number)
+            try:
+                proc["resolved_pass"].unlink(missing_ok=True)
+            except OSError:
+                pass
+            print(f"lesson {number}: {label} complete")
+            return True
+        if rate_limited(proc["log"]):
+            rate_retries += 1
+            if rate_retries <= 5:
+                delay = min(max_backoff, 15 * 2 ** (rate_retries - 1))
+                print(f"lesson {number}: rate limited — backing off {delay}s")
+                time.sleep(delay)
+                continue
+        failures += 1
+        mark_failed(proc["log"], track, number)
+        if failures >= 2:
+            print(f"lesson {number}: {label} failed twice — stopping for review")
+            return False
+        print(f"lesson {number}: {label} failed (exit {code}) — retrying once")
+        time.sleep(start_delay)
+
+
 def run_one_pass(track: str, number: int, pass_n: int, start_delay: float,
                  max_backoff: int, no_commit: bool, no_index: bool) -> bool:
     if checkpoint(track, number, pass_n):
@@ -386,34 +434,41 @@ def run_one_pass(track: str, number: int, pass_n: int, start_delay: float,
         if not checkpoint(track, number, required):
             print(f"lesson {number}: REFUSED — Pass {pass_n} needs {lesson_paths(track, number)[key]}")
             return False
-    failures = 0
-    rate_retries = 0
-    while True:
-        proc = start_task(track, number, pass_n, no_commit=no_commit,
-                          no_index=no_index, tag=f"p{pass_n}")
-        code = proc["process"].wait()
-        if checkpoint(track, number, pass_n):
-            mark_fixed(proc["log"], track, number)
-            try:
-                proc["resolved_pass"].unlink(missing_ok=True)
-            except OSError:
-                pass
-            print(f"lesson {number}: pass {pass_n} complete")
-            return True
-        if rate_limited(proc["log"]):
-            rate_retries += 1
-            if rate_retries <= 5:
-                delay = min(max_backoff, 15 * 2 ** (rate_retries - 1))
-                print(f"lesson {number}: rate limited — backing off {delay}s")
-                time.sleep(delay)
-                continue
-        failures += 1
-        mark_failed(proc["log"], track, number)
-        if failures >= 2:
-            print(f"lesson {number}: pass {pass_n} failed twice — stopping for review")
+    if pass_n == 1:
+        paths = lesson_paths(track, number)
+        def authoring_done() -> bool:
+            return (
+                paths["pass1"].exists()
+                or (paths["pass1_wip"].exists() and paths["pass1_words"].exists())
+            )
+        if not execute_task_stage(
+            track, number, 1, "pass 1", start_delay, max_backoff, authoring_done,
+            dict(no_commit=no_commit, no_index=no_index, tag="p1"),
+        ):
             return False
-        print(f"lesson {number}: pass {pass_n} failed (exit {code}) — retrying once")
-        time.sleep(start_delay)
+        if checkpoint(track, number, 1):
+            return True
+        extra = (
+            f"Pass 1 fragment: {paths['pass1_wip'].as_posix()}. "
+            f"Words file: {paths['pass1_words'].as_posix()}."
+        )
+        return execute_task_stage(
+            track, number, 1, "pass 1 pronunciation", start_delay, max_backoff,
+            lambda: checkpoint(track, number, 1),
+            dict(
+                source_file=PASS1_PRONUNCIATION_FILE,
+                display_name="Pass 1P pronunciation mapping",
+                extra_prompt=extra,
+                clean_wip=False,
+                extract_kv=False,
+                tag="p1p",
+            ),
+        )
+    return execute_task_stage(
+        track, number, pass_n, f"pass {pass_n}", start_delay, max_backoff,
+        lambda: checkpoint(track, number, pass_n),
+        dict(no_commit=no_commit, no_index=no_index, tag=f"p{pass_n}"),
+    )
 
 
 def run_pass_batch(track: str, lessons: list, pass_n: int, start_delay: float,

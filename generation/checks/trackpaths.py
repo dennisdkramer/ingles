@@ -85,6 +85,7 @@ def lesson_paths(track: str, number: int, slug: str = None) -> dict:
         "pass0": directory / f"{stem}.pass0.txt",
         "pass1_wip": directory / f"{stem}.pass1.wip.html",
         "pass1": directory / f"{stem}.pass1.html",
+        "pass1_words": directory / f"{stem}.pass1.words.json",
         "pass2_wip": directory / f"{stem}.pass2.wip.html",
         "pass2": directory / f"{stem}.pass2.html",
         "pass3_wip": directory / f"{stem}_wip.html",

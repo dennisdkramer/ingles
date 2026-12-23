@@ -4,6 +4,8 @@ This file is a display/markup system for showing pronunciation. It is not rules 
 
 Process any desired word or phrase according to the language-pair object whose key matches `[TARGET_LANGUAGE] - [NATIVE_LANGUAGE]` from the resolved `VOICE`, to get the desired result in our markup. If no key matches, no pronunciation markup exists for that lesson. This file has precedence over text-based display of pronunciation, emphasis, and syllabification - no deviation is allowed based on model opinion or outside standards.
 
+set_kv_value(PRONUNCIATION_RULES, [[Child object of key that matches [TARGET_LANGUAGE] - [NATIVE_LANGUAGE]]])
+
 ```json
 {
   "Brazilian Portuguese - American English": {
@@ -17,9 +19,9 @@ Process any desired word or phrase according to the language-pair object whose k
         "plain ə → a vowel (or vowel pair), heard as a schwa",
         "<c-g>x</c-g> → letter(s) not heard at full value",
         "· → syllable break inside a word",
-        "<span data-native>XR</span> → only the specific cases instructed by this file"
+        "X, XN, O, OT, AF → substitution blocks defined under SUBSTITUTIONS"
       ],
-      "RULES": "The word's letters are **never reordered**, and vowel rendering as ə and the cases in this section are the **only accepted alterations** of the original letters or their capitalization. Sandhi'd letters are marked up as though the following word began with a consonant. The resulting markup should generally result in a maximum of two 'heard' phonemes per syllable."
+      "RULES": "The word's letters are **never reordered**, and vowel rendering as ə and the cases in this section are the **only accepted alterations** of the original letters or their capitalization. Always grey any letter that could be sandhi'd, regardless of its actual sound or behavior in the phrase. The resulting markup should generally result in a maximum of two 'heard' phonemes per syllable."
     },
     "SUBSTITUTIONS": {
       "RULE": "**NO OTHER SUBSTITUTION OR REMOVAL OF CONSONANTS IS ALLOWED**. NO IPA. No phonetic respelling.",
@@ -61,10 +63,10 @@ Process any desired word or phrase according to the language-pair object whose k
         "**No other respelling, ever.** A key never writes a Portuguese approximation of the sound — no `\"shan\"`, no `ék`, no `fêi-mâs`, no `ví-di-ou`. A word with no substitution keeps its own letters, with `<c-g>` marking what is not heard at full value and `ə` marking the reduced vowel."
       ],
       "EXAMPLES": [
-        "Sure, sugar. → <span data-native>XR</span>, <span data-native>X</span>·g<c-g>ə</c-g>r.",
-        "Nation, station, education. → Na·<span data-native>XN</span>, sta·<span data-native>XN</span>, e·du·ca·<span data-native>XN</span>.",
-        "I thought we taught that we'd had a drought → I th<span data-native>O<c-g>T</c-g></span> we t<span data-native>O<c-g>T</c-g></span> tha<c-g>t</c-g> w<c-g>e</c-g>'d <c-g>h</c-g>ad a dr<span data-native>O<c-g>T</c-g></span>",
-        "The dough was rough though. → The d<span data-native>O</span> was r<span data-native>AF</span> th<span data-native>O</span>.",
+        "Sure, sugar. → XR, X·g<c-g>ə</c-g>r.",
+        "Nation, station, education. → Na·XN, sta·XN, e·du·ca·XN.",
+        "I thought we taught that we'd had a drought → I thO<c-g>T</c-g> we tO<c-g>T</c-g> tha<c-g>t</c-g> w<c-g>e</c-g>'d <c-g>h</c-g>ad a drO<c-g>T</c-g>",
+        "The dough was rough though. → The dO was rAF thO.",
         "A ghoul at the ghost house. → A ghoul a<c-g>t</c-g> the gho<c-g>s</c-g>t hou<c-g>se</c-g>."
       ]
     },
