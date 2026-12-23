@@ -21,7 +21,7 @@ set_kv_value(PRONUNCIATION_RULES, [[Child object of key that matches [TARGET_LAN
         "· → syllable break inside a word",
         "X, XN, O, OT, AF → substitution blocks defined under SUBSTITUTIONS"
       ],
-      "RULES": "The word's letters are **never reordered**, and vowel rendering as ə and the cases in this section are the **only accepted alterations** of the original letters or their capitalization. Always grey any letter that could be sandhi'd, regardless of its actual sound or behavior in the phrase. The resulting markup should generally result in a maximum of two 'heard' phonemes per syllable."
+      "RULES": "The word's letters are **never reordered**, and vowel rendering as ə and the cases in this section are the **only accepted alterations** of the original letters or their capitalization. Always grey any letter that could be sandhi'd, regardless of its actual sound or behavior in the phrase. Apply these rules to each word as though it were sandhi'd and connected to a following word by default. The resulting markup should generally result in a maximum of two 'heard' phonemes per syllable."
     },
     "SUBSTITUTIONS": {
       "RULE": "**NO OTHER SUBSTITUTION OR REMOVAL OF CONSONANTS IS ALLOWED**. NO IPA. No phonetic respelling.",

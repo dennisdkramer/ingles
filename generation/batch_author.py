@@ -40,6 +40,7 @@ import sys
 import time
 from pathlib import Path
 
+from checks.pron_spans import swap_spans, write_span_scrape
 from checks.trackpaths import ROOT, lesson_paths, roadmap_lesson_numbers, track_rel
 
 TOOLS_DIR = ROOT / "tools"
@@ -314,7 +315,10 @@ def render_pass_file(pass_n: int, track: str, number: int, tag: str, stamp: str,
     source = source or PASS_FILES.get(pass_n)
     if source is None:
         raise ValueError(f"unknown pass: {pass_n}")
-    rendered = render_resolved_file(str(source), load_kv_file(KV_FILE))
+    store = load_kv_file(KV_FILE)
+    if pass_n == 1:
+        store.pop("LEVEL", None)
+    rendered = render_resolved_file(str(source), store)
     KV_FILE.parent.mkdir(parents=True, exist_ok=True)
     suffix = f"_{tag}" if tag else ""
     out = KV_FILE.parent / (
@@ -389,13 +393,19 @@ def commit_index(track: str, no_commit: bool) -> int:
 
 def execute_task_stage(track: str, number: int, pass_n: int, label: str,
                        start_delay: float, max_backoff: int, success_check,
-                       task_kwargs: dict) -> bool:
+                       task_kwargs: dict, post_task=None) -> bool:
     failures = 0
     rate_retries = 0
     while True:
         proc = start_task(track, number, pass_n, **task_kwargs)
         code = proc["process"].wait()
-        if success_check():
+        post_error = None
+        if post_task is not None:
+            try:
+                post_task()
+            except Exception as exc:
+                post_error = exc
+        if post_error is None and success_check():
             mark_fixed(proc["log"], track, number)
             try:
                 proc["resolved_pass"].unlink(missing_ok=True)
@@ -412,11 +422,40 @@ def execute_task_stage(track: str, number: int, pass_n: int, label: str,
                 continue
         failures += 1
         mark_failed(proc["log"], track, number)
+        if post_error is not None:
+            print(f"lesson {number}: {label} post-processing failed: {post_error}")
         if failures >= 2:
             print(f"lesson {number}: {label} failed twice — stopping for review")
             return False
         print(f"lesson {number}: {label} failed (exit {code}) — retrying once")
         time.sleep(start_delay)
+
+
+def run_pass1_completion(track: str, number: int, words_file: Path) -> None:
+    result = subprocess.run(
+        [
+            sys.executable,
+            str(ROOT / "generation" / "checks" / "complete_pass1.py"),
+            track_rel(track),
+            str(number),
+            "--words-file",
+            str(words_file),
+        ],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+    )
+    if result.returncode != 0:
+        detail = (result.stderr or result.stdout).strip()
+        raise RuntimeError(f"Pass 1 completion failed: {detail}")
+
+
+def pronunciation_temp_paths(track: str, number: int) -> tuple[Path, Path]:
+    if KV_FILE is None:
+        raise RuntimeError("KV_FILE is not set")
+    base = f"pass1_pron_{slug(track)}_{number:02d}_{RUN_STAMP}"
+    return KV_FILE.parent / f"{base}_spans.json", KV_FILE.parent / f"{base}_markup.txt"
 
 
 def run_one_pass(track: str, number: int, pass_n: int, start_delay: float,
@@ -436,11 +475,13 @@ def run_one_pass(track: str, number: int, pass_n: int, start_delay: float,
             return False
     if pass_n == 1:
         paths = lesson_paths(track, number)
+
         def authoring_done() -> bool:
             return (
                 paths["pass1"].exists()
                 or (paths["pass1_wip"].exists() and paths["pass1_words"].exists())
             )
+
         if not execute_task_stage(
             track, number, 1, "pass 1", start_delay, max_backoff, authoring_done,
             dict(no_commit=no_commit, no_index=no_index, tag="p1"),
@@ -448,21 +489,35 @@ def run_one_pass(track: str, number: int, pass_n: int, start_delay: float,
             return False
         if checkpoint(track, number, 1):
             return True
+        span_input, markup_output = pronunciation_temp_paths(track, number)
+        try:
+            write_span_scrape(paths["pass1_wip"], span_input)
+            markup_output.write_text("", encoding="utf-8")
+        except Exception as exc:
+            print(f"lesson {number}: could not prepare pronunciation spans: {exc}")
+            return False
         extra = (
-            f"Pass 1 fragment: {paths['pass1_wip'].as_posix()}. "
-            f"Words file: {paths['pass1_words'].as_posix()}."
+            f"Pronunciation span input: {span_input.as_posix()}. "
+            f"Pronunciation replacement output: {markup_output.as_posix()}."
         )
+
+        def finish_pronunciation() -> None:
+            swapped = swap_spans(paths["pass1_wip"], span_input, markup_output)
+            run_pass1_completion(track, number, paths["pass1_words"])
+            print(f"lesson {number}: swapped {swapped} pronunciation span(s)")
+
         return execute_task_stage(
-            track, number, 1, "pass 1 pronunciation", start_delay, max_backoff,
+            track, number, 1, "pass 1b", start_delay, max_backoff,
             lambda: checkpoint(track, number, 1),
             dict(
                 source_file=PASS1_PRONUNCIATION_FILE,
-                display_name="Pass 1P pronunciation mapping",
+                display_name="Pass 1b pronunciation mapping",
                 extra_prompt=extra,
                 clean_wip=False,
                 extract_kv=False,
-                tag="p1p",
+                tag="p1b",
             ),
+            post_task=finish_pronunciation,
         )
     return execute_task_stage(
         track, number, pass_n, f"pass {pass_n}", start_delay, max_backoff,
