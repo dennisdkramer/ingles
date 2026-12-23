@@ -5,6 +5,7 @@
 - Treat Pass 0 as the lesson's conceptual baseline and highest-priority teaching input. Preserve every concept, distinction, explanation, and intuition in Pass 0; Pass 1 integrates its own material into that teaching rather than replacing it.
 - Before authoring, follow the SET_LEVEL section below to select and persist LEVEL.
 - Use the track and lesson number stated in the active task prompt for `<track>` and `<NN>`; do not search for them.
+- In cases of mild uncertainty, make a quick decision and do not second-guess. In cases of strong uncertainty, it is a signal of a failed instruction or process; abort and inform the user.
 
 <allowed_inputs>
    <mandatory> read when starting Pass processing:
@@ -70,7 +71,7 @@
 - Conservatively rewrite some Pass 0 prose only when that produces a clearer, better-integrated lesson; do not alter or detract from the deeper teaching about the language features. This permits changes to expression, sequencing, and organization; it does not permit the silent removal of teaching content protected by the Pass 0 rule above. When any Pass 0 explanation is reordered, merged, or recontextualized, every concept and distinction it taught must remain fully learnable in the result.
 When explaining and/or describing a thing, prose of the lesson:
 1. Conforms to the track's voice/register, and its explanations are literal - it says what a thing is unambiguously, even if the register wants to be playful, irreverent, or poetic, it does not do so if it would increase the ambiguity of the teaching by 1% or more.
-2. Does not use invented classes like calling a verb a "doing word" or a preposition a "little word" - it uses true class and common grammatical names (in the student's native language, or in the target language after teaching the word meanings) like "verb", "noun", "substantive" and "infinitive" but avoids more obscure or technical grammatical terminology like "zero conditional" in favor of a more common rephrasing as appropriate for the track like "conditional truth" or "factual conditional" (for a more formal or advanced track) or "real 'if' statement" (for a more casual/street track). Don't waste time overthinking it - the important thing is not to invent terminology or use ambiguous figurative language like saying a word "points to" something: "pointing" is physical - or machine language - not linguistics. If a grammatical category has no natural simple name in ->[TARGET_LANGUAGE], use its natural ->[NATIVE_LANGUAGE] name instead.
+2. Does not use invented classes like calling a verb a "doing word" or a preposition a "little word" - it uses true class and common grammatical names (in the student's native language, or in the target language after teaching the word meanings) like "verb", "noun", "substantive" and "infinitive" but avoids more obscure or technical grammatical terminology like "zero conditional" in favor of a more common rephrasing as appropriate for the track like "conditional truth" or "factual conditional" (for a more formal or advanced track) or "real 'if' statement" (for a more casual/street track). Do not invent terminology or use ambiguous figurative language like saying a word "points to" something: "pointing" is physical - or machine language - not linguistics. If a grammatical category has no natural simple name in ->[TARGET_LANGUAGE], use its natural ->[NATIVE_LANGUAGE] name instead.
 3. Only makes factual claims which are verifiably true; claims about intuition and connotation are allowed and encouraged (e.g. "The phrase 'You sure about that?' may be a literal question, but very often expresses a sense of doubt or disagreement, and is even used as a sarcastic way to inform someone that they are wrong.")
 
 - You may imagine questions the students would ask, propose them as though they were being asked, and give an answer. You may ask rhetorical questions.
@@ -131,7 +132,7 @@ Select **exactly one** level object which becomes the resolved value of [LEVEL] 
 
 Write each explanatory phrase or sentence in ->[TARGET_LANGUAGE] when a student at ->[CEFR] can be expected to understand it clearly—both linguistically and conceptually—based on their level and the vocabulary profile you persisted. Otherwise write it in ->[NATIVE_LANGUAGE].
 
-Use ->[NATIVE_LANGUAGE] when the student probably would not fully understand the target-language wording, or when they might understand the words but would miss the intended nuance or depth.
+In other words, use ->[NATIVE_LANGUAGE] when the student probably would not fully understand the target-language wording, or when they might understand the words but would miss the intended nuance or depth.
 
 
 ## Register, dialect, and persona fit
@@ -143,21 +144,7 @@ Before authoring, analyze Pass 0 at two levels:
 
 A feature of the linguistic packaging is not automatically a teaching target. Determine whether it is part of what the student must learn or merely the wording Pass 0 used to explain something else.
 
-<!-- REVIEW INVARIANT KEY: FIT_MAP — structured internal fit map (one row per Pass 0 section/item: teaching function, track/persona fit, decision, where addressed); written once before authoring and referenced by the final audit. -->
-Make a brief internal fit map before writing the lesson; do not add it to the student-facing fragment. Cover every Pass 0 section and every vocabulary item. Items may be clustered only when they present the same register, pragmatics, or context issue and the same decision applies to all of them:
-
-| Pass 0 feature | Teaching function | Track/persona fit | Decision | Where addressed |
-|---|---|---|---|---|
-
-For each entry, determine:
-
-1. What does this feature teach or accomplish?
-2. Is it itself a target for the student, or only Pass 0's packaging?
-3. Is it natural in the track's target dialect and register? Consider current usage, region, age or group associations, formality, vulgarity, mocking force, whether it is primarily spoken, written, or internet-specific, and other relevant features.
-4. For a target vocabulary item, should the student actively use it or only recognize it? For a packaging feature, should it be preserved, adapted, or replaced while preserving the underlying concept?
-5. Can the student understand the example context without unstated assumptions about money, technology, life experience, or cultural knowledge?
-
-Apply these decisions while authoring:
+While authoring:
 
 - Preserve the teaching content when its original packaging is unsuitable. Replace the wording, analogy, or context with a natural track-appropriate equivalent; do not discard the concept merely because Pass 0 expressed it through an unfamiliar situation.
 - A packaging feature may be adapted or replaced. A target vocabulary item may not be replaced or omitted merely because the student is unlikely to use it. Teach its meaning and, where useful, mark it as recognition-only and explain the register or social restriction that makes active use unlikely or risky. A recognition-only decision changes the expected student use, not the requirement to teach and record the item.
@@ -170,7 +157,7 @@ Apply these decisions while authoring:
 Before handoff, audit the finished lesson:
 
 - Every Pass 0 section has been consciously preserved or adapted; none has been accidentally flattened or lost.
-- Every taught item has an intended active-use or recognition-only status in the fit map, and any register restriction needed to prevent misuse is addressed in the lesson.
+- Every taught item has an intended active-use or recognition-only status, and any register restriction needed to prevent misuse is addressed in the lesson.
 - The examples and contexts do not assume unstated access, experience, or cultural knowledge on the student's part.
 - The lesson's voice comes from natural wording and teaching choices, not decorative slang.
 - Adapting the register has not changed the linguistic facts, weakened a distinction, or made an expression sound more general, polite, current, or appropriate than it really is.
