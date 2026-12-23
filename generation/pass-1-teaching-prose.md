@@ -1,27 +1,17 @@
 # PASS 1 — TEACHING PROSE FRAGMENT
 
 ## Job
-- Transform the Pass 0 draft into the lesson's student-ready teaching prose. Pass 2 owns media, activities, and styling; Pass 3 owns layout.
+- Transform the Pass 0 draft into the lesson's student-ready teaching prose.
 - Treat Pass 0 as the lesson's conceptual baseline and highest-priority teaching input. Preserve every concept, distinction, explanation, and intuition in Pass 0; Pass 1 integrates its own material into that teaching rather than replacing it.
 - Before authoring, follow the SET_LEVEL section below to select and persist LEVEL.
-- Use the track and lesson number stated in the active task prompt for `<track>` and `<NN>`; do not search for them.
+- Use the track and lesson number stated in the active task prompt for `<track>` and `<NN>`.
 - In cases of mild uncertainty, make a quick decision and do not second-guess. In cases of strong uncertainty, it is a signal of a failed instruction or process; abort and inform the user.
 
 <allowed_inputs>
    <mandatory> read when starting Pass processing:
       <pass_0> The lesson's Pass 0 baseline: `tracks/<track>/lessons/lesson_<NN>.pass0.txt`.</pass_0>
       <pedagogy>->[PEDAGOGY]</pedagogy>
-      <voice>
-         STUDENT_PERSONA: ->[STUDENT_PERSONA]
-         STUDENT_NEEDS: ->[STUDENT_NEEDS]
-         EXPLAINER_VOICE: ->[EXPLAINER_VOICE]
-         TARGET_LANGUAGE: ->[TARGET_LANGUAGE]
-         NATIVE_LANGUAGE: ->[NATIVE_LANGUAGE]
-         TARGET_REGISTER: ->[TARGET_REGISTER]
-         NATIVE_REGISTER: ->[NATIVE_REGISTER]
-         TARGET_DIALECT: ->[TARGET_DIALECT]
-         NATIVE_DIALECT: ->[NATIVE_DIALECT]
-      </voice>
+      <voice>Call get_kv_values(["VOICE"])</voice>
       <lesson_content>Call get_kv_values(["ROADMAP.PASS1"]). It returns an array of roadmap lines containing the roadmap entry for the current lesson and the Focus lines for the prior lessons, to be used as context if appropriate.
          <roadmap_interpretation>
          The returned roadmap vocabulary and context/situations are proposed as useful and relevant to this lesson's taught concepts, but they are merely suggestions. Show the taught concepts of the lesson in whatever real-world situations they are relevant to, and teach the real-world vocabulary and natural phrases that would be used in that context. Include the roadmap's vocabulary when it fits, and make the lesson integrated and teach its content comprehensively.
@@ -30,7 +20,6 @@
       <known_vocabulary>Call get_kv_values(["KNOWN_VOCABULARY"]). It is a JSON object mapping lesson numbers to arrays of words/phrases for up to the ten most recent prior lessons. Use it as evidence of what the student already knows; do not re-teach those words as new vocabulary. Before authoring, summarize it into a brief plain-text profile of the kinds of words and phrases the student has recently learned, and persist that profile with set_kv_value(VOCABULARY_PROFILE, ...). Use that profile for the vocabulary-familiarity inference required by [AUTHORING_LANGUAGE].</known_vocabulary>
    </mandatory>
    <as_needed>
-   This file
    Only when other files in the generation pipeline explicitly instruct a file read, it can be read
    </as_needed>
 - Do not use repository search—including search_codebase, grep, Select-String, git grep, globbing, or any equivalent—to discover precedent, markup, vocabulary, checks, or requirements, either before or during the pass. Do not reuse results from an earlier search. 
@@ -40,10 +29,9 @@
 </allowed_inputs>
 
 
-- Adapt the <pass_0> handoff text's language, sequencing, examples, and context to the resolved voice and register values above (including STUDENT_NEEDS; a value of "default" is inert), ->[CEFR], and the [AUTHORING_LANGUAGE] rules below, and interleave Pass 1 examples, explanations, and vocabulary where they teach. Adapt Pass 0's examples to this lesson's vocabulary and context instead of keeping them unchanged beside separate Pass 1 examples; preserve the grammatical point each example illustrates. You may conservatively rewrite or reorganize some Pass 0 passages where that improves integration or clarity, but do not alter or detract from the deeper teaching about the language features. Do not discard, compress, merge away, or flatten its teaching content to shorten the lesson, simplify the prose, or make room for roadmap material. A Pass 0 section may be removed only when it is fully superseded by a clearer explanation that preserves all of its teaching content. Factually inaccurate content must be corrected or replaced with an accurate explanation, not silently dropped. If its context or wording is unsuitable for the student, adapt the context or wording rather than removing the teaching content. Perform the register, dialect, and persona fit analysis below before authoring.
-- Enrich the adapted prose when doing so serves a clear teaching purpose: weave in roadmap context and vocabulary, wrap words or phrases for displayed pronunciation in `<span class="pron">…</span>` where displayed pronunciation serves the teaching, teach/integrate/mention relevant cultural/song references, and conservatively rewrite wording that does not serve the student while preserving the deeper teaching about the language features and the teaching content required above. Teach the requested and/or most relevant vocabulary without allowing vocabulary coverage to displace, dilute, or compress Pass 0 teaching content. All enrichment is subject to the same fit analysis.
+- Adapt the <pass_0> handoff text's language, sequencing, examples, and context to the resolved voice and register values above, ->[CEFR], and the [AUTHORING_LANGUAGE] rules below, and interleave Pass 1 examples, explanations, and vocabulary where they teach. Adapt Pass 0's examples to this lesson's vocabulary and context instead of keeping them unchanged beside separate Pass 1 examples; preserve the grammatical point each example illustrates. You may conservatively rewrite or reorganize some Pass 0 passages where that improves integration or clarity, but do not alter or detract from the deeper teaching about the language features. Do not discard, compress, merge away, or flatten its teaching content to shorten the lesson, simplify the prose, or make room for roadmap material. A Pass 0 section may be removed only when it is fully superseded by a clearer explanation that preserves all of its teaching content. Factually inaccurate content must be corrected or replaced with an accurate explanation, not silently dropped.
+- Enrich the adapted prose when doing so serves a clear teaching purpose: weave in roadmap context and vocabulary, wrap words or phrases for displayed pronunciation in `<span class="pron">…</span>` where displayed pronunciation serves the teaching, and conservatively rewrite wording that does not serve the student while preserving the deeper teaching about the language features and the teaching content required above. Teach the requested and/or most relevant vocabulary without allowing vocabulary coverage to displace, dilute, or compress Pass 0 teaching content. All enrichment is subject to the same fit analysis.
 - Place Pass 1 vocabulary and examples with the concept they support instead of in a separate appended block; use a standalone table only for reference sets that are not tied to one concept.
-- A guideline is not a teaching source: nothing in it is imported into a lesson's vocabulary or its style because the file says it well.
 
 
 ## Fragment contract
@@ -55,7 +43,7 @@
 - You may present a table and conservatively use ordered/unordered lists when you are sure that they're the best way to present their items.
 
 - You may select words or phrases for displayed pronunciation by wrapping their plain text in `<span class="pron">…</span>`. Do not author pronunciation symbols or markup in this pass; the Pass 1b pronunciation task maps these spans.
-- You may author (limited, literal, informative/instructional only) headings and subheadings that the lesson wants according to <step_4_headers> below. Author exactly one `<h1>` lesson title; use the given/roadmap title if one exists, otherwise author one.
+- Author headings and subheadings according to <step_4_headers> below. Author exactly one `<h1>` lesson title; use the given/roadmap title if one exists, otherwise author one.
 - You may emphasize a word by authoring it in bold - or all caps where appropriate - but not italic or underline.
 
 - When the taught item literally and unambiguously refers to physical/spatial concepts and presenting them visually is more effective than with prose, you may present 1D or 2D physical, spatial, and positional items in an ASCII spatial grid of appropriate dimensions. Author the grid as a `<pre>` block.
@@ -68,8 +56,7 @@
 ## Prose
 
 - Vocabulary from the prior 2 lessons is high-value for integration in early lesson examples over current lesson vocabulary items which have not yet been taught. Using prior-lesson grammatical concepts in current-lesson examples is also encouraged where they fit naturally. Use the roadmap previous lesson focus lines to connect new material to the lessons that introduced its prerequisites.
-- Conservatively rewrite some Pass 0 prose only when that produces a clearer, better-integrated lesson; do not alter or detract from the deeper teaching about the language features. This permits changes to expression, sequencing, and organization; it does not permit the silent removal of teaching content protected by the Pass 0 rule above. When any Pass 0 explanation is reordered, merged, or recontextualized, every concept and distinction it taught must remain fully learnable in the result.
-When explaining and/or describing a thing, prose of the lesson:
+Explanatory prose:
 1. Conforms to the track's voice/register, and its explanations are literal - it says what a thing is unambiguously, even if the register wants to be playful, irreverent, or poetic, it does not do so if it would increase the ambiguity of the teaching by 1% or more.
 2. Does not use invented classes like calling a verb a "doing word" or a preposition a "little word" - it uses true class and common grammatical names (in the student's native language, or in the target language after teaching the word meanings) like "verb", "noun", "substantive" and "infinitive" but avoids more obscure or technical grammatical terminology like "zero conditional" in favor of a more common rephrasing as appropriate for the track like "conditional truth" or "factual conditional" (for a more formal or advanced track) or "real 'if' statement" (for a more casual/street track). Do not invent terminology or use ambiguous figurative language like saying a word "points to" something: "pointing" is physical - or machine language - not linguistics. If a grammatical category has no natural simple name in ->[TARGET_LANGUAGE], use its natural ->[NATIVE_LANGUAGE] name instead.
 3. Only makes factual claims which are verifiably true; claims about intuition and connotation are allowed and encouraged (e.g. "The phrase 'You sure about that?' may be a literal question, but very often expresses a sense of doubt or disagreement, and is even used as a sarcastic way to inform someone that they are wrong.")
@@ -80,8 +67,7 @@ When explaining and/or describing a thing, prose of the lesson:
 ## Teaching scope and length
 
 - There is no target length, maximum length, or brevity preference. The lesson must grow to whatever size is necessary to preserve and fully teach every concept, distinction, and explanation protected by the Pass 0 rule above and accommodate every Pass 1 addition you include.
-- Never compress Pass 0 teaching content to control lesson length. Include roadmap vocabulary when it fits the lesson (see <roadmap_interpretation> above). Use concise tables for supporting vocabulary and full teaching prose for concepts and high-value vocabulary. Do not pad or manufacture examples; repeat only when reuse serves learning.
-- Place vocabulary and examples with the concept they support instead of in a separate appended block; use a standalone table only for reference sets that are not tied to one concept.
+- Use concise tables for supporting vocabulary and full teaching prose for concepts and high-value vocabulary. Do not pad or manufacture examples; repeat only when reuse serves learning.
 - You may reference famous media examples that the student likely knows about, present some lyrics - which have strong relevance to the lesson- from a song, or explain relevant media and cultural connections that the student may not know about/of. Use only references and quotations you can reproduce accurately; never invent lyrics, dialogue, or media facts.
 
 ### [SET_LEVEL]
@@ -126,7 +112,7 @@ When explaining and/or describing a thing, prose of the lesson:
 ]
 ```
 
-Select **exactly one** level object which becomes the resolved value of [LEVEL] to pass according to KV-PERSISTENCE - set_kv_value(LEVEL, ...)
+Select **exactly one** level object and persist it with set_kv_value(LEVEL, ...)
 
 ### [AUTHORING_LANGUAGE]
 
@@ -165,7 +151,7 @@ Before handoff, audit the finished lesson:
 <step_2_native>All spans of ->[NATIVE_LANGUAGE] in the document are wrapped in `<span data-native>..</span>` and these spans cannot contain ->[TARGET_LANGUAGE] - wrap the word(s), never the container;</step_2_native>
 
 <step_4_headers>
-Lesson organization, separation, and headings follow the teaching. Headings that the teaching synthesis authors may be marked up:
+Author headings as follows:
 
    <sections>The highest-level taught concept(s) of the lesson - `<h2>` a concise heading of 10 words or less
       <quantity>
@@ -182,5 +168,5 @@ Lesson organization, separation, and headings follow the teaching. Headings that
 </step_4_headers>
 
 ## Handoff
-As a low-attention finishing step after authoring is finished, use the editor (UTF-8, no BOM) to write the words file beside the WIP fragment: `tracks/<track>/lessons/lesson_<NN>.pass1.words.json`. It contains only the vocabulary items you chose to teach as a JSON array, for example `["word", "phrase"]`. Do not run `complete_pass1.py`; the Pass 1b pronunciation task maps the `<span class="pron">` spans, and the helper swaps them into the WIP and finalizes the pass.
+After authoring, use the editor (UTF-8, no BOM) to write the words file beside the WIP fragment: `tracks/<track>/lessons/lesson_<NN>.pass1.words.json`. It contains only the vocabulary items you chose to teach as a JSON array, for example `["word", "phrase"]`. Do not run `complete_pass1.py`; the Pass 1b pronunciation task maps the `<span class="pron">` spans, and the helper swaps them into the WIP and finalizes the pass.
 Do not rewrite the WIP or words files through a PowerShell read/modify/write loop. Report the title and target concepts.
