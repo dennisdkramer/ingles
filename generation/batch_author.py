@@ -318,7 +318,7 @@ def render_pass_file(pass_n: int, track: str, number: int, tag: str, stamp: str,
     store = load_kv_file(KV_FILE)
     if pass_n == 1:
         store.pop("LEVEL", None)
-    rendered = render_resolved_file(str(source), store)
+    rendered = render_resolved_file(str(source), store, inline_containers=True)
     KV_FILE.parent.mkdir(parents=True, exist_ok=True)
     suffix = f"_{tag}" if tag else ""
     out = KV_FILE.parent / (
