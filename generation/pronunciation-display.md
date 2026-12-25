@@ -8,9 +8,6 @@ set_kv_value(PRONUNCIATION_RULES, [[Child object of key that matches [TARGET_LAN
 
 ```json
 {
-  "Brazilian Portuguese - American English": {
-    "INSTRUCTIONS": "Use whatever pronunciation, emphasis, or syllabification markup and/or respellings that you like"
-  },
   "American English - Brazilian Portuguese": {
     "DISPLAY_CONTEXT": "Each pronunciation parse/markup process that this file guides gives complete precedence to and uses (only for/during that specific process) the following voice/register/pronunciation/context: A native US English speaker talking to friends at the fastest rate possible — in the register of Dave Chappelle speaking fluidly, no word carefully pronounced, each word riding into the next. Imagine his pronunciation - not his material, not an impression of him.",
     "MARKUP": {

@@ -308,6 +308,17 @@ def extract_pass_kv(pass_n: int, track: str, number: int) -> None:
             raise RuntimeError(f"KV extraction failed for lesson {number} {command}: {detail}")
 
 
+def pronunciation_rules_available(store: dict) -> bool:
+    value = store.get("PRONUNCIATION_RULES")
+    if value is None:
+        return False
+    if isinstance(value, str):
+        return bool(value.strip())
+    if isinstance(value, (dict, list)):
+        return bool(value)
+    return True
+
+
 def render_pass_file(pass_n: int, track: str, number: int, tag: str, stamp: str,
                      source: Path | None = None) -> Path:
     if KV_FILE is None:
@@ -318,6 +329,7 @@ def render_pass_file(pass_n: int, track: str, number: int, tag: str, stamp: str,
     store = load_kv_file(KV_FILE)
     if pass_n == 1:
         store.pop("LEVEL", None)
+        store["PRONUNCIATION_RULES_PRESENT"] = pronunciation_rules_available(store)
     rendered = render_resolved_file(str(source), store, inline_containers=True)
     KV_FILE.parent.mkdir(parents=True, exist_ok=True)
     suffix = f"_{tag}" if tag else ""
@@ -489,6 +501,17 @@ def run_one_pass(track: str, number: int, pass_n: int, start_delay: float,
             return False
         if checkpoint(track, number, 1):
             return True
+        if not pronunciation_rules_available(load_kv_file(KV_FILE)):
+            try:
+                run_pass1_completion(track, number, paths["pass1_words"])
+            except Exception as exc:
+                print(f"lesson {number}: pass 1 completion failed: {exc}")
+                return False
+            if checkpoint(track, number, 1):
+                print(f"lesson {number}: pass 1 complete (no pronunciation rules)")
+                return True
+            print(f"lesson {number}: pass 1 completion did not produce {paths['pass1']}")
+            return False
         span_input, markup_output = pronunciation_temp_paths(track, number)
         try:
             write_span_scrape(paths["pass1_wip"], span_input)

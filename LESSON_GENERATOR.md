@@ -2,10 +2,10 @@
 
 1. Read `taskID` from the hook context.
 
-2. Resolve the keys in the following files according to `->[PERSISTENCE_RULE]`, in this order. Resolve `tracks/<track>/voice.md` first because the other files use its resolved values:
+2. Resolve the keys in the following files according to `->[PERSISTENCE_RULE]`, in this order:
    - `tracks/<track>/voice.md`
-   - `generation/language-rules.md`
-   - `generation/pronunciation-rules.md` — resolve only the JSON child matching `[TARGET_LANGUAGE] - [NATIVE_LANGUAGE]` from the resolved `VOICE` as `PRONUNCIATION_RULES`; if no child matches, resolve nothing from this file. This file is only a system for displaying pronunciation, not rules about how to teach pronunciation.
+   - `generation/pedagogy.md`
+   - `generation/pronunciation-display.md`
 
    Do not read other files or search.
 
