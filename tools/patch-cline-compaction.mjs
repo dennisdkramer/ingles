@@ -16,9 +16,14 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const RUNTIME_PATH = path.join(ROOT, 'tools', 'cline-compaction-runtime.mjs');
 const SUMMARY_PROMPT_PATH = path.join(ROOT, 'generation', 'cline-compaction.md');
 const TAGGER_PROMPT_PATH = path.join(ROOT, 'generation', 'cline-suffix-tagger.md');
-const EXPECTED = { extension: '4.1.30', cli: '3.0.76', core: '0.2.2' };
+const EXPECTED = { extension: '4.1.30', cli: '3.0.77', core: '0.2.3' };
 const MARKER_START = '/* CLINE_LOCAL_COMPACTION_V1_START */';
 const MARKER_END = '/* CLINE_LOCAL_COMPACTION_V1_END */';
+// A response that stops at the output-token limit without a tool call must take the non-destructive
+// recovery path (record the partial response, nudge for a shorter continuation) instead of
+// overflow-recovery compaction, which replaces the whole transcript with the basic file list.
+const MAX_TOKENS_GUARD = 'isRecoverableMaxTokensTurn(e){return e.finishReason!=="max-tokens"||this.maxTokensRecoveryAttempted||!this.config.prepareTurn||e.message.content.some(r=>r.type==="tool-call")?!1:!this.hasModelToolActivity(e.message)}';
+const MAX_TOKENS_GUARD_PATCHED = 'isRecoverableMaxTokensTurn(e){return!1/*CLINE_GENTLE_MAX_TOKENS*/}';
 
 const args = process.argv.slice(2);
 const has = (flag) => args.includes(flag);
@@ -241,8 +246,20 @@ function patchSource(text, variant, summaryPrompt, taggerPrompt) {
 	if (variant === 'extension_4_1_30_host') {
 		next = patchManualCompaction(next);
 	}
+	next = patchMaxTokensRecovery(next);
+	if (variant === 'extension_4_1_30_host' && !next.includes(MAX_TOKENS_GUARD_PATCHED)) {
+		throw new Error(`${variant} max-tokens recovery anchor missing`);
+	}
 	if (basicSegment(next, variant) !== beforeBasic) throw new Error(`${variant} basic strategy changed`);
 	return next;
+}
+
+function patchMaxTokensRecovery(text) {
+	if (text.includes(MAX_TOKENS_GUARD_PATCHED)) return text;
+	const count = text.split(MAX_TOKENS_GUARD).length - 1;
+	if (count === 0) return text;
+	if (count > 1) throw new Error(`max-tokens recovery anchor count ${count}`);
+	return text.replace(MAX_TOKENS_GUARD, MAX_TOKENS_GUARD_PATCHED);
 }
 
 function versionForExtension(dir) {
@@ -256,12 +273,12 @@ function cliVersions(clineDir) {
 	return { cli, core };
 }
 
-function addTarget(targets, file, version, coreVersion, explicit) {
+function addTarget(targets, file, version, coreVersion, explicit, source) {
 	if (!fs.existsSync(file)) return;
 	const text = readText(file);
 	const variant = detectVariant(text);
 	if (!variant) return;
-	targets.push({ path: file, variant, version, coreVersion, explicit: Boolean(explicit) });
+	targets.push({ path: file, variant, version, coreVersion, explicit: Boolean(explicit), source });
 }
 
 function compareVersions(a, b) {
@@ -304,9 +321,9 @@ function discoverInstalled() {
 		const clineDir = path.join(root, 'cline');
 		if (!fs.existsSync(clineDir)) continue;
 		const versions = cliVersions(clineDir);
-		for (const file of walk(path.join(clineDir, 'dist'))) addTarget(targets, file, versions.cli, versions.core, false);
+		for (const file of walk(path.join(clineDir, 'dist'))) addTarget(targets, file, versions.cli, versions.core, false, 'cli');
 		for (const file of walk(path.join(clineDir, 'node_modules', '@cline', 'core', 'dist'))) {
-			addTarget(targets, file, versions.cli, versions.core, false);
+			addTarget(targets, file, versions.cli, versions.core, false, 'cli');
 		}
 	}
 	const seen = new Set();
@@ -361,6 +378,13 @@ function writeAtomic(file, text, backupLabel) {
 function versionProblem(target) {
 	if (target.explicit) return undefined;
 	const family = VARIANTS[target.variant]?.family;
+	if (target.source === 'cli') {
+		// CLI bundles carry the CLI's version even when their variant anchors are extension-shaped.
+		if (target.version !== EXPECTED.cli || target.coreVersion !== EXPECTED.core) {
+			return `CLI ${target.version ?? 'unknown'} / core ${target.coreVersion ?? 'unknown'} != ${EXPECTED.cli} / ${EXPECTED.core}`;
+		}
+		return undefined;
+	}
 	if (family === 'extension' && target.version !== EXPECTED.extension) {
 		return `extension ${target.version ?? 'unknown'} != ${EXPECTED.extension}`;
 	}

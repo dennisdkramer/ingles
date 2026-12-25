@@ -136,5 +136,28 @@ assert(normalSummary.includes('NORMAL CORE'));
 assert(normalSummary.includes('NORMAL ACTIVE BRANCH'));
 assert(!normalSummary.includes('Investigate the compaction failure.'));
 
+// Max-tokens recovery: a truncated turn must fall through to the gentle nudge path, not compaction.
+const { execFileSync } = await import('node:child_process');
+const fixture = path.join(TMP, 'max-tokens-fixture.mjs');
+const guardAnchor = 'isRecoverableMaxTokensTurn(e){return e.finishReason!=="max-tokens"||this.maxTokensRecoveryAttempted||!this.config.prepareTurn||e.message.content.some(r=>r.type==="tool-call")?!1:!this.hasModelToolActivity(e.message)}';
+fs.writeFileSync(fixture, [
+	'async function c6(l){}',
+	'function mM(l,p){}',
+	'function I6(l){}',
+	'var HI={};',
+	'function Oh(l,p={}){}',
+	'var q={messages:P.messages,model:P.model,mode:x};',
+	`var g='${guardAnchor}';`,
+	'',
+].join('\n'));
+const patchScript = path.join(ROOT, 'tools', 'patch-cline-compaction.mjs');
+const patchedRun = JSON.parse(execFileSync(process.execPath, [patchScript, '--target', fixture, '--apply', '--json'], { encoding: 'utf8' }));
+assert.equal(patchedRun[0].status, 'patched');
+const patchedText = fs.readFileSync(fixture, 'utf8');
+assert(patchedText.includes('isRecoverableMaxTokensTurn(e){return!1/*CLINE_GENTLE_MAX_TOKENS*/}'));
+assert(!patchedText.includes(guardAnchor));
+const relisted = JSON.parse(execFileSync(process.execPath, [patchScript, '--target', fixture, '--json'], { encoding: 'utf8' }));
+assert.equal(relisted[0].status, 'unchanged');
+
 fs.rmSync(TMP, { recursive: true, force: true });
 console.log(`ok compaction regressions (summary ${summaryText.length} chars, ledger ${state.PRIOR_COMPACTION_LEDGER.length}, fallback ${fallbackRequest.length} chars, normal provider calls ${normalProviderCalls})`);
