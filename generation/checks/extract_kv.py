@@ -5,15 +5,17 @@ Usage:
   python generation/checks/extract_kv.py roadmap --track tracks/Kids --lesson 17 --kv-id ID
   python generation/checks/extract_kv.py vocabulary --track tracks/Kids --lesson 17 --kv-id ID --max-values 10
 
-Each ROADMAP pass value is an array of its output lines.
-REINFORCEMENT_VOCABULARY holds the most recent prior lesson; AVOIDANCE_VOCABULARY
-holds up to nine earlier lessons. The extracted ROADMAP and vocabulary keys
-overwrite the previous lesson's values, so each lesson can use stable KV paths.
+Each ROADMAP pass value is an array of its output lines. CEFR is extracted from
+the current roadmap entry when present. REINFORCEMENT_VOCABULARY holds the most
+recent prior lesson; AVOIDANCE_VOCABULARY holds up to nine earlier lessons. The
+extracted ROADMAP and vocabulary keys overwrite the previous lesson's values,
+so each lesson can use stable KV paths.
 """
 
 import argparse
 import json
 import os
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -24,7 +26,13 @@ TOOLS_DIR = ROOT / "tools"
 if str(TOOLS_DIR) not in sys.path:
     sys.path.insert(0, str(TOOLS_DIR))
 
-from resolver_mcp import KV_PATH_ENV, kv_path_for_task_id, merge_kv_object_impl
+from resolver_mcp import (
+    KV_PATH_ENV,
+    kv_path_for_task_id,
+    load_kv_file,
+    merge_kv_object_impl,
+    save_kv_file,
+)
 
 
 def roadmap_payload(track: str, lesson: int) -> dict:
@@ -43,7 +51,19 @@ def roadmap_payload(track: str, lesson: int) -> dict:
             detail = (result.stderr or result.stdout).strip()
             raise RuntimeError(f"roadmap-entry failed for lesson {lesson} pass {pass_n}: {detail}")
         passes[f"PASS{pass_n}"] = [line for line in result.stdout.splitlines() if line.strip()]
-    return {"ROADMAP": passes, "LESSON_NUMBER": lesson}
+    payload = {"ROADMAP": passes, "LESSON_NUMBER": lesson}
+    in_current_entry = False
+    for line in passes["PASS1"]:
+        if line.startswith(f"## [{lesson}]"):
+            in_current_entry = True
+            continue
+        if not in_current_entry:
+            continue
+        match = re.match(r"^\s*(?:[-*+]\s*)?\[CEFR\]:\s*(.+?)\s*$", line)
+        if match:
+            payload["CEFR"] = match.group(1)
+            break
+    return payload
 
 
 def vocabulary_payload(track: str, lesson: int, max_values: int = 10) -> dict:
@@ -104,6 +124,11 @@ def main(argv=None):
         kv_path = Path(args.kv_file) if args.kv_file else kv_path_for_task_id(args.kv_id)
         os.environ[KV_PATH_ENV] = str(kv_path)
         stored = merge_kv_object_impl(payload, initialize=True)
+        if args.command == "roadmap" and "CEFR" not in payload and kv_path.is_file():
+            store = load_kv_file(kv_path)
+            if "CEFR" in store:
+                store.pop("CEFR", None)
+                save_kv_file(store, kv_path)
     except Exception as exc:
         print(f"extract_kv: {exc}", file=sys.stderr)
         return 1

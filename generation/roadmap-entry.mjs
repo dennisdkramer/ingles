@@ -3,9 +3,9 @@
  *
  * PASS 0 gets only the current lesson's `Focus:` and `Concepts:` lines.
  *
- * PASS 1 gets the Focus lines of the prior three lessons (but not their headings) and the full current
- * entry without its `Clip:` line. The prior entries are cross-reference context; the current entry is the
- * only entry whose fields carry instructions. Media assignment belongs to Pass 2.
+ * PASS 1 gets the Focus lines of the prior three lessons as `Lesson N Focus: ...` (without their headings)
+ * and the full current entry without its `Clip:` line. The prior entries are cross-reference context; the
+ * current entry is the only entry whose fields carry instructions. Media assignment belongs to Pass 2.
  *
  * PASS 2 gets the current lesson's `Clip:` line and the `Concepts:` lines for up to three preceding
  * lessons (N-1 through N-3, in that order), with no roadmap heading. Its teaching context comes from
@@ -110,12 +110,13 @@ if (pass === 0) {
 } else if (pass === 1) {
   const at = entries.indexOf(entry);
   const prior = entries.slice(Math.max(0, at - 3), at);
-  console.log(`== ${file} — pass 1 context`);
   for (const e of prior) {
     const focus = e.body.find(line => /^\s*-\s*Focus:/.test(line));
-    if (focus) console.log(focus);
+    if (focus) {
+      const text = focus.replace(/^\s*-\s*Focus:\s*/, '').trim();
+      console.log(`Lesson ${e.n} Focus: ${text}`);
+    }
   }
-  console.log(`\n== lesson ${entry.n} — full entry except Clip`);
   console.log(entry.head);
   const body = [];
   for (const line of entry.body) {
