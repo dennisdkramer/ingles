@@ -384,6 +384,39 @@ def render_value(value) -> str:
     return json.dumps(value, ensure_ascii=False, separators=(",", ":"))
 
 
+def _strip_list_marker(text: str) -> str:
+    return re.sub(r"^\s*[-*+]\s+", "", text)
+
+
+def render_markdown_value(value) -> str:
+    """Render a container as plain Markdown lines for instruction files."""
+    if isinstance(value, str):
+        return value
+    if isinstance(value, list):
+        return "\n".join(
+            _strip_list_marker(item) if isinstance(item, str) else render_markdown_value(item)
+            for item in value
+        )
+    if isinstance(value, dict):
+        lines = []
+        for key, item in value.items():
+            if isinstance(item, list):
+                if not item:
+                    lines.append(f"{key}:")
+                elif all(not isinstance(child, (dict, list)) for child in item):
+                    lines.append(f"{key}: {', '.join(str(child) for child in item)}")
+                else:
+                    lines.append(f"{key}:")
+                    lines.append(render_markdown_value(item))
+            elif isinstance(item, dict):
+                lines.append(f"{key}:")
+                lines.append(render_markdown_value(item))
+            else:
+                lines.append(f"{key}: {item}")
+        return "\n".join(lines)
+    return str(value)
+
+
 def should_inline_value(value) -> bool:
     """Scalar values are inlined; containers remain pointers by default."""
     return not isinstance(value, (dict, list))
@@ -442,8 +475,10 @@ def render_text(
         value = lookup_key(store, token)
         if value is MISSING:
             return match.group(0)
-        if not inline_containers and not should_inline_value(value):
-            return match.group(0)
+        if not should_inline_value(value):
+            if not inline_containers:
+                return match.group(0)
+            return render_markdown_value(_limit_value(value, max_values))
         return render_value(_limit_value(value, max_values))
 
     parts = []
@@ -507,8 +542,9 @@ def load_resolved_doc(
     """Load one file and replace resolvable scalar kv.json tokens with their values.
 
     Unknown keys and object/array values are left intact as pointers unless
-    ``inline_containers`` is explicitly true. ``max_values`` optionally caps
-    direct children/items of each injected value in stored order.
+    ``inline_containers`` is explicitly true, in which case containers are
+    rendered as plain Markdown lines. ``max_values`` optionally caps direct
+    children/items of each injected value in stored order.
     """
     return render_resolved_file(
         file_path,
