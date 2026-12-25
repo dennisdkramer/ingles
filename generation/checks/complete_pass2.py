@@ -16,7 +16,7 @@ import sys
 import tempfile
 
 from trackpaths import ROOT, lesson_paths
-from ledger_update import add_words_source, discard_words_file, sync_known_vocabulary, update_ledger, words_from_source
+from ledger_update import add_words_source, discard_words_file, sync_vocabulary_windows, update_ledger, words_from_source
 
 def _already_complete(paths):
     print(f"pass2: {paths['pass2']} is already complete")
@@ -70,9 +70,9 @@ def main(argv=None):
     try:
         words = words_from_source(args)
         result = update_ledger(args.track, args.lesson, words)
-        sync_known_vocabulary(args.lesson, words)
+        sync_vocabulary_windows(args.track, args.lesson)
     except Exception as exc:
-        print(f"pass2: the audit passed but the ledger or KNOWN_VOCABULARY could not be updated: {exc}")
+        print(f"pass2: the audit passed but the ledger or vocabulary KVs could not be updated: {exc}")
         return 1
     if not _install_completion(paths):
         return 1

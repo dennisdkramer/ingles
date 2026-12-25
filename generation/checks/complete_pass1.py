@@ -18,7 +18,7 @@ from pathlib import Path
 from bs4 import BeautifulSoup
 
 from trackpaths import lesson_paths
-from ledger_update import add_words_source, discard_words_file, sync_known_vocabulary, update_ledger, words_from_source
+from ledger_update import add_words_source, discard_words_file, sync_vocabulary_windows, update_ledger, words_from_source
 
 
 def _lesson_slug(args):
@@ -57,9 +57,9 @@ def main(argv=None):
     try:
         words = words_from_source(args)
         result = update_ledger(args.track, args.lesson, words)
-        sync_known_vocabulary(args.lesson, words)
+        sync_vocabulary_windows(args.track, args.lesson)
     except Exception as exc:
-        print(f"pass1: could not update the ledger or KNOWN_VOCABULARY: {exc}")
+        print(f"pass1: could not update the ledger or vocabulary KVs: {exc}")
         return 1
     os.replace(wip, final)
     if args.words_file:

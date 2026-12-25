@@ -5,10 +5,10 @@ Usage:
   python generation/checks/extract_kv.py roadmap --track tracks/Kids --lesson 17 --kv-id ID
   python generation/checks/extract_kv.py vocabulary --track tracks/Kids --lesson 17 --kv-id ID --max-values 10
 
-Each ROADMAP pass value is an array of its output lines. KNOWN_VOCABULARY is an
-object of up to max-values recent prior-lesson children keyed by lesson number.
-The extracted ROADMAP and KNOWN_VOCABULARY keys overwrite the previous lesson's
-values, so each lesson can use stable KV paths.
+Each ROADMAP pass value is an array of its output lines.
+REINFORCEMENT_VOCABULARY holds the most recent prior lesson; AVOIDANCE_VOCABULARY
+holds up to nine earlier lessons. The extracted ROADMAP and vocabulary keys
+overwrite the previous lesson's values, so each lesson can use stable KV paths.
 """
 
 import argparse
@@ -18,7 +18,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from trackpaths import ROOT, resolve_track_dir, track_rel
+from trackpaths import ROOT, ledger_path, track_rel
 
 TOOLS_DIR = ROOT / "tools"
 if str(TOOLS_DIR) not in sys.path:
@@ -47,9 +47,9 @@ def roadmap_payload(track: str, lesson: int) -> dict:
 
 
 def vocabulary_payload(track: str, lesson: int, max_values: int = 10) -> dict:
-    ledger = resolve_track_dir(track) / "track_ledger.json"
+    ledger = ledger_path(track, lesson)
     if not ledger.is_file():
-        return {"KNOWN_VOCABULARY": {}}
+        return {"REINFORCEMENT_VOCABULARY": {}, "AVOIDANCE_VOCABULARY": {}}
     data = json.loads(ledger.read_text(encoding="utf-8"))
     entries = []
     for raw_number, words in (data.get("lessons") or {}).items():
@@ -65,7 +65,16 @@ def vocabulary_payload(track: str, lesson: int, max_values: int = 10) -> dict:
             entries = []
         else:
             entries = entries[-max_values:]
-    return {"KNOWN_VOCABULARY": {str(n): words for n, words in reversed(entries)}}
+    reinforcement = entries[-1:]
+    avoidance = entries[:-1]
+    return {
+        "REINFORCEMENT_VOCABULARY": {
+            str(n): words for n, words in reversed(reinforcement)
+        },
+        "AVOIDANCE_VOCABULARY": {
+            str(n): words for n, words in reversed(avoidance)
+        },
+    }
 
 
 def build_parser():
@@ -73,7 +82,7 @@ def build_parser():
     sub = parser.add_subparsers(dest="command", required=True)
 
     roadmap = sub.add_parser("roadmap", help="Extract stable ROADMAP pass fragments for the current lesson")
-    vocab = sub.add_parser("vocabulary", help="Extract recent prior KNOWN_VOCABULARY lesson children")
+    vocab = sub.add_parser("vocabulary", help="Extract reinforcement and avoidance vocabulary KVs")
 
     for command in (roadmap, vocab):
         command.add_argument("--track", required=True)
