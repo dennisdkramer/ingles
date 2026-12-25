@@ -9,7 +9,6 @@
 Language, register, dialect, and student information:
   ->[VOICE]
 
-Pronunciation rules available: ->[PRONUNCIATION_RULES_PRESENT]
 
 Reference only vocabulary from up to nine lessons before the previous one. Do not enumerate or analyze, simply avoid teaching the items as new:
   ->[AVOIDANCE_VOCABULARY]
@@ -71,8 +70,10 @@ While authoring:
 - You may present a table and conservatively use ordered/unordered lists when they're the best way to present their items.
 
 - You may explain pronunciation and phonetic features.
-- If pronunciation rules are available, mark words or phrases for displayed pronunciation by wrapping their plain text in <span class="pron">…</span>. Do not author pronunciation symbols or phonetic respellings; Pass 1b maps these spans.
-- If pronunciation rules are not available, author pronunciation display or respelling directly where appropriate; do not use <span class="pron"> placeholders.
+
+- Pronunciation display for this language pair: ->[PRONUNCIATION_DISPLAY_PRESENT]
+  - If true, do not author pronunciation symbols, syllabification, or phonetic respellings; mark words or phrases for displayed pronunciation by wrapping their plain text in <span class="pron">…</span>. Pass 1b maps these spans.
+  - If false, author pronunciation display or respelling directly where appropriate, and wrap the authored pronunciation text in <span class="pron">…</span>. Pass 1b is skipped and your pronunciation display choices are retained.
 
 - You may wrap headings authored acccording to this file's instructions with <h2> or <h3>.
 

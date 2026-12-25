@@ -4,7 +4,7 @@ This file is a display/markup system for showing pronunciation. It is not rules 
 
 Process any desired word or phrase according to the language-pair object whose key matches `[TARGET_LANGUAGE] - [NATIVE_LANGUAGE]` from the resolved `VOICE`, to get the desired result in our markup. If no key matches, no pronunciation markup exists for that lesson. This file has precedence over text-based display of pronunciation, emphasis, and syllabification - no deviation is allowed based on model opinion or outside standards.
 
-set_kv_value(PRONUNCIATION_RULES, [[Child object of key that matches [TARGET_LANGUAGE] - [NATIVE_LANGUAGE]]])
+set_kv_value(PRONUNCIATION_DISPLAY, [[Child object of key that matches [TARGET_LANGUAGE] - [NATIVE_LANGUAGE]]])
 
 ```json
 {
@@ -101,4 +101,4 @@ set_kv_value(PRONUNCIATION_RULES, [[Child object of key that matches [TARGET_LAN
 
 ## [RESOLVE]
 
-set_kv_value(PRONUNCIATION_RULES, ...)
+set_kv_value(PRONUNCIATION_DISPLAY, ...)
