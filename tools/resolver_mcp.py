@@ -422,6 +422,10 @@ def should_inline_value(value) -> bool:
     return not isinstance(value, (dict, list))
 
 
+def _none_if_blank(text: str) -> str:
+    return text if text.strip() else "none"
+
+
 def call_spans(text: str) -> list[tuple[int, int]]:
     """Return ``(start, end)`` spans for set/get resolver calls.
 
@@ -478,8 +482,8 @@ def render_text(
         if not should_inline_value(value):
             if not inline_containers:
                 return match.group(0)
-            return render_markdown_value(_limit_value(value, max_values))
-        return render_value(_limit_value(value, max_values))
+            return _none_if_blank(render_markdown_value(_limit_value(value, max_values)))
+        return _none_if_blank(render_value(_limit_value(value, max_values)))
 
     parts = []
     last = 0

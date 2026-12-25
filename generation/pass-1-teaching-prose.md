@@ -8,11 +8,8 @@
 
 ->[VOICE]
 
-Previous-lesson vocabulary for reinforcement: where natural, use these items in early examples before the current lesson's vocabulary has been taught. Do not force coverage or treat this as a checklist:
-  ->[REINFORCEMENT_VOCABULARY]
-Reference only - vocabulary from up to nine earlier lessons: use this list solely to avoid presenting a recently taught item as new; do not enumerate or analyze it:
+Reference only - vocabulary from up to nine earlier lessons. Do not enumerate or analyze, simply avoid teaching the items as new:
   ->[AVOIDANCE_VOCABULARY]
-If a list is empty, there is no vocabulary for that purpose; continue without it.
 
 The teaching philosophy behind the roadmap and Pass 0 which also guides teaching judgments in this pass This section is not a checklist to apply to every sentence. 
 ->[PEDAGOGY] 
@@ -53,6 +50,10 @@ This section contains the roadmap entry for the current lesson and additional "f
 - There is no target length, maximum length, or brevity preference. The lesson must grow to whatever size is necessary to preserve and fully teach every concept, distinction, and explanation protected by the Pass 0 rule above and accommodate every Pass 1 addition you include.
 - Use concise tables for supporting vocabulary and full teaching prose for concepts and high-value vocabulary. Do not pad or manufacture examples; repeat only when reuse serves learning.
 - You may reference famous media examples that the student likely knows about, present some lyrics - which have strong relevance to the lesson- from a song, or explain relevant media and cultural connections that the student may not know about/of. Use only references and quotations you can reproduce accurately; never invent lyrics, dialogue, or media facts.
+
+Previous-lesson vocabulary for reinforcement: where natural, use these items in early examples before the current lesson's vocabulary has been taught. Do not force coverage or treat this as a checklist:
+  ->[REINFORCEMENT_VOCABULARY]
+
 - Use the previous lesson's vocabulary in early lesson examples where it fits naturally, before the current lesson's vocabulary has been taught. Using prior-lesson grammatical concepts in current-lesson examples is also encouraged where they fit naturally. Use the roadmap previous lesson focus lines to connect new material to the lessons that introduced its prerequisites.
 - The taught register of the target language is a range of natural usage. When the register calls for slang and/or vulgarity and/or other non-standard features, they are taught and utilized freely, but neutral wording is valid when they would be unnatural, obscure the teaching, or misrepresent how something is actually used. The taught register and dialect may shape rhythm, address, humor, and phrasing. Do not add catchphrases or add slang or cultural references in phrases or contexts that they do not naturally belong. Except when deliberately demonstrating an error or contrast, examples must be idiomatic.
 - Use headings only when they enhance teaching. Division of the lesson into more than one <h2> sections occurs only when it is earned - when the lesson substantively benefits from compartmentalization of those headed sections more than it benefits from interconnectivity between them. Within those sections, <h3> may be used to divide and organize the primary ideas. When used, keep headings concise - h2 under 60 and h3 under 30 chars.
